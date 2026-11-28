@@ -61,6 +61,11 @@ export function setupCellar(ctx) {
     const it = itemOf(b), cat = catOf(b);
     const buyY = +(b.buyDate || today()).slice(0, 4);
     const t = `${it?.en || ""} ${it?.ko || ""} ${it?.style || ""} ${it?.region || ""} ${b.name || ""}`;
+    // 한국술 중 소주·증류주, 사케 중 쇼추·우메슈·진은 증류주처럼 '언제든'
+    if ((cat === "makgeolli" && /소주|soju|증류|화요|문배|안동|일품|이강|감홍로|고량|보드카|\d{2}도|4[0-9]%|2[5-9]%|3[0-9]%/i.test(t)) ||
+        (cat === "sake" && /쇼추|shochu|焼酎|고구마 소주|보리 소주|우메슈|梅酒|리큐어|\bgin\b|재패니즈 진/i.test(t)))
+      return { from: null, to: null, why: "증류주는 병 숙성이 거의 없어 언제든 (개봉 후 1~2년 내 권장)" };
+    if (cat === "makgeolli" && /약주|청주|법주|소곡주|과실|복분자|매실|와인|사이다/.test(t)) return { from: buyY, to: buyY + 2, why: "약주·과실주 — 구매 후 1~2년 이내 권장" };
     if (cat === "sake" && /숙성주|熟成|古酒|고슈/.test(t)) return { from: buyY, to: buyY + 5, why: "숙성주(古酒) — 병 숙성이 완만해 구매 후 5년 내 권장" };
     if (cat === "sake") return { from: buyY, to: buyY + 2, why: "사케는 신선할 때 — 냉장 보관 기준 구매 후 1~2년 이내" };
     if (cat === "beer" || cat === "makgeolli") return { from: buyY, to: buyY + 1, why: "신선할 때 마시는 술 — 구매 후 1년 이내" };
@@ -86,7 +91,8 @@ export function setupCellar(ctx) {
   const SA = () => window.SulApp;
   const ST = {
     aging: { t: "숙성 중", c: "aging", rank: 3 }, ready: { t: "시음 적기", c: "ready", rank: 1 },
-    late: { t: "시음 적기", c: "ready", rank: 0 },   // '서둘러요'는 '시음 적기'로 합쳐 보여 준다 (정렬만 앞쪽) past: { t: "정점 지남", c: "past", rank: 2 }, any: { t: "언제든", c: "any", rank: 4 },
+    // '서둘러요'는 '시음 적기'로 합쳐 보여 준다 (정렬만 앞쪽)
+    late: { t: "시음 적기", c: "ready", rank: 0 }, past: { t: "정점 지남", c: "past", rank: 2 }, any: { t: "언제든", c: "any", rank: 4 },
   };
   function statusOf(b) {
     const w = windowOf(b), y = YEAR();
