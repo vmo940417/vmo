@@ -199,6 +199,12 @@
       const results = data.beverages
         .map((b) => ({ beverage: b, ...scorePairing(b, food) }))
         .sort((a, b) => b.score - a.score);
+      // 소흥주(황주)는 중국 음식이 아니면 1등을 하지 못하게 — 최고 2등까지 (점수도 1등 아래로 맞춤)
+      if (food.cuisine !== '중식' && results.length > 1 && results[0].beverage.id === 'huangjiu') {
+        const [hj] = results.splice(0, 1);
+        hj.score = Math.min(hj.score, results[0].score);
+        results.splice(1, 0, hj);
+      }
       return { food, source: known ? 'db' : 'keyword', results };
     }
 
