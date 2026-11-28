@@ -656,6 +656,29 @@ function voiceInput(onText) {
   try { r.start(); } catch { document.body.classList.remove("listening"); }
 }
 
+/* ───────── 결과 나눠 보기: 버튼을 누른 부분만 보이게 ───────── */
+// tabs: [{ k, label, n? }] — 아래쪽 요소에 data-pane="k" 를 붙여 두면 그 부분만 보여 준다
+function segTabs(id, tabs, def) {
+  const saved = store.get("seg." + id, null);
+  const act = tabs.some((x) => x.k === saved) ? saved : (def || tabs[0]?.k);
+  return `<nav class="segtabs" data-seg="${esc(id)}" data-act="${esc(act)}" role="tablist">${tabs.map((x) =>
+    `<button role="tab" data-k="${esc(x.k)}" class="${x.k === act ? "active" : ""}" aria-selected="${x.k === act}">${x.label}${x.n != null ? ` <small>${x.n}</small>` : ""}</button>`).join("")}</nav>`;
+}
+function wireSeg(root, onChange) {
+  root.querySelectorAll(".segtabs").forEach((nav) => {
+    const id = nav.dataset.seg;
+    const panes = () => [...root.querySelectorAll(`[data-pane-of="${id}"]`)];
+    const show = (k, save) => {
+      nav.dataset.act = k;
+      nav.querySelectorAll("[data-k]").forEach((b) => { const on = b.dataset.k === k; b.classList.toggle("active", on); b.setAttribute("aria-selected", on); });
+      panes().forEach((p) => p.classList.toggle("hidden", p.dataset.pane !== k));
+      if (save) { store.set("seg." + id, k); onChange?.(k); }
+    };
+    nav.onclick = (e) => { const b = e.target.closest("[data-k]"); if (b) show(b.dataset.k, true); };
+    show(nav.dataset.act, false);
+  });
+}
+
 /* ───────── 검색(홈) ───────── */
 function renderSearch(q) {
   setChrome("search");
@@ -683,11 +706,19 @@ function renderSearch(q) {
     const out = $("#results");
     if (!v) { drawHome(out); return; }
     const r = search(v, 30);
+    store.del("seg.search");   // 새 검색어마다 '수록된 술'부터
     out.innerHTML = `
-      <div class="section-title">수록된 술 <small>${r.length ? `${r.length}건${r.length === 30 ? "+" : ""}` : "일치 없음"}</small></div>
-      ${r.length ? `<div class="list">${r.map(itemRow).join("")}</div>` : `<p class="hint">수록된 ${DB.length.toLocaleString()}종 중에는 없어요. 아래 추천어나 Enter로 웹 정보를 찾아보세요.</p>`}
-      <div id="sugBox" class="hidden"><div class="section-title">구글 추천 검색어</div><div class="sug" id="sugList"></div></div>
-      <a class="gsearch" href="${safeUrl(googleUrl(v))}" target="_blank" rel="noopener">${ICO.g}<span>구글에서 ‘<b>${esc(v)}</b>’ 검색</span><i>↗</i></a>`;
+      ${segTabs("search", [{ k: "db", label: "📚 수록된 술", n: r.length ? `${r.length}${r.length === 30 ? "+" : ""}` : 0 }, { k: "web", label: "🌐 웹에서 찾기" }], r.length ? "db" : "web")}
+      <div data-pane-of="search" data-pane="db">
+        ${r.length ? `<div class="list">${r.map(itemRow).join("")}</div>` : `<p class="hint">수록된 ${DB.length.toLocaleString()}종 중에는 없어요. ‘웹에서 찾기’를 눌러 보세요.</p>`}
+      </div>
+      <div data-pane-of="search" data-pane="web">
+        <div id="sugBox" class="hidden"><div class="section-title">구글 추천 검색어</div><div class="sug" id="sugList"></div></div>
+        <a class="gsearch" href="${safeUrl(googleUrl(v))}" target="_blank" rel="noopener">${ICO.g}<span>구글에서 ‘<b>${esc(v)}</b>’ 검색</span><i>↗</i></a>
+      </div>`;
+    // 수록된 술이 없으면 웹 탭을 먼저
+    if (!r.length) out.querySelector(".segtabs").dataset.act = "web";
+    wireSeg(out);
     bindItems(out);
     clearTimeout(sugTimer);
     sugTimer = setTimeout(() => loadSuggest(v), 150);
@@ -1379,9 +1410,9 @@ function renderSettings() {
 
 /* ───────── 시작 ───────── */
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
-window.SulApp = { $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, searchStack, wireClear, voiceInput, ICO, t, toast };
+window.SulApp = { $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v74";
+const APP_VERSION = "2026.11-v75";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

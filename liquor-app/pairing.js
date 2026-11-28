@@ -140,6 +140,7 @@
         <div class="sug hidden" id="psug"></div>
       </section>
       <div id="pcats"></div>
+      <div id="pseg"></div>
       <div id="pcellar"></div>
       <div id="pchips"></div>
       <div id="presult"></div>`;
@@ -194,8 +195,16 @@
       ${res.source === "keyword" ? `<p class="hint">등록되지 않은 음식이라 이름으로 맛을 추정했어요. 결과가 대략적일 수 있습니다.</p>` : ""}
       <div class="chips" id="pfilter">${FILTERS.map(([k, v]) => `<button class="chip ${k === filter ? "active" : ""}" data-t="${k}">${v}</button>`).join("")}</div>
       <div class="list">${rows.map((r, i) => styleRow(r, i + 1, res.food.name_ko)).join("")}</div>`;
-    // 검색 결과가 화면 아래에 가려지지 않게: 내 셀러 결과(없으면 목록)로 바로 내려 준다
-    requestAnimationFrame(() => ($("#pcellar").innerHTML.trim() ? $("#pcellar") : $("#presult")).scrollIntoView({ block: "start" }));
+    // 결과는 버튼으로 나눠 보기: '내 셀러에서 고르기' / '목록에서 고르기' 중 누른 것만
+    const { segTabs, wireSeg } = A();
+    const hasCellar = !!$("#pcellar .p-row");
+    $("#pcellar").dataset.paneOf = "pair"; $("#pcellar").dataset.pane = "cellar";
+    $("#presult").dataset.paneOf = "pair"; $("#presult").dataset.pane = "list";
+    $("#pseg").innerHTML = segTabs("pair", [{ k: "cellar", label: "🍷 내 셀러에서 고르기" }, { k: "list", label: "📋 목록에서 고르기", n: rows.length }], hasCellar ? "cellar" : "list");
+    if (filter !== "all" || !hasCellar) $("#pseg .segtabs").dataset.act = filter !== "all" ? "list" : $("#pseg .segtabs").dataset.act;
+    wireSeg(view, () => $("#pseg").scrollIntoView({ block: "start" }));
+    // 검색 결과가 화면 아래에 가려지지 않게: 결과 버튼 위치로 바로 내려 준다
+    requestAnimationFrame(() => $("#pseg").scrollIntoView({ block: "start" }));
     $("#pfilter").onclick = (e) => {
       const b = e.target.closest("[data-t]");
       if (b) go(`#/pair?f=${enc(food)}${b.dataset.t === "all" ? "" : `&t=${enc(b.dataset.t)}`}`);

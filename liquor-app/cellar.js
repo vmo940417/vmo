@@ -434,7 +434,8 @@ export function setupCellar(ctx) {
         <button data-f="ready" class="al ready"><b>${cnt("ready")}</b><span>시음 적기</span></button>
         <button data-f="aging" class="al aging"><b>${cnt("aging")}</b><span>숙성 중</span></button>
         <button data-f="past" class="al past"><b>${cnt("past")}</b><span>정점 지남</span></button></div>
-      <div class="panel"><h3>페어링 검색</h3><p class="hint" style="margin:0 0 10px">음식을 고르면 내 셀러에 있는 술 중에서만 어울리는 병을 점수 순으로 골라 드려요</p>
+      ${SA().segTabs("cellar", [{ k: "list", label: "보유 목록", n: qOf(A) }, { k: "pair", label: "페어링" }, ...(C.log.length ? [{ k: "log", label: "시음 기록", n: C.log.length }] : []), { k: "backup", label: "백업" }], "list")}
+      <div class="panel" data-pane-of="cellar" data-pane="pair"><h3>페어링 검색</h3><p class="hint" style="margin:0 0 10px">음식을 고르면 내 셀러에 있는 술 중에서만 어울리는 병을 점수 순으로 골라 드려요</p>
         ${SA().searchStack({ form: "pfForm", input: "pfQ", placeholder: SA().t("단어로 검색 (광어회, 마라탕)"), value: store.get("cellar.pq", ""), acts: [
           { act: "voice", icon: SA().ICO.mic, label: SA().t("음성으로 검색"), sub: SA().t("음식 이름을 말해 보세요") },
           { act: "cat", icon: SA().ICO.grid, label: SA().t("분류로 검색"), sub: SA().t("분류에서 음식을 고르면 내 셀러에서 찾아요") },
@@ -442,18 +443,20 @@ export function setupCellar(ctx) {
         <div class="sug hidden" id="pfSug" style="margin-top:6px"></div>
         <div id="pfCats"></div>
         <div id="pick"></div></div>
+      <div data-pane-of="cellar" data-pane="list">
       <div class="section-title">보유 목록 <small>${fl.length}종 · ${qOf(fl)}병</small></div>
       <div class="chips dchips" id="lcChips"><button class="chip ${lc === "all" ? "active" : ""}" data-lc="all">전체 <small>${n}</small></button>${[...catQ].map(([c, q]) => `<button class="chip ${lc === c ? "active" : ""}" data-lc="${c}">${CATS[c]?.emoji || ""} ${esc(CATS[c]?.ko || c)} <small>${q}</small></button>`).join("")}</div>
       ${lc === "wine" ? `<div class="chips dchips sub" id="ltChips"><button class="chip ${lt === "all" ? "active" : ""}" data-lt="all">와인 전체 <small>${qOf(WA)}</small></button>${[...typeQ].map(([t, q]) => `<button class="chip ${lt === t ? "active" : ""}" data-lt="${t}">${t} <small>${q}</small></button>`).join("")}</div>` : ""}
       <div class="chips dchips sub lgroup" id="lgChips"><span class="lglab">묶어 보기</span>${GROUPS.map(([k, v]) => `<button class="chip ${lg === k ? "active" : ""}" data-lg="${k}">${v}</button>`).join("")}</div>
       <div class="chips" id="cf">${[["all", "전체"], ["ready", "시음 적기"], ["aging", "숙성 중"], ["past", "지남"], ["any", "언제든"]].map(([k, v]) => `<button class="chip ${k === filt ? "active" : ""}" data-f="${k}">${v}</button>`).join("")}
         <span style="flex:none;width:8px"></span>${[["window", "적기순"], ["buy", "최근 구매"], ["price", "시세"], ["name", "이름"]].map(([k, v]) => `<button class="chip ${k === sort ? "active" : ""}" data-s="${k}">${v}</button>`).join("")}</div>
-      <div id="clist">${listHTML()}</div>` : ""}
-      ${C.log.length ? `<div class="section-title">시음 기록 <small>${C.log.length}회</small></div>
-      <div class="list">${C.log.slice().sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 15).map(logRow).join("")}</div>` : ""}
-      <div class="panel"><h3>백업</h3><p class="hint" style="margin-top:0">셀러 기록은 이 휴대폰에만 저장돼요. 폰을 바꾸거나 앱 데이터를 지우기 전에 백업 파일을 저장해 두세요.</p>
+      <div id="clist">${listHTML()}</div></div>` : ""}
+      ${C.log.length ? `<div data-pane-of="cellar" data-pane="log"><div class="section-title">시음 기록 <small>${C.log.length}회</small></div>
+      <div class="list">${C.log.slice().sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 15).map(logRow).join("")}</div></div>` : ""}
+      <div class="panel" ${n ? 'data-pane-of="cellar" data-pane="backup"' : ""}><h3>백업</h3><p class="hint" style="margin-top:0">셀러 기록은 이 휴대폰에만 저장돼요. 폰을 바꾸거나 앱 데이터를 지우기 전에 백업 파일을 저장해 두세요.</p>
         <div class="linkbtns"><button class="btn ghost" id="cExp">백업 파일 저장</button><button class="btn ghost" id="cImp">백업 불러오기</button><button class="btn ghost" id="cCsv">엑셀(CSV) 저장</button></div>
         <input type="file" id="cImpFile" accept="application/json,.json" class="hidden" /></div>`;
+    SA().wireSeg(view);
     $("#cAdd").onclick = () => openBottleSheet();
     $("#cDash")?.addEventListener("click", () => go("#/cellar/dash"));
     $("#cWsAll")?.addEventListener("click", async (e) => {
@@ -468,7 +471,7 @@ export function setupCellar(ctx) {
     });
     bindRows(view);
     view.querySelectorAll("[data-log]").forEach((el) => (el.onclick = () => openDrinkSheet(C.bottles.find((b) => b.id === el.dataset.bid), C.log.find((l) => l.id === el.dataset.log))));
-    view.querySelectorAll(".alerts [data-f], #cf [data-f]").forEach((el) => (el.onclick = () => { store.set("cellar.f", el.dataset.f === filt && el.closest(".alerts") ? "all" : el.dataset.f); renderCellar(); }));
+    view.querySelectorAll(".alerts [data-f], #cf [data-f]").forEach((el) => (el.onclick = () => { store.set("seg.cellar", "list"); store.set("cellar.f", el.dataset.f === filt && el.closest(".alerts") ? "all" : el.dataset.f); renderCellar(); }));
     view.querySelectorAll("#cf [data-s]").forEach((el) => (el.onclick = () => { store.set("cellar.s", el.dataset.s); renderCellar(); }));
     const keepY = (fn) => { const y0 = $("#lcChips").getBoundingClientRect().top; fn(); renderCellar(); const y1 = $("#lcChips")?.getBoundingClientRect().top; if (y1 != null) window.scrollBy(0, y1 - y0); };
     view.querySelectorAll("[data-lc]").forEach((el) => (el.onclick = () => keepY(() => { store.set("cellar.c", el.dataset.lc); store.set("cellar.t", "all"); })));

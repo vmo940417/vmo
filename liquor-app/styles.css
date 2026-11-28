@@ -577,4 +577,13 @@ body.listening .sbtn[data-act="voice"] i { background: var(--accent); color: var
 /* 검색 중에는 머리글 문구를 접어 결과가 화면 안에 들어오게 */
 .home-hero.compact { padding-top: 14px; padding-bottom: 14px; }
 .home-hero.compact > .eyebrow, .home-hero.compact > h2, .home-hero.compact > p { display: none; }
-#pcellar, #presult, #pcats, #pick, #results { scroll-margin-top: calc(64px + env(safe-area-inset-top)); }
+#pseg, #pcellar, #presult, #pcats, #pick, #results { scroll-margin-top: calc(64px + env(safe-area-inset-top)); }
+/* 결과 나눠 보기 버튼 */
+.segtabs { position: sticky; top: calc(55px + env(safe-area-inset-top)); z-index: 9; display: flex; gap: 6px; margin: 14px 0 6px; padding: 5px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; scrollbar-width: none; }
+.segtabs::-webkit-scrollbar { display: none; }
+.segtabs button { flex: 1 0 auto; border: 0; background: none; color: var(--muted); padding: 9px 12px; border-radius: 10px;
+  font-size: calc(14px * var(--fs)); font-weight: 700; white-space: nowrap; }
+.segtabs button small { font-weight: 600; opacity: .75; margin-left: 2px; }
+.segtabs button.active { background: var(--accent); color: var(--on-accent, #fff); }
