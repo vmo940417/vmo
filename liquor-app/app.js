@@ -1423,12 +1423,12 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v79";
+const APP_VERSION = "2026.11-v80";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
 // 이전 버전에서 저장된 AI 설정·캐시 정리
-try { Object.keys(localStorage).filter((k) => /^sulsajeon\.(settings|aiItems|live\.|rank\.)/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch {}
+try { Object.keys(localStorage).filter((k) => /^sulsajeon\.(settings|aiItems|live\.|rank\.|regionImg\.)/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch {}
 /* 자동 업데이트: 새 버전이 올라오면 앱을 껐다 켤 필요 없이 스스로 바꿔 끼운다
    - 앱으로 돌아올 때(화면 켜짐·전환)와 30분마다 새 버전 확인
    - 새 버전이 준비되면, 입력 중이 아닐 때 조용히 새로고침 (입력 중이면 다음 화면 이동 때) */

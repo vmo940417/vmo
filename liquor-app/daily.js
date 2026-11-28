@@ -1,6 +1,6 @@
 /* 오늘의 카드 — 버튼을 누르기 전 빈 화면을 채우는 매일 바뀌는 콘텐츠 (광고 대신)
  *  · 페어링: 오늘의 페어링   · 술검색: 오늘의 한 병 + 이달의 제철 술
- *  · 셀러: 오늘 열기 좋은 내 병   · 랭킹: 산지 이야기 (위키미디어 공용 풍경 사진 + 촬영자·라이선스 표시)
+ *  · 셀러: 오늘 열기 좋은 내 병   · 랭킹: 오늘의 산지 이야기 (사진 없이 글만)
  * 날짜(한국 시간)로 고르므로 하루 동안은 같고, 다음 날 바뀐다. */
 (() => {
   const A = () => window.SulApp;
@@ -82,7 +82,7 @@
   }
 
   /* ── 랭킹 탭: 산지 이야기 (풍경 사진) ── */
-  // [한글 이름, 위키백과(영문) 문서, 이야기, 앱 검색어]
+  // [한글 이름, (참고용 영문 문서명), 이야기, 앱 검색어]
   const REGIONS = [
     ["부르고뉴 코트 드 뉘", "Vosne-Romanée", "로마네 콩티가 있는 본 로마네 마을. 한 줄 차이로 등급이 갈리는 ‘클리마’ 밭들이 유네스코 세계유산에 올라 있어요.", "본 로마네"],
     ["보르도 생테밀리옹", "Saint-Émilion", "중세 석회암 마을과 메를로 포도밭이 어우러진 우안의 중심. 마을 전체가 세계유산이에요.", "생테밀리옹"],
@@ -113,48 +113,14 @@
     ["중국 사오싱", "Shaoxing", "운하의 도시 — 찹쌀로 빚어 오래 숙성한 황주(소흥주)의 고향이에요.", "소흥주"],
     ["한국 안동", "Andong", "500년 내림 가양주 전통의 안동소주와 하회마을의 고장이에요.", "안동소주"],
   ];
-  const IMG_KEY = (t) => "regionImg." + t;
-  async function loadRegionImage(title) {
-    const S = A().store;
-    const c = S.get(IMG_KEY(title), null);
-    if (c && Date.now() - c.at < 30 * 86400e3) return c.img;
-    let img = null;
-    try {
-      const s = await (await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${enc(title.replace(/ /g, "_"))}`)).json();
-      const src = s.originalimage?.source || s.thumbnail?.source || "";
-      let file = decodeURIComponent(src.split("/").pop() || "");
-      if (src.includes("/thumb/")) file = decodeURIComponent(src.split("/").slice(-2, -1)[0] || "");
-      if (file && !/map|locator|location|flag|coat_of_arms|logo|\.svg/i.test(file)) {
-        const q = await (await fetch(`https://commons.wikimedia.org/w/api.php?action=query&titles=File:${enc(file)}&prop=imageinfo&iiprop=extmetadata|url&iiurlwidth=900&format=json&origin=*`)).json();
-        const ii = Object.values(q.query?.pages || {})[0]?.imageinfo?.[0];
-        if (ii?.thumburl) {
-          const md = ii.extmetadata || {}, strip = (h) => String(h || "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
-          img = { url: ii.thumburl, page: ii.descriptionurl, artist: strip(md.Artist?.value).slice(0, 60) || "작자 미상", license: strip(md.LicenseShortName?.value) || "" };
-        }
-      }
-    } catch {}
-    S.set(IMG_KEY(title), { img, at: Date.now() });
-    return img;
-  }
   function regionCard() {
     const r = pick(REGIONS, 4);
-    const [name, title, story, q] = r;
+    const [name, , story, q] = r;
     return card("d-region", "🗺 오늘의 산지 이야기", `
-      <div class="d-photo" data-title="${esc(title)}"><div class="d-photo-ph">${esc(name)}</div></div>
-      <div class="d-title" style="margin-top:10px">${esc(name)}</div>
+      <div class="d-title">${esc(name)}</div>
       <p class="d-why">${esc(story)}</p>
       <a class="d-link" href="#/search?q=${enc(q)}">이 산지의 술 찾아보기 ›</a>`);
   }
-  async function hydrate(root) {
-    const box = root.querySelector(".d-photo[data-title]"); if (!box) return;
-    const img = await loadRegionImage(box.dataset.title);
-    if (!img || !box.isConnected) return;
-    box.innerHTML = `<img src="${esc(img.url)}" alt="" loading="lazy" decoding="async" />
-      <a class="d-credit" href="${esc(img.page)}" target="_blank" rel="noopener">📷 ${esc(img.artist)}${img.license ? ` · ${esc(img.license)}` : ""} · Wikimedia Commons</a>`;
-    const im = box.querySelector("img");
-    im.onerror = () => { box.innerHTML = `<div class="d-photo-ph">${esc(box.dataset.title)}</div>`; };
-  }
-
   // 화면 맨 아래에 붙인다
   function mount(el, which) {
     if (!el) return;
@@ -164,7 +130,6 @@
     wrap.className = "daily-wrap";
     wrap.innerHTML = html;
     el.appendChild(wrap);
-    hydrate(wrap);
   }
   window.Daily = { mount, pairCard, drinkCard, seasonCard, cellarCard, regionCard };
 })();
