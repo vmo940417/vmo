@@ -73,7 +73,9 @@
     const t = [it.style, it.ko, it.en, it.ja, it.zh, it.region].filter(Boolean).join(" ");
     switch (it.cat) {
       case "wine": return wineStyle(it, t);
-      case "sake": return sakeStyle(t);
+      case "sake":   // 사케·일본술: 쇼추·우메슈·재패니즈 진은 사케 스타일로 계산하지 않음
+        if (has(/쇼추|shochu|焼酎|고구마 소주|보리 소주|우메슈|梅酒|리큐어|liqueur|\bgin\b|재패니즈 진/i, t)) return null;
+        return sakeStyle(t);
       case "whisky": return whiskyStyle(t);
       case "cognac": return has(/\bxo\b|xxo|엑스오|엑스트라|extra|최고급|hors d|나폴레옹|napoleon/i, t) ? "cognac_xo" : "cognac_vsop";
       case "baijiu":
@@ -82,7 +84,9 @@
         if (has(/황주|소흥|绍兴|黄酒|shaoxing|huangjiu/i, t)) return "huangjiu";
         return "baijiu_strong";
       case "soju": return has(/증류|distill|화요|안동|일품|오크|숙성/i, t) ? "soju_distilled" : "soju_diluted";
-      case "makgeolli":
+      case "makgeolli":   // 한국술 (소주 포함)
+        if (has(/희석식|참이슬|처음처럼|진로|좋은데이|대선|잎새주|c1|한라산|새로/i, t)) return "soju_diluted";
+        if (has(/소주|soju/i, t)) return has(/증류|distill|화요|안동|일품|오크|숙성|려|문배/i, t) ? "soju_distilled" : "soju_diluted";
         if (has(/약주|청주|소곡주|법주/i, t)) return "yakju";
         if (has(/복분자|매실|오미자|과실|사과|와인/i, t)) return "bokbunja";
         if (has(/증류|소주/i, t)) return "soju_distilled";
@@ -118,24 +122,25 @@
 
   /* ── 페어링 탭: 음식 → 술 ───────────────── */
   function renderPair() {
-    const { setChrome, view, esc, enc, go, $ } = A();
+    const { setChrome, view, esc, enc, go, $, searchStack, wireClear, voiceInput, ICO, t } = A();
     setChrome("pair");
     const food = queryParam("f");
     const filter = queryParam("t") || "all";
-    const cat = CUISINES.includes(queryParam("c")) ? queryParam("c") : "";
+    const catMode = queryParam("m") === "cat";
+    const cat = CUISINES.includes(queryParam("c")) ? queryParam("c") : (catMode ? CUISINES[0] : "");
     view.innerHTML = `
       <section class="home-hero pair-hero">
         <div class="eyebrow">Food First · 오늘술상</div>
         <h2>오늘 뭐 드세요?</h2>
         <p>음식을 입력하면 어울리는 와인·사케·위스키·꼬냑·중국술·전통주를 점수 순으로 골라 드려요</p>
-        <form class="searchbox" id="pform" role="search">
-          <span class="s-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
-          <input id="pf" type="search" enterkeyhint="search" autocomplete="off" placeholder="예) 양념갈비, 연어 데리야끼" value="${esc(food)}" />
-        </form>
+        ${searchStack({ form: "pform", input: "pf", placeholder: t("단어로 검색 (양념갈비, 연어)"), value: food, acts: [
+          { act: "voice", icon: ICO.mic, label: t("음성으로 검색"), sub: t("음식 이름을 말해 보세요") },
+          { act: "cat", icon: ICO.grid, label: t("분류로 검색"), sub: t("한식·중식·일식 등 분류에서 음식을 골라요") },
+        ] })}
         <div class="sug hidden" id="psug"></div>
       </section>
-      <div id="pcellar"></div>
       <div id="pcats"></div>
+      <div id="pcellar"></div>
       <div id="pchips"></div>
       <div id="presult"></div>`;
     const input = $("#pf");
@@ -147,28 +152,33 @@
       box.classList.toggle("hidden", !m.length || input.value.trim() === food);
       box.innerHTML = m.map((f) => `<div class="sug-row"><a href="#/pair?f=${enc(f.name_ko)}"><span>${esc(f.name_ko)}</span><small>${esc(f.cuisine)}</small></a></div>`).join("");
     };
-    // 분류로 고르기: 분류 버튼 → 그 분류의 음식 버튼
-    const link = (params) => "#/pair" + (Object.keys(params).length ? "?" + Object.entries(params).map(([k, v]) => `${k}=${enc(v)}`).join("&") : "");
-    const catFoods = cat ? DATA.foods.filter((f) => f.cuisine === cat) : [];
-    $("#pcats").innerHTML = `
-      <div class="section-title">분류로 고르기 <small>음식 ${DATA.foods.length}종</small></div>
-      <div class="chips p-cats">${CUISINES.map((c) => `<button class="chip ${c === cat ? "active" : ""}" data-c="${esc(c)}" aria-pressed="${c === cat}">${esc(c)} <small>${DATA.foods.filter((f) => f.cuisine === c).length}</small></button>`).join("")}</div>
-      ${cat ? `<div class="p-foodgrid" role="list" aria-label="${esc(cat)} 음식">${catFoods.map((f) =>
-        `<button class="chip ${f.name_ko === food ? "active" : ""}" role="listitem" data-pick="${esc(f.name_ko)}">${esc(f.name_ko)}</button>`).join("")}</div>` : ""}`;
-    $("#pcats").onclick = (e) => {
-      const c = e.target.closest("[data-c]");
-      if (c) {   // 같은 분류를 다시 누르면 닫는다
-        const next = c.dataset.c === cat ? {} : { c: c.dataset.c };
-        return go(link(food ? { f: food, ...next } : next));
-      }
-      const f = e.target.closest("[data-pick]");
-      if (f) go(link({ f: f.dataset.pick, c: cat }));
-    };
+    wireClear(input, () => { if (food) go("#/pair"); });
+    view.querySelector('[data-act="voice"]').onclick = () => voiceInput(submit);
+    const catBtn = view.querySelector('[data-act="cat"]');
+    catBtn.classList.toggle("on", catMode);
+    catBtn.onclick = () => go(catMode ? "#/pair" : "#/pair?m=cat");
+
+    // 분류로 검색: 분류 → 그 분류의 음식 → (누르면) 내 셀러에서 고르기 → 목록에서 고르기
+    if (catMode) {
+      const catFoods = DATA.foods.filter((f) => f.cuisine === cat);
+      $("#pcats").innerHTML = `
+        <div class="section-title">분류로 고르기 <small>음식 ${DATA.foods.length}종</small></div>
+        <div class="chips p-cats">${CUISINES.map((c) => `<button class="chip ${c === cat ? "active" : ""}" data-c="${esc(c)}" aria-pressed="${c === cat}">${esc(c)} <small>${DATA.foods.filter((f) => f.cuisine === c).length}</small></button>`).join("")}</div>
+        <div class="p-foodgrid" role="list" aria-label="${esc(cat)} 음식">${catFoods.map((f) =>
+          `<button class="chip" role="listitem" data-pick="${esc(f.name_ko)}">${esc(f.name_ko)}</button>`).join("")}</div>`;
+      $("#pcats").onclick = (e) => {
+        const c = e.target.closest("[data-c]");
+        if (c) return go(`#/pair?m=cat&c=${enc(c.dataset.c)}`);
+        const f = e.target.closest("[data-pick]");
+        if (f) go(`#/pair?f=${enc(f.dataset.pick)}`);
+      };
+      return;
+    }
 
     const rec = recent.get();
     const chipFoods = food ? rec.filter((x) => x !== food).slice(0, 8) : (rec.length ? rec.slice(0, 8) : SUGGEST);
-    $("#pchips").innerHTML = chipFoods.length ? `
-      <div class="section-title">${food || rec.length ? "최근 검색한 음식" : "이런 음식은 어때요?"}</div>
+    $("#pchips").innerHTML = chipFoods.length && !food ? `
+      <div class="section-title">${rec.length ? "최근 검색한 음식" : "이런 음식은 어때요?"}</div>
       <div class="chips">${chipFoods.map((f) => `<button class="chip" data-f="${esc(f)}">${esc(f)}</button>`).join("")}</div>` : "";
     $("#pchips").onclick = (e) => { const b = e.target.closest("[data-f]"); if (b) submit(b.dataset.f); };
     if (!food) { drawExample(); return; }
@@ -178,16 +188,14 @@
     drawCellar(res.food);
     const rows = res.results.filter((r) => filter === "all" || r.beverage.type === filter);
     $("#presult").innerHTML = `
-      <div class="section-title">${esc(res.food.name_ko)}에 어울리는 술 <small>${rows.length}종</small></div>
+      <div class="section-title">📋 목록에서 고르기 <small>${esc(res.food.name_ko)} · ${rows.length}종</small></div>
       ${res.source === "keyword" ? `<p class="hint">등록되지 않은 음식이라 이름으로 맛을 추정했어요. 결과가 대략적일 수 있습니다.</p>` : ""}
       <div class="chips" id="pfilter">${FILTERS.map(([k, v]) => `<button class="chip ${k === filter ? "active" : ""}" data-t="${k}">${v}</button>`).join("")}</div>
       <div class="list">${rows.map((r, i) => styleRow(r, i + 1, res.food.name_ko)).join("")}</div>`;
     $("#pfilter").onclick = (e) => {
       const b = e.target.closest("[data-t]");
-      if (b) go(link({ f: food, ...(b.dataset.t === "all" ? {} : { t: b.dataset.t }), ...(cat ? { c: cat } : {}) }));
+      if (b) go(`#/pair?f=${enc(food)}${b.dataset.t === "all" ? "" : `&t=${enc(b.dataset.t)}`}`);
     };
-    // 분류 목록에서 고른 경우 결과가 바로 보이도록 내려 준다
-    if (cat) requestAnimationFrame(() => $("#presult").scrollIntoView({ block: "start", behavior: "smooth" }));
   }
   /* ── 내 셀러에서 고르기 ───────────────── */
   function drawCellar(food) {
@@ -302,5 +310,5 @@
     </div>`;
   }
 
-  window.Pairing = { renderPair, renderStyle, foodsPanel, styleOf, engine, cellarSearch };
+  window.Pairing = { renderPair, renderStyle, foodsPanel, styleOf, engine, cellarSearch, data: DATA, cuisines: CUISINES };
 })();

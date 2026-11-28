@@ -5,6 +5,18 @@ const DB = window.LIQUORS;
 // 사케 평가는 さけのわ(일본 최대 사케 유저 평점·랭킹)만 사용
 for (const it of DB) if (it.cat === "sake") it.ratings = (it.ratings || []).filter((r) => r.src.startsWith("さけのわ"));
 const $ = (s, r = document) => r.querySelector(s);
+// 화면 언어 (i18n.js) — t("한국어 문구") → 선택한 언어
+const LANG = window.I18N?.lang || "ko";
+const t = window.I18N?.t || ((s) => s);
+document.documentElement.lang = LANG;
+// 한국어가 아니면 새로 그려지는 화면의 고정 문구를 자동 번역
+if (LANG !== "ko" && window.I18N) {
+  const tr = (root) => window.I18N.translate(root);
+  new MutationObserver((ms) => { for (const m of ms) m.addedNodes.forEach((n) => (n.nodeType === 1 ? tr(n) : n.nodeType === 3 && n.parentElement && tr(n.parentElement))); })
+    .observe(document.body, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", () => tr(document.body));
+  queueMicrotask(() => tr(document.body));
+}
 const view = $("#view");
 
 /* ───────── 유틸 ───────── */
@@ -121,6 +133,15 @@ function applyFields(it, f) {
 }
 for (const [id, f] of Object.entries(EDITS)) { const it = DB.find((x) => x.id === id); if (it) applyFields(it, f); }
 for (const u of Object.values(USER)) { if (!DB.some((x) => x.id === u.id)) DB.push(u); }
+/* 분류 정리: 소주 + 막걸리·전통주 → '한국술', 일본산 기타 주류(쇼추·우메슈·재패니즈 진) → '사케·일본술',
+   나머지 기타 주류 → '칵테일·보드카 등' */
+const fixCat = (it) => { if (it.cat === "soju") it.cat = "makgeolli"; else if (it.cat === "other" && /일본|japan/i.test(it.country || "")) it.cat = "sake"; return it; };
+DB.forEach(fixCat);
+if (CATS.makgeolli) Object.assign(CATS.makgeolli, { ko: "한국술", en: "Korean Sool" });
+if (CATS.sake) Object.assign(CATS.sake, { ko: "사케", en: "Sake & Japanese" });
+if (CATS.other) Object.assign(CATS.other, { ko: "칵테일·보드카 등", en: "Cocktails & Spirits" });
+delete CATS.soju;
+if (LANG !== "ko") for (const c of Object.values(CATS)) c.ko = t(c.ko);
 
 /* ───────── 검색 인덱스 ───────── */
 let INDEX = [];
@@ -216,7 +237,7 @@ const GRAPES = [
 ];
 const NAME_RULES = [
   ["makgeolli", /(막걸리|탁주|동동주|약주|청주(?!.*일본)|전통주|복분자주|매실주|과실주|makgeolli)/i],
-  ["soju", /(?<!일본\s?)(소주|희석식|증류식\s*소주|soju)/i],
+  ["makgeolli", /(?<!일본\s?)(소주|희석식|증류식\s*소주|soju)/i],
   ["sake", /(사케|니혼슈|준마이|다이긴죠|긴죠|혼죠조|sake|nihonshu|junmai|ginjo|日本酒|純米|吟醸)/i],
   ["baijiu", /(고량주|백주|바이주|마오타이|우량예|이과두|baijiu|白酒|高粱|茅台|五粮|二锅头)/i],
   ["cognac", /(꼬냑|코냑|브랜디|아르마냑|칼바도스|\bv\.?s\.?o\.?p\b|\bx\.?o\b|cognac|brandy|armagnac|calvados)/i],
@@ -241,10 +262,10 @@ function pickPreset(cat, text) {
   const t = String(text || "").toLowerCase();
   const map = {
     wine: /스파클링|샴페인|champagne|prosecco|cava|sparkling|브뤼|brut/.test(t) ? "bubbly" : /모스카토|moscato|스위트|sweet|아이스와인|포트|port/.test(t) ? "sweet" : /화이트|white|샤르도네|chardonnay|소비뇽 ?블랑|sauvignon blanc|리슬링|riesling|샤블리|chablis/.test(t) ? "whiteCrisp" : /피노 ?누아|pinot noir|부르고뉴|bourgogne|보졸레/.test(t) ? "pinot" : /산지오베제|키안티|chianti|바롤로|barolo|브루넬로/.test(t) ? "italian" : /템프라니요|리오하|rioja/.test(t) ? "spanish" : "redFull",
-    sake: /긴죠|ginjo|吟醸/.test(t) ? "sakeGinjo" : /생주|나마|nama|生/.test(t) ? "sakeNama" : "sakeJunmai",
+    sake: /쇼추|shochu|焼酎|고구마 소주|보리 소주/.test(t) ? "shochu" : /우메슈|梅酒|리큐어|liqueur/.test(t) ? "liqueur" : /\bgin\b|진$|재패니즈 진/.test(t) ? "spirit" : /긴죠|ginjo|吟醸/.test(t) ? "sakeGinjo" : /생주|나마|nama|生/.test(t) ? "sakeNama" : "sakeJunmai",
     whisky: /아일라|islay|피트|peat|라프로익|laphroaig|아드벡|ardbeg|탈리스커|talisker|라가불린/.test(t) ? "scotchPeat" : /버번|bourbon|테네시|tennessee|켄터키|kentucky|라이 ?위스키|rye/.test(t) ? "bourbon" : /일본|japan|산토리|suntory|니카|nikka/.test(t) ? "japanese" : /셰리|sherry/.test(t) ? "scotchSherry" : /블렌디드|blended/.test(t) ? "blend" : /아일랜드|irish/.test(t) ? "irish" : "scotchLight",
     cognac: "cognac", baijiu: "baijiu", beer: "beer", soju: "soju",
-    makgeolli: /막걸리|탁주|makgeolli/.test(t) ? "makgeolli" : "yakju",
+    makgeolli: /소주|soju|증류/.test(t) ? "soju" : /막걸리|탁주|makgeolli/.test(t) ? "makgeolli" : "yakju",
     other: /리큐어|liqueur|베르무트|vermouth/.test(t) ? "liqueur" : /쇼추|shochu|일본 소주/.test(t) ? "shochu" : "spirit",
   };
   return window.PAIRING_PRESETS[map[cat] || "spirit"];
@@ -560,13 +581,16 @@ function topScore(it) {
   const p = priceShort(it);
   return p ? `<div class="score"><b>${esc(p)}</b>현지가</div>` : "";
 }
+// 언어에 맞는 대표 이름과 나머지 이름
+const nameOf = (it) => (LANG === "en" ? it.en || it.ko : LANG === "ja" ? it.ja || it.en || it.ko : it.ko || it.en);
+const altNames = (it) => [...new Set([it.ko, it.en, it.ja || it.zh].filter((x) => x && x !== nameOf(it)))].join(" · ");
 function itemRow(it) {
   const c = CATS[it.cat] || CATS.other;
   const sub2 = [c.ko, it.country, it.style, it.abv].filter((x) => !EMPTY(x)).join(" · ");
   return `<button class="item" data-id="${esc(it.id)}">
     <span class="dot cat-${esc(it.cat)}">${bottle(it.cat)}</span>
-    <span class="meta"><div class="name">${esc(it.ko || it.en)}${it.user || it.edited ? ' <small class="mine">내 정보</small>' : ""}</div>
-      ${[it.en !== it.ko ? it.en : "", it.ja || it.zh].filter(Boolean).length ? `<div class="sub">${esc([it.en !== it.ko ? it.en : "", it.ja || it.zh].filter(Boolean).join(" · "))}</div>` : ""}
+    <span class="meta"><div class="name">${esc(nameOf(it))}${it.user || it.edited ? ' <small class="mine">내 정보</small>' : ""}</div>
+      ${altNames(it) ? `<div class="sub">${esc(altNames(it))}</div>` : ""}
       <div class="sub">${esc(sub2)}</div></span>
     ${topScore(it)}</button>`;
 }
@@ -593,6 +617,45 @@ const ICO = {
   g: `<svg viewBox="0 0 24 24"><path d="M21 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.1a4.4 4.4 0 0 1-1.9 2.9v2.4h3.1c1.8-1.7 2.7-4.1 2.7-7z" fill="#4285F4" stroke="none"/><path d="M12 21.5c2.6 0 4.7-.9 6.3-2.3l-3.1-2.4c-.9.6-2 .9-3.2.9-2.5 0-4.6-1.7-5.3-3.9H3.5v2.5A9.5 9.5 0 0 0 12 21.5z" fill="#34A853" stroke="none"/><path d="M6.7 13.8a5.7 5.7 0 0 1 0-3.6V7.7H3.5a9.5 9.5 0 0 0 0 8.6z" fill="#FBBC05" stroke="none"/><path d="M12 6.3c1.4 0 2.6.5 3.6 1.4l2.7-2.7A9.5 9.5 0 0 0 3.5 7.7l3.2 2.5C7.4 8 9.5 6.3 12 6.3z" fill="#EA4335" stroke="none"/></svg>`,
 };
 
+ICO.mic = `<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>`;
+ICO.grid = `<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>`;
+
+/* ───────── 검색 묶음: 단어로 · 음성으로 · (사진/분류로) 를 세로로 ───────── */
+// acts: [{ act, icon, label, sub }]
+function searchStack({ form, input, placeholder, value = "", acts = [] }) {
+  return `<div class="sstack">
+    <form class="searchbox" id="${form}" role="search">
+      <span class="s-ico">${ICO.search}</span>
+      <input id="${input}" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(placeholder)}" value="${esc(value)}" />
+      <button type="button" class="s-clear ${value ? "" : "hidden"}" aria-label="${t("지우기")}">×</button>
+    </form>
+    ${acts.map((a) => `<button type="button" class="sbtn" data-act="${a.act}"><i>${a.icon}</i><span><b>${esc(a.label)}</b>${a.sub ? `<small>${esc(a.sub)}</small>` : ""}</span><em>›</em></button>`).join("")}
+  </div>`;
+}
+// 지우기(×) 버튼 연결: 값이 있을 때만 보이고, 누르면 비우고 onClear 호출
+function wireClear(inputEl, onClear) {
+  const btn = inputEl.parentElement.querySelector(".s-clear");
+  if (!btn) return;
+  const sync = () => btn.classList.toggle("hidden", !inputEl.value);
+  inputEl.addEventListener("input", sync);
+  btn.onclick = () => { inputEl.value = ""; sync(); inputEl.focus(); onClear?.(); inputEl.dispatchEvent(new Event("input")); };
+}
+// 음성 검색 (브라우저 음성 인식) — 알아들은 문장을 onText로
+function voiceInput(onText) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return toast(t("이 브라우저는 음성 검색을 지원하지 않아요. Chrome·Safari 최신 버전에서 써 주세요."));
+  const r = new SR();
+  r.lang = { ko: "ko-KR", ja: "ja-JP", en: "en-US" }[LANG] || "ko-KR";
+  r.interimResults = false; r.maxAlternatives = 1;
+  let got = false;
+  r.onresult = (e) => { got = true; const v = (e.results[0]?.[0]?.transcript || "").trim().replace(/[.。]$/, ""); if (v) onText(v); };
+  r.onerror = (e) => { got = true; toast(e.error === "not-allowed" || e.error === "service-not-allowed" ? t("마이크 권한을 허용해 주세요") : t("음성을 알아듣지 못했어요. 다시 말씀해 주세요")); };
+  r.onend = () => { document.body.classList.remove("listening"); if (!got) toast(t("음성을 알아듣지 못했어요. 다시 말씀해 주세요")); };
+  document.body.classList.add("listening");
+  toast("🎤 " + t("듣고 있어요… 말씀해 주세요"));
+  try { r.start(); } catch { document.body.classList.remove("listening"); }
+}
+
 /* ───────── 검색(홈) ───────── */
 function renderSearch(q) {
   setChrome("search");
@@ -601,16 +664,16 @@ function renderSearch(q) {
       <div class="eyebrow">Sommelier's Notebook</div>
       <h2>오늘의 한 잔을<br/>찾아보세요</h2>
       <p>초성(ㅂㅂㄴ) · 한국어 · English · 日本語 · 中文</p>
-      <form class="searchbox" id="sform" role="search">
-        <span class="s-ico">${ICO.search}</span>
-        <input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
-          placeholder="예) ㅊㅇㅅ, 발베, 獺祭" value="${esc(q)}" />
-        <button type="button" class="cam-btn" id="camBtn" aria-label="카메라로 검색">${ICO.cam}</button>
-      </form>
+      ${searchStack({ form: "sform", input: "q", placeholder: t("단어로 검색 (발베, 獺祭)"), value: q, acts: [
+        { act: "voice", icon: ICO.mic, label: t("음성으로 검색"), sub: t("술 이름을 말해 보세요") },
+        { act: "photo", icon: ICO.cam, label: t("사진으로 검색"), sub: t("라벨을 찍으면 이름을 읽어 찾아요") },
+      ] })}
     </section>
     <div id="results"></div>`;
   const input = $("#q");
-  $("#camBtn").onclick = openCamera;
+  view.querySelector('[data-act="photo"]').onclick = openCamera;
+  view.querySelector('[data-act="voice"]').onclick = () => voiceInput((v) => { input.value = v; input.dispatchEvent(new Event("input")); requestAnimationFrame(draw); });
+  wireClear(input, () => requestAnimationFrame(draw));
   let sugTimer = 0, lastQ = null;
   const draw = () => {
     const v = input.value.trim();
@@ -653,8 +716,8 @@ function renderSearch(q) {
 function drawHome(out) {
   const recent = store.get("recent", []).map(findById).filter(Boolean).slice(0, 6);
   const due = CELLAR.dueSummary();
-  out.innerHTML = `${due.late || due.ready ? `<button class="cellar-cta" id="cellarCta"><b>🍷 내 셀러 · ${due.total}병</b><span>${[due.late && `서둘러 마실 와인 ${due.late}병`, due.ready && `지금 시음 적기 ${due.ready}병`].filter(Boolean).join(" · ")}</span></button>` : ""}
-    <div class="section-title">주종 둘러보기 <small>${DB.length.toLocaleString()}종 수록</small></div>${catGrid()}
+  out.innerHTML = `${due.late || due.ready ? `<button class="cellar-cta" id="cellarCta"><b>🍷 ${t("내 셀러")} · ${due.total}${t("병")}</b><span>${t("지금 시음 적기")} ${due.late + due.ready}${t("병")}</span></button>` : ""}
+    <div class="section-title">${t("총")} ${DB.length.toLocaleString()}${t("종 수록")}</div>${catGrid()}
     ${recent.length ? `<div class="section-title">최근 본 술</div><div class="list">${recent.map(itemRow).join("")}</div>` : ""}`;
   out.querySelectorAll(".cat-tile").forEach((t) => (t.onclick = () => go("#/browse/" + t.dataset.cat)));
   $("#cellarCta")?.addEventListener("click", () => go("#/cellar"));
@@ -672,6 +735,7 @@ function catGrid() {
 /* ───────── 분류 ───────── */
 const priceVal = (x) => usdOf(x) || 0;
 function renderBrowse(cat) {
+  if (cat === "soju") cat = "makgeolli";
   setChrome("search", cat && CATS[cat] ? `${CATS[cat].ko} <small style="font-family:var(--sans);font-size:12px;color:var(--muted)">${CATS[cat].en}</small>` : "분류", true);
   const sel = CATS[cat] ? cat : "all";
   const sorts = { name: "이름순", price: "가격 높은순", priceLow: "가격 낮은순" };
@@ -1176,11 +1240,13 @@ const RANK_INFO = {
   cognac: { t: "꼬냑 랭킹", d: "IWSC · San Francisco WSC · ISC 꼬냑 부문", links: [["IWSC", "https://www.iwsc.net/"], ["SFWSC", "https://sfspiritscomp.com/"], ["ISC", "https://www.isc.co.uk/"], ["BNIC", "https://www.cognac.fr/"]] },
   baijiu: { t: "중국술 랭킹", d: "中国名酒(전국평주회) · SFWSC · CMB 바이주 부문", links: [["SFWSC", "https://sfspiritscomp.com/"], ["CMB Spirits", "https://concoursmondial.com/"], ["中国名酒 검색", googleUrl("中国名酒 名单")], ["IWSC", "https://www.iwsc.net/"]] },
   soju: { t: "소주 랭킹", d: "대한민국주류대상 · 우리술 품평회 증류주 부문", links: [["대한민국주류대상", googleUrl("대한민국주류대상 소주 수상")], ["우리술 품평회", googleUrl("대한민국 우리술 품평회 증류주 대상")]] },
-  makgeolli: { t: "막걸리·전통주 랭킹", d: "대한민국 우리술 품평회 · 대한민국주류대상", links: [["우리술 품평회", googleUrl("대한민국 우리술 품평회 탁주 대상")], ["대한민국주류대상", googleUrl("대한민국주류대상 막걸리")]] },
+  makgeolli: { t: "한국술 랭킹", d: "소주·막걸리·전통주 — 대한민국 우리술 품평회 · 대한민국주류대상", links: [["우리술 품평회", googleUrl("대한민국 우리술 품평회 대상")], ["대한민국주류대상 (소주)", googleUrl("대한민국주류대상 소주 수상")], ["대한민국주류대상 (막걸리)", googleUrl("대한민국주류대상 막걸리")]] },
   beer: { t: "맥주 랭킹", d: "World Beer Cup · Untappd · RateBeer", links: [["World Beer Cup", "https://www.worldbeercup.org/"], ["Untappd Top", "https://untappd.com/beer/top_rated"], ["RateBeer Top", "https://www.ratebeer.com/top"]] },
 };
 function renderRanking(cat) {
   setChrome("ranking", "랭킹");
+  if (cat === "soju") cat = "makgeolli";
+  for (const k of Object.keys(RANK_INFO)) if (!CATS[k]) delete RANK_INFO[k];
   if (!RANK_INFO[cat]) cat = "sake";
   const info = RANK_INFO[cat];
   view.innerHTML = `
@@ -1188,7 +1254,7 @@ function renderRanking(cat) {
     <section class="hero cat-${cat}" style="margin-bottom:12px"><span class="glyph">${bottle(cat)}</span>
       <span class="kind">Official Ranking</span><h2>${esc(info.t)}</h2><div class="names">${esc(info.d)}</div></section>
     <div class="panel"><h3>최신 순위 공식 사이트</h3><div class="linkbtns">${info.links.map(([n, u]) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div></div>
-    <div class="section-title">수록된 ${esc(CATS[cat].ko)} <small>${DB.filter((x) => x.cat === cat).length}종</small></div>
+    <div class="section-title">${t("수록된")} ${esc(CATS[cat].ko)} (${t("이름순")}) <small>${DB.filter((x) => x.cat === cat).length}종</small></div>
     <div id="rlist"></div>`;
   pagedList($("#rlist"), DB.filter((x) => x.cat === cat).sort((a, b) => (a.ko || "").localeCompare(b.ko || "", "ko")));
   $("#rChips").onclick = (e) => { const b = e.target.closest("[data-c]"); if (b) go("#/ranking/" + b.dataset.c); };
@@ -1216,6 +1282,8 @@ const FONTS = [
   { k: "dohyeon", g: "개성", n: "도현 제목", d: "굵은 간판체", body: PRET, head: `"Do Hyeon", ${FB}`, gf: "Do+Hyeon" },
   { k: "blackhan", g: "개성", n: "검은고딕 제목", d: "강렬한 헤드라인", body: PRET, head: `"Black Han Sans", ${FB}`, gf: "Black+Han+Sans" },
   { k: "jua", g: "개성", n: "주아 제목", d: "동글동글 귀엽게", body: PRET, head: `"Jua", ${FB}`, gf: "Jua" },
+  { k: "singleday", g: "개성", n: "싱글데이", d: "말랑말랑 장난스럽게", body: PRET, head: `"Single Day", ${FB}`, gf: "Single+Day" },
+  { k: "himelody", g: "개성", n: "하이멜로디 손글씨", d: "통통 튀는 메모 느낌", body: `"Hi Melody", ${FB}`, gf: "Hi+Melody" },
   { k: "gaegu", g: "개성", n: "개구 손글씨", d: "손으로 쓴 시음 노트", body: `"Gaegu", ${FB}`, gf: "Gaegu:wght@400;700" },
 ];
 const fontOf = (k) => FONTS.find((f) => f.k === k) || FONTS[0];
@@ -1253,13 +1321,8 @@ function renderSettings() {
   const nEdit = Object.keys(store.get("edits", {})).length, nUser = Object.keys(store.get("useritems", {})).length;
   view.innerHTML = `
     <div class="panel">
-      <h3>Google 검색 보강 (선택)</h3>
-      <p class="hint" style="margin-top:0">내장 DB·위키백과·위키데이터에 없는 술은 Google Custom Search 결과 요약에서 도수·국가·생산자를 뽑아 채우고 출처를 표시합니다. 사진도 Google 이미지에서 찾습니다. (무료 하루 100회)</p>
-      <div class="field"><label>API 키</label><input id="gkey" type="password" autocomplete="off" placeholder="AIza…" value="${esc(g.key)}" /></div>
-      <div class="field"><label>검색 엔진 ID (cx)</label><input id="gcx" autocomplete="off" placeholder="0123…:abc…" value="${esc(g.cx)}" /></div>
-      <button class="btn block" id="gsave">저장</button>
-      <button class="btn ghost block" id="gtest" style="margin-top:8px">연결 테스트</button>
-      <div class="notice">발급: Google Cloud 콘솔에서 ‘Custom Search API’ 사용 설정 → API 키 생성, programmablesearchengine.google.com 에서 ‘전체 웹 검색’ 엔진을 만들고 ID 복사. 키는 이 기기에만 저장되며 googleapis.com 으로만 전송됩니다. ※ Google이 이 API의 신규 가입을 제한하고 있어 새 키 발급이 안 될 수 있습니다.</div>
+      <h3>화면 언어</h3>
+      <div class="chips" id="langPick" style="margin:0;padding:0">${(window.I18N?.langs || [["ko", "한국어"]]).map(([k, v]) => `<button class="chip ${LANG === k ? "active" : ""}" data-lang="${k}">${v}</button>`).join("")}</div>
     </div>
     <div class="panel">
       <h3>화면 스타일</h3>
@@ -1283,6 +1346,15 @@ function renderSettings() {
     <div class="panel">
       <h3>검색 팁</h3>
       <p>· 초성만: <b>ㅊㅇㅅ</b> → 참이슬, <b>ㅂㅂㄴ</b> → 발베니<br>· 일부 글자: <b>발베</b>, <b>맥캘</b><br>· 섞어서: <b>발ㅂ</b>, <b>참ㅇ</b><br>· 영어·일본어·중국어: <b>macallan</b>, <b>獺祭</b>, <b>茅台</b><br>· 없는 술은 Enter 또는 구글 추천어를 누르면 웹에서 정보를 모아 같은 형식으로 보여줍니다</p>
+    </div>
+    <div class="panel">
+      <h3>Google 검색 보강 (선택)</h3>
+      <p class="hint" style="margin-top:0">내장 DB·위키백과·위키데이터에 없는 술은 Google Custom Search 결과 요약에서 도수·국가·생산자를 뽑아 채우고 출처를 표시합니다. 사진도 Google 이미지에서 찾습니다. (무료 하루 100회)</p>
+      <div class="field"><label>API 키</label><input id="gkey" type="password" autocomplete="off" placeholder="AIza…" value="${esc(g.key)}" /></div>
+      <div class="field"><label>검색 엔진 ID (cx)</label><input id="gcx" autocomplete="off" placeholder="0123…:abc…" value="${esc(g.cx)}" /></div>
+      <button class="btn block" id="gsave">저장</button>
+      <button class="btn ghost block" id="gtest" style="margin-top:8px">연결 테스트</button>
+      <div class="notice">발급: Google Cloud 콘솔에서 ‘Custom Search API’ 사용 설정 → API 키 생성, programmablesearchengine.google.com 에서 ‘전체 웹 검색’ 엔진을 만들고 ID 복사. 키는 이 기기에만 저장되며 googleapis.com 으로만 전송됩니다. ※ Google이 이 API의 신규 가입을 제한하고 있어 새 키 발급이 안 될 수 있습니다.</div>
     </div>`;
   $("#gsave").onclick = () => { store.set("gcse", { key: $("#gkey").value.trim(), cx: $("#gcx").value.trim() }); toast("저장했어요"); };
   $("#gtest").onclick = async (e) => {
@@ -1294,6 +1366,7 @@ function renderSettings() {
     finally { e.target.disabled = false; e.target.textContent = "연결 테스트"; }
   };
   loadFontPreviews();
+  $("#langPick").onclick = (e) => { const b = e.target.closest("[data-lang]"); if (b && b.dataset.lang !== LANG) { store.set("lang", b.dataset.lang); location.reload(); } };
   $("#stylePick").onclick = (e) => { const b = e.target.closest("[data-st]"); if (b) { store.set("style", b.dataset.st); applyTheme(); renderSettings(); } };
   view.querySelectorAll(".fontpick").forEach((el) => (el.onclick = (e) => { const b = e.target.closest("[data-fo]"); if (b) { store.set("font", b.dataset.fo); applyTheme(); renderSettings(); } }));
   $("#fsize").onclick = (e) => { const b = e.target.closest("[data-fs]"); if (b) { store.set("fs", +b.dataset.fs); applyTheme(); renderSettings(); } };
@@ -1305,9 +1378,9 @@ function renderSettings() {
 
 /* ───────── 시작 ───────── */
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
-window.SulApp = { $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems };
+window.SulApp = { $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v70";
+const APP_VERSION = "2026.11-v71";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

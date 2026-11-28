@@ -83,9 +83,10 @@ export function setupCellar(ctx) {
   }
   // 시음 적기는 저장하지 않고 조회할 때마다 계산 (빈티지·와인·구매일 기준)
   const windowOf = (b) => estimateWindow(b);
+  const SA = () => window.SulApp;
   const ST = {
     aging: { t: "숙성 중", c: "aging", rank: 3 }, ready: { t: "시음 적기", c: "ready", rank: 1 },
-    late: { t: "서둘러요", c: "late", rank: 0 }, past: { t: "정점 지남", c: "past", rank: 2 }, any: { t: "언제든", c: "any", rank: 4 },
+    late: { t: "시음 적기", c: "ready", rank: 0 },   // '서둘러요'는 '시음 적기'로 합쳐 보여 준다 (정렬만 앞쪽) past: { t: "정점 지남", c: "past", rank: 2 }, any: { t: "언제든", c: "any", rank: 4 },
   };
   function statusOf(b) {
     const w = windowOf(b), y = YEAR();
@@ -232,7 +233,7 @@ export function setupCellar(ctx) {
   const CAT_ORDER = ["wine", "sake", "whisky", "cognac", "baijiu", "soju", "makgeolli", "beer", "other"];
 
   function renderDash() {
-    setChrome("cellar", "셀러 대시보드", true);
+    setChrome("cellar", "셀러 분석", true);
     C = load();
     const ALL = active();
     if (!ALL.length) { view.innerHTML = `<div class="empty">셀러에 술을 추가하면 대시보드가 채워져요<br><br><a class="btn gold" href="#/cellar" style="display:inline-block;text-decoration:none">셀러로 가기</a></div>`; return; }
@@ -263,7 +264,7 @@ export function setupCellar(ctx) {
     const panel = (title, body, sub = "") => body ? `<div class="panel"><h3>${title}${sub ? ` <small class="prov">${sub}</small>` : ""}</h3>${body}</div>` : "";
 
     // 상태 · 시음 적기 사다리
-    const stM = groupBy((b) => statusOf(b).c), STN = { late: "서둘러요", ready: "시음 적기", aging: "숙성 중", past: "정점 지남", any: "언제든" };
+    const stM = groupBy((b) => statusOf(b).c), STN = { late: "시음 적기", ready: "시음 적기", aging: "숙성 중", past: "정점 지남", any: "언제든" };
     const stSeg = ["late", "ready", "aging", "past", "any"].filter((k) => stM.has(k)).map((k) => ({ k, L: stM.get(k), q: qtyOf(stM.get(k)) }));
     const windowed = A.filter((b) => { const w = windowOf(b); return w.from || w.to; });
     const ladder = Array.from({ length: 15 }, (_, i) => {
@@ -418,26 +419,28 @@ export function setupCellar(ctx) {
       <section class="hero cat-wine cellar-hero"><span class="glyph">${bottle("wine")}</span>
         <span class="kind">My Cellar</span><h2>${n ? `${n}병 <small>${A.length}종</small>` : "셀러가 비어 있어요"}</h2>
         ${n ? `<div class="stats" style="grid-template-columns:1fr">
-          <div class="stat"><small>현지 참고가 합계</small><b>${val ? fmtUSDv(val) : "—"}</b>${val ? `<small>${krwOf(val)}</small>` : ""}</div></div>` : `<div class="names">와인을 추가하면 시음 적기와 페어링을 관리해 드려요</div>`}
+          <div class="stat c-sum"><div><small>현지 참고가 합계</small><b>${val ? fmtUSDv(val) : "—"}</b>${val ? `<small>${krwOf(val)}</small>` : ""}</div>
+            <div class="c-mini"><button class="mini" id="cAdd">＋ 셀러에 추가</button><button class="mini" id="cDash">📊 셀러 분석</button></div></div></div>` : `<div class="names">와인을 추가하면 시음 적기와 페어링을 관리해 드려요</div>`}
       </section>
-      <button class="btn gold block" id="cAdd" style="margin-top:12px">＋ 셀러에 추가</button>
-      ${n ? `<button class="btn ghost block" id="cDash" style="margin-top:8px">📊 셀러 대시보드</button>` : ""}
+      ${n ? "" : `<button class="btn gold block" id="cAdd" style="margin-top:12px">＋ 셀러에 추가</button>`}
       ${n && cseOn() ? `<button class="btn ghost block" id="cWsAll" style="margin-top:8px">와인서쳐 시세 모두 불러오기</button>` : ""}
-      ${n ? `<div class="alerts">
-        <button data-f="late" class="al late"><b>${cnt("late")}</b><span>서둘러요</span></button>
-        <button data-f="ready" class="al ready"><b>${cnt("ready")}</b><span>지금 적기</span></button>
+      ${n ? `<div class="alerts a3">
+        <button data-f="ready" class="al ready"><b>${cnt("ready")}</b><span>시음 적기</span></button>
         <button data-f="aging" class="al aging"><b>${cnt("aging")}</b><span>숙성 중</span></button>
         <button data-f="past" class="al past"><b>${cnt("past")}</b><span>정점 지남</span></button></div>
-      <div class="panel"><h3>페어링 검색</h3><p class="hint" style="margin:0 0 10px">음식 이름을 입력하면 보유한 술 중 어울리는 병을 점수 순으로 골라 드려요</p>
-        <form class="searchbox" id="pfForm" role="search"><span class="s-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
-          <input id="pfQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="예) 양념갈비, 광어회, 마라탕" value="${esc(store.get("cellar.pq", ""))}" /></form>
+      <div class="panel"><h3>페어링 검색</h3><p class="hint" style="margin:0 0 10px">음식을 고르면 내 셀러에 있는 술 중에서만 어울리는 병을 점수 순으로 골라 드려요</p>
+        ${SA().searchStack({ form: "pfForm", input: "pfQ", placeholder: SA().t("단어로 검색 (광어회, 마라탕)"), value: store.get("cellar.pq", ""), acts: [
+          { act: "voice", icon: SA().ICO.mic, label: SA().t("음성으로 검색"), sub: SA().t("음식 이름을 말해 보세요") },
+          { act: "cat", icon: SA().ICO.grid, label: SA().t("분류로 검색"), sub: SA().t("분류에서 음식을 고르면 내 셀러에서 찾아요") },
+        ] })}
         <div class="sug hidden" id="pfSug" style="margin-top:6px"></div>
+        <div id="pfCats"></div>
         <div id="pick"></div></div>
       <div class="section-title">보유 목록 <small>${fl.length}종 · ${qOf(fl)}병</small></div>
       <div class="chips dchips" id="lcChips"><button class="chip ${lc === "all" ? "active" : ""}" data-lc="all">전체 <small>${n}</small></button>${[...catQ].map(([c, q]) => `<button class="chip ${lc === c ? "active" : ""}" data-lc="${c}">${CATS[c]?.emoji || ""} ${esc(CATS[c]?.ko || c)} <small>${q}</small></button>`).join("")}</div>
       ${lc === "wine" ? `<div class="chips dchips sub" id="ltChips"><button class="chip ${lt === "all" ? "active" : ""}" data-lt="all">와인 전체 <small>${qOf(WA)}</small></button>${[...typeQ].map(([t, q]) => `<button class="chip ${lt === t ? "active" : ""}" data-lt="${t}">${t} <small>${q}</small></button>`).join("")}</div>` : ""}
       <div class="chips dchips sub lgroup" id="lgChips"><span class="lglab">묶어 보기</span>${GROUPS.map(([k, v]) => `<button class="chip ${lg === k ? "active" : ""}" data-lg="${k}">${v}</button>`).join("")}</div>
-      <div class="chips" id="cf">${[["all", "전체"], ["late", "서둘러요"], ["ready", "적기"], ["aging", "숙성 중"], ["past", "지남"], ["any", "언제든"]].map(([k, v]) => `<button class="chip ${k === filt ? "active" : ""}" data-f="${k}">${v}</button>`).join("")}
+      <div class="chips" id="cf">${[["all", "전체"], ["ready", "시음 적기"], ["aging", "숙성 중"], ["past", "지남"], ["any", "언제든"]].map(([k, v]) => `<button class="chip ${k === filt ? "active" : ""}" data-f="${k}">${v}</button>`).join("")}
         <span style="flex:none;width:8px"></span>${[["window", "적기순"], ["buy", "최근 구매"], ["price", "시세"], ["name", "이름"]].map(([k, v]) => `<button class="chip ${k === sort ? "active" : ""}" data-s="${k}">${v}</button>`).join("")}</div>
       <div id="clist">${listHTML()}</div>` : ""}
       ${C.log.length ? `<div class="section-title">시음 기록 <small>${C.log.length}회</small></div>
@@ -484,6 +487,24 @@ export function setupCellar(ctx) {
         sug.querySelectorAll("[data-f]").forEach((x) => (x.onclick = (e) => { e.preventDefault(); pfQ.value = x.dataset.f; pfQ.blur(); run(x.dataset.f); }));
       };
       $("#pfForm").onsubmit = (e) => { e.preventDefault(); pfQ.blur(); run(pfQ.value); };
+      SA().wireClear(pfQ, () => { $("#pick").innerHTML = ""; store.set("cellar.pq", ""); });
+      const pfv = $("#pfForm").parentElement;
+      pfv.querySelector('[data-act="voice"]').onclick = () => SA().voiceInput((v) => { pfQ.value = v; pfQ.dispatchEvent(new Event("input")); run(v); });
+      // 분류로 검색: 페어링 탭과 같은 분류 → 음식, 결과는 내 셀러 술로만
+      const catBtn = pfv.querySelector('[data-act="cat"]');
+      const drawCats = (cu) => {
+        const D = P?.data, CU = P?.cuisines || [];
+        if (!D) return;
+        cu = cu || CU[0];
+        $("#pfCats").innerHTML = `<div class="chips p-cats" style="margin-top:10px">${CU.map((c) => `<button class="chip ${c === cu ? "active" : ""}" data-cu="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+          <div class="p-foodgrid">${D.foods.filter((f) => f.cuisine === cu).map((f) => `<button class="chip" data-pf="${esc(f.name_ko)}">${esc(f.name_ko)}</button>`).join("")}</div>`;
+        $("#pfCats").onclick = (e) => {
+          const c = e.target.closest("[data-cu]"); if (c) return drawCats(c.dataset.cu);
+          const f = e.target.closest("[data-pf]");
+          if (f) { pfQ.value = f.dataset.pf; pfQ.dispatchEvent(new Event("input")); sug.classList.add("hidden"); catBtn.classList.remove("on"); $("#pfCats").innerHTML = ""; run(f.dataset.pf); $("#pick").scrollIntoView({ block: "start", behavior: "smooth" }); }
+        };
+      };
+      catBtn.onclick = () => { const on = !catBtn.classList.contains("on"); catBtn.classList.toggle("on", on); if (on) drawCats(); else $("#pfCats").innerHTML = ""; };
       if (pfQ.value) run(pfQ.value);
     }
     $("#cExp").onclick = exportJSON; $("#cCsv").onclick = exportCSV;
