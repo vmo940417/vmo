@@ -124,12 +124,32 @@ for (const u of Object.values(USER)) { if (!DB.some((x) => x.id === u.id)) DB.pu
 
 /* ───────── 검색 인덱스 ───────── */
 let INDEX = [];
+// 원료(영문 품종명)를 한글로도 찾을 수 있게 — "나파 까베르네", "말벡 멘도사" 같은 검색용
+const KO_GRAPE = [
+  [/cabernet sauvignon/i, "까베르네 소비뇽 카베르네"], [/cabernet franc/i, "까베르네 프랑 카베르네"], [/pinot noir|spätburgunder/i, "피노 누아"],
+  [/merlot/i, "메를로 멀롯"], [/syrah|shiraz/i, "시라 쉬라즈 시라즈"], [/malbec/i, "말벡"], [/carmen[eè]re/i, "까르메네르"],
+  [/zinfandel|primitivo/i, "진판델 프리미티보"], [/sangiovese/i, "산지오베제"], [/nebbiolo|chiavennasca/i, "네비올로"],
+  [/tempranillo|tinto fino|tinta de toro/i, "템프라니요"], [/grenache|garnacha|cannonau/i, "그르나슈 가르나차"], [/mourv[eè]dre|monastrell|mataro/i, "무르베드르 모나스트렐"],
+  [/gamay/i, "가메"], [/barbera/i, "바르베라"], [/chardonnay/i, "샤르도네 샤도네이"], [/sauvignon blanc/i, "소비뇽 블랑"],
+  [/riesling/i, "리슬링"], [/pinot gri/i, "피노 그리 피노 그리지오"], [/gew[uü]rz/i, "게뷔르츠트라미너"], [/viognier/i, "비오니에"],
+  [/chenin/i, "슈냉 블랑"], [/albari/i, "알바리뇨"], [/muscat|moscat/i, "모스카토 뮈스카"], [/gr[uü]ner/i, "그뤼너 펠트리너"],
+  [/s[ée]millon/i, "세미용"], [/touriga/i, "투리가 나시오날"], [/pinotage/i, "피노타지"], [/tannat/i, "타나"], [/aglianico/i, "알리아니코"],
+  [/nero d'avola/i, "네로 다볼라"], [/corvina/i, "코르비나"], [/assyrtiko/i, "아시르티코"], [/furmint/i, "푸르민트 퍼민트"], [/saperavi/i, "사페라비"],
+];
+// 한글 표기 흔들림 (같은 이름을 다르게 적는 경우)
+const KO_VARIANT = [["패피", "파피"], ["까베르네", "카베르네"], ["샤르도네", "샤도네이"], ["쥬욘다이", "주욘다이"], ["꼬냑", "코냑"], ["샤토", "샤또"], ["끌로", "클로"]];
 function buildIndex() {
-  INDEX = DB.map((it) => ({
-    it,
-    keys: [...new Set([it.ko, it.en, it.ja, it.zh, it.query, ...(it.aliases || [])].filter(Boolean).map(norm))],
-    extra: norm([it.producer, it.style, it.region, it.country, CATS[it.cat]?.ko, ...(it.ingredients || []).map((g) => g.name)].join(" ")),
-  }));
+  INDEX = DB.map((it) => {
+    const ing = (it.ingredients || []).map((g) => g.name).join(" ");
+    const koGrape = KO_GRAPE.filter(([re]) => re.test(ing)).map(([, k]) => k).join(" ");
+    const variants = [];
+    for (const [a, b] of KO_VARIANT) { if (it.ko?.includes(a)) variants.push(it.ko.replaceAll(a, b)); else if (it.ko?.includes(b)) variants.push(it.ko.replaceAll(b, a)); }
+    return {
+      it,
+      keys: [...new Set([it.ko, it.en, it.ja, it.zh, it.query, ...variants, ...(it.aliases || [])].filter(Boolean).map(norm))],
+      extra: norm([it.producer, it.style, it.region, it.country, CATS[it.cat]?.ko, ing, koGrape].join(" ")),
+    };
+  });
 }
 buildIndex();
 function searchScored(q, limit = 50) {
@@ -1287,7 +1307,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v69";
+const APP_VERSION = "2026.11-v70";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
