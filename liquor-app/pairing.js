@@ -200,9 +200,9 @@
     const hasCellar = !!$("#pcellar .p-row");
     $("#pcellar").dataset.paneOf = "pair"; $("#pcellar").dataset.pane = "cellar";
     $("#presult").dataset.paneOf = "pair"; $("#presult").dataset.pane = "list";
-    $("#pseg").innerHTML = segTabs("pair", [{ k: "cellar", label: "🍷 내 셀러에서 고르기" }, { k: "list", label: "📋 목록에서 고르기", n: rows.length }], hasCellar ? "cellar" : "list");
-    if (filter !== "all" || !hasCellar) $("#pseg .segtabs").dataset.act = filter !== "all" ? "list" : $("#pseg .segtabs").dataset.act;
-    wireSeg(view, () => $("#pseg").scrollIntoView({ block: "start" }));
+    // 술 종류 필터를 누른 뒤에는 목록을 열어 둔다
+    $("#pseg").innerHTML = segTabs("pair", [{ k: "cellar", label: "🍷 내 셀러에서 고르기" }, { k: "list", label: "📋 목록에서 고르기", n: rows.length }], filter !== "all" ? "list" : "");
+    wireSeg(view, () => $("#pseg").scrollIntoView({ block: "start", behavior: "smooth" }));
     // 검색 결과가 화면 아래에 가려지지 않게: 결과 버튼 위치로 바로 내려 준다
     requestAnimationFrame(() => $("#pseg").scrollIntoView({ block: "start" }));
     $("#pfilter").onclick = (e) => {
@@ -261,9 +261,11 @@
   function drawExample() {
     const { $ } = A();
     const res = engine.pair("삼겹살");
+    const { segTabs, wireSeg } = A();
     $("#presult").innerHTML = `
-      <div class="section-title">예시 · 삼겹살 구이 <small>음식을 입력하면 바뀝니다</small></div>
-      <div class="list">${res.results.slice(0, 5).map((r, i) => styleRow(r, i + 1, res.food.name_ko)).join("")}</div>`;
+      ${segTabs("pairEx", [{ k: "ex", label: "💡 예시 · 삼겹살 구이에 어울리는 술" }])}
+      <div class="list" data-pane-of="pairEx" data-pane="ex">${res.results.slice(0, 5).map((r, i) => styleRow(r, i + 1, res.food.name_ko)).join("")}</div>`;
+    wireSeg($("#presult"));
   }
   function styleRow(r, rank, foodName) {
     const { esc, enc } = A();

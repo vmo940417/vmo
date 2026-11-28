@@ -587,3 +587,13 @@ body.listening .sbtn[data-act="voice"] i { background: var(--accent); color: var
   font-size: calc(14px * var(--fs)); font-weight: 700; white-space: nowrap; }
 .segtabs button small { font-weight: 600; opacity: .75; margin-left: 2px; }
 .segtabs button.active { background: var(--accent); color: var(--on-accent, #fff); }
+.searchbox input { min-width: 0; width: 100%; }
+.sstack .searchbox { width: 100%; }
+.segtabs:has(> button:only-child) button { text-align: left; }
+/* 눌러서 여는 분석 항목 */
+details.panel.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+details.panel.fold > summary::-webkit-details-marker { display: none; }
+details.panel.fold > summary h3 { margin: 0; }
+details.panel.fold > summary::after { content: "›"; font-size: calc(22px * var(--fs)); color: var(--muted); transition: transform .15s; }
+details.panel.fold[open] > summary::after { transform: rotate(90deg); }
+details.panel.fold[open] > summary { margin-bottom: 10px; }

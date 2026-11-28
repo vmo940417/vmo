@@ -267,7 +267,8 @@ export function setupCellar(ctx) {
     };
     const cols = (arr, hi) => { const max = Math.max(1, ...arr.map((c) => c.n)); return `<div class="dcols">${arr.map((c) => `<button class="dcol ${c.k === hi ? "now" : ""}" data-tip="${esc(c.tip)}">
         <b>${c.n || ""}</b><span class="dbar"><i style="height:${c.n ? Math.max(4, Math.round((c.n / max) * 92)) : 0}px"></i></span><em>${esc(c.l)}</em></button>`).join("")}</div>`; };
-    const panel = (title, body, sub = "") => body ? `<div class="panel"><h3>${title}${sub ? ` <small class="prov">${sub}</small>` : ""}</h3>${body}</div>` : "";
+    // 분석 항목은 제목 버튼을 눌러야 열린다
+    const panel = (title, body, sub = "") => body ? `<details class="panel fold"><summary><h3>${title}${sub ? ` <small class="prov">${sub}</small>` : ""}</h3></summary>${body}</details>` : "";
 
     // 상태 · 시음 적기 사다리
     const stM = groupBy((b) => statusOf(b).c), STN = { late: "시음 적기", ready: "시음 적기", aging: "숙성 중", past: "정점 지남", any: "언제든" };
@@ -434,7 +435,7 @@ export function setupCellar(ctx) {
         <button data-f="ready" class="al ready"><b>${cnt("ready")}</b><span>시음 적기</span></button>
         <button data-f="aging" class="al aging"><b>${cnt("aging")}</b><span>숙성 중</span></button>
         <button data-f="past" class="al past"><b>${cnt("past")}</b><span>정점 지남</span></button></div>
-      ${SA().segTabs("cellar", [{ k: "list", label: "보유 목록", n: qOf(A) }, { k: "pair", label: "페어링" }, ...(C.log.length ? [{ k: "log", label: "시음 기록", n: C.log.length }] : []), { k: "backup", label: "백업" }], "list")}
+      ${SA().segTabs("cellar", [{ k: "list", label: "보유 목록", n: qOf(A) }, { k: "pair", label: "페어링" }, ...(C.log.length ? [{ k: "log", label: "시음 기록", n: C.log.length }] : []), { k: "backup", label: "백업" }])}
       <div class="panel" data-pane-of="cellar" data-pane="pair"><h3>페어링 검색</h3><p class="hint" style="margin:0 0 10px">음식을 고르면 내 셀러에 있는 술 중에서만 어울리는 병을 점수 순으로 골라 드려요</p>
         ${SA().searchStack({ form: "pfForm", input: "pfQ", placeholder: SA().t("단어로 검색 (광어회, 마라탕)"), value: store.get("cellar.pq", ""), acts: [
           { act: "voice", icon: SA().ICO.mic, label: SA().t("음성으로 검색"), sub: SA().t("음식 이름을 말해 보세요") },
@@ -471,7 +472,7 @@ export function setupCellar(ctx) {
     });
     bindRows(view);
     view.querySelectorAll("[data-log]").forEach((el) => (el.onclick = () => openDrinkSheet(C.bottles.find((b) => b.id === el.dataset.bid), C.log.find((l) => l.id === el.dataset.log))));
-    view.querySelectorAll(".alerts [data-f], #cf [data-f]").forEach((el) => (el.onclick = () => { store.set("seg.cellar", "list"); store.set("cellar.f", el.dataset.f === filt && el.closest(".alerts") ? "all" : el.dataset.f); renderCellar(); }));
+    view.querySelectorAll(".alerts [data-f], #cf [data-f]").forEach((el) => (el.onclick = () => { SA().segOpen("cellar", "list"); store.set("cellar.f", el.dataset.f === filt && el.closest(".alerts") ? "all" : el.dataset.f); renderCellar(); }));
     view.querySelectorAll("#cf [data-s]").forEach((el) => (el.onclick = () => { store.set("cellar.s", el.dataset.s); renderCellar(); }));
     const keepY = (fn) => { const y0 = $("#lcChips").getBoundingClientRect().top; fn(); renderCellar(); const y1 = $("#lcChips")?.getBoundingClientRect().top; if (y1 != null) window.scrollBy(0, y1 - y0); };
     view.querySelectorAll("[data-lc]").forEach((el) => (el.onclick = () => keepY(() => { store.set("cellar.c", el.dataset.lc); store.set("cellar.t", "all"); })));

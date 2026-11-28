@@ -558,7 +558,9 @@ function setChrome(tab, title, back = false) {
   $("#backBtn").classList.toggle("hidden", !back);
   window.scrollTo(0, 0);
 }
+let lastRoute = "";
 function render() {
+  { const r = location.hash.split("?")[0]; if (r !== lastRoute) { for (const k in SEG) delete SEG[k]; lastRoute = r; } }
   const [, route = "pair", a, b] = location.hash.split(/[\/?]/).map(decodeURIComponent);
   const qs = location.hash.split("?")[1] || "";
   applyTheme();
@@ -657,10 +659,12 @@ function voiceInput(onText) {
 }
 
 /* ───────── 결과 나눠 보기: 버튼을 누른 부분만 보이게 ───────── */
-// tabs: [{ k, label, n? }] — 아래쪽 요소에 data-pane="k" 를 붙여 두면 그 부분만 보여 준다
-function segTabs(id, tabs, def) {
-  const saved = store.get("seg." + id, null);
-  const act = tabs.some((x) => x.k === saved) ? saved : (def || tabs[0]?.k);
+// tabs: [{ k, label, n? }] — 아래쪽 요소에 data-pane-of="id" data-pane="k" 를 붙여 두면
+// 처음에는 모두 닫혀 있고, 버튼을 누른 부분만 열린다 (같은 버튼을 다시 누르면 닫힘).
+// 열린 상태는 같은 화면 안에서만 기억한다 (다른 화면으로 가면 다시 닫힘).
+const SEG = {};
+function segTabs(id, tabs, open = "") {
+  const act = SEG[id] !== undefined ? SEG[id] : open;
   return `<nav class="segtabs" data-seg="${esc(id)}" data-act="${esc(act)}" role="tablist">${tabs.map((x) =>
     `<button role="tab" data-k="${esc(x.k)}" class="${x.k === act ? "active" : ""}" aria-selected="${x.k === act}">${x.label}${x.n != null ? ` <small>${x.n}</small>` : ""}</button>`).join("")}</nav>`;
 }
@@ -668,16 +672,20 @@ function wireSeg(root, onChange) {
   root.querySelectorAll(".segtabs").forEach((nav) => {
     const id = nav.dataset.seg;
     const panes = () => [...root.querySelectorAll(`[data-pane-of="${id}"]`)];
-    const show = (k, save) => {
+    const show = (k) => {
       nav.dataset.act = k;
       nav.querySelectorAll("[data-k]").forEach((b) => { const on = b.dataset.k === k; b.classList.toggle("active", on); b.setAttribute("aria-selected", on); });
       panes().forEach((p) => p.classList.toggle("hidden", p.dataset.pane !== k));
-      if (save) { store.set("seg." + id, k); onChange?.(k); }
     };
-    nav.onclick = (e) => { const b = e.target.closest("[data-k]"); if (b) show(b.dataset.k, true); };
-    show(nav.dataset.act, false);
+    nav.onclick = (e) => {
+      const b = e.target.closest("[data-k]"); if (!b) return;
+      const k = nav.dataset.act === b.dataset.k ? "" : b.dataset.k;   // 같은 버튼 → 닫기
+      SEG[id] = k; show(k); if (k) onChange?.(k);
+    };
+    show(nav.dataset.act);
   });
 }
+const segOpen = (id, k) => { SEG[id] = k; };
 
 /* ───────── 검색(홈) ───────── */
 function renderSearch(q) {
@@ -706,9 +714,8 @@ function renderSearch(q) {
     const out = $("#results");
     if (!v) { drawHome(out); return; }
     const r = search(v, 30);
-    store.del("seg.search");   // 새 검색어마다 '수록된 술'부터
     out.innerHTML = `
-      ${segTabs("search", [{ k: "db", label: "📚 수록된 술", n: r.length ? `${r.length}${r.length === 30 ? "+" : ""}` : 0 }, { k: "web", label: "🌐 웹에서 찾기" }], r.length ? "db" : "web")}
+      ${segTabs("search", [{ k: "db", label: "📚 수록된 술", n: r.length ? `${r.length}${r.length === 30 ? "+" : ""}` : 0 }, { k: "web", label: "🌐 웹에서 찾기" }])}
       <div data-pane-of="search" data-pane="db">
         ${r.length ? `<div class="list">${r.map(itemRow).join("")}</div>` : `<p class="hint">수록된 ${DB.length.toLocaleString()}종 중에는 없어요. ‘웹에서 찾기’를 눌러 보세요.</p>`}
       </div>
@@ -716,8 +723,6 @@ function renderSearch(q) {
         <div id="sugBox" class="hidden"><div class="section-title">구글 추천 검색어</div><div class="sug" id="sugList"></div></div>
         <a class="gsearch" href="${safeUrl(googleUrl(v))}" target="_blank" rel="noopener">${ICO.g}<span>구글에서 ‘<b>${esc(v)}</b>’ 검색</span><i>↗</i></a>
       </div>`;
-    // 수록된 술이 없으면 웹 탭을 먼저
-    if (!r.length) out.querySelector(".segtabs").dataset.act = "web";
     wireSeg(out);
     bindItems(out);
     clearTimeout(sugTimer);
@@ -749,8 +754,10 @@ function drawHome(out) {
   const recent = store.get("recent", []).map(findById).filter(Boolean).slice(0, 6);
   const due = CELLAR.dueSummary();
   out.innerHTML = `${due.late || due.ready ? `<button class="cellar-cta" id="cellarCta"><b>🍷 ${t("내 셀러")} · ${due.total}${t("병")}</b><span>${t("지금 시음 적기")} ${due.late + due.ready}${t("병")}</span></button>` : ""}
-    <div class="section-title">${t("총")} ${DB.length.toLocaleString()}${t("종 수록")}</div>${catGrid()}
-    ${recent.length ? `<div class="section-title">최근 본 술</div><div class="list">${recent.map(itemRow).join("")}</div>` : ""}`;
+    ${segTabs("home", [{ k: "cats", label: `📚 ${t("총")} ${DB.length.toLocaleString()}${t("종 수록")}` }, ...(recent.length ? [{ k: "recent", label: "🕘 최근 본 술", n: recent.length }] : [])])}
+    <div data-pane-of="home" data-pane="cats">${catGrid()}</div>
+    ${recent.length ? `<div data-pane-of="home" data-pane="recent"><div class="list">${recent.map(itemRow).join("")}</div></div>` : ""}`;
+  wireSeg(out);
   out.querySelectorAll(".cat-tile").forEach((t) => (t.onclick = () => go("#/browse/" + t.dataset.cat)));
   $("#cellarCta")?.addEventListener("click", () => go("#/cellar"));
   bindItems(out);
@@ -1286,9 +1293,10 @@ function renderRanking(cat) {
     <section class="hero cat-${cat}" style="margin-bottom:12px"><span class="glyph">${bottle(cat)}</span>
       <span class="kind">Official Ranking</span><h2>${esc(info.t)}</h2><div class="names">${esc(info.d)}</div></section>
     <div class="panel"><h3>최신 순위 공식 사이트</h3><div class="linkbtns">${info.links.map(([n, u]) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div></div>
-    <div class="section-title">${t("수록된")} ${esc(CATS[cat].ko)} (${t("이름순")}) <small>${DB.filter((x) => x.cat === cat).length}종</small></div>
-    <div id="rlist"></div>`;
+    ${segTabs("rank", [{ k: "list", label: `📋 ${t("수록된")} ${esc(CATS[cat].ko)} (${t("이름순")})`, n: `${DB.filter((x) => x.cat === cat).length}종` }])}
+    <div id="rlist" data-pane-of="rank" data-pane="list"></div>`;
   pagedList($("#rlist"), DB.filter((x) => x.cat === cat).sort((a, b) => (a.ko || "").localeCompare(b.ko || "", "ko")));
+  wireSeg(view);
   $("#rChips").onclick = (e) => { const b = e.target.closest("[data-c]"); if (b) go("#/ranking/" + b.dataset.c); };
 }
 
@@ -1410,9 +1418,9 @@ function renderSettings() {
 
 /* ───────── 시작 ───────── */
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
-window.SulApp = { $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, searchStack, wireClear, voiceInput, ICO, t, toast };
+window.SulApp = { $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v75";
+const APP_VERSION = "2026.11-v76";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
