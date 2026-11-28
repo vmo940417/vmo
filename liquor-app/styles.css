@@ -574,3 +574,7 @@ body.listening .sbtn[data-act="voice"] i { background: var(--accent); color: var
 .c-mini .mini:active { transform: scale(.96); }
 :root[data-style="clean"] .c-mini .mini { border-color: var(--line); background: var(--accent-soft); color: var(--accent); }
 .alerts.a3 { grid-template-columns: repeat(3, 1fr); }
+/* 검색 중에는 머리글 문구를 접어 결과가 화면 안에 들어오게 */
+.home-hero.compact { padding-top: 14px; padding-bottom: 14px; }
+.home-hero.compact > .eyebrow, .home-hero.compact > h2, .home-hero.compact > p { display: none; }
+#pcellar, #presult, #pcats, #pick, #results { scroll-margin-top: calc(64px + env(safe-area-inset-top)); }

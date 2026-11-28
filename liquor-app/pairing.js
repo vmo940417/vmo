@@ -129,7 +129,7 @@
     const catMode = queryParam("m") === "cat";
     const cat = CUISINES.includes(queryParam("c")) ? queryParam("c") : (catMode ? CUISINES[0] : "");
     view.innerHTML = `
-      <section class="home-hero pair-hero">
+      <section class="home-hero pair-hero ${food || catMode ? "compact" : ""}">
         <div class="eyebrow">Food First · 오늘술상</div>
         <h2>오늘 뭐 드세요?</h2>
         <p>음식을 입력하면 어울리는 와인·사케·위스키·꼬냑·중국술·전통주를 점수 순으로 골라 드려요</p>
@@ -172,6 +172,8 @@
         const f = e.target.closest("[data-pick]");
         if (f) go(`#/pair?f=${enc(f.dataset.pick)}`);
       };
+      // 분류 목록이 바로 보이도록 내려 준다
+      requestAnimationFrame(() => $("#pcats").scrollIntoView({ block: "start" }));
       return;
     }
 
@@ -192,6 +194,8 @@
       ${res.source === "keyword" ? `<p class="hint">등록되지 않은 음식이라 이름으로 맛을 추정했어요. 결과가 대략적일 수 있습니다.</p>` : ""}
       <div class="chips" id="pfilter">${FILTERS.map(([k, v]) => `<button class="chip ${k === filter ? "active" : ""}" data-t="${k}">${v}</button>`).join("")}</div>
       <div class="list">${rows.map((r, i) => styleRow(r, i + 1, res.food.name_ko)).join("")}</div>`;
+    // 검색 결과가 화면 아래에 가려지지 않게: 내 셀러 결과(없으면 목록)로 바로 내려 준다
+    requestAnimationFrame(() => ($("#pcellar").innerHTML.trim() ? $("#pcellar") : $("#presult")).scrollIntoView({ block: "start" }));
     $("#pfilter").onclick = (e) => {
       const b = e.target.closest("[data-t]");
       if (b) go(`#/pair?f=${enc(food)}${b.dataset.t === "all" ? "" : `&t=${enc(b.dataset.t)}`}`);

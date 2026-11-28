@@ -678,6 +678,7 @@ function renderSearch(q) {
   const draw = () => {
     const v = input.value.trim();
     if (v === lastQ) return; lastQ = v;
+    view.querySelector(".home-hero")?.classList.toggle("compact", !!v);
     history.replaceState(null, "", v ? "#/search?q=" + enc(v) : "#/search");
     const out = $("#results");
     if (!v) { drawHome(out); return; }
@@ -1380,7 +1381,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v71";
+const APP_VERSION = "2026.11-v72";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

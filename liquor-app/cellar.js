@@ -477,6 +477,7 @@ export function setupCellar(ctx) {
         if (!q) { $("#pick").innerHTML = ""; return; }
         if (!P?.cellarSearch) { $("#pick").innerHTML = `<p class="hint">페어링 엔진을 불러오지 못했어요.</p>`; return; }
         const r = P.cellarSearch(q);
+        requestAnimationFrame(() => $("#pick")?.scrollIntoView({ block: "start", behavior: "smooth" }));
         $("#pick").innerHTML = `<div class="pf-head">‘${esc(r.food.name_ko)}’에 어울리는 내 술${r.known ? "" : ` <small>등록되지 않은 음식이라 이름으로 맛을 추정했어요</small>`}</div>${r.html}`;
       };
       pfQ.oninput = () => {
@@ -484,7 +485,7 @@ export function setupCellar(ctx) {
         if (!q) { $("#pick").innerHTML = ""; store.set("cellar.pq", ""); }   // 검색어를 지우면 결과도 지운다
         sug.classList.toggle("hidden", !m.length);
         sug.innerHTML = m.map((f) => `<div class="sug-row"><a href="#" data-f="${esc(f.name_ko)}"><span>${esc(f.name_ko)}</span><small>${esc(f.cuisine)}</small></a></div>`).join("");
-        sug.querySelectorAll("[data-f]").forEach((x) => (x.onclick = (e) => { e.preventDefault(); pfQ.value = x.dataset.f; pfQ.blur(); run(x.dataset.f); }));
+        sug.querySelectorAll("[data-f]").forEach((x) => (x.onclick = (e) => { e.preventDefault(); pfQ.value = x.dataset.f; pfQ.blur(); sug.classList.add("hidden"); run(x.dataset.f); }));
       };
       $("#pfForm").onsubmit = (e) => { e.preventDefault(); pfQ.blur(); run(pfQ.value); };
       SA().wireClear(pfQ, () => { $("#pick").innerHTML = ""; store.set("cellar.pq", ""); });
