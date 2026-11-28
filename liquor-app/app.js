@@ -493,7 +493,7 @@ $("#tabbar").addEventListener("click", (e) => {
 });
 /* 좌우로 밀어서 탭 이동 (페어링 ↔ 술검색 ↔ 셀러 ↔ 랭킹)
    손가락을 따라 화면이 움직이고, 놓으면 이전 화면은 밀려나고 다음 화면이 옆에서 들어온다 (빈 화면 없이 이어짐) */
-const TABS = ["pair", "search", "cellar", "ranking"];
+const TABS = ["pair", "search", "cellar", "ranking", "guide"];
 (() => {
   const view = $("#view");
   let sx = 0, sy = 0, st = 0, on = false, lock = null, dx = 0, cur = null, idx = -1, busy = false;
@@ -569,6 +569,7 @@ function render() {
   if (route === "web") return renderWeb(a || "", b || "overview");
   if (route === "browse") return renderBrowse(a);
   if (route === "ranking") return renderRanking(a || "sake");
+  if (route === "guide") return window.Guide?.render();
   if (route === "settings") return renderSettings();
   if (route === "cellar") return CELLAR.renderCellar(a, b, qs);
   if (route === "pair") return window.Pairing.renderPair();
@@ -1420,7 +1421,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v77";
+const APP_VERSION = "2026.11-v78";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

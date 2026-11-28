@@ -71,7 +71,7 @@ main { padding: 14px 16px 28px; max-width: 720px; margin: 0 auto; }
 @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 /* ── Bottom tab bar ─────────────────────────── */
-.tabbar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr);
+.tabbar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, 1fr);
   background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5);
   border-top: 1px solid var(--line); padding: 4px 6px env(safe-area-inset-bottom); }
 .tabbar button { background: none; border: 0; color: var(--muted); padding: 7px 0 7px; font-size: calc(10.5px * var(--fs)); letter-spacing: .02em;
@@ -597,3 +597,29 @@ details.panel.fold > summary h3 { margin: 0; }
 details.panel.fold > summary::after { content: "›"; font-size: calc(22px * var(--fs)); color: var(--muted); transition: transform .15s; }
 details.panel.fold[open] > summary::after { transform: rotate(90deg); }
 details.panel.fold[open] > summary { margin-bottom: 10px; }
+
+/* 페어링 원칙 탭 */
+.tabbar button span { white-space: nowrap; }
+.g-core p { margin: 0 0 8px; } .g-goal { background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; font-weight: 600; margin: 8px 0 0 !important; }
+.g-prin { display: grid; gap: 10px; }
+.g-pr { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.g-pr-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.g-pt { flex: none; background: var(--accent); color: var(--on-accent, #fff); border-radius: 99px; padding: 2px 10px; font-size: calc(12px * var(--fs)); font-weight: 700; }
+.g-pr p { margin: 6px 0 4px; } .g-pr small { color: var(--muted); }
+.g-sub { font-weight: 700; margin: 12px 0 6px; }
+.g-table { overflow-x: auto; margin: 4px 0; }
+.g-table table { width: 100%; border-collapse: collapse; font-size: calc(13px * var(--fs)); }
+.g-table th { text-align: left; background: var(--ink); color: var(--paper); padding: 7px 8px; font-weight: 600; white-space: nowrap; }
+.g-table td { border-bottom: 1px solid var(--line); padding: 7px 8px; vertical-align: top; }
+.g-table td.g-key { font-weight: 700; white-space: nowrap; }
+.g-steps, .g-sum { margin: 0; padding-left: 20px; } .g-steps li, .g-sum li { margin: 4px 0; }
+.g-refs a { font-size: calc(12.5px * var(--fs)); }
+/* 휴대폰: 표를 줄마다 카드로 */
+@media (max-width: 640px) {
+  .g-table thead { display: none; }
+  .g-table table, .g-table tbody, .g-table tr, .g-table td { display: block; width: 100%; }
+  .g-table tr { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin: 8px 0; }
+  .g-table td { border: 0; padding: 2px 0; }
+  .g-table td.g-key { white-space: normal; font-size: calc(14.5px * var(--fs)); color: var(--accent); }
+  .g-table td:not(.g-key)::before { content: attr(data-l) " · "; color: var(--muted); font-size: calc(12px * var(--fs)); }
+}
