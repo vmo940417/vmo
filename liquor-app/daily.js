@@ -19,7 +19,7 @@
     const r = P.engine.pair(f.name_ko).results;
     const top = r[0], second = r[1];
     const why = top.reasons[0]?.text || "";
-    return card("d-pair", "🍽 오늘의 페어링", `
+    return card("d-pair", "🍽 오늘의 페어링 추천", `
       <a class="d-main" href="#/pair?f=${enc(f.name_ko)}">
         <div class="d-title">${esc(f.name_ko)} <span class="d-x">×</span> ${esc(top.beverage.name_ko)}</div>
         <div class="d-score"><b>${top.score}</b>점</div></a>
@@ -34,7 +34,7 @@
     const pool = DB.filter((x) => x.desc && x.tasting && x.cat !== "other");
     const it = pick(pool, 2); if (!it) return "";
     const t = it.tasting || {};
-    return card("d-drink", "🍷 오늘의 한 병", `
+    return card("d-drink", "🍷 오늘의 한 병 추천", `
       <a class="d-main" href="#/item/${enc(it.id)}/overview">
         <span class="dot cat-${esc(it.cat)}">${window.bottle(it.cat)}</span>
         <span><div class="d-title">${esc(it.ko || it.en)}</div><div class="d-sub">${esc([it.en !== it.ko ? it.en : "", it.country, it.region].filter(Boolean).join(" · "))}</div></span></a>
@@ -60,7 +60,7 @@
   function seasonCard() {
     const m = new Date(Date.now() + 9 * 3600e3).getUTCMonth() + 1;
     const [text, words] = SEASON[m];
-    return card("d-season", `📅 ${m}월의 제철 술`, `<p class="d-why">${esc(text)}</p>
+    return card("d-season", `📅 ${m}월의 제철 술 추천`, `<p class="d-why">${esc(text)}</p>
       <div class="chips" style="margin:6px 0 0;padding:0">${words.map((w) => `<a class="chip" href="#/search?q=${enc(w)}">${esc(w)}</a>`).join("")}</div>`);
   }
 
@@ -74,7 +74,7 @@
       const sid = P.styleOf(x.it), b = sid && P.data.beverages.find((v) => v.id === sid);
       if (b) best = P.data.foods.map((f) => ({ f, ...P.engine.scorePairing(b, f) })).sort((a, c) => c.score - a.score).slice(0, 3);
     } catch {}
-    return card("d-cellar", "🥂 오늘 열기 좋은 내 병", `
+    return card("d-cellar", "🥂 오늘 열기 좋은 내 병 추천", `
       <a class="d-main" href="#/cellar/${enc(x.id)}">
         <span class="dot cat-${esc(x.it.cat || "wine")}">${window.bottle(x.it.cat || "wine")}</span>
         <span><div class="d-title">${esc(x.name)}${x.vintage ? ` <b class="vin">${esc(x.vintage)}</b>` : ""}</div><div class="d-sub">${esc(x.st.t)} ${esc(x.win || "")} · ${x.qty}병</div></span></a>
@@ -116,7 +116,7 @@
   function regionCard() {
     const r = pick(REGIONS, 4);
     const [name, , story, q] = r;
-    return card("d-region", "🗺 오늘의 산지 이야기", `
+    return card("d-region", "🗺 오늘의 산지 이야기 추천", `
       <div class="d-title">${esc(name)}</div>
       <p class="d-why">${esc(story)}</p>
       <a class="d-link" href="#/search?q=${enc(q)}">이 산지의 술 찾아보기 ›</a>`);
@@ -128,7 +128,7 @@
     if (!html) return;
     const wrap = document.createElement("div");
     wrap.className = "daily-wrap";
-    wrap.innerHTML = html;
+    wrap.innerHTML = `<div class="daily-head"><span>오늘의 추천</span></div>${html}`;
     el.appendChild(wrap);
   }
   window.Daily = { mount, pairCard, drinkCard, seasonCard, cellarCard, regionCard };
