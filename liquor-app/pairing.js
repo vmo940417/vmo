@@ -266,6 +266,7 @@
       ${segTabs("pairEx", [{ k: "ex", label: "💡 예시 · 삼겹살 구이에 어울리는 술" }])}
       <div class="list" data-pane-of="pairEx" data-pane="ex">${res.results.slice(0, 5).map((r, i) => styleRow(r, i + 1, res.food.name_ko)).join("")}</div>`;
     wireSeg($("#presult"));
+    window.Daily?.mount($("#presult"), "pair");
   }
   function styleRow(r, rank, foodName) {
     const { esc, enc } = A();

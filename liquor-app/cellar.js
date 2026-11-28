@@ -521,6 +521,7 @@ export function setupCellar(ctx) {
     $("#cExp").onclick = exportJSON; $("#cCsv").onclick = exportCSV;
     $("#cImp").onclick = () => $("#cImpFile").click();
     $("#cImpFile").onchange = importJSON;
+    window.Daily?.mount(view, "cellar");
   }
   function logRow(l) {
     const b = C.bottles.find((x) => x.id === l.bottleId);
