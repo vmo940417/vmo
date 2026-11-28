@@ -1,9 +1,7 @@
-// 생성 파일: wine-sake-pairing 저장소의 web/engine.js 복사본. 점수 규칙은 그쪽에서 고치고 web/build.py 로 대조한 뒤 다시 복사한다.
-// server/app/engine/scoring.py 와 server/app/services/food_parser.py 의 브라우저용 이식본.
-// 수치나 규칙을 바꾸면 양쪽을 함께 고치고 `python3 web/build.py` 로 결과 일치를 확인한다.
+// 오늘술상 페어링 엔진 — 술과 음식 페어링 7원칙으로 매칭 점수(100점 만점)를 매긴다.
+// (원래 wine-sake-pairing 엔진에서 출발했으나 점수 체계는 이 앱에서 7원칙 배점식으로 바꿨다.)
 (function (root) {
-  const BASE_SCORE = 62;
-  const MAX_REASONS = 4;
+    const MAX_REASONS = 4;
   const SEAFOOD = new Set(['fish', 'raw_fish', 'shellfish']);
   const SPIRIT_ABV = 20;
 
@@ -17,123 +15,147 @@
     return Number((Math.sign(x) * magnitude).toFixed(digits));
   }
 
-  function rules(tagLabels) {
-    return [
-      function weight(b, f) {
-        const diff = b.body - f.intensity;
-        if (Math.abs(diff) <= 0.75) return [6, '술과 음식의 무게감이 비슷해 서로를 덮지 않습니다'];
-        const penalty = -5 * (Math.abs(diff) - 0.75);
-        return diff > 0
-          ? [penalty, '술이 음식보다 무거워 음식 맛을 덮을 수 있습니다']
-          : [penalty, '음식 맛이 강해 술이 묻힐 수 있습니다'];
+  /* 술과 음식 페어링 7원칙 (사용자 제공 「술과 음식의 페어링 원칙 | 실전 가이드」 기준)
+     원칙마다 0~1 로 평가해 배점을 곱해 더한다. 해당 없는 원칙은 '무난(0.7)'.
+     ① 무게감과 강도 20 · ② 산도와 지방 15 · ③ 타닌과 단백질·지방 15 · ④ 당도 15
+     ⑤ 매운맛 15 · ⑥ 향의 연결 10 · ⑦ 탄산과 청량감 10  = 100
+     + 「피해야 할 조합」(매우 단 음식+드라이, 매운 음식+고도수, 기름진 생선+강한 타닌, 섬세한 음식+강한 피트)은 추가 감점 */
+  const PRINCIPLES = [
+    { k: 'weight', label: '① 무게감과 강도', max: 20 },
+    { k: 'acid', label: '② 산도와 지방', max: 15 },
+    { k: 'tannin', label: '③ 타닌과 단백질·지방', max: 15 },
+    { k: 'sweet', label: '④ 당도', max: 15 },
+    { k: 'spice', label: '⑤ 매운맛', max: 15 },
+    { k: 'aroma', label: '⑥ 향의 연결', max: 10 },
+    { k: 'fizz', label: '⑦ 탄산과 청량감', max: 10 },
+  ];
+  const NEUTRAL = 0.7;
+  const clamp01 = (x) => Math.max(0, Math.min(1, x));
+  const BUBBLY = new Set(['champagne', 'sake_sparkling', 'japanese_highball', 'makgeolli']);
+  const EARTHY = new Set(['pinot_noir', 'sake_junmai', 'sake_kimoto', 'sake_koshu', 'nebbiolo', 'gamay']);
+  const SMOKY = new Set(['whisky_islay_peated', 'syrah', 'bourbon', 'zinfandel', 'malbec']);
+  const SPICY_AROMA = new Set(['gewurztraminer', 'syrah', 'zinfandel', 'riesling_offdry', 'baijiu_sauce', 'baijiu_strong']);
+  const DARK_SWEET = new Set(['port', 'whisky_sherry_cask', 'cognac_xo', 'cognac_vsop', 'bourbon', 'sake_koshu', 'bokbunja']);
+  const has = (food, ...tags) => tags.some((t) => food.tags.includes(t));
+
+  function principles(tagLabels) {
+    return {
+      // ① 가벼운 음식 ↔ 섬세한 술, 풍미 강한 음식 ↔ 구조감 있는 술 (바디 70% + 향의 세기 30%)
+      weight(b, f) {
+        const d = 0.7 * Math.abs(b.body - f.intensity) + 0.3 * Math.abs(b.aroma - f.intensity);
+        const v = clamp01(1 - d / 2.5);
+        if (d <= 0.6) return [v, '술과 음식의 무게감·강도가 비슷해 서로를 덮지 않습니다'];
+        return [v, b.body > f.intensity ? '술이 음식보다 무거워 음식 맛을 덮을 수 있습니다' : '음식 맛이 강해 술이 묻힐 수 있습니다'];
       },
-      function acidVsFat(b, f, food, bev) {
-        if (f.fat < 3) return null;
-        // 도수 20% 이상 증류주는 알코올이 기름기를 씻어 주므로 산도가 낮아도 감점하지 않는다.
-        const acidity = bev.abv >= SPIRIT_ABV ? Math.max(b.acidity, 3) : b.acidity;
-        const delta = (acidity - 3) * f.fat * 0.9;
-        if (delta > 0) return [delta, '높은 산도가 기름진 맛을 씻어줍니다'];
-        if (delta < 0) return [delta, '산도가 낮아 기름진 맛이 입에 남습니다'];
-        return null;
-      },
-      function foodAcid(b, f) {
+      // ② 산도가 기름지고 느끼한 맛을 정리 · 음식의 신맛보다 술의 산도가 높게 · 짠 음식엔 산도·과실향
+      acid(b, f, food, bev) {
+        let v = NEUTRAL, text = null;
+        if (f.fat >= 3) {
+          const acidity = bev.abv >= SPIRIT_ABV ? Math.max(b.acidity, 3) : b.acidity;   // 독주는 알코올이 기름기를 씻는다
+          const d = (acidity - 3) * (f.fat / 5) * 0.3;
+          v += d; text = d >= 0 ? '산도가 기름지고 느끼한 맛을 상쾌하게 정리합니다' : '산도가 낮아 느끼함이 입에 오래 남을 수 있습니다';
+        }
         const gap = f.acid - b.acidity;
-        if (gap > 0.5) return [-gap * 5, '음식의 신맛이 술보다 강해 술이 밋밋하게 느껴집니다'];
-        if (f.acid >= 2.5 && b.acidity >= f.acid) return [4, '술의 산도가 음식의 신맛을 받쳐줍니다'];
-        return null;
+        if (gap > 0.5) { v -= gap * 0.25; text = '음식의 신맛이 술보다 강해 술이 밋밋하게 느껴집니다'; }
+        else if (f.acid >= 2.5 && b.acidity >= f.acid) { v += 0.15; text = text && v > NEUTRAL ? text : '술의 산도가 음식의 신맛을 받쳐줍니다'; }
+        if (f.salt >= 3.5 && b.acidity >= 3) { v += (f.salt - 3) * 0.1; text = text || '짠맛이 술의 산도·과실 풍미를 돋웁니다'; }
+        return text ? [clamp01(v), text] : null;
       },
-      function tannin(b, f, food) {
+      // ③ 타닌은 단백질·지방이 풍부한 육류와 조화 · 기름진 생선과는 금속성·비린 맛 (타닌 낮은 피노 누아는 예외)
+      tannin(b, f, food) {
         const t = b.tannin;
-        if (t < 1) return null;
-        if (food.protein === 'red_meat') return [t * (f.fat / 5) * 3.5, '탄닌이 붉은 고기의 단백질·지방과 만나 부드러워집니다'];
-        if (food.protein === 'pork') return [t * (f.fat / 5) * 1.5, '탄닌이 돼지고기의 기름기를 잡아줍니다'];
-        if (SEAFOOD.has(food.protein)) return [-t * 3.5, '탄닌이 해산물과 만나면 비리고 금속성 맛이 납니다'];
-        return null;
+        if (t < 1) return food.protein === 'red_meat' && f.fat >= 3 ? [0.6, '타닌이 적어 육류의 단백질·지방을 받쳐 주기엔 약합니다'] : null;
+        let v = NEUTRAL; const notes = [];
+        if (food.protein === 'red_meat') { v += t * (f.fat / 5) * 0.09; notes.push([1, '타닌이 육류의 단백질·지방과 만나 부드러워집니다']); }
+        else if (food.protein === 'pork') { v += t * (f.fat / 5) * 0.05; notes.push([1, '타닌이 돼지고기의 단백질·지방과 어울립니다']); }
+        else if (SEAFOOD.has(food.protein)) {
+          if (t <= 2 && (has(food, 'salmon', 'grilled_fish') || f.fat >= 3)) notes.push([1, '타닌이 낮아 기름진 생선과도 잘 어울립니다']);
+          else { v -= (t - 1) * 0.13 * (f.fat >= 3 ? 1.3 : 1); notes.push([-1, '타닌이 생선과 만나 금속성·비린 맛이 두드러질 수 있습니다']); }
+        }
+        if (t >= 2 && has(food, 'cream_sauce')) { v -= t * 0.07; notes.push([-1, '타닌이 크림소스와 부딪혀 떫게 느껴집니다']); }
+        if (t >= 2 && f.umami > 3) { v -= t * (f.umami - 3) * 0.05; notes.push([-1, '강한 감칠맛이 타닌을 더 쓰게 만듭니다']); }
+        if (!notes.length) return null;
+        const pick = notes.find(([sg]) => (v >= NEUTRAL ? sg > 0 : sg < 0)) || notes[0];
+        return [clamp01(v), pick[1]];
       },
-      function tanninVsCream(b, f, food) {
-        if (b.tannin >= 2 && food.tags.includes('cream_sauce')) return [-b.tannin * 2.5, '탄닌이 크림소스와 부딪혀 떫게 느껴집니다'];
-        return null;
-      },
-      function tanninVsSpiceBitter(b, f) {
-        const t = b.tannin;
-        if (t < 1) return null;
-        const delta = -t * f.spice * 0.5 - t * Math.max(0, f.bitter - 1) * 0.6;
-        return delta <= -2 ? [delta, '매운맛·쓴맛이 탄닌의 떫은맛을 키웁니다'] : null;
-      },
-      function spice(b, f) {
-        if (f.spice < 2) return null;
-        const sweet = (Math.min(b.sweetness, 3) - 1) * f.spice * 0.9;
-        const alcohol = -Math.max(0, b.alcohol - 3) * f.spice * 1.2;
-        const delta = sweet + alcohol;
-        if (delta > 0) return [delta, '적당한 단맛과 낮은 알코올이 매운맛을 진정시킵니다'];
-        if (alcohol < sweet) return [delta, '높은 알코올이 매운맛을 더 뜨겁게 만듭니다'];
-        return [delta, '단맛이 부족해 매운맛이 그대로 느껴집니다'];
-      },
-      function foodSweetness(b, f, food) {
+      // ④ 디저트와 함께할 술은 음식보다 같거나 더 달게 — 매우 단 음식 + 드라이는 시고 밋밋해진다
+      sweet(b, f, food) {
         const gap = f.sweet - b.sweetness;
-        if (gap > 1.5) return [-(gap - 1.5) * 6, '음식이 술보다 달아 술이 시고 쓰게 느껴집니다'];
-        if (f.sweet >= 3.5 && gap <= 0.5) return [6, '술이 음식만큼 달아 디저트와 조화를 이룹니다'];
+        if (gap > 1.5) return [clamp01(NEUTRAL - (gap - 1.5) * 0.45), '음식이 술보다 달아 술이 시고 밋밋하게 느껴집니다'];
+        if (f.sweet >= 3.5 && gap <= 0.5) return [1, '술이 음식만큼 달아 디저트와 조화를 이룹니다'];
         const excess = -gap - 1.5;
-        if (excess > 0 && food.protein !== 'cheese' && !food.tags.includes('foie_gras')) {
-          return [-excess * 5, '술이 너무 달아 식사 요리와 겉돕니다'];
-        }
+        if (excess > 0 && food.protein !== 'cheese' && !has(food, 'foie_gras')) return [clamp01(NEUTRAL - excess * 0.45), '술이 너무 달아 식사 요리와 겉돕니다'];
+        if (excess > 0) return [0.95, '단맛이 짭짤한 치즈·푸아그라와 대비를 이룹니다'];
         return null;
       },
-      function umami(b, f) {
-        const reasons = [];
-        let delta = 0;
-        if (b.umami >= 2 && f.umami >= 3) {
-          delta += b.umami * f.umami * 0.35;
-          reasons.push('술과 음식의 감칠맛이 서로를 끌어올립니다');
-        }
-        if (b.tannin >= 2 && f.umami > 3) {
-          delta -= b.tannin * (f.umami - 3) * 1.5;
-          reasons.push('강한 감칠맛이 탄닌을 더 쓰게 만듭니다');
-        }
-        if (!reasons.length) return null;
-        return [delta, delta >= 0 ? reasons[0] : reasons[reasons.length - 1]];
+      // ⑤ 높은 알코올과 강한 타닌은 매운 자극을 키운다 — 낮은 도수 + 약간의 당도
+      spice(b, f) {
+        if (f.spice < 2) return null;
+        const sweet = (Math.min(b.sweetness, 3) - 1) * f.spice * 0.03;
+        const alcohol = -Math.max(0, b.alcohol - 3) * f.spice * 0.05;
+        const tannin = -Math.max(0, b.tannin - 2) * f.spice * 0.03;
+        const v = clamp01(0.6 + sweet + alcohol + tannin);
+        if (v >= 0.75) return [v, '약간의 당도와 낮은 도수가 매운 자극을 진정시킵니다'];
+        if (alcohol <= tannin && alcohol < -0.1) return [v, '높은 알코올의 열감이 매운 자극을 키웁니다'];
+        if (tannin < -0.1) return [v, '강한 타닌이 매운맛과 만나 거칠어집니다'];
+        return [v, '당도가 부족해 매운맛이 그대로 느껴집니다'];
       },
-      function salt(b, f) {
-        if (f.salt < 3) return null;
-        const k = f.salt - 2;
-        const delta = (b.acidity - 2.5) * k + (f.salt >= 4 ? b.sweetness * k * 0.6 : 0);
-        return delta > 1 ? [delta, '짠맛이 술의 산도·단맛과 균형을 이룹니다'] : null;
-      },
-      function oak(b, f, food) {
-        if (b.oak < 2.5) return null;
-        if (f.intensity <= 2.5) return [-(b.oak - 2) * (3 - f.intensity) * 2.5, '오크 향이 섬세한 음식을 덮습니다'];
-        if (['grilled', 'bbq', 'steak'].some((t) => food.tags.includes(t))) return [b.oak * 1.2, '오크의 훈연·토스트 향이 불향과 어울립니다'];
-        return null;
-      },
-      function regional(b, f, food, bev) {
-        // 같은 지역에서 오랜 세월 함께 발전한 음식과 술 (중식×중국술, 일식×사케, 한식×전통주)
-        if (bev.home_cuisine && bev.home_cuisine === food.cuisine) return [7, `${food.cuisine}과 같은 지역 술로 오래 함께해 온 조합입니다`];
-        return null;
-      },
-      function classic(b, f, food, bev) {
+      // ⑥ 공통된 향을 연결(유사성) — 오크·버터, 흙내음·버섯, 훈연, 감칠맛, 향신료, 초콜릿·견과 / 섬세한 음식엔 강한 향 피하기
+      aroma(b, f, food, bev) {
+        let v = 0.55; const notes = [];
+        const link = (ok, add, text) => { if (ok) { v += add; notes.push([1, text]); } };
+        link(b.oak >= 2.5 && has(food, 'butter', 'cream_sauce', 'lobster', 'grilled', 'roast', 'bbq', 'steak'), 0.15, '오크의 버터·토스트·훈연 향이 조리 향과 이어집니다');
+        link(EARTHY.has(bev.id) && has(food, 'mushroom', 'truffle'), 0.25, '흙내음과 감칠맛이 버섯 풍미와 이어집니다');
+        link(SMOKY.has(bev.id) && has(food, 'smoked', 'bbq', 'grilled', 'cured_meat'), 0.2, '훈연·스파이스 향이 불향과 이어집니다');
+        link(b.umami >= 2 && f.umami >= 3 && has(food, 'soy_sauce', 'miso', 'fermented', 'grilled_fish', 'shellfish', 'mushroom', 'sushi', 'raw_fish'), 0.2, '쌀의 감칠맛이 음식의 감칠맛과 이어집니다');
+        link(SPICY_AROMA.has(bev.id) && has(food, 'curry', 'asian', 'herbs'), 0.15, '향신료 향이 음식의 향신료와 이어집니다');
+        link(DARK_SWEET.has(bev.id) && has(food, 'chocolate', 'nuts', 'hard_cheese', 'blue_cheese'), 0.2, '건과일·견과·캐러멜 향이 초콜릿·견과·숙성 치즈와 이어집니다');
         const matched = bev.pairs_with.filter((t) => food.tags.includes(t));
-        if (!matched.length) return null;
-        const labels = matched.slice(0, 3).map((t) => tagLabels[t] || t).join(', ');
-        return [Math.min(matched.length * 7, 14), `검증된 조합: ${labels}`];
+        if (matched.length) { v += Math.min(matched.length, 2) * 0.12; notes.unshift([1, `검증된 조합: ${matched.slice(0, 3).map((t) => tagLabels[t] || t).join(', ')}`]); }
+        if (bev.home_cuisine && bev.home_cuisine === food.cuisine) { v += 0.15; notes.push([1, `${food.cuisine}과 같은 지역 술로 오래 함께해 온 조합입니다`]); }
+        if (f.intensity <= 2.5 && (bev.id === 'whisky_islay_peated' || b.oak >= 3 || b.aroma >= 4.5)) { v -= 0.4; notes.unshift([-1, '술의 강한 향에 섬세한 음식의 향이 묻힙니다']); }
+        if (!notes.length) return null;
+        const pick = notes.find(([sg]) => (v >= NEUTRAL ? sg > 0 : sg < 0)) || notes[0];
+        return [clamp01(v), pick[1]];
       },
-    ];
+      // ⑦ 탄산과 산미가 기름진 음식 뒤 입안을 정돈하고 다음 한입을 돕는다 (대조성 페어링)
+      fizz(b, f, food, bev) {
+        const rich = f.fat >= 3 || has(food, 'fried', 'jeon', 'salty_snack');
+        if (!rich) return null;
+        if (BUBBLY.has(bev.id)) return [clamp01(0.85 + (f.fat >= 4 || has(food, 'fried') ? 0.15 : 0)), '탄산이 기름진 맛을 씻어 다음 한입을 돕습니다'];
+        if (b.acidity >= 4) return [0.75, '탄산은 없지만 높은 산미가 입안을 정돈합니다'];
+        if (b.acidity < 2.5 && bev.abv < SPIRIT_ABV) return [0.5, '기름진 뒤 입안을 정리해 줄 탄산·산미가 부족합니다'];
+        return null;
+      },
+    };
   }
 
   function createEngine(data) {
-    const RULES = rules(data.tagLabels);
+    const P = principles(data.tagLabels);
 
+    // 반환: score(1~99), reasons(영향 큰 순), principles(원칙별 점수·배점·설명)
     function scorePairing(bev, food) {
-      let total = BASE_SCORE;
-      const reasons = [];
-      for (const rule of RULES) {
-        const hit = rule(bev.profile, food.profile, food, bev);
-        if (!hit) continue;
-        const [delta, text] = hit;
-        total += delta;
-        if (Math.abs(delta) >= 1) reasons.push({ text, impact: pyRound(delta, 1) });
+      const b = bev.profile, f = food.profile;
+      let total = 0;
+      const parts = [], reasons = [];
+      for (const pr of PRINCIPLES) {
+        const hit = P[pr.k](b, f, food, bev);
+        const v = hit ? hit[0] : NEUTRAL;
+        const pts = v * pr.max;
+        total += pts;
+        if (v < 0.3) total -= (0.3 - v) * pr.max * 0.6;   // 한 원칙이라도 크게 부딪히면 추가 감점 (좋은 점으로 덮이지 않게)
+        parts.push({ k: pr.k, label: pr.label, max: pr.max, score: pyRound(pts, 1), text: hit ? hit[1] : '특별히 부딪히거나 돋보이는 점이 없어 무난합니다' });
+        if (hit) {
+          const impact = pyRound((v - NEUTRAL) * pr.max, 1);
+          if (Math.abs(impact) >= 1) reasons.push({ text: hit[1], impact, principle: pr.label });
+        }
       }
-      reasons.sort((a, b) => Math.abs(b.impact) - Math.abs(a.impact));
-      return { score: Math.max(1, Math.min(99, pyRound(total))), reasons: reasons.slice(0, MAX_REASONS) };
+      // 피해야 할 조합: 매운 음식 + 고도수 술 (알코올의 열감이 매운 자극을 키움)
+      if (f.spice >= 3 && bev.abv >= 30) { const d = (f.spice - 2) * 3; total -= d; reasons.push({ text: '매운 음식 + 고도수 술은 알코올 열감이 매운 자극을 키웁니다', impact: -d, principle: '⑤ 매운맛' }); }
+      reasons.sort((x, y) => Math.abs(y.impact) - Math.abs(x.impact));
+      // 원칙 합계(무난하면 70점)를 1~99 점으로 펼친다: 무난 70 → 72, 아주 잘 맞음 → 90점대, 부딪힘 → 50점 아래
+      const score = pyRound(total * 1.5 - 33);
+      return { score: Math.max(1, Math.min(99, score)), raw: pyRound(total, 1), reasons: reasons.slice(0, MAX_REASONS), principles: parts };
     }
 
     function parseFood(name) {
@@ -211,7 +233,7 @@
     const priceUrl = (name) => 'https://www.wine-searcher.com/find/'
       + name.toLowerCase().split(/\s+/).filter(Boolean).map((w) => encodeURIComponent(w).replace(/'/g, '%27')).join('+');
 
-    return { scorePairing, parseFood, findFood, searchFoods, findBeverage, pair, priceUrl };
+    return { scorePairing, parseFood, findFood, searchFoods, findBeverage, pair, priceUrl, PRINCIPLES };
   }
 
   root.PairingEngine = { createEngine, pyRound };

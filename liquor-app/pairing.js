@@ -299,7 +299,10 @@
       </section>
       <div class="panel"><p>${esc(b.summary)}</p>
         <dl class="kv"><dt>대표 산지</dt><dd>${esc(b.regions.join(", "))}</dd><dt>마시는 법</dt><dd>${esc(b.serving_temp)}</dd></dl></div>
-      ${pr ? `<div class="panel"><h3>${esc(food.name_ko)}와의 궁합 <span class="p-score inline ${scoreClass(pr.score)}"><b>${pr.score}</b>점</span></h3>${reasonsHtml(pr.reasons, 4)}</div>` : ""}
+      ${pr ? `<div class="panel"><h3>${esc(food.name_ko)}와의 궁합 <span class="p-score inline ${scoreClass(pr.score)}"><b>${pr.score}</b>점</span></h3>${reasonsHtml(pr.reasons, 4)}
+        ${pr.principles ? `<div class="p-prin"><div class="p-prin-h">페어링 7원칙 점수 <small>원칙별 배점 합계 100</small></div>${pr.principles.map((x) => `<div class="p-pr ${x.score / x.max >= 0.8 ? "good" : x.score / x.max < 0.45 ? "bad" : ""}">
+          <div class="p-pr-top"><b>${esc(x.label)}</b><span>${Math.round(x.score)} / ${x.max}</span></div>
+          <i><em style="width:${Math.round((x.score / x.max) * 100)}%"></em></i><small>${esc(x.text)}</small></div>`).join("")}</div>` : ""}</div>` : ""}
       <div class="panel"><h3>맛 프로파일 <small class="p-muted">0~5</small></h3>
         <div class="p-bars cat-text-${catOf(b)}">${axes.map(([k, l]) => `<div class="p-bar"><span>${l}</span><i><em style="width:${(b.profile[k] / 5) * 100}%"></em></i><span>${b.profile[k].toFixed(1)}</span></div>`).join("")}</div></div>
       <div class="section-title">이 스타일의 술 <small>${items.length ? `수록 ${items.length}종` : "수록 제품 없음"}</small></div>
