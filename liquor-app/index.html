@@ -11,6 +11,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>오늘술상</title>
   <link rel="manifest" href="manifest.webmanifest" />
+  <script>/* 화면 언어가 일본어·영어면 앱 이름(설치 이름·탭 제목)도 그 언어 제목으로 */
+    (function () { try { var l = JSON.parse(localStorage.getItem("sulsajeon.lang") || '"ko"'); var n = { ja: "今宵の酒肴", en: "Drinking Table" }[l];
+      if (n) { document.querySelector('link[rel="manifest"]').href = "manifest-" + l + ".webmanifest"; document.querySelector('meta[name="apple-mobile-web-app-title"]').content = n; document.title = n; } } catch (e) {} })();</script>
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
