@@ -144,13 +144,15 @@
       <div id="pchips"></div>
       <div id="presult"></div>`;
     const input = $("#pf");
-    const submit = (v) => { v = v.trim(); if (v) go(`#/pair?f=${enc(v)}`); };
+    const submit = (v) => { v = v.trim(); if (v) A().goFromSearch(`#/pair?f=${enc(v)}`); };
     $("#pform").onsubmit = (e) => { e.preventDefault(); input.blur(); submit(input.value); };
     input.oninput = () => {
+      if (input.value.trim() && !food) A().searchGuard();   // 휴대폰 '뒤로'는 입력만 지우고 이 탭에 머문다
       const m = engine.searchFoods(input.value);
       const box = $("#pfAc");   // 검색창 바로 아래에 겹쳐 뜨는 후보 목록 (네이버·구글처럼)
       box.classList.toggle("hidden", !m.length || input.value.trim() === food);
       box.innerHTML = m.map((f) => `<div class="sug-row"><a href="#/pair?f=${enc(f.name_ko)}"><span>${esc(f.name_ko)}</span><small>${esc(f.cuisine)}</small></a></div>`).join("");
+      box.querySelectorAll("a").forEach((x) => (x.onclick = (e) => { e.preventDefault(); input.blur(); submit(decodeURIComponent(x.getAttribute("href").split("f=")[1])); }));
     };
     input.addEventListener("blur", () => setTimeout(() => $("#pfAc")?.classList.add("hidden"), 180));
     input.addEventListener("focus", () => input.value.trim() && input.oninput());

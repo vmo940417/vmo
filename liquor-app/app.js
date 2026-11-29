@@ -488,6 +488,12 @@ const fmtLocal = (p) => p?.local ? `${SYM[p.cur] || p.cur + " "}${Number(p.local
 function priceShort(it) { return fmtUSDv(usdOf(it)); }
 
 /* ───────── 라우팅 ───────── */
+// 탭 화면에서 검색어를 입력하기 시작하면 기록을 하나 쌓아 둔다 → 휴대폰 '뒤로'를 누르면 다른 탭으로 가지 않고 검색만 지워진다
+function searchGuard() { if (!history.state?.srch) history.pushState({ srch: 1 }, "", location.href); }
+// 검색 결과로 이동: 검색 중 쌓아 둔 기록이 있으면 그 자리를 결과로 바꿔 '뒤로' 한 번에 탭 첫 화면으로 돌아오게
+// '뒤로'로 검색 전 기록에 돌아왔는데 주소가 같아 화면이 그대로면(음식 먼저 입력 중) 다시 그려 입력을 비운다
+window.addEventListener("popstate", (e) => { if (!e.state?.srch && !e.state?.sheet && document.querySelector("#pf")?.value && !/[?&]f=/.test(location.hash)) render(); });
+function goFromSearch(h) { if (history.state?.srch) { history.replaceState(null, "", h); render(); } else go(h); }
 // 바텀시트(셀러에 추가 등)를 열면 기록을 하나 쌓아, 휴대폰 '뒤로'는 시트만 닫고 지금 탭에 머문다
 let sheetBack = null;
 const go = (h) => { onSheets(sheetObs.takeRecords()); if (sheetBack) { sheetBack.then(() => go(h)); return; } if (location.hash !== h) location.hash = h; else render(); };
@@ -737,7 +743,8 @@ function renderSearch(q) {
     const v = input.value.trim();
     if (v === lastQ) return; lastQ = v;
     view.querySelector(".home-hero")?.classList.toggle("compact", !!v);
-    history.replaceState(null, "", v ? "#/search?q=" + enc(v) : "#/search");
+    if (v) searchGuard();                                   // 휴대폰 '뒤로'는 검색만 지우고 이 탭에 머문다
+    history.replaceState(history.state, "", v ? "#/search?q=" + enc(v) : "#/search");
     const out = $("#results");
     if (!v) { drawAc("", []); drawHome(out); return; }
     const r = search(v, 30);
@@ -1484,9 +1491,9 @@ function renderSettings() {
 
 /* ───────── 시작 ───────── */
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
-window.SulApp = { nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
+window.SulApp = { searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v105";
+const APP_VERSION = "2026.11-v106";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
