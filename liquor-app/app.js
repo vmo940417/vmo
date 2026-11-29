@@ -7,6 +7,7 @@ for (const it of DB) if (it.cat === "sake") it.ratings = (it.ratings || []).filt
 const $ = (s, r = document) => r.querySelector(s);
 // 화면 언어 (i18n.js) — t("한국어 문구") → 선택한 언어
 const LANG = window.I18N?.lang || "ko";
+const FS_BOOST = 1.5;   // 앱 전체 글자 1.5배 (설정의 글자 크기 배율에 곱함)
 const t = window.I18N?.t || ((s) => s);
 document.documentElement.lang = LANG;
 if (LANG !== "ko") document.title = t("오늘술상");
@@ -1387,7 +1388,7 @@ function loadFontPreviews() {
 }
 function applyTheme() {
   const de = document.documentElement;
-  de.style.setProperty("--fs", String(store.get("fs", 1.12)));
+  de.style.setProperty("--fs", String(+(store.get("fs", 1.12) * FS_BOOST).toFixed(3)));   // 설정 배율 × 전체 1.5배
   const st = store.get("style", "wine"), fo = store.get("font", "pretendard");
   if (st === "wine") de.removeAttribute("data-style"); else de.setAttribute("data-style", st);
   const f = fontOf(fo);
@@ -1482,7 +1483,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v93";
+const APP_VERSION = "2026.11-v94";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
