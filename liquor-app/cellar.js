@@ -322,8 +322,10 @@ export function setupCellar(ctx) {
     view.innerHTML = `
       <div class="chips dchips" id="dcChips"><button class="chip ${dc === "all" ? "active" : ""}" data-dc="all">전체 <small>${qtyOf(ALL)}</small></button>${[...catQ].map(([c, q]) => `<button class="chip ${dc === c ? "active" : ""}" data-dc="${c}">${CATS[c]?.emoji || ""} ${esc(CATS[c]?.ko || c)} <small>${q}</small></button>`).join("")}</div>
       ${dc === "wine" ? `<div class="chips dchips sub" id="dtChips"><button class="chip ${dt === "all" ? "active" : ""}" data-dt="all">와인 전체 <small>${qtyOf(W)}</small></button>${[...typeQ].map(([t, q]) => `<button class="chip ${dt === t ? "active" : ""}" data-dt="${t}">${t} <small>${q}</small></button>`).join("")}</div>` : ""}
-      <section class="hero cat-${esc(heroCat)} cellar-hero"><span class="glyph">${bottle(heroCat)}</span>
-        <span class="kind">Cellar · ${esc(label)}</span><h2>${n}병 <small>${A.length}종</small></h2>
+      <section class="hero cat-${esc(heroCat)} cellar-hero hero2">
+        <div class="h2-top"><span class="h2-tag">Cellar · ${esc(label)}</span><span class="h2-idx">03 / ANALYSIS</span></div>
+        <div class="h2-main"><div class="h2-txt"><h2>${n}병 <small>${A.length}종</small></h2><p>보유 술의 시세·시음 적기·구성을 한눈에 봐요.</p></div>
+          <div class="h2-thumb h2-glyph">${bottle(heroCat)}</div></div>
         <div class="stats" style="grid-template-columns:repeat(2,1fr)">
           <div class="stat"><small>시세 합계</small><b>${total ? fmtUSDv(total) : "—"}</b>${total ? `<small>≈ ${won(total * krw)}</small>` : ""}</div>
           <div class="stat"><small>병당 평균</small><b>${total ? fmtUSDv(total / n) : "—"}</b>${total ? `<small>≈ ${won((total / n) * krw)}</small>` : ""}</div></div></section>
@@ -548,9 +550,10 @@ export function setupCellar(ctx) {
     const rows = [["빈티지", b.vintage || "NV / 미입력"], ["용량", b.size ? (b.size >= 1000 ? b.size / 1000 + "L" : b.size + "ml") : ""], ["보유", `${b.qty}병`],
       ["구매일", b.buyDate], ["보관 위치", b.loc], ["메모", b.note]].filter(([, v]) => v);
     view.innerHTML = `
-      <section class="hero cat-${esc(cat)}"><span class="glyph">${bottle(cat)}</span>
-        <span class="kind">My Cellar · ${badge(st)}</span><h2>${esc(nameOf(b))}${b.vintage ? ` ${esc(b.vintage)}` : ""}</h2>
-        ${it && it.en && it.en !== nameOf(b) ? `<div class="names">${esc(it.en)}</div>` : ""}
+      <section class="hero cat-${esc(cat)} hero2">
+        <div class="h2-top"><span class="h2-tag">My Cellar</span><span class="h2-idx">03 / BOTTLE</span></div>
+        <div class="h2-main"><div class="h2-txt"><h2>${esc(nameOf(b))}${b.vintage ? ` ${esc(b.vintage)}` : ""}</h2>${it && it.en && it.en !== nameOf(b) ? `<p class="names">${esc(it.en)}</p>` : ""}</div>
+          <div class="h2-thumb h2-glyph">${bottle(cat)}</div></div>
         <div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><small>보유</small><b>${b.qty}병</b></div>
           <div class="stat"><small>시음 적기</small><b>${esc(winText(w))}</b></div><div class="stat"><small>상태</small><b>${st.t}</b></div></div></section>
       ${b.photo ? `<figure class="photo"><img src="${esc(b.photo)}" alt="라벨 사진" /></figure>` : ""}

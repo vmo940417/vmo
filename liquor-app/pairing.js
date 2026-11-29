@@ -299,10 +299,10 @@
     const axes = AXES.filter(([k]) => (k === "tannin" ? b.type === "wine" : k === "oak" ? ["wine", "whisky", "brandy"].includes(b.type) : true));
     const stats = [["도수", `${b.abv}%`], pr && ["궁합", `${pr.score}점`], ["수록 제품", `${items.length}종`]].filter(Boolean);
     view.innerHTML = `
-      <section class="hero cat-${catOf(b)}">
-        <span class="glyph">${window.bottle(catOf(b))}</span>
-        <span class="kind">${esc(TYPE_LABEL[b.type])} · ${esc(b.category)}</span>
-        <h2>${esc(b.name_ko)}</h2><div class="names">${esc(b.name_en)}</div>
+      <section class="hero cat-${catOf(b)} hero2">
+        <div class="h2-top"><span class="h2-tag">${esc(TYPE_LABEL[b.type])} · ${esc(b.category)}</span><span class="h2-idx">01 / STYLE</span></div>
+        <div class="h2-main"><div class="h2-txt"><h2>${esc(b.name_ko)}</h2><p class="names">${esc(b.name_en)}</p></div>
+          <div class="h2-thumb h2-glyph">${window.bottle(catOf(b))}</div></div>
         <div class="stats" style="grid-template-columns:repeat(${stats.length},1fr)">${stats.map(([k, v]) => `<div class="stat"><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>
       </section>
       <div class="panel"><p>${esc(b.summary)}</p>

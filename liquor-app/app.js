@@ -859,11 +859,10 @@ function renderItem(it, tab, base) {
   const tabs = [["overview", "개요"], ["price", "가격"], ["ingredients", ING_LABEL[it.cat] || "원료"], ["ratings", "평가"], ["pairing", "페어링"]];
   const stats = [["도수", it.abv], ["산지", it.country], ["현지가", priceShort(it)]].filter(([, v]) => !EMPTY(v));
   view.innerHTML = `
-    <section class="hero cat-${esc(it.cat)}">
-      <span class="glyph">${bottle(it.cat)}</span>
-      <span class="kind">${esc(c.en)}${c.ko !== c.en ? ` · ${esc(c.ko)}` : ""}${it.web ? " · WEB" : ""}${it.user || it.edited ? " · 내 정보" : ""}</span>
-      <h2>${esc(nameOf(it))}</h2>
-      ${altNames(it) ? `<div class="names">${esc(altNames(it).replaceAll(" · ", "  ·  "))}</div>` : ""}
+    <section class="hero cat-${esc(it.cat)} hero2">
+      <div class="h2-top"><span class="h2-tag">${esc(c.en)}${c.ko !== c.en ? ` · ${esc(c.ko)}` : ""}${it.web ? " · WEB" : ""}${it.user || it.edited ? " · 내 정보" : ""}</span><span class="h2-idx">02 / DRINK</span></div>
+      <div class="h2-main"><div class="h2-txt"><h2>${esc(nameOf(it))}</h2>${altNames(it) ? `<p class="names">${esc(altNames(it).replaceAll(" · ", "  ·  "))}</p>` : ""}</div>
+        <div class="h2-thumb h2-glyph">${bottle(it.cat)}</div></div>
       ${stats.length ? `<div class="stats" style="grid-template-columns:repeat(${stats.length},1fr)">${stats.map(([k, v]) => `<div class="stat"><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
     </section>
     <nav class="dtabs" id="dtabs">${tabs.map(([k, v]) => `<button data-t="${k}" class="${k === tab ? "active" : ""}">${v}</button>`).join("")}</nav>
@@ -1494,7 +1493,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v108";
+const APP_VERSION = "2026.11-v109";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

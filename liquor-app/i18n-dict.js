@@ -1759,6 +1759,7 @@ window.I18N_X.ui.push(...`미국 소매가에서 수입 마진 제외 추정|米
 전체|すべて|All
 품종|品種|Grapes
 없음|なし|None
+보유 술의 시세·시음 적기·구성을 한눈에 봐요.|保有するお酒の相場・飲み頃・構成をひと目で確認できます。|See your cellar's value, drinking windows and mix at a glance.
 오늘의 한 잔|今日の一杯|Tonight's Glass
 마시고 싶은 술을 찾아보세요.|飲みたいお酒を探しましょう。|Find the drink you're in the mood for.
 음식을 입력하면 어울리는 술을 점수 순으로 골라 드려요.|料理を入れると、合うお酒をスコア順に選びます。|Enter a dish and we'll rank the drinks that pair best.
