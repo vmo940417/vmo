@@ -447,7 +447,7 @@ main { padding: 14px 16px 28px; max-width: 720px; margin: 0 auto; }
 @media (prefers-reduced-motion: reduce) { .cbub { animation: none; } }
 .pf-head { margin: 14px 2px 8px; font-weight: 700; font-size: calc(14.5px * var(--fs)); }
 .pf-head small { display: block; font-weight: 400; color: var(--muted); font-size: calc(12px * var(--fs)); margin-top: 2px; }
-#pfSug .sug-row small { margin-left: auto; color: var(--muted); font-size: calc(12px * var(--fs)); }
+.sug.ac .sug-row a > small { margin-left: auto; color: var(--muted); font-size: calc(12px * var(--fs)); }
 #pick a.item, #pick a.item .name { color: var(--ink); text-decoration: none; }
 
 /* ── Pretendard 제목 스타일 ─────────────────────────── */
@@ -679,7 +679,7 @@ body { background: transparent; }
 /* 검색 자동완성 — 검색창 바로 아래에 겹쳐 뜨는 후보 목록 */
 .sstack .searchbox { position: relative; }
 .sug.ac { position: absolute; left: 0; right: 0; top: calc(100% - 4px); z-index: 30; max-height: 62vh; overflow-y: auto; }
-.sstack .sug.ac { top: 58px; }
+.sstack .sug.ac { top: 64px; }
 .sug.ac .sug-row a { padding: 9px 14px; }
 .sug.ac .dot { width: 30px; height: 30px; border-radius: 9px; flex: none; display: grid; place-items: center; }
 .sug.ac .dot .btl { width: 15px; height: 19px; color: #fff; }
@@ -744,3 +744,6 @@ body { background: transparent; }
 
 /* 설정의 선택 칩은 넘치면 줄바꿈 */
 #fsize, #theme, #langPick, #gOn { flex-wrap: wrap; overflow: visible; }
+
+/* 음식 먼저 탭의 후보 목록도 검색창 바로 아래에 겹쳐 뜨게 */
+.pair-hero .sug.ac { position: absolute; margin-top: 0; z-index: 30; }

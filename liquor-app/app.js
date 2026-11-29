@@ -660,6 +660,9 @@ function searchStack({ form, input, placeholder, value = "", acts = [] }) {
 }
 // 지우기(×) 버튼 연결: 값이 있을 때만 보이고, 누르면 비우고 onClear 호출
 function wireClear(inputEl, onClear) {
+  // 후보 목록(.sug.ac)은 검색창 바로 밑에 붙인다 — 글자 크기에 따라 검색창 높이가 달라지므로 실제 높이로 계산
+  const form = inputEl.closest("form"), ac = form?.parentElement?.querySelector(".sug.ac");
+  if (ac) { const place = () => { ac.style.top = form.offsetTop + form.offsetHeight + 6 + "px"; }; place(); new ResizeObserver(place).observe(form); inputEl.addEventListener("input", place); }
   const btn = inputEl.parentElement.querySelector(".s-clear");
   if (!btn) return;
   const sync = () => btn.classList.toggle("hidden", !inputEl.value);
@@ -1483,7 +1486,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v104";
+const APP_VERSION = "2026.11-v105";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

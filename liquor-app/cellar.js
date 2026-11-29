@@ -441,7 +441,6 @@ export function setupCellar(ctx) {
           { act: "voice", icon: SA().ICO.mic, label: SA().t("음성으로 검색"), sub: SA().t("음식 이름을 말해 보세요") },
           { act: "cat", icon: SA().ICO.grid, label: SA().t("분류로 검색"), sub: SA().t("분류에서 음식을 고르면 내 셀러에서 찾아요") },
         ] })}
-        <div class="sug hidden" id="pfSug" style="margin-top:6px"></div>
         <div id="pfCats"></div>
         <div id="pick"></div></div>
       <div data-pane-of="cellar" data-pane="list">
@@ -481,7 +480,7 @@ export function setupCellar(ctx) {
     // 페어링 검색: 입력 → 자동완성(등록 음식 323종) → 보유 병 추천
     const pfQ = $("#pfQ");
     if (pfQ) {
-      const P = window.Pairing, sug = $("#pfSug");
+      const P = window.Pairing, sug = $("#pfQAc");   // 검색창 바로 아래 후보 목록
       const run = (q) => {
         q = q.trim(); sug.classList.add("hidden"); store.set("cellar.pq", q);
         if (!q) { $("#pick").innerHTML = ""; return; }
@@ -498,7 +497,8 @@ export function setupCellar(ctx) {
         sug.querySelectorAll("[data-f]").forEach((x) => (x.onclick = (e) => { e.preventDefault(); pfQ.value = x.dataset.f; pfQ.blur(); sug.classList.add("hidden"); run(x.dataset.f); }));
       };
       $("#pfForm").onsubmit = (e) => { e.preventDefault(); pfQ.blur(); run(pfQ.value); };
-      SA().wireClear(pfQ, () => { $("#pick").innerHTML = ""; store.set("cellar.pq", ""); });
+      pfQ.addEventListener("blur", () => setTimeout(() => sug.classList.add("hidden"), 180));
+      SA().wireClear(pfQ, () => { sug.classList.add("hidden"); $("#pick").innerHTML = ""; store.set("cellar.pq", ""); });
       const pfv = $("#pfForm").parentElement;
       pfv.querySelector('[data-act="voice"]').onclick = () => SA().voiceInput((v) => { pfQ.value = v; pfQ.dispatchEvent(new Event("input")); run(v); });
       // 분류로 검색: 페어링 탭과 같은 분류 → 음식, 결과는 내 셀러 술로만

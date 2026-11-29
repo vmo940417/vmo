@@ -137,7 +137,6 @@
           { act: "voice", icon: ICO.mic, label: t("음성으로 검색"), sub: t("음식 이름을 말해 보세요") },
           { act: "cat", icon: ICO.grid, label: t("분류로 검색"), sub: t("한식·중식·일식 등 분류에서 음식을 골라요") },
         ] })}
-        <div class="sug hidden" id="psug"></div>
       </section>
       <div id="pcats"></div>
       <div id="pseg"></div>
@@ -149,11 +148,13 @@
     $("#pform").onsubmit = (e) => { e.preventDefault(); input.blur(); submit(input.value); };
     input.oninput = () => {
       const m = engine.searchFoods(input.value);
-      const box = $("#psug");
+      const box = $("#pfAc");   // 검색창 바로 아래에 겹쳐 뜨는 후보 목록 (네이버·구글처럼)
       box.classList.toggle("hidden", !m.length || input.value.trim() === food);
       box.innerHTML = m.map((f) => `<div class="sug-row"><a href="#/pair?f=${enc(f.name_ko)}"><span>${esc(f.name_ko)}</span><small>${esc(f.cuisine)}</small></a></div>`).join("");
     };
-    wireClear(input, () => { if (food) go("#/pair"); });
+    input.addEventListener("blur", () => setTimeout(() => $("#pfAc")?.classList.add("hidden"), 180));
+    input.addEventListener("focus", () => input.value.trim() && input.oninput());
+    wireClear(input, () => { $("#pfAc")?.classList.add("hidden"); if (food) go("#/pair"); });
     view.querySelector('[data-act="voice"]').onclick = () => voiceInput(submit);
     const catBtn = view.querySelector('[data-act="cat"]');
     catBtn.classList.toggle("on", catMode);
