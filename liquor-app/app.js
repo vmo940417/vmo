@@ -596,7 +596,7 @@ function render() {
   if (route === "item") return renderDetail(a, b || "overview");
   if (route === "web") return renderWeb(a || "", b || "overview");
   if (route === "browse") return renderBrowse(a);
-  if (route === "ranking") return renderRanking(a || "sake");
+  if (route === "ranking") return renderRanking(a || "wine");
   if (route === "guide") return window.Guide?.render();
   if (route === "settings") return renderSettings();
   if (route === "cellar") return CELLAR.renderCellar(a, b, qs);
@@ -1326,8 +1326,8 @@ function openEditor(it) {
 
 /* ───────── 랭킹 (공식 출처 바로가기) ───────── */
 const RANK_INFO = {
-  sake: { t: "사케 랭킹", d: "さけのわ 인기 랭킹 (일본 최대 사케 유저 평점)", links: [["さけのわ ランキング", "https://sakenowa.com/ranking"]] },
   wine: { t: "와인 랭킹", d: "Wine Spectator Top 100 · Vivino · James Suckling", links: [["WS Top 100", "https://top100.winespectator.com/"], ["Vivino", "https://www.vivino.com/"], ["James Suckling", "https://www.jamessuckling.com/"], ["Robert Parker", "https://www.robertparker.com/"]] },
+  sake: { t: "사케 랭킹", d: "さけのわ 인기 랭킹 (일본 최대 사케 유저 평점)", links: [["さけのわ ランキング", "https://sakenowa.com/ranking"]] },
   whisky: { t: "위스키 랭킹", d: "World Whiskies Awards · ISC · IWSC · SFWSC", links: [["WWA", "https://www.worldwhiskiesawards.com/"], ["ISC", "https://www.isc.co.uk/"], ["IWSC", "https://www.iwsc.net/"], ["SFWSC", "https://sfspiritscomp.com/"]] },
   cognac: { t: "꼬냑 랭킹", d: "IWSC · San Francisco WSC · ISC 꼬냑 부문", links: [["IWSC", "https://www.iwsc.net/"], ["SFWSC", "https://sfspiritscomp.com/"], ["ISC", "https://www.isc.co.uk/"], ["BNIC", "https://www.cognac.fr/"]] },
   baijiu: { t: "중국술 랭킹", d: "中国名酒(전국평주회) · SFWSC · CMB 바이주 부문", links: [["SFWSC", "https://sfspiritscomp.com/"], ["CMB Spirits", "https://concoursmondial.com/"], ["中国名酒 검색", googleUrl("中国名酒 名单")], ["IWSC", "https://www.iwsc.net/"]] },
@@ -1339,7 +1339,7 @@ function renderRanking(cat) {
   setChrome("ranking", "랭킹");
   if (cat === "soju") cat = "makgeolli";
   for (const k of Object.keys(RANK_INFO)) if (!CATS[k]) delete RANK_INFO[k];
-  if (!RANK_INFO[cat]) cat = "sake";
+  if (!RANK_INFO[cat]) cat = "wine";
   const info = RANK_INFO[cat];
   view.innerHTML = `
     <div class="chips" id="rChips">${Object.keys(RANK_INFO).map((k) => `<button class="chip ${k === cat ? "active" : ""}" data-c="${k}">${CATS[k].emoji} ${CATS[k].ko}</button>`).join("")}</div>
@@ -1493,7 +1493,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v106";
+const APP_VERSION = "2026.11-v107";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
