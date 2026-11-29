@@ -34,14 +34,14 @@
   :root:not([data-theme="light"]) {
     --bg: #15110f; --paper: #1f1917; --ink: #f3ece4; --ink-2: #d6ccc2; --muted: #a2958b;
     --line: #342a26; --accent: #e88ea8; --accent-2: #f0a8bd; --gold: #d8b46a; --gold-soft: #3a3020;
-    --accent-soft: #3a2029; --chip: #2a2220; --good: #6cc796; --warn: #e5a272;
+    --accent-soft: #3a2029; --chip: #2a2220; --on-accent: #111; --good: #6cc796; --warn: #e5a272;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 26px -14px rgba(0,0,0,.7);
   }
 }
 :root[data-theme="dark"] {
   --bg: #15110f; --paper: #1f1917; --ink: #f3ece4; --ink-2: #d6ccc2; --muted: #a2958b;
   --line: #342a26; --accent: #e88ea8; --accent-2: #f0a8bd; --gold: #d8b46a; --gold-soft: #3a3020;
-  --accent-soft: #3a2029; --chip: #2a2220; --good: #6cc796; --warn: #e5a272;
+  --accent-soft: #3a2029; --chip: #2a2220; --on-accent: #111; --good: #6cc796; --warn: #e5a272;
   --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 26px -14px rgba(0,0,0,.7);
 }
 
@@ -811,3 +811,10 @@ body { background: transparent; }
 /* 병 모양 3칸의 글자도 칸 안에 들어오게 */
 .alerts.a3 .al span { font-size: min(calc(11.5px * var(--fs)), 3.6vw); line-height: 1.2; white-space: normal; text-align: center; padding: 0 4px; }
 .alerts.a3 .al b { font-size: min(calc(21px * var(--fs)), 7vw); }
+/* v113 — 테마 일관성: 로고·모든 상단 큰 카드·강조 버튼이 고른 색 테마를 따른다 */
+.topbar h1 .seal { background: var(--g-hero, var(--g-wine)); }
+.hero.hero2, .home-hero.hero2 { background: var(--g-hero, var(--g-wine)); }
+.btn.gold { background: var(--g-hero, var(--g-wine)); color: #fff; box-shadow: var(--shadow); }
+:root[data-style="clean"] .topbar h1 .seal { background: var(--accent); color: #fff; }
+.chip.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
+:is(.dtabs button.active, .seg3 button.active) { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
