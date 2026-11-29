@@ -652,6 +652,7 @@ function searchStack({ form, input, placeholder, value = "", acts = [] }) {
       <input id="${input}" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(placeholder)}" value="${esc(value)}" />
       <button type="button" class="s-clear ${value ? "" : "hidden"}" aria-label="${t("지우기")}">×</button>
     </form>
+    <div class="sug ac hidden" id="${input}Ac" role="listbox"></div>
     ${acts.map((a) => `<button type="button" class="sbtn" data-act="${a.act}"><i>${a.icon}</i><span><b>${esc(a.label)}</b>${a.sub ? `<small>${esc(a.sub)}</small>` : ""}</span><em>›</em></button>`).join("")}
   </div>`;
 }
@@ -733,8 +734,9 @@ function renderSearch(q) {
     view.querySelector(".home-hero")?.classList.toggle("compact", !!v);
     history.replaceState(null, "", v ? "#/search?q=" + enc(v) : "#/search");
     const out = $("#results");
-    if (!v) { drawHome(out); return; }
+    if (!v) { drawAc("", []); drawHome(out); return; }
     const r = search(v, 30);
+    drawAc(v, r);
     out.innerHTML = `
       ${segTabs("search", [{ k: "db", label: "📚 수록된 술", n: r.length ? `${r.length}${r.length === 30 ? "+" : ""}` : 0 }, { k: "web", label: "🌐 웹에서 찾기" }])}
       <div data-pane-of="search" data-pane="db">
@@ -749,6 +751,18 @@ function renderSearch(q) {
     clearTimeout(sugTimer);
     sugTimer = setTimeout(() => loadSuggest(v), 150);
   };
+  // 입력하는 동안 검색창 바로 아래에 비슷한 이름 후보(자동완성)
+  const ac = $("#qAc");
+  const hl = (name, v) => { const i = name.toLowerCase().indexOf(v.toLowerCase()); return i < 0 ? esc(name) : esc(name.slice(0, i)) + "<b>" + esc(name.slice(i, i + v.length)) + "</b>" + esc(name.slice(i + v.length)); };
+  const drawAc = (v, r) => {
+    if (!v || document.activeElement !== input) { ac.classList.add("hidden"); return; }
+    const top = r.slice(0, 7);
+    ac.innerHTML = top.map((it) => `<div class="sug-row"><a href="#/item/${enc(it.id)}/overview"><span class="dot cat-${esc(it.cat)}">${bottle(it.cat)}</span><span class="ac-t"><span>${hl(nameOf(it), v)}</span><small>${esc([nameOf(it) !== it.en ? it.en : it.ko, it.country].filter((x) => !EMPTY(x)).join(" · "))}</small></span></a></div>`).join("")
+      + `<div class="sug-row"><a href="#/web/${enc(v)}/overview">${ICO.search}<span>${t("웹에서 찾기")}: ‘${esc(v)}’</span></a></div>`;
+    ac.classList.remove("hidden");
+  };
+  input.addEventListener("focus", () => { lastQ = null; requestAnimationFrame(draw); });
+  input.addEventListener("blur", () => setTimeout(() => ac.classList.add("hidden"), 180));
   const loadSuggest = async (v) => {
     try {
       const list = await googleSuggest(v);
@@ -764,7 +778,7 @@ function renderSearch(q) {
   };
   ["input", "compositionupdate", "compositionend", "keyup"].forEach((ev) => input.addEventListener(ev, () => requestAnimationFrame(draw)));
   $("#sform").onsubmit = (e) => {
-    e.preventDefault(); input.blur();
+    e.preventDefault(); input.blur(); ac.classList.add("hidden");
     const v = input.value.trim(); if (!v) return;
     const r = searchScored(v, 2);
     go(r.length === 1 || (r[0] && r[0][0] >= 1.5) ? `#/item/${enc(r[0][1].id)}/overview` : `#/web/${enc(v)}/overview`);
@@ -852,6 +866,7 @@ function drawPane(it, tab) {
   $("#pane").innerHTML = P(it);
   if (tab === "overview" || !P || P === paneOverview) { loadPhoto(it); const e = $("#editBtn"); if (e) e.onclick = () => openEditor(it); CELLAR.wireItemCellar(it); }
   if (tab === "ratings") wireLiveScore(it);
+  bindItems($("#pane"));                                  // '이 술을 찾으셨나요?' 후보 등 목록 줄을 누르면 상세로
 }
 function autoDesc(it) {
   if (!it.bulk && !it.user) return "";
@@ -1443,7 +1458,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v84";
+const APP_VERSION = "2026.11-v85";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

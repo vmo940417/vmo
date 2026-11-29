@@ -675,3 +675,19 @@ body { background: transparent; }
 :root[data-tab] .panel, :root[data-tab] .item, :root[data-tab] .daily, :root[data-tab] .segtabs, :root[data-tab] .c-stat, :root[data-tab] .stat-card {
   background-color: color-mix(in srgb, var(--paper) 80%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 :root[data-tab] .daily { background-color: color-mix(in srgb, color-mix(in srgb, var(--accent) 5%, var(--paper)) 82%, transparent); }
+
+/* 검색 자동완성 — 검색창 바로 아래에 겹쳐 뜨는 후보 목록 */
+.sstack .searchbox { position: relative; }
+.sug.ac { position: absolute; left: 0; right: 0; top: calc(100% - 4px); z-index: 30; max-height: 62vh; overflow-y: auto; }
+.sstack .sug.ac { top: 58px; }
+.sug.ac .sug-row a { padding: 9px 14px; }
+.sug.ac .dot { width: 30px; height: 30px; border-radius: 9px; flex: none; display: grid; place-items: center; }
+.sug.ac .dot .btl { width: 15px; height: 19px; color: #fff; }
+.sug.ac .ac-t { display: flex; flex-direction: column; min-width: 0; }
+.sug.ac .ac-t > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+.sug.ac .ac-t b { color: var(--accent); }
+.sug.ac small { color: var(--muted); font-size: calc(12px * var(--fs)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 후보 목록이 떠 있는 동안은 검색 상자 밖으로 펼쳐지게 */
+.home-hero:has(.sug.ac:not(.hidden)) { overflow: visible; z-index: 20; position: relative; }
+.home-hero:has(.sug.ac:not(.hidden))::before, .home-hero:has(.sug.ac:not(.hidden))::after { display: none; }
+.sug.ac { box-shadow: 0 18px 40px -12px rgba(0,0,0,.55); }

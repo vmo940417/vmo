@@ -14,6 +14,7 @@ window.I18N_X.ui.push(...`미국 소매가에서 수입 마진 제외 추정|米
 전체|すべて|All
 품종|品種|Grape
 없음|なし|None
+웹에서 찾기|ウェブで探す|Search the web
 기타·미상|その他・不明|Other / unknown
 가격 미상|価格不明|Price unknown`.split("\n").map((l) => l.split("|")));
 window.I18N_X.pat.push(
