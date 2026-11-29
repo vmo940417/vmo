@@ -327,7 +327,7 @@ export function setupCellar(ctx) {
         <div class="stats" style="grid-template-columns:repeat(2,1fr)">
           <div class="stat"><small>시세 합계</small><b>${total ? fmtUSDv(total) : "—"}</b>${total ? `<small>≈ ${won(total * krw)}</small>` : ""}</div>
           <div class="stat"><small>병당 평균</small><b>${total ? fmtUSDv(total / n) : "—"}</b>${total ? `<small>≈ ${won((total / n) * krw)}</small>` : ""}</div></div></section>
-      <p class="hint" style="margin:8px 2px 0">${wsN ? `시세는 와인서쳐 평균가(${wsN}종)를 우선하고, 없는 병은 앱 내장 현지 참고가(${known - wsN}종)를 씁니다.` : "시세는 앱 내장 현지 참고가 기준이에요. 셀러 화면의 ‘와인서쳐 시세 모두 불러오기’를 쓰면 와인은 더 정확해져요."}${known < A.length ? ` 가격 정보가 없는 ${A.length - known}종은 제외했어요.` : ""} 막대·칸을 누르면 어떤 술인지 보여요.</p>
+      <p class="hint" style="margin:8px 2px 0">${wsN ? `시세는 와인서쳐 평균가(${wsN}종)를 우선하고, 없는 병은 앱 내장 현지 참고가(${known - wsN}종)를 씁니다.` : cseOn() ? "시세는 앱 내장 현지 참고가 기준이에요. 셀러 화면의 ‘와인서쳐 시세 모두 불러오기’를 쓰면 와인은 더 정확해져요." : "시세는 앱 내장 현지 참고가(추정치) 기준이에요. 최신 시세는 각 병 화면의 와인서쳐 링크에서 확인하세요."}${known < A.length ? ` 가격 정보가 없는 ${A.length - known}종은 제외했어요.` : ""} 막대·칸을 누르면 어떤 술인지 보여요.</p>
       ${tipsL.length ? panel("살펴볼 점", `<ul class="dtips">${tipsL.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`) : ""}
       ${dc === "all" ? panel("술 종류", bars(groupBy((b) => CATS[catOf(b)]?.ko || "기타"))) : ""}
       ${panel("지금 상태", `<div class="dstack" role="img" aria-label="상태 분포">${stSeg.map((x) => `<button class="seg ${x.k}" style="flex:${x.q}" data-tip="${esc(STN[x.k] + " " + x.q + "병 — " + names(x.L))}"></button>`).join("")}</div>
@@ -559,7 +559,7 @@ export function setupCellar(ctx) {
         ${b.ws ? `<div class="price-card"><div class="price-big">${fmtUSDv(b.ws.usd)}</div>
           <div class="price-sub">평균가(세전·750ml) ≈ ${won(b.ws.usd * krw)} · ${esc(b.ws.at)} 조회</div>
           ${b.qty > 1 ? `<div class="price-sub">보유 ${b.qty}병 합계 ${fmtUSDv(b.ws.usd * b.qty)} (≈ ${won(b.ws.usd * b.qty * krw)})</div>` : ""}</div>`
-          : `<p class="hint" style="margin:0 0 10px">${cseOn() ? "아래 버튼으로 와인서쳐 평균가를 불러올 수 있어요." : "설정에서 Google 검색 키를 넣으면 와인서쳐 평균가를 불러와 표시해요. 지금은 링크로 확인하세요."}</p>`}
+          : `<p class="hint" style="margin:0 0 10px">${cseOn() ? "아래 버튼으로 와인서쳐 평균가를 불러올 수 있어요." : "최신 평균가는 아래 와인서쳐 링크에서 확인하세요."}</p>`}
         <div class="linkbtns"><a class="btn ghost" href="${esc(b.ws?.url || wsUrl(b))}" target="_blank" rel="noopener">와인서쳐에서 보기 ↗</a>
           ${cseOn() ? `<button class="btn ghost" id="bWs">${b.ws ? "다시 불러오기" : "평균가 불러오기"}</button>` : ""}</div>
         ${it && usdOf(it) ? `<p class="hint" style="margin:10px 0 0">참고: 앱 내장 현지 참고가 ${fmtUSDv(usdOf(it))} (빈티지 무관 추정)</p>` : ""}</div>` : ""}

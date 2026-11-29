@@ -781,7 +781,10 @@ function renderSearch(q) {
     e.preventDefault(); input.blur(); ac.classList.add("hidden");
     const v = input.value.trim(); if (!v) return;
     const r = searchScored(v, 2);
-    go(r.length === 1 || (r[0] && r[0][0] >= 1.5) ? `#/item/${enc(r[0][1].id)}/overview` : `#/web/${enc(v)}/overview`);
+    if (r.length === 1 || (r[0] && r[0][0] >= 1.5)) return go(`#/item/${enc(r[0][1].id)}/overview`);
+    // 고급 기능(Google)을 안 쓰면: 수록된 후보가 있으면 웹으로 넘기지 않고 그 목록을 펼쳐 보여 준다
+    if (!cseOn() && r.length) { segOpen("search", "db"); lastQ = null; draw(); $("#results")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    go(`#/web/${enc(v)}/overview`);
   };
   draw();
 }
@@ -974,7 +977,7 @@ function paneRatings(it) {
       ${list.map((r) => ratingCard(r, it)).join("")}
       <div id="liveScore"></div>
       ${cseOn() ? `<button class="btn gold block" id="liveScoreBtn" style="margin-top:10px">실시간 점수 불러오기 (Google 검색)</button>`
-        : `<p class="hint" style="margin:10px 2px 0">설정에서 Google 검색 키를 넣으면 평점·평론가 점수·수상 이력을 실시간으로 불러올 수 있어요.</p>`}
+        : `<p class="hint" style="margin:10px 2px 0">최신 점수·수상 이력은 각 출처의 ‘확인’ 링크에서 볼 수 있어요.</p>`}
       <div class="notice">점수는 최근 빈티지/출품 기준 통상 범위이며 '확인'은 출처에서 최신 점수를 보세요. 출처 링크는 해당 사이트로 한정한 구글 검색을 엽니다 — 맨 위 결과를 누르면 이 술의 페이지입니다. ‘실시간 점수 불러오기’를 한 번 하면 찾은 출처는 그 술의 페이지로 바로 연결됩니다.</div>
     </div>
     <div class="panel"><h3>${esc(c.ko)} 평가 기관</h3>${c.sources.map((s) => {
@@ -1052,7 +1055,8 @@ async function wikidata(qid) {
 
 /* ───────── Google Custom Search (선택) ───────── */
 const cseCfg = () => store.get("gcse", { key: "", cx: "" });
-const cseOn = () => { const c = cseCfg(); return !!(c.key && c.cx); };
+// 고급 기능 스위치: 꺼져 있거나 키가 없으면 앱 전체가 내장 DB·위키백과·링크 방식으로만 검색한다
+const cseOn = () => { const c = cseCfg(); return c.on !== false && !!(c.key && c.cx); };
 async function cse(q, image = false) {
   const { key, cx } = cseCfg();
   const d = await getJSON(`https://www.googleapis.com/customsearch/v1?key=${enc(key)}&cx=${enc(cx)}&hl=ko&num=${image ? 1 : 6}&q=${enc(q)}${image ? "&searchType=image&safe=active" : ""}`, 8000);
@@ -1425,18 +1429,36 @@ function renderSettings() {
       <h3>검색 팁</h3>
       <p>· 초성만: <b>ㅊㅇㅅ</b> → 참이슬, <b>ㅂㅂㄴ</b> → 발베니<br>· 일부 글자: <b>발베</b>, <b>맥캘</b><br>· 섞어서: <b>발ㅂ</b>, <b>참ㅇ</b><br>· 영어·일본어·중국어: <b>macallan</b>, <b>獺祭</b>, <b>茅台</b><br>· 없는 술은 Enter 또는 구글 추천어를 누르면 웹에서 정보를 모아 같은 형식으로 보여줍니다</p>
     </div>
-    <div class="panel">
-      <h3>Google 검색 보강 (선택)</h3>
-      <p class="hint" style="margin-top:0">내장 DB·위키백과·위키데이터에 없는 술은 Google Custom Search 결과 요약에서 도수·국가·생산자를 뽑아 채우고 출처를 표시합니다. 사진도 Google 이미지에서 찾습니다. (무료 하루 100회)</p>
+    <details class="panel fold adv" id="advFold"><summary><h3>고급 기능 <small class="prov">Google 검색 연동 · ${cseOn() ? "사용 중" : "사용 안 함"}</small></h3></summary>
+      <div class="adv-warn">
+        <b>⚠️ 사용 전에 알아 두세요</b>
+        <ul>
+          <li><b>없어도 앱은 그대로 쓸 수 있어요.</b> 수록된 6,600여 종 검색, 페어링 점수, 셀러, 랭킹은 이 기능과 상관없이 작동합니다.</li>
+          <li><b>켜면 더해지는 것:</b> 앱에 없는 술을 구글 검색 결과로 채우기 · 술 사진 찾기 · 평점·수상 이력 실시간 불러오기 · 셀러의 와인서쳐 시세 불러오기</li>
+          <li><b>끄면 달라지는 것:</b> 앱에 없는 술은 위키백과·위키데이터 정보만 보여요. 시세는 앱 내장 참고가(추정치)이고, 최신 값은 링크로 직접 확인합니다.</li>
+          <li><b>본인 키가 필요해요.</b> Google Cloud에서 직접 발급받아야 하며, 무료 사용량은 하루 100회예요. 넘으면 그날은 결과가 나오지 않고, 결제를 등록한 계정이면 요금이 나올 수 있어요.</li>
+          <li><b>키는 이 휴대폰에만 저장돼요.</b> 앱을 받은 다른 사람에게 넘어가지 않으며, 검색어는 Google로 전송됩니다.</li>
+          <li><b>구글 검색 요약에서 뽑은 정보</b>라 틀릴 수 있어요. 화면에 출처가 함께 표시됩니다.</li>
+        </ul>
+      </div>
+      <div class="setlab">사용 여부</div>
+      <div class="chips" id="gOn" style="margin:0 0 12px;padding:0">${[[true, "사용"], [false, "사용 안 함"]].map(([k, v]) => `<button class="chip ${(g.on !== false) === k ? "active" : ""}" data-on="${k}">${v}</button>`).join("")}</div>
+      <div id="gFields" class="${g.on === false ? "hidden" : ""}">
       <div class="field"><label>API 키</label><input id="gkey" type="password" autocomplete="off" placeholder="AIza…" value="${esc(g.key)}" /></div>
       <div class="field"><label>검색 엔진 ID (cx)</label><input id="gcx" autocomplete="off" placeholder="0123…:abc…" value="${esc(g.cx)}" /></div>
       <button class="btn block" id="gsave">저장</button>
       <button class="btn ghost block" id="gtest" style="margin-top:8px">연결 테스트</button>
-      <div class="notice">발급: Google Cloud 콘솔에서 ‘Custom Search API’ 사용 설정 → API 키 생성, programmablesearchengine.google.com 에서 ‘전체 웹 검색’ 엔진을 만들고 ID 복사. 키는 이 기기에만 저장되며 googleapis.com 으로만 전송됩니다. ※ Google이 이 API의 신규 가입을 제한하고 있어 새 키 발급이 안 될 수 있습니다.</div>
-    </div>`;
-  $("#gsave").onclick = () => { store.set("gcse", { key: $("#gkey").value.trim(), cx: $("#gcx").value.trim() }); toast("저장했어요"); };
+      <div class="notice">발급: Google Cloud 콘솔에서 ‘Custom Search API’ 사용 설정 → API 키 생성, programmablesearchengine.google.com 에서 ‘전체 웹 검색’ 엔진을 만들고 ID 복사.</div>
+      </div>
+    </details>`;
+  const gSave = (extra = {}) => store.set("gcse", { ...cseCfg(), key: $("#gkey").value.trim(), cx: $("#gcx").value.trim(), ...extra });
+  $("#gOn").onclick = (e) => { const b = e.target.closest("[data-on]"); if (!b) return; const on = b.dataset.on === "true";
+    gSave({ on }); $("#gOn").querySelectorAll(".chip").forEach((x) => x.classList.toggle("active", x === b)); $("#gFields").classList.toggle("hidden", !on);
+    $("#advFold .prov").textContent = `Google 검색 연동 · ${cseOn() ? "사용 중" : "사용 안 함"}`;
+    toast(on ? (cseOn() ? "Google 검색 연동을 켰어요" : "켰어요 — API 키와 검색 엔진 ID를 넣어 주세요") : "껐어요 — 앱 내장 정보와 위키백과로만 검색해요"); };
+  $("#gsave").onclick = () => { gSave(); $("#advFold .prov").textContent = `Google 검색 연동 · ${cseOn() ? "사용 중" : "사용 안 함"}`; toast("저장했어요"); };
   $("#gtest").onclick = async (e) => {
-    store.set("gcse", { key: $("#gkey").value.trim(), cx: $("#gcx").value.trim() });
+    gSave();
     if (!cseOn()) return toast("API 키와 검색 엔진 ID를 모두 입력해 주세요");
     e.target.disabled = true; e.target.textContent = "확인 중…";
     try { const r = await cse("Château Talbot"); toast(r.length ? "연결 성공 ✓" : "연결은 됐지만 결과가 없어요"); }
@@ -1458,7 +1480,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v85";
+const APP_VERSION = "2026.11-v86";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
