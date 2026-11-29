@@ -624,6 +624,10 @@ window.I18N_X.ui.push(...`카베르네 소비뇽|カベルネ・ソーヴィニ�
 진판델|ジンファンデル|Zinfandel
 가메|ガメイ|Gamay
 바르베라|バルベーラ|Barbera
+발폴리첼라 (코르비나)|ヴァルポリチェッラ(コルヴィーナ)|Valpolicella (Corvina)
+아마로네|アマローネ|Amarone
+베네토(발폴리첼라·베로나)|ヴェネト(ヴァルポリチェッラ・ヴェローナ)|Veneto (Valpolicella, Verona)
+베네토(발폴리첼라)|ヴェネト(ヴァルポリチェッラ)|Veneto (Valpolicella)
 샤르도네 (오크 숙성)|シャルドネ(樽熟成)|Chardonnay (oaked)
 샤르도네|シャルドネ|Chardonnay
 샤블리 (언오크 샤르도네)|シャブリ(樽なしシャルドネ)|Chablis (unoaked Chardonnay)
@@ -839,6 +843,8 @@ window.I18N_X.ui.push(...`카베르네 소비뇽|カベルネ・ソーヴィニ�
 진판델||ジャムのようなブラックベリーと胡椒の香りの高アルコールの赤。甘じょっぱいBBQソースやカルビとよく合います。|Jammy blackberry and pepper, high alcohol. Matches sweet-salty BBQ sauce and ribs.
 가메||いちご、チェリーの香りの軽快な赤。少し冷やして、チキン・シャルキュトリー・軽い韓国料理と気軽に合わせられます。|Light, lively red with strawberry and cherry. Serve slightly chilled with chicken, charcuterie or light Korean food.
 바르베라||チェリー、プラムの香りで酸味が高くタンニンの低い赤。脂っこい料理やトマトソースに軽く合わせやすいです。|Cherry and plum, high acid, low tannin. Easy with rich dishes and tomato sauce.
+발폴리첼라 (코르비나)||ヴェネトのコルヴィーナ種から造る赤。チェリーや赤い果実の香りに生き生きとした酸味、やわらかなタンニン。リパッソはさらに濃厚です。パスタ、ピザ、ハム、スンデ、豚肉料理に幅広く合います。|Veneto red made from Corvina: cherry and red fruit, lively acidity and soft tannins; Ripasso is richer. Works across pasta, pizza, ham, sundae (Korean blood sausage) and pork.
+아마로네||ヴェネトで陰干ししたコルヴィーナから造る、濃厚で力強い赤(15〜16%)。レーズン、チェリーリキュール、チョコレート、スパイスの香り。カルビチム、シチュー、熟成チーズ、きのこ料理など濃い料理に。|Big, powerful Veneto red (15–16%) from dried Corvina grapes: raisin, cherry liqueur, chocolate and spice. For rich dishes like braised short ribs, stews, aged cheese and mushrooms.
 샤르도네 (오크 숙성)||バター、バニラ、ローストナッツ、トロピカルフルーツの香りのフルボディの白。クリームソース・オマール海老・ローストチキンに。|Full-bodied white with butter, vanilla, toasted nuts and tropical fruit. For cream sauce, lobster and roast chicken.
 샤블리 (언오크 샤르도네)||青りんご、レモン、ミネラル(牡蠣殻)の香りのシャープな白。牡蠣・貝・刺身との定番の組み合わせです。|Sharp white with green apple, lemon and oyster-shell minerality. A classic with oysters, clams and sashimi.
 소비뇽 블랑||グレープフルーツ、パッションフルーツ、草やハーブの香りの爽やかな白。シェーヴル、サラダ、ハーブ料理、揚げ物に。|Zesty white with grapefruit, passion fruit and herbs. Good with goat cheese, salads, herbs and fried food.
@@ -1763,6 +1769,14 @@ window.I18N_X.ui.push(...`미국 소매가에서 수입 마진 제외 추정|米
 📋 주종으로 찾기|📋 お酒の種類で探す|📋 Find by drink type
 내 셀러에서 찾기|マイセラーから探す|Find in my cellar
 가나다순|名前順|A–Z
+헤레스, 산루카르 데 바라메다|ヘレス、サンルーカル・デ・バラメーダ|Jerez, Sanlúcar de Barrameda
+올로로소 셰리|オロロソ・シェリー|Oloroso sherry
+만사니야 셰리|マンサニーリャ・シェリー|Manzanilla sherry
+크림 셰리|クリーム・シェリー|Cream sherry
+브랜디 데 헤레스 솔레라 그란 레세르바|ブランデー・デ・ヘレス ソレラ・グラン・レセルバ|Brandy de Jerez Solera Gran Reserva
+헤레스|ヘレス|Jerez
+산루카르 데 바라메다|サンルーカル・デ・バラメーダ|Sanlúcar de Barrameda
+가격 정보 없음|価格情報なし|No price
 스타일 소개|スタイル紹介|About this style
 주종으로 찾기|お酒の種類で探す|Find by drink type
 보유 술의 시세·시음 적기·구성을 한눈에 봐요.|保有するお酒の相場・飲み頃・構成をひと目で確認できます。|See your cellar's value, drinking windows and mix at a glance.
@@ -1894,6 +1908,14 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
 (() => { const A = (ko, fr, it, zh) => { const M = window.I18N_X.ml; M.fr[ko] = fr; M.it[ko] = it; M.zh[ko] = zh; };
   A("🍷 내 셀러에서 찾기", "🍷 Dans ma cave", "🍷 Nella mia cantina", "🍷 从我的酒窖找");
   A("📋 주종으로 찾기", "📋 Par type de boisson", "📋 Per tipo di bevanda", "📋 按酒类找");
+  A("발폴리첼라 (코르비나)", "Valpolicella (Corvina)", "Valpolicella (Corvina)", "瓦波利切拉(科维纳)");
+  A("아마로네", "Amarone", "Amarone", "阿玛罗尼");
+  A("베네토(발폴리첼라·베로나)", "Vénétie (Valpolicella, Vérone)", "Veneto (Valpolicella, Verona)", "威尼托(瓦波利切拉·维罗纳)");
+  A("베네토(발폴리첼라)", "Vénétie (Valpolicella)", "Veneto (Valpolicella)", "威尼托(瓦波利切拉)");
+  A("가격 정보 없음", "Prix inconnu", "Prezzo n.d.", "暂无价格");
+  A("헤레스", "Jerez", "Jerez", "赫雷斯");
+  A("산루카르 데 바라메다", "Sanlúcar de Barrameda", "Sanlúcar de Barrameda", "桑卢卡尔-德巴拉梅达");
+  A("헤레스, 산루카르 데 바라메다", "Jerez, Sanlúcar de Barrameda", "Jerez, Sanlúcar de Barrameda", "赫雷斯、桑卢卡尔-德巴拉梅达");
   A("가나다순", "A–Z", "A–Z", "按名称");
   A("스타일 소개", "À propos du style", "Lo stile", "风格介绍");
   A("내 셀러에서 찾기", "Dans ma cave", "Nella mia cantina", "从我的酒窖找");

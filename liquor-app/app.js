@@ -606,7 +606,8 @@ function render() {
 }
 
 /* ───────── 공통 렌더 조각 ───────── */
-function topScore(it) {
+function topScore(it, priceFirst) {
+  if (priceFirst) { const p = priceShort(it); return `<div class="score"><b>${esc(p || "—")}</b>${p ? "현지가" : "가격 정보 없음"}</div>`; }
   const r = (it.ratings || []).find((x) => /\d/.test(x.score));
   if (r) return `<div class="score"><b>${esc(r.score)}</b>${esc(r.src.split(" (")[0])}</div>`;
   const p = priceShort(it);
@@ -615,7 +616,7 @@ function topScore(it) {
 // 언어에 맞는 대표 이름과 나머지 이름
 const nameOf = (it) => (LANG === "ja" ? it.ja || it.en || it.ko : LANG === "zh" ? it.zh || it.en || it.ko : LANG === "ko" ? it.ko || it.en : it.en || it.ko);
 const altNames = (it) => [...new Set((LANG === "ko" ? [it.ko, it.en, it.ja || it.zh] : LANG === "ja" ? [it.en, it.ja] : []).filter((x) => x && x !== nameOf(it)))].join(" · ");
-function itemRow(it) {
+function itemRow(it, opt = {}) {
   const c = CATS[it.cat] || CATS.other;
   const sub2 = [c.ko, it.country, it.style, it.abv].filter((x) => !EMPTY(x)).join(" · ");
   return `<button class="item" data-id="${esc(it.id)}">
@@ -623,18 +624,18 @@ function itemRow(it) {
     <span class="meta"><div class="name">${esc(nameOf(it))}${it.user || it.edited ? ' <small class="mine">내 정보</small>' : ""}</div>
       ${altNames(it) ? `<div class="sub">${esc(altNames(it))}</div>` : ""}
       <div class="sub">${esc(sub2)}</div></span>
-    ${topScore(it)}</button>`;
+    ${topScore(it, opt.price)}</button>`;
 }
 function bindItems(root = view) {
   root.querySelectorAll(".item[data-id]").forEach((el) => (el.onclick = () => go(`#/item/${enc(el.dataset.id)}/overview`)));
 }
 /** 긴 목록은 60개씩 끊어서 */
-function pagedList(root, items, step = 60) {
+function pagedList(root, items, step = 60, opt = {}) {
   let n = 0;
   const box = document.createElement("div"); box.className = "list"; root.appendChild(box);
   const more = document.createElement("button"); more.className = "btn ghost block"; more.style.marginTop = "10px";
   const draw = () => {
-    box.insertAdjacentHTML("beforeend", items.slice(n, n + step).map(itemRow).join("")); n += step;
+    box.insertAdjacentHTML("beforeend", items.slice(n, n + step).map((x) => itemRow(x, opt)).join("")); n += step;
     bindItems(box);
     if (n >= items.length) more.remove(); else more.textContent = `더 보기 (${items.length - n}개 남음)`;
   };
@@ -849,7 +850,7 @@ function renderBrowse(cat) {
     <div id="blist"></div>`;
   const items = DB.filter((x) => sel === "all" || x.cat === sel);
   items.sort(sort === "price" ? (a, b) => priceVal(b) - priceVal(a) : sort === "priceLow" ? (a, b) => (priceVal(a) || 1e12) - (priceVal(b) || 1e12) : (a, b) => (a.ko || "").localeCompare(b.ko || "", "ko"));
-  pagedList($("#blist"), items);
+  pagedList($("#blist"), items, 60, { price: sort !== "name" });
   $("#catChips").onclick = (e) => { const b = e.target.closest("[data-c]"); if (b) go("#/browse/" + b.dataset.c); };
   $("#sortChips").onclick = (e) => { const b = e.target.closest("[data-s]"); if (b) { store.set("sort", b.dataset.s); render(); } };
 }
@@ -1504,7 +1505,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v114";
+const APP_VERSION = "2026.11-v115";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

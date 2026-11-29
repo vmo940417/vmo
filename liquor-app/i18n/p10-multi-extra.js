@@ -2,6 +2,14 @@
 (() => { const A = (ko, fr, it, zh) => { const M = window.I18N_X.ml; M.fr[ko] = fr; M.it[ko] = it; M.zh[ko] = zh; };
   A("🍷 내 셀러에서 찾기", "🍷 Dans ma cave", "🍷 Nella mia cantina", "🍷 从我的酒窖找");
   A("📋 주종으로 찾기", "📋 Par type de boisson", "📋 Per tipo di bevanda", "📋 按酒类找");
+  A("발폴리첼라 (코르비나)", "Valpolicella (Corvina)", "Valpolicella (Corvina)", "瓦波利切拉(科维纳)");
+  A("아마로네", "Amarone", "Amarone", "阿玛罗尼");
+  A("베네토(발폴리첼라·베로나)", "Vénétie (Valpolicella, Vérone)", "Veneto (Valpolicella, Verona)", "威尼托(瓦波利切拉·维罗纳)");
+  A("베네토(발폴리첼라)", "Vénétie (Valpolicella)", "Veneto (Valpolicella)", "威尼托(瓦波利切拉)");
+  A("가격 정보 없음", "Prix inconnu", "Prezzo n.d.", "暂无价格");
+  A("헤레스", "Jerez", "Jerez", "赫雷斯");
+  A("산루카르 데 바라메다", "Sanlúcar de Barrameda", "Sanlúcar de Barrameda", "桑卢卡尔-德巴拉梅达");
+  A("헤레스, 산루카르 데 바라메다", "Jerez, Sanlúcar de Barrameda", "Jerez, Sanlúcar de Barrameda", "赫雷斯、桑卢卡尔-德巴拉梅达");
   A("가나다순", "A–Z", "A–Z", "按名称");
   A("스타일 소개", "À propos du style", "Lo stile", "风格介绍");
   A("내 셀러에서 찾기", "Dans ma cave", "Nella mia cantina", "从我的酒窖找");

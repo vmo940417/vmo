@@ -24,13 +24,14 @@
     if (has(/소테른|sauternes|바르삭|토카이|tokaj|귀부|아이스바인|eiswein|ice ?wine/i, t)) return "sauternes";
     if (has(/로제|rosé|\brose\b/i, t)) return "rose";
     if (has(/모스카토|moscato|muscat/i, t)) return "moscato_dasti";
-    if (has(/아마로네|amarone/i, t)) return "zinfandel";
+    if (has(/아마로네|amarone/i, t)) return "amarone";
+    if (has(/레치오토|recioto/i, t)) return "port";
     const g = String(it.ingredients?.[0]?.name || "").toLowerCase();
     const GRAPE = [
       [/cabernet|carmen|petit verdot/, "cabernet_sauvignon"], [/merlot/, "merlot"], [/pinot noir|spätburgunder/, "pinot_noir"],
       [/syrah|shiraz|pinotage/, "syrah"], [/grenache|garnacha|monastrell|mourv|cannonau/, "grenache"], [/malbec/, "malbec"],
       [/sangiovese|montepulciano|nero d|aglianico/, "sangiovese"], [/nebbiolo/, "nebbiolo"], [/tempranillo|touriga|tinta/, "tempranillo"],
-      [/zinfandel|primitivo/, "zinfandel"], [/gamay/, "gamay"], [/barbera|corvina|dolcetto/, "barbera"],
+      [/zinfandel|primitivo/, "zinfandel"], [/gamay/, "gamay"], [/corvin|rondinella/, "valpolicella"], [/barbera|dolcetto/, "barbera"],
       [/chardonnay/, /샤블리|chablis/i.test(t) ? "chablis" : "chardonnay_oaked"], [/sauvignon blanc|sémillon|semillon/, "sauvignon_blanc"],
       [/riesling/, /카비넷|kabinett|슈페트|spätlese|auslese|스위트|오프|feinherb/i.test(t) ? "riesling_offdry" : "riesling_dry"],
       [/gewürz|gewurz/, "gewurztraminer"], [/chenin/, "chenin_blanc"], [/albari/, "albarino"],
@@ -326,7 +327,7 @@
       const list = [...items].sort(sort === "priceHigh" ? (x, y) => usd(y) - usd(x) || ko(x).localeCompare(ko(y), "ko")
         : sort === "priceLow" ? (x, y) => (usd(x) || 1e12) - (usd(y) || 1e12) || ko(x).localeCompare(ko(y), "ko")
         : (x, y) => ko(x).localeCompare(ko(y), "ko"));
-      $("#sprod").innerHTML = ""; pagedList($("#sprod"), list, 20);
+      $("#sprod").innerHTML = ""; pagedList($("#sprod"), list, 20, { price: sort !== "name" });
     };
     draw();
     $("#sSort").onclick = (e) => { const t = e.target.closest("[data-s]"); if (!t) return; sort = t.dataset.s; A().store.set("styleSort", sort);

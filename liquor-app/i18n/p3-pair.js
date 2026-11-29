@@ -15,6 +15,10 @@ window.I18N_X.ui.push(...`카베르네 소비뇽|カベルネ・ソーヴィニ�
 진판델|ジンファンデル|Zinfandel
 가메|ガメイ|Gamay
 바르베라|バルベーラ|Barbera
+발폴리첼라 (코르비나)|ヴァルポリチェッラ(コルヴィーナ)|Valpolicella (Corvina)
+아마로네|アマローネ|Amarone
+베네토(발폴리첼라·베로나)|ヴェネト(ヴァルポリチェッラ・ヴェローナ)|Veneto (Valpolicella, Verona)
+베네토(발폴리첼라)|ヴェネト(ヴァルポリチェッラ)|Veneto (Valpolicella)
 샤르도네 (오크 숙성)|シャルドネ(樽熟成)|Chardonnay (oaked)
 샤르도네|シャルドネ|Chardonnay
 샤블리 (언오크 샤르도네)|シャブリ(樽なしシャルドネ)|Chablis (unoaked Chardonnay)
@@ -230,6 +234,8 @@ window.I18N_X.ui.push(...`카베르네 소비뇽|カベルネ・ソーヴィニ�
 진판델||ジャムのようなブラックベリーと胡椒の香りの高アルコールの赤。甘じょっぱいBBQソースやカルビとよく合います。|Jammy blackberry and pepper, high alcohol. Matches sweet-salty BBQ sauce and ribs.
 가메||いちご、チェリーの香りの軽快な赤。少し冷やして、チキン・シャルキュトリー・軽い韓国料理と気軽に合わせられます。|Light, lively red with strawberry and cherry. Serve slightly chilled with chicken, charcuterie or light Korean food.
 바르베라||チェリー、プラムの香りで酸味が高くタンニンの低い赤。脂っこい料理やトマトソースに軽く合わせやすいです。|Cherry and plum, high acid, low tannin. Easy with rich dishes and tomato sauce.
+발폴리첼라 (코르비나)||ヴェネトのコルヴィーナ種から造る赤。チェリーや赤い果実の香りに生き生きとした酸味、やわらかなタンニン。リパッソはさらに濃厚です。パスタ、ピザ、ハム、スンデ、豚肉料理に幅広く合います。|Veneto red made from Corvina: cherry and red fruit, lively acidity and soft tannins; Ripasso is richer. Works across pasta, pizza, ham, sundae (Korean blood sausage) and pork.
+아마로네||ヴェネトで陰干ししたコルヴィーナから造る、濃厚で力強い赤(15〜16%)。レーズン、チェリーリキュール、チョコレート、スパイスの香り。カルビチム、シチュー、熟成チーズ、きのこ料理など濃い料理に。|Big, powerful Veneto red (15–16%) from dried Corvina grapes: raisin, cherry liqueur, chocolate and spice. For rich dishes like braised short ribs, stews, aged cheese and mushrooms.
 샤르도네 (오크 숙성)||バター、バニラ、ローストナッツ、トロピカルフルーツの香りのフルボディの白。クリームソース・オマール海老・ローストチキンに。|Full-bodied white with butter, vanilla, toasted nuts and tropical fruit. For cream sauce, lobster and roast chicken.
 샤블리 (언오크 샤르도네)||青りんご、レモン、ミネラル(牡蠣殻)の香りのシャープな白。牡蠣・貝・刺身との定番の組み合わせです。|Sharp white with green apple, lemon and oyster-shell minerality. A classic with oysters, clams and sashimi.
 소비뇽 블랑||グレープフルーツ、パッションフルーツ、草やハーブの香りの爽やかな白。シェーヴル、サラダ、ハーブ料理、揚げ物に。|Zesty white with grapefruit, passion fruit and herbs. Good with goat cheese, salads, herbs and fried food.

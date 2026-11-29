@@ -18,6 +18,14 @@ window.I18N_X.ui.push(...`미국 소매가에서 수입 마진 제외 추정|米
 📋 주종으로 찾기|📋 お酒の種類で探す|📋 Find by drink type
 내 셀러에서 찾기|マイセラーから探す|Find in my cellar
 가나다순|名前順|A–Z
+헤레스, 산루카르 데 바라메다|ヘレス、サンルーカル・デ・バラメーダ|Jerez, Sanlúcar de Barrameda
+올로로소 셰리|オロロソ・シェリー|Oloroso sherry
+만사니야 셰리|マンサニーリャ・シェリー|Manzanilla sherry
+크림 셰리|クリーム・シェリー|Cream sherry
+브랜디 데 헤레스 솔레라 그란 레세르바|ブランデー・デ・ヘレス ソレラ・グラン・レセルバ|Brandy de Jerez Solera Gran Reserva
+헤레스|ヘレス|Jerez
+산루카르 데 바라메다|サンルーカル・デ・バラメーダ|Sanlúcar de Barrameda
+가격 정보 없음|価格情報なし|No price
 스타일 소개|スタイル紹介|About this style
 주종으로 찾기|お酒の種類で探す|Find by drink type
 보유 술의 시세·시음 적기·구성을 한눈에 봐요.|保有するお酒の相場・飲み頃・構成をひと目で確認できます。|See your cellar's value, drinking windows and mix at a glance.
