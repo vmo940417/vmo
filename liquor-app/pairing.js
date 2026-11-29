@@ -23,7 +23,7 @@
     if (has(/셰리|sherry|jerez|헤레스/i, t)) return "fino_sherry";
     if (has(/소테른|sauternes|바르삭|토카이|tokaj|귀부|아이스바인|eiswein|ice ?wine/i, t)) return "sauternes";
     if (has(/로제|rosé|\brose\b/i, t)) return "rose";
-    if (has(/모스카토|moscato|muscat/i, t)) return "riesling_offdry";
+    if (has(/모스카토|moscato|muscat/i, t)) return "moscato_dasti";
     if (has(/아마로네|amarone/i, t)) return "zinfandel";
     const g = String(it.ingredients?.[0]?.name || "").toLowerCase();
     const GRAPE = [

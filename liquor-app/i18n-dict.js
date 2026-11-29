@@ -637,6 +637,10 @@ window.I18N_X.ui.push(...`카베르네 소비뇽|カベルネ・ソーヴィニ�
 포트|ポート|Port
 소테른 (귀부 스위트)|ソーテルヌ(貴腐甘口)|Sauternes (noble sweet)
 소테른|ソーテルヌ|Sauternes
+모스카토 다스티|モスカート・ダスティ|Moscato d'Asti
+차게 (6~8℃)|冷やして(6〜8℃)|Chilled (6–8℃)
+피에몬테 아스티|ピエモンテ アスティ|Asti, Piedmont
+카넬리|カネッリ|Canelli
 피노 셰리|フィノ・シェリー|Fino sherry
 준마이 (순미주)|純米酒|Junmai
 준마이 긴조|純米吟醸|Junmai Ginjo
@@ -869,6 +873,7 @@ window.I18N_X.ui.push(...`카베르네 소비뇽|カベルネ・ソーヴィニ�
 증류식 소주 (화요·안동소주)||米を発酵・蒸留した伝統焼酎(25〜45%)。すっきりした穀物香で、サムギョプサル、茹で豚、刺身、ホンオなど脂や香りの強い韓国料理に。|Traditional distilled rice soju (25–45%). Clean grain aroma for pork belly, boiled pork, sashimi and pungent Korean dishes.
 복분자주||覆盆子(韓国の木いちご)で造る甘い果実酒(13〜15%)。うなぎの蒲焼のような甘辛い料理やフルーツのデザートに。|Sweet black-raspberry wine (13–15%). With sweet-salty dishes like glazed eel and fruit desserts.
 스카치 위스키 (논피트)||バーボン樽中心の熟成で蜂蜜、バニラ、洋梨、りんごの香りのやわらかなスコッチ。焼いた肉、熟成チーズ、ナッツ、燻製に幅広く。|Soft Scotch, mostly bourbon-cask aged: honey, vanilla, pear and apple. Versatile with grilled meat, aged cheese, nuts and smoked food.
+모스카토 다스티||桃、オレンジの花、マスカットの香りの甘く軽やかな微発泡ワイン(5〜6%)。フルーツタルト・ティラミス・チーズケーキなどの洋菓子やブランチによく合います。|Sweet, light, gently sparkling wine (5–6%) with peach, orange blossom and muscat. Lovely with fruit tarts, tiramisu, cheesecake and brunch.
 희석식 소주 (초록병)||醸造アルコールを水で薄め甘味料で味を整えた大衆焼酎(16〜17%)。すっきり軽く、サムギョプサル、チゲ、刺身、チヂミなど韓国料理全般に。|Mass-market soju (16–17%) of diluted spirit. Clean and light — for pork belly, stews, sashimi and Korean food in general.`.split("\n").map((l) => { const [k, , ja, en] = l.split("|"); return [window.PAIRING_DATA?.beverages.find((b) => b.name_ko === k)?.summary || k, ja, en]; }),
 );
 /* 술 데이터(국가·산지·스타일) 단어 사전 — 한국어|日本語|English(없으면 비움) */

@@ -31,7 +31,7 @@
   ];
   const NEUTRAL = 0.7;
   const clamp01 = (x) => Math.max(0, Math.min(1, x));
-  const BUBBLY = new Set(['champagne', 'sake_sparkling', 'japanese_highball', 'makgeolli']);
+  const BUBBLY = new Set(['champagne', 'sake_sparkling', 'japanese_highball', 'makgeolli', 'moscato_dasti']);
   const EARTHY = new Set(['pinot_noir', 'sake_junmai', 'sake_kimoto', 'sake_koshu', 'nebbiolo', 'gamay']);
   const SMOKY = new Set(['whisky_islay_peated', 'syrah', 'bourbon', 'zinfandel', 'malbec']);
   const SPICY_AROMA = new Set(['gewurztraminer', 'syrah', 'zinfandel', 'riesling_offdry', 'baijiu_sauce', 'baijiu_strong']);
@@ -42,12 +42,15 @@
     return {
       // ① 가벼운 음식 ↔ 섬세한 술, 풍미 강한 음식 ↔ 구조감 있는 술 (바디 70% + 향의 세기 30%)
       weight(b, f, food, bev) {
-        const d = 0.7 * Math.abs(b.body - f.intensity) + 0.3 * Math.abs(b.aroma - f.intensity);
+        // 디저트는 바디만이 아니라 '단맛의 무게'까지 함께 본다 (가볍고 달콤한 모스카토도 케이크와 균형을 이룸)
+        const dessert = food && (food.protein === 'dessert' || (food.tags || []).includes('dessert'));
+        const body = dessert ? (b.body + b.sweetness) / 2 : b.body;
+        const d = 0.7 * Math.abs(body - f.intensity) + 0.3 * Math.abs(b.aroma - f.intensity);
         const v = clamp01(1 - d / 2.5);
         // 도수 30% 이상 증류주는 바디가 맞아도 식사 요리에선 알코올이 앞선다 — 제 나라 음식(백주↔중식)이 아니면 상한
         if (bev && bev.abv >= 30 && bev.home_cuisine !== food.cuisine && v > 0.75) return [0.75, '도수가 높아 식사 요리와는 술이 앞서기 쉽습니다'];
         if (d <= 0.6) return [v, '술과 음식의 무게감·강도가 비슷해 서로를 덮지 않습니다'];
-        return [v, b.body > f.intensity ? '술이 음식보다 무거워 음식 맛을 덮을 수 있습니다' : '음식 맛이 강해 술이 묻힐 수 있습니다'];
+        return [v, body > f.intensity ? '술이 음식보다 무거워 음식 맛을 덮을 수 있습니다' : '음식 맛이 강해 술이 묻힐 수 있습니다'];
       },
       // ② 산도가 기름지고 느끼한 맛을 정리 · 음식의 신맛보다 술의 산도가 높게 · 짠 음식엔 산도·과실향
       acid(b, f, food, bev) {
