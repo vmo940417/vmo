@@ -41,9 +41,11 @@
   function principles(tagLabels) {
     return {
       // ① 가벼운 음식 ↔ 섬세한 술, 풍미 강한 음식 ↔ 구조감 있는 술 (바디 70% + 향의 세기 30%)
-      weight(b, f) {
+      weight(b, f, food, bev) {
         const d = 0.7 * Math.abs(b.body - f.intensity) + 0.3 * Math.abs(b.aroma - f.intensity);
         const v = clamp01(1 - d / 2.5);
+        // 도수 30% 이상 증류주는 바디가 맞아도 식사 요리에선 알코올이 앞선다 — 제 나라 음식(백주↔중식)이 아니면 상한
+        if (bev && bev.abv >= 30 && bev.home_cuisine !== food.cuisine && v > 0.75) return [0.75, '도수가 높아 식사 요리와는 술이 앞서기 쉽습니다'];
         if (d <= 0.6) return [v, '술과 음식의 무게감·강도가 비슷해 서로를 덮지 않습니다'];
         return [v, b.body > f.intensity ? '술이 음식보다 무거워 음식 맛을 덮을 수 있습니다' : '음식 맛이 강해 술이 묻힐 수 있습니다'];
       },
@@ -81,10 +83,14 @@
       // ④ 디저트와 함께할 술은 음식보다 같거나 더 달게 — 매우 단 음식 + 드라이는 시고 밋밋해진다
       sweet(b, f, food) {
         const gap = f.sweet - b.sweetness;
-        if (gap > 1.5) return [clamp01(NEUTRAL - (gap - 1.5) * 0.45), '음식이 술보다 달아 술이 시고 밋밋하게 느껴집니다'];
+        // 디저트는 원칙대로 '술이 음식보다 같거나 더 달게' — 술이 덜 달면 더 엄격하게 감점
+        const dessert = food.protein === 'dessert' || has(food, 'dessert');
+        const lim = dessert ? 0.5 : 1.5;
+        if (gap > lim) return [clamp01(NEUTRAL - (gap - lim) * 0.45), '음식이 술보다 달아 술이 시고 밋밋하게 느껴집니다'];
         if (f.sweet >= 3.5 && gap <= 0.5) return [1, '술이 음식만큼 달아 디저트와 조화를 이룹니다'];
         const excess = -gap - 1.5;
-        if (excess > 0 && food.protein !== 'cheese' && !has(food, 'foie_gras')) return [clamp01(NEUTRAL - excess * 0.45), '술이 너무 달아 식사 요리와 겉돕니다'];
+        const saltyRich = has(food, 'blue_cheese', 'hard_cheese', 'washed_cheese', 'foie_gras');   // 단맛-짠맛 대비가 통하는 짭짤한 치즈·푸아그라만
+        if (excess > 0 && !saltyRich) return [clamp01(NEUTRAL - excess * 0.45), '술이 너무 달아 식사 요리와 겉돕니다'];
         if (excess > 0) return [0.95, '단맛이 짭짤한 치즈·푸아그라와 대비를 이룹니다'];
         return null;
       },
