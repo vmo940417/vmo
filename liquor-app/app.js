@@ -732,7 +732,7 @@ const segOpen = (id, k) => { SEG[id] = k; };
 
 /* ───────── 검색(홈) ───────── */
 function renderSearch(q) {
-  setChrome("search");
+  setChrome("search", "술 먼저");
   view.innerHTML = `
     <section class="home-hero hero2">
       <div class="h2-top"><span class="h2-tag">Drink Finder</span><span class="h2-idx">02 / DRINK</span></div>
@@ -1505,7 +1505,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v115";
+const APP_VERSION = "2026.11-v116";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

@@ -124,7 +124,7 @@
   /* ── 페어링 탭: 음식 → 술 ───────────────── */
   function renderPair() {
     const { setChrome, view, esc, enc, go, $, searchStack, wireClear, voiceInput, ICO, t } = A();
-    setChrome("pair");
+    setChrome("pair", "음식 먼저");
     const food = queryParam("f");
     const filter = queryParam("t") || "all";
     const catMode = queryParam("m") === "cat";

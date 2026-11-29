@@ -388,7 +388,7 @@ export function setupCellar(ctx) {
     if (bid === "addmany") return addMany(qs);
     if (bid === "add") return quickAdd(arg, qs);
     if (bid) return renderBottle(bid);
-    setChrome("cellar", "나의 와인셀러");
+    setChrome("cellar", "셀러");
     C = load();
     const A = active(), n = A.reduce((s, b) => s + b.qty, 0);
     const wsN = A.filter(wsVal).length, ws = A.reduce((s, b) => s + (wsVal(b) || 0) * b.qty, 0);
