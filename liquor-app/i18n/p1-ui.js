@@ -4,7 +4,7 @@
   ["오늘의 추천", "今日のおすすめ", "Today's picks"],
   ["🍽 오늘의 페어링 추천", "🍽 今日のおすすめペアリング", "🍽 Today's pairing pick"],
   ["🍷 오늘의 한 병 추천", "🍷 今日のおすすめの一本", "🍷 Today's bottle pick"],
-  ["🥂 오늘 열기 좋은 내 병 추천", "🥂 今日開けたいマイボトル", "🥂 A bottle of yours to open today"],
+  ["🥂 오늘 추천 나의 술", "🥂 今日のおすすめマイボトル", "🥂 Today's pick from your cellar"],
   ["🗺 오늘의 산지 이야기 추천", "🗺 今日の産地ストーリー", "🗺 Today's region story"],
   ["전체 순위 보기", "全ランキングを見る", "See full ranking"], ["이 산지의 술 찾아보기", "この産地のお酒を探す", "Find drinks from here"],
   ["함께 먹으면 좋은 음식", "一緒に楽しみたい料理", "Great with"],

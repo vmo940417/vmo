@@ -74,7 +74,7 @@
       const sid = P.styleOf(x.it), b = sid && P.data.beverages.find((v) => v.id === sid);
       if (b) best = P.data.foods.map((f) => ({ f, ...P.engine.scorePairing(b, f) })).sort((a, c) => c.score - a.score).slice(0, 3);
     } catch {}
-    return card("d-cellar", "🥂 오늘 열기 좋은 내 병 추천", `
+    return card("d-cellar", "🥂 오늘 추천 나의 술", `
       <a class="d-main" href="#/cellar/${enc(x.id)}">
         <span class="dot cat-${esc(x.it.cat || "wine")}">${window.bottle(x.it.cat || "wine")}</span>
         <span><div class="d-title">${esc(x.name)}${x.vintage ? ` <b class="vin">${esc(x.vintage)}</b>` : ""}</div><div class="d-sub">${esc(x.st.t)} ${esc(x.win || "")} · ${x.qty}병</div></span></a>
