@@ -1417,7 +1417,7 @@ function renderSettings() {
       <div class="setlab">밝기</div>
       <div class="chips" id="theme" style="margin:0;padding:0">${[["system", "시스템 따라"], ["light", "라이트"], ["dark", "다크"]].map(([k, v]) => `<button class="chip ${store.get("theme", "system") === k ? "active" : ""}" data-t="${k}">${v}</button>`).join("")}</div>
       <div class="setlab">글자 크기</div>
-      <div class="chips" id="fsize" style="margin:0;padding:0">${[[1, "보통"], [1.12, "크게"], [1.25, "아주 크게"]].map(([k, v]) => `<button class="chip ${store.get("fs", 1.12) === k ? "active" : ""}" data-fs="${k}">${v}</button>`).join("")}</div>
+      <div class="chips" id="fsize" style="margin:0;padding:0">${[[0.67, "아주 작게"], [0.8, "작게"], [1, "보통"], [1.12, "크게"], [1.25, "아주 크게"]].map(([k, v]) => `<button class="chip ${store.get("fs", 1.12) === k ? "active" : ""}" data-fs="${k}">${v}</button>`).join("")}</div>
       <p class="hint" style="margin:12px 0 0">고르는 즉시 앱 전체에 적용돼요. 와인·사케 등 술 종류별 색은 구분을 위해 그대로 둡니다.</p>
     </div>
     <div class="panel">
@@ -1483,7 +1483,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v94";
+const APP_VERSION = "2026.11-v95";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

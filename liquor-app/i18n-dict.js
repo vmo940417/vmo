@@ -1627,6 +1627,8 @@ window.I18N_X.ui.push(...`미국 소매가에서 수입 마진 제외 추정|米
 전체|すべて|All
 품종|品種|Grape
 없음|なし|None
+아주 작게|とても小さく|Extra small
+작게|小さく|Small
 음식 먼저|料理から|Food first
 술 먼저|お酒から|Drink first
 라벨 사진 검색과 구글 렌즈는 이 설정과 상관없이 쓸 수 있어요.|ラベル写真検索とGoogleレンズはこの設定に関係なく使えます。|Label photo search and Google Lens work regardless of this setting.
