@@ -334,4 +334,34 @@ window.I18N_X.ui.push(...`삼겹살 구이|サムギョプサル(豚バラ焼き
 돈코츠·사쓰마아게|豚骨・さつま揚げ|Tonkotsu & satsuma-age
 땅콩·짭짤한 냉채|ピーナッツ・塩味の冷菜|Peanuts & salty cold dishes
 말린 과일·견과|ドライフルーツ・ナッツ|Dried fruit & nuts
-숙성 체다·콩테|熟成チェダー・コンテ|Aged cheddar & Comté`.split("\n").map((l) => l.split("|")));
+숙성 체다·콩테|熟成チェダー・コンテ|Aged cheddar & Comté
+소갈비 구이 (소금)|牛カルビの塩焼き|Salt-grilled beef short ribs
+돼지갈비 (소금)|豚カルビの塩焼き|Salt-grilled pork ribs
+고추장 삼겹살|コチュジャン・サムギョプサル|Gochujang pork belly
+된장 삼겹살|味噌漬けサムギョプサル|Doenjang-marinated pork belly
+소불고기 (고추장)|コチュジャン牛プルコギ|Spicy gochujang bulgogi
+간장 제육볶음|醤油味の豚肉炒め|Soy-glazed stir-fried pork
+닭갈비 (간장)|醤油タッカルビ|Soy dakgalbi
+닭갈비 (소금구이)|鶏の塩焼き(タッカルビ)|Salt-grilled dakgalbi
+장어구이 (소금)|うなぎの白焼き|Salt-grilled eel
+장어구이 (고추장)|うなぎのコチュジャン焼き|Gochujang-glazed eel
+오징어볶음 (고추장)|イカの辛炒め|Spicy stir-fried squid
+오징어 버터구이 (간장버터)|イカのバター醤油焼き|Butter-soy grilled squid
+낙지 연포탕 (맑은탕)|テナガダコの澄ましスープ(ヨンポタン)|Clear octopus soup
+닭백숙 (맑은 국물)|鶏の水炊き(ペクスク)|Whole chicken in clear broth
+돼지고기 김치찜|豚肉のキムチ蒸し煮|Braised pork with aged kimchi
+고추장찌개 (돼지고기)|豚肉のコチュジャンチゲ|Gochujang pork stew
+고등어조림 (무·간장)|サバと大根の醤油煮|Mackerel braised with radish & soy
+고등어 김치조림|サバのキムチ煮|Mackerel braised with kimchi
+양념게장|ヤンニョムケジャン(カニの辛味漬け)|Spicy marinated raw crab
+간장 새우장|エビの醤油漬け|Soy-marinated raw shrimp
+마늘치킨 (간장마늘)|ガーリック醤油チキン|Soy-garlic fried chicken
+파닭 (파채·겨자소스)|ネギたっぷりチキン(からしソース)|Fried chicken with scallions & mustard sauce
+궁중떡볶이 (간장)|宮廷トッポッキ(醤油味)|Royal soy tteokbokki
+로제 떡볶이|ロゼトッポッキ|Rosé tteokbokki
+소고기 장조림|牛肉の醤油煮(チャンジョリム)|Soy-braised beef
+두부조림 (간장)|豆腐の醤油煮|Soy-braised tofu
+더덕구이 (고추장)|ツルニンジンのコチュジャン焼き|Gochujang-grilled deodeok root
+비빔냉면 (고추장·새콤)|ビビン冷麺(甘酸っぱい辛味)|Spicy cold noodles
+불족발 (매운 양념)|激辛チョッパル|Fiery spicy pork trotters
+황태구이 (고추장)|干しスケトウダラのコチュジャン焼き|Gochujang-grilled dried pollock`.split("\n").map((l) => l.split("|")));
