@@ -14,6 +14,15 @@ window.I18N_X.ui.push(...`미국 소매가에서 수입 마진 제외 추정|米
 전체|すべて|All
 품종|品種|Grapes
 없음|なし|None
+오늘의 한 잔|今日の一杯|Tonight's Glass
+마시고 싶은 술을 찾아보세요.|飲みたいお酒を探しましょう。|Find the drink you're in the mood for.
+음식을 입력하면 어울리는 술을 점수 순으로 골라 드려요.|料理を入れると、合うお酒をスコア順に選びます。|Enter a dish and we'll rank the drinks that pair best.
+술 이름 검색|お酒の名前で検索|Search drinks
+음식 이름 검색|料理名で検索|Search dishes
+음성 검색|音声検索|Voice
+사진 검색|写真検索|Photo
+분류 검색|カテゴリ検索|Categories
+오늘 열기 좋은 병을 확인해 보세요.|今日開けたいボトルをチェックしましょう。|See which bottles are ready to open today.
 셀러가 비어 있어요|セラーは空です|Your cellar is empty
 와인을 추가하면 시음 적기와 페어링을 관리해 드려요|ワインを追加すると、飲み頃とペアリングを管理します|Add wine and we'll track drinking windows and pairings for you
 시세는 앱 내장 현지 참고가(추정치) 기준이에요. 최신 시세는 각 병 화면의 와인서쳐 링크에서 확인하세요. 막대·칸을 누르면 어떤 술인지 보여요.|相場はアプリ内蔵の現地参考価格(推定値)基準です。最新相場は各ボトル画面のWine-Searcherリンクで確認してください。グラフをタップすると該当するお酒が表示されます。|Values use built-in local price estimates. Check each bottle's Wine-Searcher link for current prices. Tap a bar or cell to see which bottles.

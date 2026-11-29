@@ -423,11 +423,13 @@ export function setupCellar(ctx) {
       return es.map(([k, L]) => `<div class="lgh"><b>${esc(k)}</b><span>${L.length}종 · ${qOf(L)}병</span></div><div class="list">${L.map((b) => bottleRow(b)).join("")}</div>`).join("");
     }
     view.innerHTML = `
-      <section class="hero cat-wine cellar-hero"><span class="glyph">${bottle("wine")}</span>
-        <span class="kind">My Cellar</span><h2>${n ? `${n}병 <small>${A.length}종</small>` : "셀러가 비어 있어요"}</h2>
+      <section class="hero cat-wine cellar-hero hero2">
+        <div class="h2-top"><span class="h2-tag">My Cellar</span><span class="h2-idx">03 / CELLAR</span></div>
+        <div class="h2-main"><div class="h2-txt"><h2>${n ? `${n}병 <small>${A.length}종</small>` : "셀러가 비어 있어요"}</h2><p>${n ? "오늘 열기 좋은 병을 확인해 보세요." : "와인을 추가하면 시음 적기와 페어링을 관리해 드려요"}</p></div>
+          <img class="h2-thumb" src="bg/thumb-cellar.webp" alt="" /></div>
         ${n ? `<div class="stats" style="grid-template-columns:1fr">
           <div class="stat c-sum"><div><small>현지 참고가 합계</small><b>${val ? fmtUSDv(val) : "—"}</b>${val ? `<small>${krwOf(val)}</small>` : ""}</div>
-            <div class="c-mini"><button class="mini" id="cAdd">＋ 셀러에 추가</button><button class="mini" id="cDash">📊 셀러 분석</button></div></div></div>` : `<div class="names">와인을 추가하면 시음 적기와 페어링을 관리해 드려요</div>`}
+            <div class="c-mini"><button class="mini" id="cAdd">＋ 셀러에 추가</button><button class="mini" id="cDash">📊 셀러 분석</button></div></div></div>` : ""}
       </section>
       ${n ? "" : `<button class="btn gold block" id="cAdd" style="margin-top:12px">＋ 셀러에 추가</button>`}
       ${n && cseOn() ? `<button class="btn ghost block" id="cWsAll" style="margin-top:8px">와인서쳐 시세 모두 불러오기</button>` : ""}

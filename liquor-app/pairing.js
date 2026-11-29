@@ -129,13 +129,13 @@
     const catMode = queryParam("m") === "cat";
     const cat = CUISINES.includes(queryParam("c")) ? queryParam("c") : (catMode ? CUISINES[0] : "");
     view.innerHTML = `
-      <section class="home-hero pair-hero ${food || catMode ? "compact" : ""}">
-        <div class="eyebrow">Food First · 오늘술상</div>
-        <h2>오늘 뭐 드세요?</h2>
-        <p>음식을 입력하면 어울리는 와인·사케·위스키·꼬냑·중국술·전통주를 점수 순으로 골라 드려요</p>
-        ${searchStack({ form: "pform", input: "pf", placeholder: t("단어로 검색 (양념갈비, 연어)"), value: food, acts: [
-          { act: "voice", icon: ICO.mic, label: t("음성으로 검색"), sub: t("음식 이름을 말해 보세요") },
-          { act: "cat", icon: ICO.grid, label: t("분류로 검색"), sub: t("한식·중식·일식 등 분류에서 음식을 골라요") },
+      <section class="home-hero pair-hero hero2 ${food || catMode ? "compact" : ""}">
+        <div class="h2-top"><span class="h2-tag">Food First</span><span class="h2-idx">01 / FOOD</span></div>
+        <div class="h2-main"><div class="h2-txt"><h2>오늘 뭐 드세요?</h2><p>음식을 입력하면 어울리는 술을 점수 순으로 골라 드려요.</p></div>
+          <img class="h2-thumb" src="bg/thumb-pair.webp" alt="" /></div>
+        ${searchStack({ form: "pform", input: "pf", placeholder: t("음식 이름 검색"), value: food, acts: [
+          { act: "voice", icon: ICO.mic, emo: "🎙️", label: t("음성 검색"), sub: t("음식 이름을 말해 보세요") },
+          { act: "cat", icon: ICO.grid, emo: "🍽️", label: t("분류 검색"), sub: t("한식·중식·일식 등 분류에서 음식을 골라요") },
         ] })}
       </section>
       <div id="pcats"></div>

@@ -661,7 +661,7 @@ function searchStack({ form, input, placeholder, value = "", acts = [] }) {
       <button type="button" class="s-clear ${value ? "" : "hidden"}" aria-label="${t("지우기")}">×</button>
     </form>
     <div class="sug ac hidden" id="${input}Ac" role="listbox"></div>
-    ${acts.map((a) => `<button type="button" class="sbtn" data-act="${a.act}"><i>${a.icon}</i><span><b>${esc(a.label)}</b>${a.sub ? `<small>${esc(a.sub)}</small>` : ""}</span><em>›</em></button>`).join("")}
+    ${acts.map((a) => `<button type="button" class="sbtn" data-act="${a.act}"><i>${a.icon}</i>${a.emo ? `<i class="emo">${a.emo}</i>` : ""}<span><b>${esc(a.label)}</b>${a.sub ? `<small>${esc(a.sub)}</small>` : ""}</span><em>›</em></button>`).join("")}
   </div>`;
 }
 // 지우기(×) 버튼 연결: 값이 있을 때만 보이고, 누르면 비우고 onClear 호출
@@ -724,13 +724,13 @@ const segOpen = (id, k) => { SEG[id] = k; };
 function renderSearch(q) {
   setChrome("search");
   view.innerHTML = `
-    <section class="home-hero">
-      <div class="eyebrow">Sommelier's Notebook</div>
-      <h2>오늘의 한 잔을<br/>찾아보세요</h2>
-      <p>초성(ㅂㅂㄴ) · 한국어 · English · 日本語 · 中文</p>
-      ${searchStack({ form: "sform", input: "q", placeholder: t("단어로 검색 (발베, 獺祭)"), value: q, acts: [
-        { act: "voice", icon: ICO.mic, label: t("음성으로 검색"), sub: t("술 이름을 말해 보세요") },
-        { act: "photo", icon: ICO.cam, label: t("사진으로 검색"), sub: t("라벨을 찍으면 이름을 읽어 찾아요") },
+    <section class="home-hero hero2">
+      <div class="h2-top"><span class="h2-tag">Drink Finder</span><span class="h2-idx">02 / DRINK</span></div>
+      <div class="h2-main"><div class="h2-txt"><h2>오늘의 한 잔</h2><p>마시고 싶은 술을 찾아보세요.</p></div>
+        <img class="h2-thumb" src="bg/thumb-search.webp" alt="" /></div>
+      ${searchStack({ form: "sform", input: "q", placeholder: t("술 이름 검색"), value: q, acts: [
+        { act: "voice", icon: ICO.mic, emo: "🎙️", label: t("음성 검색"), sub: t("술 이름을 말해 보세요") },
+        { act: "photo", icon: ICO.cam, emo: "📷", label: t("사진 검색"), sub: t("라벨을 찍으면 이름을 읽어 찾아요") },
       ] })}
     </section>
     <div id="results"></div>`;
@@ -1343,8 +1343,9 @@ function renderRanking(cat) {
   const info = RANK_INFO[cat];
   view.innerHTML = `
     <div class="chips" id="rChips">${Object.keys(RANK_INFO).map((k) => `<button class="chip ${k === cat ? "active" : ""}" data-c="${k}">${CATS[k].emoji} ${CATS[k].ko}</button>`).join("")}</div>
-    <section class="hero cat-${cat}" style="margin-bottom:12px"><span class="glyph">${bottle(cat)}</span>
-      <span class="kind">Official Ranking</span><h2>${esc(info.t)}</h2><div class="names">${esc(info.d)}</div></section>
+    <section class="hero cat-${cat} hero2" style="margin-bottom:12px">
+      <div class="h2-top"><span class="h2-tag">Ranking</span><span class="h2-idx">04 / RANKING</span></div>
+      <div class="h2-main"><div class="h2-txt"><h2>${esc(info.t)}</h2><p>${esc(info.d)}</p></div><img class="h2-thumb" src="bg/thumb-ranking.webp" alt="" /></div></section>
     <div class="panel"><h3>최신 순위 공식 사이트</h3><div class="linkbtns">${info.links.map(([n, u]) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div></div>
     ${segTabs("rank", [{ k: "list", label: `📋 ${t("수록된")} ${esc(CATS[cat].ko)} (${t("이름순")})`, n: `${DB.filter((x) => x.cat === cat).length}종` }])}
     <div id="rlist" data-pane-of="rank" data-pane="list"></div>`;
@@ -1493,7 +1494,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v107";
+const APP_VERSION = "2026.11-v108";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

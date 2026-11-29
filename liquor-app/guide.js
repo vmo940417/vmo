@@ -91,9 +91,10 @@
       <tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-l="${esc(head[i])}"${i === 0 ? ' class="g-key"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     const fold = (title, body, sub = "") => `<details class="panel fold"><summary><h3>${title}${sub ? ` <small class="prov">${esc(sub)}</small>` : ""}</h3></summary>${body}</details>`;
     view.innerHTML = `
-      <section class="hero cat-wine guide-hero"><span class="glyph">${window.bottle("wine")}</span>
-        <span class="kind">Pairing Guide</span><h2>술과 음식의 페어링 원칙</h2>
-        <div class="names">와인 · 사케 · 위스키 · 맥주를 위한 실전 가이드</div></section>
+      <section class="hero cat-wine guide-hero hero2">
+        <div class="h2-top"><span class="h2-tag">Pairing Guide</span><span class="h2-idx">05 / GUIDE</span></div>
+        <div class="h2-main"><div class="h2-txt"><h2>술과 음식의 페어링 원칙</h2><p>와인 · 사케 · 위스키 · 맥주를 위한 실전 가이드</p></div>
+          <img class="h2-thumb" src="bg/thumb-guide.webp" alt="" /></div></section>
       <div class="panel g-core"><h3>핵심 개념</h3>
         <p>좋은 페어링은 술과 음식이 <b>서로의 장점을 살리고 단점을 보완</b>하도록 조합하는 것이다. 술의 산도·당도·타닌·알코올·바디감·향과 음식의 지방·염도·산미·단맛·매운맛·감칠맛이 어떻게 상호작용하는지 이해하면 훨씬 쉽게 선택할 수 있다.</p>
         <p class="g-goal">🎯 술을 마셨을 때 음식이 더 맛있어지고, 음식을 먹었을 때 술이 더 맛있어지는 것.</p></div>
