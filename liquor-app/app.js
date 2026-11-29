@@ -486,8 +486,25 @@ const fmtLocal = (p) => p?.local ? `${SYM[p.cur] || p.cur + " "}${Number(p.local
 function priceShort(it) { return fmtUSDv(usdOf(it)); }
 
 /* ───────── 라우팅 ───────── */
-const go = (h) => { if (location.hash !== h) location.hash = h; else render(); };
+// 바텀시트(셀러에 추가 등)를 열면 기록을 하나 쌓아, 휴대폰 '뒤로'는 시트만 닫고 지금 탭에 머문다
+let sheetBack = null;
+const go = (h) => { onSheets(sheetObs.takeRecords()); if (sheetBack) { sheetBack.then(() => go(h)); return; } if (location.hash !== h) location.hash = h; else render(); };
 window.addEventListener("hashchange", render);
+function onSheets(ms) {
+  for (const m of ms) {
+    for (const n of m.addedNodes) if (n.classList?.contains("sheet-wrap") && !history.state?.sheet) history.pushState({ sheet: 1 }, "", location.href);
+    for (const n of m.removedNodes) if (n.classList?.contains("sheet-wrap") && !n.__popped && history.state?.sheet && !document.querySelector(".sheet-wrap")) {
+      sheetBack = new Promise((r) => addEventListener("popstate", () => { sheetBack = null; r(); }, { once: true }));
+      history.back();
+    }
+  }
+}
+const sheetObs = new MutationObserver(onSheets); sheetObs.observe(document.body, { childList: true });
+window.addEventListener("popstate", () => {
+  if (sheetBack) return;                                  // 시트를 버튼으로 닫으며 스스로 되돌린 것
+  const w = document.querySelectorAll(".sheet-wrap"); if (!w.length) return;
+  w.forEach((x) => { x.__popped = true; x.remove(); });   // 뒤로 = 시트만 닫기
+});
 $("#backBtn").onclick = () => (history.length > 1 ? history.back() : go("#/search"));
 $("#tabbar").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-tab]"); if (!b) return;
@@ -1426,7 +1443,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v83";
+const APP_VERSION = "2026.11-v84";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
