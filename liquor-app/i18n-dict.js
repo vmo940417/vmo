@@ -509,7 +509,97 @@ window.I18N_X.ui.push(...`삼겹살 구이|サムギョプサル(豚バラ焼き
 더덕구이 (고추장)|ツルニンジンのコチュジャン焼き|Gochujang-grilled deodeok root
 비빔냉면 (고추장·새콤)|ビビン冷麺(甘酸っぱい辛味)|Spicy cold noodles
 불족발 (매운 양념)|激辛チョッパル|Fiery spicy pork trotters
-황태구이 (고추장)|干しスケトウダラのコチュジャン焼き|Gochujang-grilled dried pollock`.split("\n").map((l) => l.split("|")));
+황태구이 (고추장)|干しスケトウダラのコチュジャン焼き|Gochujang-grilled dried pollock
+시오 라멘|塩ラーメン|Shio ramen
+츠케멘|つけ麺|Tsukemen dipping ramen
+텐동|天丼|Tendon (tempura rice bowl)
+텐자루 소바|天ざるそば|Cold soba with tempura
+키츠네 우동|きつねうどん|Kitsune udon
+카레 우동|カレーうどん|Curry udon
+모츠나베|もつ鍋|Motsunabe (offal hot pot)
+창코나베|ちゃんこ鍋|Chanko nabe
+가쓰오 다타키|カツオのたたき|Seared bonito tataki
+고마사바|ごまさば|Sesame mackerel sashimi
+사바즈시 (고등어 봉초밥)|さば寿司|Cured mackerel sushi
+데마키 (손말이 초밥)|手巻き寿司|Temaki hand rolls
+치라시즈시|ちらし寿司|Chirashi sushi
+오니기리 (주먹밥)|おにぎり|Onigiri
+오차즈케|お茶漬け|Ochazuke
+규탄 구이 (소혀)|牛タン焼き|Grilled beef tongue
+와규 철판구이|和牛の鉄板焼き|Wagyu teppanyaki
+몬자야키|もんじゃ焼き|Monjayaki
+야키교자|焼き餃子|Pan-fried gyoza
+아지 후라이 (전갱이튀김)|アジフライ|Fried horse mackerel
+가키 후라이 (굴튀김)|カキフライ|Fried oysters
+연어 데리야키|鮭の照り焼き|Salmon teriyaki
+치킨 난반|チキン南蛮|Chicken nanban
+사케카스즈케 (술지게미 생선구이)|粕漬け焼き|Sake-lees marinated grilled fish
+호루몬야키|ホルモン焼き|Grilled offal (horumon)
+도테니 (소힘줄 된장조림)|どて煮|Beef tendon simmered in miso
+부타노 가쿠니|豚の角煮|Braised pork belly (kakuni)
+낫토 밥|納豆ご飯|Natto rice
+히쓰마부시 (나고야 장어덮밥)|ひつまぶし|Hitsumabushi (Nagoya eel rice)
+타이메시 (도미솥밥)|鯛めし|Sea bream rice
+간짜장|カンジャージャー麺|Dry-fried jjajang noodles
+울면|ウルミョン(あんかけ麺)|Ulmyeon (thick seafood noodle soup)
+잡탕밥|五目あんかけご飯|Seafood medley rice
+마라룽샤 (매운 가재)|麻辣ザリガニ|Mala crayfish
+쯔란 양갈비|クミン羊のスペアリブ|Cumin lamb ribs
+쑤이주위 (매운 생선탕)|水煮魚|Sichuan boiled fish in chili oil
+하가우 (새우딤섬)|蝦餃(ハーガウ)|Har gow (shrimp dumplings)
+차슈바오|叉焼包|Char siu bao
+XO장 새우볶음|エビのXO醤炒め|Shrimp in XO sauce
+백절계 (바이체지)|白切鶏|White-cut chicken
+피단 수육죽|ピータン粥|Century egg & pork congee
+꽃게 생강파볶음|カニの生姜ネギ炒め|Crab with ginger & scallion
+지삼선|地三鮮|Disanxian (eggplant, potato, pepper)
+홍샤오위 (생선 간장조림)|紅焼魚|Red-braised fish
+서호초어|西湖酢魚|West Lake fish in vinegar sauce
+어향육사|魚香肉絲|Yuxiang shredded pork
+장차압 (훈제오리)|樟茶鴨|Tea-smoked duck
+탕수 갈비|糖醋スペアリブ|Sweet & sour pork ribs
+쏸차이위 (절인배추 생선탕)|酸菜魚|Pickled cabbage fish soup
+마장면 (참깨소스면)|胡麻だれ麺|Sesame paste noodles
+완탕면|ワンタン麺|Wonton noodle soup
+공심채 마늘볶음|空芯菜のニンニク炒め|Garlic water spinach
+경장육사|京醤肉絲|Jingjiang shredded pork
+사자두 (고기완자찜)|獅子頭|Lion's head meatballs
+산니바이러우 (마늘소스 수육)|蒜泥白肉|Pork with spicy garlic sauce
+충칭 소면|重慶小麺|Chongqing spicy noodles
+궁보 새우|エビの宮保炒め|Kung pao shrimp
+게살 두부 (셰펀더우푸)|蟹粉豆腐|Crab roe tofu
+샤오러우 (광둥식 바삭 삼겹)|焼肉(広東式ローストポーク)|Cantonese crispy pork belly
+파이황과 (오이무침)|拍黄瓜(たたききゅうり)|Smashed cucumber salad
+텍사스 바비큐 브리스킷|テキサスBBQブリスケット|Texas BBQ brisket
+풀드 포크 샌드위치|プルドポークサンド|Pulled pork sandwich
+맥앤치즈|マカロニ&チーズ|Mac and cheese
+필리 치즈스테이크|フィリー・チーズステーキ|Philly cheesesteak
+핫도그 (미국식)|ホットドッグ|Hot dog
+칠리 콘 카르네|チリコンカン|Chili con carne
+파히타|ファヒータ|Fajitas
+부리토|ブリトー|Burrito
+케사디야|ケサディーヤ|Quesadilla
+내슈빌 핫치킨|ナッシュビル・ホットチキン|Nashville hot chicken
+치킨 앤 와플|チキン&ワッフル|Chicken and waffles
+쉬림프 앤 그리츠|シュリンプ&グリッツ|Shrimp and grits
+크랩 케이크|クラブケーキ|Crab cakes
+랍스터 롤|ロブスターロール|Lobster roll
+시카고 딥디쉬 피자|シカゴ・ディープディッシュピザ|Chicago deep-dish pizza
+검보|ガンボ|Gumbo
+잠발라야|ジャンバラヤ|Jambalaya
+케이준 블랙큰드 연어|ケイジャン・ブラッケンドサーモン|Cajun blackened salmon
+프라임 립|プライムリブ|Prime rib
+티본 스테이크|Tボーンステーキ|T-bone steak
+서프 앤 터프|サーフ&ターフ|Surf and turf
+로스트 터키 (추수감사절)|ローストターキー|Roast turkey with cranberry
+허니 글레이즈드 햄|ハニーグレーズドハム|Honey-glazed ham
+미트로프|ミートローフ|Meatloaf
+치킨 팟파이|チキンポットパイ|Chicken pot pie
+루벤 샌드위치|ルーベンサンド|Reuben sandwich
+BLT 샌드위치|BLTサンド|BLT sandwich
+콥 샐러드|コブサラダ|Cobb salad
+키라임 파이|キーライムパイ|Key lime pie
+로디드 베이크드 포테이토|ローデッド・ベイクドポテト|Loaded baked potato`.split("\n").map((l) => l.split("|")));
 /* 술 스타일·페어링 이유·원칙 — 한국어|日本語|English */
 window.I18N_X.ui.push(...`카베르네 소비뇽|カベルネ・ソーヴィニヨン|Cabernet Sauvignon
 까베르네 소비뇽|カベルネ・ソーヴィニヨン|Cabernet Sauvignon

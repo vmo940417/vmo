@@ -91,10 +91,14 @@
       // ⑤ 높은 알코올과 강한 타닌은 매운 자극을 키운다 — 낮은 도수 + 약간의 당도
       spice(b, f) {
         if (f.spice < 2) return null;
-        const sweet = (Math.min(b.sweetness, 3) - 1) * f.spice * 0.03;
+        // 당도는 '약간'(오프드라이 1.5~3)이 가장 좋고, 디저트급(3.5 초과)으로 달면 오히려 겉돈다
+        const sw = b.sweetness <= 3 ? b.sweetness - 1 : 2 - (b.sweetness - 3) * 1.5;
+        const sweet = sw * f.spice * 0.03;
+        // 낮은 도수 + 산뜻한 산미(오프드라이 리슬링·막걸리 등)는 매운맛을 식혀 준다
+        const fresh = b.alcohol <= 2 && b.acidity >= 3.5 ? 0.04 * f.spice : 0;
         const alcohol = -Math.max(0, b.alcohol - 3) * f.spice * 0.05;
         const tannin = -Math.max(0, b.tannin - 2) * f.spice * 0.03;
-        const v = clamp01(0.6 + sweet + alcohol + tannin);
+        const v = clamp01(0.6 + sweet + alcohol + tannin + fresh);
         if (v >= 0.75) return [v, '약간의 당도와 낮은 도수가 매운 자극을 진정시킵니다'];
         if (alcohol <= tannin && alcohol < -0.1) return [v, '높은 알코올의 열감이 매운 자극을 키웁니다'];
         if (tannin < -0.1) return [v, '강한 타닌이 매운맛과 만나 거칠어집니다'];
@@ -152,6 +156,10 @@
       }
       // 피해야 할 조합: 매운 음식 + 고도수 술 (알코올의 열감이 매운 자극을 키움)
       if (f.spice >= 3 && bev.abv >= 30) { const d = (f.spice - 2) * 3; total -= d; reasons.push({ text: '매운 음식 + 고도수 술은 알코올 열감이 매운 자극을 키웁니다', impact: -d, principle: '⑤ 매운맛' }); }
+      // 피해야 할 조합: 매운 식사 요리 + 디저트 와인(소테른·포트 등) — 단맛이 겉돌고 무게가 매운맛과 부딪힌다
+      if (f.spice >= 2.5 && f.sweet < 3.5 && food.protein !== 'dessert' && b.sweetness >= 4 && /스위트|주정강화/.test(bev.category || '')) {
+        const d = (f.spice - 1.5) * 3; total -= d; reasons.push({ text: '디저트 와인은 매운 식사 요리와 겉돕니다', impact: -d, principle: '⑤ 매운맛' });
+      }
       reasons.sort((x, y) => Math.abs(y.impact) - Math.abs(x.impact));
       // 원칙 합계(무난하면 70점)를 1~99 점으로 펼친다: 무난 70 → 72, 아주 잘 맞음 → 90점대, 부딪힘 → 50점 아래
       const score = pyRound(total * 1.5 - 33);
