@@ -8,7 +8,7 @@
   ["🗺 오늘의 산지 이야기 추천", "🗺 今日の産地ストーリー", "🗺 Today's region story"],
   ["전체 순위 보기", "全ランキングを見る", "See full ranking"], ["이 산지의 술 찾아보기", "この産地のお酒を探す", "Find drinks from here"],
   ["함께 먹으면 좋은 음식", "一緒に楽しみたい料理", "Great with"],
-  ["페어링 원칙", "ペアリングの原則", "Pairing guide"], ["페어링", "ペアリング", "Pairing"],
+  ["페어링 원칙", "ペアリング原則", "Pairing guide"], ["페어링", "ペアリング", "Pairing"],
   ["한식 음식", "韓国料理", "Korean dishes"], ["중식 음식", "中華料理", "Chinese dishes"], ["일식 음식", "和食", "Japanese dishes"],
   ["양식 음식", "洋食", "Western dishes"], ["아시아 음식", "アジア料理", "Asian dishes"], ["안주·디저트 음식", "おつまみ・デザート", "Snacks & desserts"],
   ["전통주", "韓国の伝統酒", "Korean traditional"],

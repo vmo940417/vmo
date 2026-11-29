@@ -240,4 +240,4 @@ window.I18N_X.ui.push(...`술과 음식의 페어링 원칙|お酒と料理の�
 한국 안동|韓国 安東|Korea, Andong
 500년 내림 가양주 전통의 안동소주와 하회마을의 고장이에요.|500年続く家醸酒の伝統を持つ安東焼酎と河回村の町です。|Home of Andong soju, a 500-year family-brewing tradition, and Hahoe Village.
 기본 정보|基本情報|Basic info
-페어링 원칙|ペアリングの原則|Pairing guide`.split("\n").map((l) => l.split("|")));
+페어링 원칙|ペアリング原則|Pairing guide`.split("\n").map((l) => l.split("|")));

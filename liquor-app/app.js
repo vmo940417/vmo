@@ -721,6 +721,16 @@ function wireSeg(root, onChange) {
   });
 }
 // 나눔 버튼 글자가 한 줄에 다 보이도록: 넘치면 글자를 한 단계씩 줄인다 (언어·글자 크기 설정에 맞춰 자동)
+// 아래 탭 이름이 칸을 넘치면 그 칸만 글자를 조금씩 줄인다 (한·중·일은 한 줄 유지)
+function fitTabbar() {
+  document.querySelectorAll("#tabbar button span").forEach((sp) => {
+    sp.style.fontSize = "";
+    const btn = sp.closest("button"); let px = parseFloat(getComputedStyle(sp).fontSize);
+    for (let i = 0; i < 12 && (sp.getBoundingClientRect().width > btn.clientWidth - 2) && px > 8.5; i++) { px -= 0.5; sp.style.fontSize = px + "px"; }
+  });
+}
+addEventListener("resize", fitTabbar);
+setTimeout(fitTabbar, 60); setTimeout(fitTabbar, 400); setTimeout(fitTabbar, 1500);
 function fitSeg(nav) {
   const bs = [...nav.querySelectorAll("button")]; if (!bs.length) return;
   bs.forEach((b) => (b.style.fontSize = ""));
@@ -1494,7 +1504,7 @@ function renderSettings() {
   $("#langPick").onchange = (e) => { const v = e.target.value; if (v && v !== LANG) { store.set("lang", v); location.reload(); } };
   $("#stylePick").onclick = (e) => { const b = e.target.closest("[data-st]"); if (b) { store.set("style", b.dataset.st); applyTheme(); renderSettings(); } };
   view.querySelectorAll(".fontpick").forEach((el) => (el.onclick = (e) => { const b = e.target.closest("[data-fo]"); if (b) { store.set("font", b.dataset.fo); applyTheme(); renderSettings(); } }));
-  $("#fsize").onclick = (e) => { const b = e.target.closest("[data-fs]"); if (b) { store.set("fs", +b.dataset.fs); applyTheme(); renderSettings(); } };
+  $("#fsize").onclick = (e) => { const b = e.target.closest("[data-fs]"); if (b) { store.set("fs", +b.dataset.fs); applyTheme(); renderSettings(); fitTabbar(); } };
   $("#theme").onclick = (e) => { const b = e.target.closest("[data-t]"); if (b) { store.set("theme", b.dataset.t); renderSettings(); applyTheme(); } };
   $("#clear").onclick = () => { store.del("recent"); toast("최근 본 기록을 지웠습니다"); };
   $("#clearCache").onclick = () => { Object.keys(localStorage).filter((k) => /^sulsajeon\.(web2?|img)\./.test(k)).forEach((k) => localStorage.removeItem(k)); toast("캐시를 지웠습니다"); };
@@ -1505,7 +1515,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v116";
+const APP_VERSION = "2026.11-v117";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

@@ -168,7 +168,7 @@
       const catFoods = DATA.foods.filter((f) => f.cuisine === cat);
       $("#pcats").innerHTML = `
         <div class="section-title">분류로 고르기 <small>음식 ${DATA.foods.length}종</small></div>
-        <div class="chips p-cats">${CUISINES.map((c) => `<button class="chip ${c === cat ? "active" : ""}" data-c="${esc(c)}" aria-pressed="${c === cat}">${esc(c)} <small>${DATA.foods.filter((f) => f.cuisine === c).length}</small></button>`).join("")}</div>
+        <div class="p-catbox">${CUISINES.map((c) => `<button class="${c === cat ? "active" : ""}" data-c="${esc(c)}" aria-pressed="${c === cat}"><b>${esc(c)}</b><small>${DATA.foods.filter((f) => f.cuisine === c).length}</small></button>`).join("")}</div>
         <div class="p-foodgrid" role="list" aria-label="${esc(cat)} 음식">${catFoods.map((f) =>
           `<button class="chip" role="listitem" data-pick="${esc(f.name_ko)}">${esc(f.name_ko)}</button>`).join("")}</div>`;
       $("#pcats").onclick = (e) => {

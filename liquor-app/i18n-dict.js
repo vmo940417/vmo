@@ -8,7 +8,7 @@
   ["🗺 오늘의 산지 이야기 추천", "🗺 今日の産地ストーリー", "🗺 Today's region story"],
   ["전체 순위 보기", "全ランキングを見る", "See full ranking"], ["이 산지의 술 찾아보기", "この産地のお酒を探す", "Find drinks from here"],
   ["함께 먹으면 좋은 음식", "一緒に楽しみたい料理", "Great with"],
-  ["페어링 원칙", "ペアリングの原則", "Pairing guide"], ["페어링", "ペアリング", "Pairing"],
+  ["페어링 원칙", "ペアリング原則", "Pairing guide"], ["페어링", "ペアリング", "Pairing"],
   ["한식 음식", "韓国料理", "Korean dishes"], ["중식 음식", "中華料理", "Chinese dishes"], ["일식 음식", "和食", "Japanese dishes"],
   ["양식 음식", "洋食", "Western dishes"], ["아시아 음식", "アジア料理", "Asian dishes"], ["안주·디저트 음식", "おつまみ・デザート", "Snacks & desserts"],
   ["전통주", "韓国の伝統酒", "Korean traditional"],
@@ -1748,7 +1748,7 @@ window.I18N_X.ui.push(...`술과 음식의 페어링 원칙|お酒と料理の�
 한국 안동|韓国 安東|Korea, Andong
 500년 내림 가양주 전통의 안동소주와 하회마을의 고장이에요.|500年続く家醸酒の伝統を持つ安東焼酎と河回村の町です。|Home of Andong soju, a 500-year family-brewing tradition, and Hahoe Village.
 기본 정보|基本情報|Basic info
-페어링 원칙|ペアリングの原則|Pairing guide`.split("\n").map((l) => l.split("|")));
+페어링 원칙|ペアリング原則|Pairing guide`.split("\n").map((l) => l.split("|")));
 /* 추가 문구 */
 window.I18N_X.ui.push(...`미국 소매가에서 수입 마진 제외 추정|米国の小売価格から輸入マージンを除いた推定|Estimated from US retail minus import margin
 국내 소매가에서 수입 세금·마진 제외 추정|韓国の小売価格から輸入税・マージンを除いた推定|Estimated from Korean retail minus import tax & margin
