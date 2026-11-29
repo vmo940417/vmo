@@ -221,11 +221,14 @@
       const results = data.beverages
         .map((b) => ({ beverage: b, ...scorePairing(b, food) }))
         .sort((a, b) => b.score - a.score);
-      // 소흥주(황주)는 중국 음식이 아니면 1등을 하지 못하게 — 최고 2등까지 (점수도 1등 아래로 맞춤)
-      if (food.cuisine !== '중식' && results.length > 1 && results[0].beverage.id === 'huangjiu') {
-        const [hj] = results.splice(0, 1);
-        hj.score = Math.min(hj.score, results[0].score);
-        results.splice(1, 0, hj);
+      // 1등 제한: 고슈(숙성 사케)는 언제나, 소흥주(황주)는 중국 음식이 아니면 1등을 하지 못하게 — 최고 2등까지
+      // (제한 대상이 아닌 첫 술을 1등으로 올리고, 제한 대상의 점수는 1등 점수를 넘지 않게 맞춘다)
+      const capped = (b) => b.id === 'sake_koshu' || (b.id === 'huangjiu' && food.cuisine !== '중식');
+      const lead = results.findIndex((r) => !capped(r.beverage));
+      if (lead > 0) {
+        const [top] = results.splice(lead, 1);
+        results.unshift(top);
+        for (const r of results.slice(1, lead + 1)) r.score = Math.min(r.score, top.score);
       }
       return { food, source: known ? 'db' : 'keyword', results };
     }

@@ -236,10 +236,14 @@
       const good = mine.some((l) => l.pair === "good"), bad = mine.some((l) => l.pair === "bad");
       const score = Math.max(1, Math.min(99, pr.score + (good ? 8 : 0) - (bad ? 25 : 0)));
       const why = bad ? "✗ 직접 마셔 보니 별로였던 조합" : good ? "✓ 내가 좋았던 조합" : pr.reasons[0] ? `${pr.reasons[0].impact >= 0 ? "✓" : "✗"} ${pr.reasons[0].text}` : "";
-      return { x, st, score, why, plus: !bad && (good || (pr.reasons[0]?.impact ?? 0) >= 0) };
+      return { x, st, score, why, good, plus: !bad && (good || (pr.reasons[0]?.impact ?? 0) >= 0) };
     }).filter(Boolean);
     const urgency = { late: 0, ready: 1, past: 2, any: 3, aging: 9 };
     const open = rows.filter((r) => r.x.st.c !== "aging").sort((a, b) => b.score - a.score || urgency[a.x.st.c] - urgency[b.x.st.c]);
+    // 1등 제한(검색 결과와 같은 규칙): 고슈는 언제나, 소흥주는 중국 음식이 아니면 최고 2등까지 — 내가 좋았다고 기록한 조합은 예외
+    const capped = (r) => !r.good && (r.st.id === "sake_koshu" || (r.st.id === "huangjiu" && food.cuisine !== "중식"));
+    const lead = open.findIndex((r) => !capped(r));
+    if (lead > 0) { const [t] = open.splice(lead, 1); open.unshift(t); for (const r of open.slice(1, lead + 1)) r.score = Math.min(r.score, t.score); }
     const aging = rows.filter((r) => r.x.st.c === "aging" && r.score >= 70).length;
     const top = open.filter((r) => r.score >= 55).slice(0, 5);
     const show = top.length ? top : open.slice(0, 2);
