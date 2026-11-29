@@ -818,3 +818,5 @@ body { background: transparent; }
 :root[data-style="clean"] .topbar h1 .seal { background: var(--accent); color: #fff; }
 .chip.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
 :is(.dtabs button.active, .seg3 button.active) { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
+#sSort { flex-wrap: nowrap; overflow: visible; margin: 0; gap: 6px; padding: 0 0 10px !important; }
+#sSort .chip { flex: 1 1 0; min-width: 0; text-align: center; white-space: nowrap; padding: 7px 4px; font-size: min(calc(14px * var(--fs)), 3.6vw); }

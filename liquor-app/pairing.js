@@ -298,6 +298,9 @@
     const items = productsOf(id);
     setChrome("pair", esc(b.name_ko), true);
     const axes = AXES.filter(([k]) => (k === "tannin" ? b.type === "wine" : k === "oak" ? ["wine", "whisky", "brandy"].includes(b.type) : true));
+    const fold = (title, body, id = "") => `<details class="panel fold"${id ? ` id="${id}"` : ""}><summary><h3>${title}</h3></summary>${body}</details>`;
+    const SORTS = { name: "가나다순", priceHigh: "가격 높은순", priceLow: "가격 낮은순" };
+    let sort = A().store.get("styleSort", "name"); if (!SORTS[sort]) sort = "name";
     const stats = [["도수", `${b.abv}%`], pr && ["궁합", `${pr.score}점`], ["수록 제품", `${items.length}종`]].filter(Boolean);
     view.innerHTML = `
       <section class="hero cat-${catOf(b)} hero2">
@@ -306,18 +309,28 @@
           <div class="h2-thumb h2-glyph">${window.bottle(catOf(b))}</div></div>
         <div class="stats" style="grid-template-columns:repeat(${stats.length},1fr)">${stats.map(([k, v]) => `<div class="stat"><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>
       </section>
-      <div class="panel"><p>${esc(b.summary)}</p>
-        <dl class="kv"><dt>대표 산지</dt><dd>${esc(b.regions.join(", "))}</dd><dt>마시는 법</dt><dd>${esc(b.serving_temp)}</dd></dl></div>
-      ${pr ? `<div class="panel"><h3>${esc(food.name_ko)}와의 궁합 <span class="p-score inline ${scoreClass(pr.score)}"><b>${pr.score}</b>점</span></h3>${reasonsHtml(pr.reasons, 4)}
+      ${fold("스타일 소개", `<p>${esc(b.summary)}</p>
+        <dl class="kv"><dt>대표 산지</dt><dd>${esc(b.regions.join(", "))}</dd><dt>마시는 법</dt><dd>${esc(b.serving_temp)}</dd></dl>`)}
+      ${pr ? fold(`${esc(food.name_ko)}와의 궁합 <span class="p-score inline ${scoreClass(pr.score)}"><b>${pr.score}</b>점</span>`, `${reasonsHtml(pr.reasons, 4)}
         ${pr.principles ? `<div class="p-prin"><div class="p-prin-h">페어링 7원칙 점수 <small>원칙별 배점 합계 100</small></div>${pr.principles.map((x) => `<div class="p-pr ${x.score / x.max >= 0.8 ? "good" : x.score / x.max < 0.45 ? "bad" : ""}">
           <div class="p-pr-top"><b>${esc(x.label)}</b><span>${Math.round(x.score)} / ${x.max}</span></div>
-          <i><em style="width:${Math.round((x.score / x.max) * 100)}%"></em></i><small>${esc(x.text)}</small></div>`).join("")}</div>` : ""}</div>` : ""}
-      <div class="panel"><h3>맛 프로파일 <small class="p-muted">0~5</small></h3>
-        <div class="p-bars cat-text-${catOf(b)}">${axes.map(([k, l]) => `<div class="p-bar"><span>${l}</span><i><em style="width:${(b.profile[k] / 5) * 100}%"></em></i><span>${b.profile[k].toFixed(1)}</span></div>`).join("")}</div></div>
-      <div class="section-title">이 스타일의 술 <small>${items.length ? `수록 ${items.length}종` : "수록 제품 없음"}</small></div>
-      <div id="sprod"></div>
-      ${items.length ? "" : `<p class="hint">대표 제품: ${esc(b.bottles.join(", "))}</p>`}`;
-    if (items.length) pagedList($("#sprod"), items, 20);
+          <i><em style="width:${Math.round((x.score / x.max) * 100)}%"></em></i><small>${esc(x.text)}</small></div>`).join("")}</div>` : ""}`) : ""}
+      ${fold(`맛 프로파일 <small class="p-muted">0~5</small>`, `<div class="p-bars cat-text-${catOf(b)}">${axes.map(([k, l]) => `<div class="p-bar"><span>${l}</span><i><em style="width:${(b.profile[k] / 5) * 100}%"></em></i><span>${b.profile[k].toFixed(1)}</span></div>`).join("")}</div>`)}
+      ${fold(`이 스타일의 술 <small class="p-muted">${items.length ? `수록 ${items.length}종` : "수록 제품 없음"}</small>`, items.length
+        ? `<div class="chips" id="sSort" style="padding:0 0 8px">${Object.entries(SORTS).map(([k, v]) => `<button class="chip ${sort === k ? "active" : ""}" data-s="${k}">${v}</button>`).join("")}</div><div id="sprod"></div>`
+        : `<p class="hint">대표 제품: ${esc(b.bottles.join(", "))}</p>`, "sfold")}`;
+    if (!items.length) return;
+    // 이 스타일의 술: 가나다순 / 가격 높은순 / 가격 낮은순 (가격 없는 술은 맨 뒤)
+    const draw = () => {
+      const usd = (x) => A().usdOf(x) || 0, ko = (x) => x.ko || x.en || "";
+      const list = [...items].sort(sort === "priceHigh" ? (x, y) => usd(y) - usd(x) || ko(x).localeCompare(ko(y), "ko")
+        : sort === "priceLow" ? (x, y) => (usd(x) || 1e12) - (usd(y) || 1e12) || ko(x).localeCompare(ko(y), "ko")
+        : (x, y) => ko(x).localeCompare(ko(y), "ko"));
+      $("#sprod").innerHTML = ""; pagedList($("#sprod"), list, 20);
+    };
+    draw();
+    $("#sSort").onclick = (e) => { const t = e.target.closest("[data-s]"); if (!t) return; sort = t.dataset.s; A().store.set("styleSort", sort);
+      $("#sSort").querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === t)); draw(); };
   }
 
   /* ── 제품 상세 '페어링' 탭 위에 붙는 추천 음식 ───────────────── */

@@ -17,6 +17,8 @@ window.I18N_X.ui.push(...`미국 소매가에서 수입 마진 제외 추정|米
 🍷 내 셀러에서 찾기|🍷 マイセラーから探す|🍷 Find in my cellar
 📋 주종으로 찾기|📋 お酒の種類で探す|📋 Find by drink type
 내 셀러에서 찾기|マイセラーから探す|Find in my cellar
+가나다순|名前順|A–Z
+스타일 소개|スタイル紹介|About this style
 주종으로 찾기|お酒の種類で探す|Find by drink type
 보유 술의 시세·시음 적기·구성을 한눈에 봐요.|保有するお酒の相場・飲み頃・構成をひと目で確認できます。|See your cellar's value, drinking windows and mix at a glance.
 오늘의 한 잔|今日の一杯|Tonight's Glass
