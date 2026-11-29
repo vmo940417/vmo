@@ -606,7 +606,98 @@ XO장 새우볶음|エビのXO醤炒め|Shrimp in XO sauce
 BLT 샌드위치|BLTサンド|BLT sandwich
 콥 샐러드|コブサラダ|Cobb salad
 키라임 파이|キーライムパイ|Key lime pie
-로디드 베이크드 포테이토|ローデッド・ベイクドポテト|Loaded baked potato`.split("\n").map((l) => l.split("|")));
+로디드 베이크드 포테이토|ローデッド・ベイクドポテト|Loaded baked potato
+국물 닭발|スープ鶏足(辛口)|Spicy chicken feet stew
+숯불 닭발 (직화)|炭火焼き鶏足(辛口)|Charcoal-grilled spicy chicken feet
+곱창전골|ホルモン鍋(コプチャンチョンゴル)|Beef tripe hot pot
+고등어구이 (양념)|サバのヤンニョム焼き|Spicy glazed grilled mackerel
+삼치구이 (소금)|サワラの塩焼き|Salt-grilled Spanish mackerel
+삼치구이 (간장양념)|サワラの醤油焼き|Soy-glazed Spanish mackerel
+꼼장어 소금구이|ヌタウナギの塩焼き|Salt-grilled hagfish
+오징어초무침|イカの甘酢和え(辛口)|Spicy sweet-sour squid salad
+막창구이|マクチャン焼き(ホルモン)|Grilled makchang (pork intestines)
+대창구이|テッチャン焼き|Grilled beef large intestine
+냉채족발 (겨자소스)|冷菜チョッパル(からし和え)|Chilled pork trotters with mustard sauce
+어복쟁반|オボクチェンバン(牛肉の鍋)|Eobok jaengban (beef brisket hot pot)
+김치볶음밥|キムチチャーハン|Kimchi fried rice
+제육덮밥|豚肉の辛炒め丼|Spicy pork rice bowl
+감자전|カムジャジョン(じゃがいもチヂミ)|Potato pancake
+녹두빈대떡|ピンデトク(緑豆チヂミ)|Mung bean pancake
+조개탕 (백합탕)|ハマグリのスープ|Clear clam soup
+닭똥집볶음 (소금·마늘)|砂肝のにんにく塩炒め|Garlic-salt stir-fried chicken gizzards
+닭똥집볶음 (고추장)|砂肝のコチュジャン炒め|Spicy gochujang chicken gizzards
+오돌뼈 (주먹밥)|豚軟骨の辛炒め(おにぎり付き)|Spicy pork cartilage with rice balls
+쭈꾸미 삼겹살 (쭈삼)|イイダコとサムギョプサルの辛炒め|Spicy baby octopus & pork belly
+잔치국수|チャンチグクス(温かいにゅうめん)|Warm anchovy-broth noodles
+비빔국수|ピビングクス(甘辛和え麺)|Spicy sweet-sour cold noodles
+편육|ピョニュク(茹で豚の押し固め)|Pressed boiled pork slices
+머리고기|豚の頭肉|Pork head meat
+마라반 (비빔 마라)|麻辣拌(混ぜ麻辣)|Mala ban (spicy mixed mala)
+바지락볶음 (차오가리)|アサリの辛味炒め(炒蛤蜊)|Spicy stir-fried clams (chao gala)
+어향가지튀김|魚香ナスの揚げ物|Crispy fish-fragrant eggplant
+쯔란가지튀김|クミン揚げナス|Crispy cumin eggplant
+건두부무침 (량반간쓰)|干し豆腐の和え物(涼拌干絲)|Shredded dried tofu salad
+사천 탕수육 (매운맛)|四川風酢豚(辛口)|Spicy Sichuan sweet-and-sour pork
+목화솜 탕수육|ふわふわ酢豚(もち米衣)|Fluffy sweet-and-sour pork
+사천 깐풍기|四川風カンプンギ|Sichuan-style spicy garlic fried chicken
+얼큰 짬뽕탕|辛口チャンポン鍋|Spicy seafood jjamppong hot pot
+꽃빵 & 연유튀김|花巻と練乳揚げ|Flower buns & fried condensed milk
+연어 타다끼|サーモンのたたき|Seared salmon tataki
+연어 뱃살 사시미|サーモンハラス刺身|Salmon belly sashimi
+메로구이 (데리야키)|メロ(銀ムツ)の照り焼き|Teriyaki Chilean sea bass
+메로구이 (소금)|メロの塩焼き|Salt-grilled Chilean sea bass
+닭껍질 꼬치|鶏皮串|Chicken skin skewers
+토마토 삼겹말이 꼬치|トマトの豚バラ巻き串|Pork-belly-wrapped tomato skewers
+염통 꼬치|ハツ串(鶏の心臓)|Chicken heart skewers
+나가사키 짬뽕|長崎ちゃんぽん|Nagasaki champon (white seafood broth)
+간장새우 초밥|醤油漬けエビの寿司|Soy-marinated shrimp sushi
+소고기 불초밥|牛炙り寿司|Seared beef sushi
+해물 야키우동 (간장)|海鮮焼きうどん(醤油)|Seafood yaki udon (soy)
+해물 야키우동 (매운맛)|海鮮焼きうどん(辛口)|Spicy seafood yaki udon
+바지락 술찜 (아사리 사카무시)|アサリの酒蒸し|Sake-steamed clams
+치킨 가라아게 (마요)|唐揚げマヨ|Karaage with mayo
+문어 가라아게|タコの唐揚げ|Fried octopus karaage
+오징어 가라아게|イカの唐揚げ|Fried squid karaage
+연어 육회 (사케 윳케)|サーモンユッケ|Salmon yukhoe (raw salmon tartare)
+로제 파스타|ロゼパスタ(トマトクリーム)|Rosé pasta (tomato cream)
+명란 크림 파스타|明太子クリームパスタ|Pollock roe cream pasta
+라구 파스타 (볼로네제)|ラグーパスタ(ボロネーゼ)|Pasta with ragù (Bolognese)
+고르곤졸라 피자 (꿀)|ゴルゴンゾーラピザ(はちみつ添え)|Gorgonzola pizza with honey
+하와이안 피자|ハワイアンピザ|Hawaiian pizza
+불고기 피자|プルコギピザ|Bulgogi pizza
+콤비네이션 피자|コンビネーションピザ|Combination (supreme) pizza
+찹스테이크 (데리야키)|チャップステーキ(照り焼き)|Teriyaki chop steak
+찹스테이크 (레드와인 소스)|チャップステーキ(赤ワインソース)|Chop steak with red wine sauce
+시저 샐러드|シーザーサラダ|Caesar salad
+리코타 치즈 샐러드|リコッタチーズサラダ|Ricotta salad
+트러플 감자튀김|トリュフフライドポテト|Truffle parmesan fries
+치킨 텐더 (허니머스타드)|チキンテンダー(ハニーマスタード)|Chicken tenders with honey mustard
+소시지 & 사워크라우트|ソーセージとザワークラウト|Sausages with sauerkraut
+슈바인스학세|シュヴァイネハクセ|Schweinshaxe (German roast pork knuckle)
+푸팟퐁 커리|プーパッポンカリー|Poo pad pong curry (soft-shell crab)
+모닝글로리 볶음 (태국식)|空芯菜炒め(タイ風)|Thai stir-fried morning glory
+양지 쌀국수|牛ブリスケットのフォー|Beef brisket pho
+차돌 쌀국수|牛バラ薄切りのフォー|Thin-sliced beef brisket pho
+매운 해물 쌀국수|辛口海鮮フォー|Spicy seafood pho
+볶음 쌀국수 (퍼싸오)|焼きフォー(フォーサオ)|Stir-fried pho noodles (phở xào)
+갈릭 난 / 버터 난|ガーリックナン・バターナン|Garlic naan / butter naan
+양고기 케밥|ラムケバブ|Lamb kebab
+치킨 케밥|チキンケバブ|Chicken kebab
+총좌빙|葱抓餅(台湾ネギパイ)|Taiwanese scallion pancake
+먹태구이 (청양마요)|干しスケトウダラ焼き(青唐マヨ)|Grilled dried pollock with spicy mayo
+쥐포구이|カワハギの干物焼き|Grilled dried filefish
+한치구이|ケンサキイカの干物焼き|Grilled dried spear squid
+황도 (통조림)|黄桃の缶詰|Canned yellow peaches
+인절미 빙수|きな粉餅かき氷|Injeolmi bingsu (roasted soybean shaved ice)
+소금빵|塩パン|Salt butter roll
+솔티캐러멜 휘낭시에|塩キャラメルのフィナンシェ|Salted caramel financier
+크로플|クロッフル|Croffle (croissant waffle)
+두바이 초콜릿|ドバイチョコレート|Dubai chocolate (pistachio kadayif)
+생초콜릿 (파베)|生チョコレート|Pavé (nama) chocolate
+스모어 딥|スモアディップ|S'mores dip
+나초 치즈 딥 (살사·과카몰리)|ナチョス・チーズディップ(サルサ・ワカモレ)|Nachos with cheese dip, salsa & guacamole
+뚝배기 계란찜|トゥッペギ茶碗蒸し|Fluffy steamed egg in a stone pot
+명란 계란탕|明太子入り卵スープ|Egg soup with pollock roe`.split("\n").map((l) => l.split("|")));
 /* 술 스타일·페어링 이유·원칙 — 한국어|日本語|English */
 window.I18N_X.ui.push(...`카베르네 소비뇽|カベルネ・ソーヴィニヨン|Cabernet Sauvignon
 까베르네 소비뇽|カベルネ・ソーヴィニヨン|Cabernet Sauvignon
@@ -1916,6 +2007,97 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   A("헤레스", "Jerez", "Jerez", "赫雷斯");
   A("산루카르 데 바라메다", "Sanlúcar de Barrameda", "Sanlúcar de Barrameda", "桑卢卡尔-德巴拉梅达");
   A("헤레스, 산루카르 데 바라메다", "Jerez, Sanlúcar de Barrameda", "Jerez, Sanlúcar de Barrameda", "赫雷斯、桑卢卡尔-德巴拉梅达");
+  A("국물 닭발", "Pattes de poulet en bouillon épicé", "Zampe di pollo in brodo piccante", "汤汁鸡爪");
+  A("숯불 닭발 (직화)", "Pattes de poulet grillées au charbon", "Zampe di pollo alla brace", "炭烤鸡爪");
+  A("곱창전골", "Fondue de tripes de bœuf", "Stufato di trippa di manzo", "牛肠火锅");
+  A("고등어구이 (양념)", "Maquereau grillé sauce épicée", "Sgombro alla griglia piccante", "辣酱烤鲭鱼");
+  A("삼치구이 (소금)", "Thazard grillé au sel", "Sgombro reale al sale", "盐烤鲅鱼");
+  A("삼치구이 (간장양념)", "Thazard laqué à la sauce soja", "Sgombro reale alla soia", "酱烤鲅鱼");
+  A("꼼장어 소금구이", "Myxine grillée au sel", "Missina alla griglia al sale", "盐烤盲鳗");
+  A("오징어초무침", "Salade de calamars aigre-douce épicée", "Insalata di calamari agrodolce piccante", "凉拌鱿鱼");
+  A("막창구이", "Intestins de porc grillés", "Intestini di maiale alla griglia", "烤猪大肠");
+  A("대창구이", "Gros intestin de bœuf grillé", "Intestino di manzo alla griglia", "烤牛大肠");
+  A("냉채족발 (겨자소스)", "Pieds de porc froids, sauce moutarde", "Piedini di maiale freddi alla senape", "芥末凉拌猪蹄");
+  A("어복쟁반", "Fondue de bœuf à la coréenne", "Bollito di manzo alla coreana", "鱼腹锅(牛肉火锅)");
+  A("김치볶음밥", "Riz sauté au kimchi", "Riso saltato al kimchi", "泡菜炒饭");
+  A("제육덮밥", "Bol de riz au porc épicé", "Riso con maiale piccante", "辣炒猪肉盖饭");
+  A("감자전", "Galette de pommes de terre", "Frittella di patate", "土豆饼");
+  A("녹두빈대떡", "Galette de haricots mungo", "Frittella di fagioli mungo", "绿豆煎饼");
+  A("조개탕 (백합탕)", "Soupe claire de palourdes", "Zuppa chiara di vongole", "蛤蜊清汤");
+  A("닭똥집볶음 (소금·마늘)", "Gésiers de poulet sautés à l'ail", "Ventrigli di pollo all'aglio", "蒜香炒鸡胗");
+  A("닭똥집볶음 (고추장)", "Gésiers de poulet au gochujang", "Ventrigli di pollo piccanti", "辣酱炒鸡胗");
+  A("오돌뼈 (주먹밥)", "Cartilage de porc épicé et boulettes de riz", "Cartilagine di maiale piccante con polpette di riso", "辣炒猪脆骨(配饭团)");
+  A("쭈꾸미 삼겹살 (쭈삼)", "Poulpe et poitrine de porc épicés", "Polpetti e pancetta piccanti", "辣炒小章鱼五花肉");
+  A("잔치국수", "Nouilles en bouillon d'anchois", "Noodles in brodo di acciughe", "喜面(汤面)");
+  A("비빔국수", "Nouilles froides épicées aigres-douces", "Noodles freddi piccanti agrodolci", "韩式拌面");
+  A("편육", "Porc bouilli pressé", "Maiale bollito pressato", "韩式压肉片");
+  A("머리고기", "Viande de tête de porc", "Carne di testa di maiale", "猪头肉");
+  A("마라반 (비빔 마라)", "Mala ban (mélange épicé du Sichuan)", "Mala ban (insalata piccante del Sichuan)", "麻辣拌");
+  A("바지락볶음 (차오가리)", "Palourdes sautées épicées", "Vongole saltate piccanti", "炒蛤蜊");
+  A("어향가지튀김", "Aubergines croustillantes sauce yuxiang", "Melanzane croccanti yuxiang", "鱼香脆茄子");
+  A("쯔란가지튀김", "Aubergines croustillantes au cumin", "Melanzane croccanti al cumino", "孜然脆茄子");
+  A("건두부무침 (량반간쓰)", "Salade de tofu séché", "Insalata di tofu secco", "凉拌干丝");
+  A("사천 탕수육 (매운맛)", "Porc aigre-doux épicé du Sichuan", "Maiale agrodolce piccante del Sichuan", "四川糖醋肉");
+  A("목화솜 탕수육", "Porc aigre-doux en beignet moelleux", "Maiale agrodolce soffice", "棉花糖醋肉");
+  A("사천 깐풍기", "Poulet frit épicé à la sichuanaise", "Pollo fritto piccante del Sichuan", "四川干烹鸡");
+  A("얼큰 짬뽕탕", "Ragoût épicé de fruits de mer jjamppong", "Zuppa piccante di frutti di mare jjamppong", "辣海鲜锅");
+  A("꽃빵 & 연유튀김", "Petits pains fleurs et lait concentré frit", "Panini a fiore e latte condensato fritto", "花卷配炸鲜奶");
+  A("연어 타다끼", "Tataki de saumon", "Tataki di salmone", "炙烤三文鱼");
+  A("연어 뱃살 사시미", "Sashimi de ventrèche de saumon", "Sashimi di ventresca di salmone", "三文鱼腩刺身");
+  A("메로구이 (데리야키)", "Bar du Chili teriyaki", "Spigola cilena teriyaki", "照烧银鳕");
+  A("메로구이 (소금)", "Bar du Chili grillé au sel", "Spigola cilena al sale", "盐烤银鳕");
+  A("닭껍질 꼬치", "Brochettes de peau de poulet", "Spiedini di pelle di pollo", "鸡皮串");
+  A("토마토 삼겹말이 꼬치", "Brochettes de tomates enroulées de poitrine", "Spiedini di pomodoro avvolto nella pancetta", "五花肉卷番茄串");
+  A("염통 꼬치", "Brochettes de cœurs de poulet", "Spiedini di cuori di pollo", "鸡心串");
+  A("나가사키 짬뽕", "Champon de Nagasaki", "Champon di Nagasaki", "长崎强棒面");
+  A("간장새우 초밥", "Sushi de crevettes marinées au soja", "Sushi di gamberi marinati alla soia", "酱虾寿司");
+  A("소고기 불초밥", "Sushi de bœuf flambé", "Sushi di manzo scottato", "炙烤牛肉寿司");
+  A("해물 야키우동 (간장)", "Yaki udon aux fruits de mer (soja)", "Yaki udon ai frutti di mare (soia)", "海鲜炒乌冬(酱油)");
+  A("해물 야키우동 (매운맛)", "Yaki udon épicé aux fruits de mer", "Yaki udon piccante ai frutti di mare", "辣海鲜炒乌冬");
+  A("바지락 술찜 (아사리 사카무시)", "Palourdes à la vapeur de saké", "Vongole al vapore di sake", "清酒蒸蛤蜊");
+  A("치킨 가라아게 (마요)", "Karaage à la mayonnaise", "Karaage con maionese", "蛋黄酱炸鸡块");
+  A("문어 가라아게", "Karaage de poulpe", "Karaage di polpo", "炸章鱼块");
+  A("오징어 가라아게", "Karaage de calamar", "Karaage di calamari", "炸鱿鱼块");
+  A("연어 육회 (사케 윳케)", "Tartare de saumon à la coréenne", "Tartare di salmone alla coreana", "三文鱼生拌");
+  A("로제 파스타", "Pâtes rosées (tomate-crème)", "Pasta rosé (pomodoro e panna)", "玫瑰酱意面");
+  A("명란 크림 파스타", "Pâtes crème aux œufs de colin", "Pasta alla crema con uova di merluzzo", "明太子奶油意面");
+  A("라구 파스타 (볼로네제)", "Pâtes au ragù (bolognaise)", "Pasta al ragù (bolognese)", "肉酱意面");
+  A("고르곤졸라 피자 (꿀)", "Pizza au gorgonzola et miel", "Pizza al gorgonzola con miele", "戈贡佐拉披萨(配蜂蜜)");
+  A("하와이안 피자", "Pizza hawaïenne", "Pizza hawaiana", "夏威夷披萨");
+  A("불고기 피자", "Pizza au bulgogi", "Pizza al bulgogi", "烤肉披萨");
+  A("콤비네이션 피자", "Pizza suprême", "Pizza mista", "至尊披萨");
+  A("찹스테이크 (데리야키)", "Bouchées de bœuf teriyaki", "Bocconcini di manzo teriyaki", "照烧牛肉粒");
+  A("찹스테이크 (레드와인 소스)", "Bouchées de bœuf sauce vin rouge", "Bocconcini di manzo al vino rosso", "红酒汁牛肉粒");
+  A("시저 샐러드", "Salade César", "Insalata Caesar", "凯撒沙拉");
+  A("리코타 치즈 샐러드", "Salade à la ricotta", "Insalata con ricotta", "意式乳清奶酪沙拉");
+  A("트러플 감자튀김", "Frites à la truffe et parmesan", "Patatine al tartufo e parmigiano", "松露薯条");
+  A("치킨 텐더 (허니머스타드)", "Aiguillettes de poulet, miel-moutarde", "Straccetti di pollo fritti, miele e senape", "炸鸡柳配蜂蜜芥末");
+  A("소시지 & 사워크라우트", "Saucisses et choucroute", "Salsicce e crauti", "香肠配酸菜");
+  A("슈바인스학세", "Jarret de porc rôti à l'allemande", "Stinco di maiale alla tedesca", "德国烤猪肘");
+  A("푸팟퐁 커리", "Curry de crabe à carapace molle", "Curry di granchio a guscio molle", "咖喱炒蟹");
+  A("모닝글로리 볶음 (태국식)", "Liseron d'eau sauté à la thaïe", "Spinaci d'acqua saltati alla thailandese", "泰式炒空心菜");
+  A("양지 쌀국수", "Phở à la poitrine de bœuf", "Pho al petto di manzo", "牛腩河粉");
+  A("차돌 쌀국수", "Phở au bœuf émincé", "Pho con manzo a fettine", "肥牛河粉");
+  A("매운 해물 쌀국수", "Phở épicé aux fruits de mer", "Pho piccante ai frutti di mare", "辣海鲜河粉");
+  A("볶음 쌀국수 (퍼싸오)", "Phở sauté", "Pho saltato", "炒河粉");
+  A("갈릭 난 / 버터 난", "Naan à l'ail / au beurre", "Naan all'aglio / al burro", "蒜香馕/黄油馕");
+  A("양고기 케밥", "Kebab d'agneau", "Kebab di agnello", "羊肉卷饼");
+  A("치킨 케밥", "Kebab de poulet", "Kebab di pollo", "鸡肉卷饼");
+  A("총좌빙", "Galette taïwanaise à la ciboule", "Frittella taiwanese al cipollotto", "葱抓饼");
+  A("먹태구이 (청양마요)", "Colin séché grillé, mayo pimentée", "Merluzzo essiccato con maionese piccante", "烤干明太鱼配辣蛋黄酱");
+  A("쥐포구이", "Poisson-lime séché grillé", "Pesce balestra essiccato alla griglia", "烤鱼片干");
+  A("한치구이", "Calmar séché grillé", "Calamaro essiccato alla griglia", "烤干小鱿鱼");
+  A("황도 (통조림)", "Pêches jaunes au sirop", "Pesche sciroppate", "黄桃罐头");
+  A("인절미 빙수", "Bingsu à l'injeolmi", "Bingsu all'injeolmi", "黄豆粉年糕刨冰");
+  A("소금빵", "Petit pain au sel et au beurre", "Panino al burro e sale", "盐面包");
+  A("솔티캐러멜 휘낭시에", "Financier au caramel salé", "Financier al caramello salato", "咸焦糖费南雪");
+  A("크로플", "Croffle", "Croffle", "可颂华夫");
+  A("두바이 초콜릿", "Chocolat de Dubaï", "Cioccolato di Dubai", "迪拜巧克力");
+  A("생초콜릿 (파베)", "Pavé de chocolat", "Cioccolatini nama", "生巧克力");
+  A("스모어 딥", "Dip s'mores", "Dip s'mores", "棉花糖巧克力蘸酱");
+  A("나초 치즈 딥 (살사·과카몰리)", "Nachos, sauce fromage, salsa et guacamole", "Nachos con salsa al formaggio, salsa e guacamole", "玉米片配芝士酱(莎莎酱·牛油果酱)");
+  A("뚝배기 계란찜", "Œufs vapeur en pot de pierre", "Uova al vapore in pentola di pietra", "砂锅蒸蛋");
+  A("명란 계란탕", "Soupe aux œufs et œufs de colin", "Zuppa d'uovo con uova di merluzzo", "明太子鸡蛋汤");
   A("가나다순", "A–Z", "A–Z", "按名称");
   A("스타일 소개", "À propos du style", "Lo stile", "风格介绍");
   A("내 셀러에서 찾기", "Dans ma cave", "Nella mia cantina", "从我的酒窖找");

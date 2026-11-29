@@ -454,4 +454,95 @@ XO장 새우볶음|エビのXO醤炒め|Shrimp in XO sauce
 BLT 샌드위치|BLTサンド|BLT sandwich
 콥 샐러드|コブサラダ|Cobb salad
 키라임 파이|キーライムパイ|Key lime pie
-로디드 베이크드 포테이토|ローデッド・ベイクドポテト|Loaded baked potato`.split("\n").map((l) => l.split("|")));
+로디드 베이크드 포테이토|ローデッド・ベイクドポテト|Loaded baked potato
+국물 닭발|スープ鶏足(辛口)|Spicy chicken feet stew
+숯불 닭발 (직화)|炭火焼き鶏足(辛口)|Charcoal-grilled spicy chicken feet
+곱창전골|ホルモン鍋(コプチャンチョンゴル)|Beef tripe hot pot
+고등어구이 (양념)|サバのヤンニョム焼き|Spicy glazed grilled mackerel
+삼치구이 (소금)|サワラの塩焼き|Salt-grilled Spanish mackerel
+삼치구이 (간장양념)|サワラの醤油焼き|Soy-glazed Spanish mackerel
+꼼장어 소금구이|ヌタウナギの塩焼き|Salt-grilled hagfish
+오징어초무침|イカの甘酢和え(辛口)|Spicy sweet-sour squid salad
+막창구이|マクチャン焼き(ホルモン)|Grilled makchang (pork intestines)
+대창구이|テッチャン焼き|Grilled beef large intestine
+냉채족발 (겨자소스)|冷菜チョッパル(からし和え)|Chilled pork trotters with mustard sauce
+어복쟁반|オボクチェンバン(牛肉の鍋)|Eobok jaengban (beef brisket hot pot)
+김치볶음밥|キムチチャーハン|Kimchi fried rice
+제육덮밥|豚肉の辛炒め丼|Spicy pork rice bowl
+감자전|カムジャジョン(じゃがいもチヂミ)|Potato pancake
+녹두빈대떡|ピンデトク(緑豆チヂミ)|Mung bean pancake
+조개탕 (백합탕)|ハマグリのスープ|Clear clam soup
+닭똥집볶음 (소금·마늘)|砂肝のにんにく塩炒め|Garlic-salt stir-fried chicken gizzards
+닭똥집볶음 (고추장)|砂肝のコチュジャン炒め|Spicy gochujang chicken gizzards
+오돌뼈 (주먹밥)|豚軟骨の辛炒め(おにぎり付き)|Spicy pork cartilage with rice balls
+쭈꾸미 삼겹살 (쭈삼)|イイダコとサムギョプサルの辛炒め|Spicy baby octopus & pork belly
+잔치국수|チャンチグクス(温かいにゅうめん)|Warm anchovy-broth noodles
+비빔국수|ピビングクス(甘辛和え麺)|Spicy sweet-sour cold noodles
+편육|ピョニュク(茹で豚の押し固め)|Pressed boiled pork slices
+머리고기|豚の頭肉|Pork head meat
+마라반 (비빔 마라)|麻辣拌(混ぜ麻辣)|Mala ban (spicy mixed mala)
+바지락볶음 (차오가리)|アサリの辛味炒め(炒蛤蜊)|Spicy stir-fried clams (chao gala)
+어향가지튀김|魚香ナスの揚げ物|Crispy fish-fragrant eggplant
+쯔란가지튀김|クミン揚げナス|Crispy cumin eggplant
+건두부무침 (량반간쓰)|干し豆腐の和え物(涼拌干絲)|Shredded dried tofu salad
+사천 탕수육 (매운맛)|四川風酢豚(辛口)|Spicy Sichuan sweet-and-sour pork
+목화솜 탕수육|ふわふわ酢豚(もち米衣)|Fluffy sweet-and-sour pork
+사천 깐풍기|四川風カンプンギ|Sichuan-style spicy garlic fried chicken
+얼큰 짬뽕탕|辛口チャンポン鍋|Spicy seafood jjamppong hot pot
+꽃빵 & 연유튀김|花巻と練乳揚げ|Flower buns & fried condensed milk
+연어 타다끼|サーモンのたたき|Seared salmon tataki
+연어 뱃살 사시미|サーモンハラス刺身|Salmon belly sashimi
+메로구이 (데리야키)|メロ(銀ムツ)の照り焼き|Teriyaki Chilean sea bass
+메로구이 (소금)|メロの塩焼き|Salt-grilled Chilean sea bass
+닭껍질 꼬치|鶏皮串|Chicken skin skewers
+토마토 삼겹말이 꼬치|トマトの豚バラ巻き串|Pork-belly-wrapped tomato skewers
+염통 꼬치|ハツ串(鶏の心臓)|Chicken heart skewers
+나가사키 짬뽕|長崎ちゃんぽん|Nagasaki champon (white seafood broth)
+간장새우 초밥|醤油漬けエビの寿司|Soy-marinated shrimp sushi
+소고기 불초밥|牛炙り寿司|Seared beef sushi
+해물 야키우동 (간장)|海鮮焼きうどん(醤油)|Seafood yaki udon (soy)
+해물 야키우동 (매운맛)|海鮮焼きうどん(辛口)|Spicy seafood yaki udon
+바지락 술찜 (아사리 사카무시)|アサリの酒蒸し|Sake-steamed clams
+치킨 가라아게 (마요)|唐揚げマヨ|Karaage with mayo
+문어 가라아게|タコの唐揚げ|Fried octopus karaage
+오징어 가라아게|イカの唐揚げ|Fried squid karaage
+연어 육회 (사케 윳케)|サーモンユッケ|Salmon yukhoe (raw salmon tartare)
+로제 파스타|ロゼパスタ(トマトクリーム)|Rosé pasta (tomato cream)
+명란 크림 파스타|明太子クリームパスタ|Pollock roe cream pasta
+라구 파스타 (볼로네제)|ラグーパスタ(ボロネーゼ)|Pasta with ragù (Bolognese)
+고르곤졸라 피자 (꿀)|ゴルゴンゾーラピザ(はちみつ添え)|Gorgonzola pizza with honey
+하와이안 피자|ハワイアンピザ|Hawaiian pizza
+불고기 피자|プルコギピザ|Bulgogi pizza
+콤비네이션 피자|コンビネーションピザ|Combination (supreme) pizza
+찹스테이크 (데리야키)|チャップステーキ(照り焼き)|Teriyaki chop steak
+찹스테이크 (레드와인 소스)|チャップステーキ(赤ワインソース)|Chop steak with red wine sauce
+시저 샐러드|シーザーサラダ|Caesar salad
+리코타 치즈 샐러드|リコッタチーズサラダ|Ricotta salad
+트러플 감자튀김|トリュフフライドポテト|Truffle parmesan fries
+치킨 텐더 (허니머스타드)|チキンテンダー(ハニーマスタード)|Chicken tenders with honey mustard
+소시지 & 사워크라우트|ソーセージとザワークラウト|Sausages with sauerkraut
+슈바인스학세|シュヴァイネハクセ|Schweinshaxe (German roast pork knuckle)
+푸팟퐁 커리|プーパッポンカリー|Poo pad pong curry (soft-shell crab)
+모닝글로리 볶음 (태국식)|空芯菜炒め(タイ風)|Thai stir-fried morning glory
+양지 쌀국수|牛ブリスケットのフォー|Beef brisket pho
+차돌 쌀국수|牛バラ薄切りのフォー|Thin-sliced beef brisket pho
+매운 해물 쌀국수|辛口海鮮フォー|Spicy seafood pho
+볶음 쌀국수 (퍼싸오)|焼きフォー(フォーサオ)|Stir-fried pho noodles (phở xào)
+갈릭 난 / 버터 난|ガーリックナン・バターナン|Garlic naan / butter naan
+양고기 케밥|ラムケバブ|Lamb kebab
+치킨 케밥|チキンケバブ|Chicken kebab
+총좌빙|葱抓餅(台湾ネギパイ)|Taiwanese scallion pancake
+먹태구이 (청양마요)|干しスケトウダラ焼き(青唐マヨ)|Grilled dried pollock with spicy mayo
+쥐포구이|カワハギの干物焼き|Grilled dried filefish
+한치구이|ケンサキイカの干物焼き|Grilled dried spear squid
+황도 (통조림)|黄桃の缶詰|Canned yellow peaches
+인절미 빙수|きな粉餅かき氷|Injeolmi bingsu (roasted soybean shaved ice)
+소금빵|塩パン|Salt butter roll
+솔티캐러멜 휘낭시에|塩キャラメルのフィナンシェ|Salted caramel financier
+크로플|クロッフル|Croffle (croissant waffle)
+두바이 초콜릿|ドバイチョコレート|Dubai chocolate (pistachio kadayif)
+생초콜릿 (파베)|生チョコレート|Pavé (nama) chocolate
+스모어 딥|スモアディップ|S'mores dip
+나초 치즈 딥 (살사·과카몰리)|ナチョス・チーズディップ(サルサ・ワカモレ)|Nachos with cheese dip, salsa & guacamole
+뚝배기 계란찜|トゥッペギ茶碗蒸し|Fluffy steamed egg in a stone pot
+명란 계란탕|明太子入り卵スープ|Egg soup with pollock roe`.split("\n").map((l) => l.split("|")));
