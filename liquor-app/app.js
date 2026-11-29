@@ -173,6 +173,8 @@ function buildIndex() {
   });
 }
 buildIndex();
+// 일본어·영어 화면: 한글 술 이름이 화면 어디에 나와도 그 언어 이름으로 바뀌게 등록
+if (LANG !== "ko" && window.I18N?.add) for (const it of DB) { const n = LANG === "ja" ? it.ja || it.en : it.en; if (it.ko && n) window.I18N.add(it.ko, n); }
 function searchScored(q, limit = 50) {
   const nq = norm(q); if (!nq) return [];
   const kor = hasHangul(nq);
@@ -553,6 +555,7 @@ const TABS = ["pair", "search", "cellar", "ranking", "guide"];
   document.addEventListener("touchcancel", () => { if (on) { on = false; view.style.transition = ease; view.style.transform = "translateX(0)"; setTimeout(reset, 340); } }, { passive: true });
 })();
 function setChrome(tab, title, back = false) {
+  document.documentElement.dataset.tab = tab;
   document.querySelectorAll("#tabbar button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
   $("#title").innerHTML = title ?? `<span class="seal">${bottle("wine")}</span>오늘술상`;
   $("#backBtn").classList.toggle("hidden", !back);
@@ -586,7 +589,7 @@ function topScore(it) {
 }
 // 언어에 맞는 대표 이름과 나머지 이름
 const nameOf = (it) => (LANG === "en" ? it.en || it.ko : LANG === "ja" ? it.ja || it.en || it.ko : it.ko || it.en);
-const altNames = (it) => [...new Set([it.ko, it.en, it.ja || it.zh].filter((x) => x && x !== nameOf(it)))].join(" · ");
+const altNames = (it) => [...new Set((LANG === "ko" ? [it.ko, it.en, it.ja || it.zh] : [it.en, it.ja]).filter((x) => x && x !== nameOf(it)))].join(" · ");
 function itemRow(it) {
   const c = CATS[it.cat] || CATS.other;
   const sub2 = [c.ko, it.country, it.style, it.abv].filter((x) => !EMPTY(x)).join(" · ");
@@ -806,15 +809,15 @@ function renderDetail(id, tab) {
 }
 function renderItem(it, tab, base) {
   const c = CATS[it.cat] || CATS.other;
-  setChrome("search", esc(it.ko || it.en), true);
+  setChrome("search", esc(nameOf(it)), true);
   const tabs = [["overview", "개요"], ["price", "가격"], ["ingredients", ING_LABEL[it.cat] || "원료"], ["ratings", "평가"], ["pairing", "페어링"]];
   const stats = [["도수", it.abv], ["산지", it.country], ["현지가", priceShort(it)]].filter(([, v]) => !EMPTY(v));
   view.innerHTML = `
     <section class="hero cat-${esc(it.cat)}">
       <span class="glyph">${bottle(it.cat)}</span>
       <span class="kind">${esc(c.en)} · ${esc(c.ko)}${it.web ? " · WEB" : ""}${it.user || it.edited ? " · 내 정보" : ""}</span>
-      <h2>${esc(it.ko || it.en)}</h2>
-      ${[it.en, it.ja, it.zh].filter((x) => x && x !== it.ko).length ? `<div class="names">${esc([it.en, it.ja, it.zh].filter((x) => x && x !== it.ko).join("  ·  "))}</div>` : ""}
+      <h2>${esc(nameOf(it))}</h2>
+      ${altNames(it) ? `<div class="names">${esc(altNames(it).replaceAll(" · ", "  ·  "))}</div>` : ""}
       ${stats.length ? `<div class="stats" style="grid-template-columns:repeat(${stats.length},1fr)">${stats.map(([k, v]) => `<div class="stat"><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
     </section>
     <nav class="dtabs" id="dtabs">${tabs.map(([k, v]) => `<button data-t="${k}" class="${k === tab ? "active" : ""}">${v}</button>`).join("")}</nav>
@@ -1421,9 +1424,9 @@ function renderSettings() {
 
 /* ───────── 시작 ───────── */
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
-window.SulApp = { $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
+window.SulApp = { nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v81";
+const APP_VERSION = "2026.11-v82";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

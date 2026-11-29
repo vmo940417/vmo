@@ -654,3 +654,24 @@ details.panel.fold[open] > summary { margin-bottom: 10px; }
 .d-photo-ph { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: calc(20px * var(--fs)); opacity: .85; padding: 12px; text-align: center; }
 .d-credit { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 10px 6px; font-size: 10.5px; color: #fff; text-decoration: none;
   background: linear-gradient(transparent, rgba(0,0,0,.6)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 히어로 장식 병 그림이 버튼 터치를 가로채지 않게 */
+.glyph { pointer-events: none; }
+.hero .c-mini, .hero .c-mini button { position: relative; z-index: 2; }
+
+/* 탭별 배경 사진 — 흐리고 어둡게 깔아 글은 그대로 잘 보이게 */
+html { background: var(--bg); }
+body { background: transparent; }
+#bgPhoto { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--bg); }
+#bgPhoto::before { content: ""; position: absolute; inset: -12px; background: center 30% / cover no-repeat; filter: blur(2px) saturate(.9); transition: background-image .35s ease; }
+#bgPhoto::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 52%, transparent) 0%, color-mix(in srgb, var(--bg) 66%, transparent) 50%, color-mix(in srgb, var(--bg) 84%, transparent) 100%); }
+:root[data-tab="pair"] #bgPhoto::before { background-image: url(bg/pair.webp); }
+:root[data-tab="search"] #bgPhoto::before { background-image: url(bg/search.webp); }
+:root[data-tab="cellar"] #bgPhoto::before { background-image: url(bg/cellar.webp); }
+:root[data-tab="ranking"] #bgPhoto::before { background-image: url(bg/ranking.webp); }
+:root[data-tab="guide"] #bgPhoto::before { background-image: url(bg/guide.webp); }
+/* 사진 위 카드는 반투명 유리 느낌 — 글자 대비는 유지 */
+:root[data-tab] .panel, :root[data-tab] .item, :root[data-tab] .daily, :root[data-tab] .segtabs, :root[data-tab] .c-stat, :root[data-tab] .stat-card {
+  background-color: color-mix(in srgb, var(--paper) 80%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+:root[data-tab] .daily { background-color: color-mix(in srgb, color-mix(in srgb, var(--accent) 5%, var(--paper)) 82%, transparent); }

@@ -1,0 +1,337 @@
+/* 음식 이름 — 한국어|日本語|English */
+window.I18N_X.ui.push(...`삼겹살 구이|サムギョプサル(豚バラ焼き)|Grilled pork belly
+삼겹살|サムギョプサル|Pork belly
+스테이크|ステーキ|Steak
+광어회|ヒラメの刺身|Flatfish sashimi
+해물파전|海鮮チヂミ|Seafood pancake
+소갈비 구이 (양념)|牛カルビ焼き(タレ)|Marinated beef short ribs
+불고기|プルコギ|Bulgogi
+돼지갈비 (양념)|豚カルビ(タレ)|Marinated pork ribs
+제육볶음|豚肉の辛炒め(チェユクポックム)|Spicy stir-fried pork
+닭갈비|タッカルビ|Dakgalbi (spicy chicken)
+후라이드 치킨|フライドチキン|Fried chicken
+양념치킨|ヤンニョムチキン|Korean sweet-spicy chicken
+떡볶이|トッポッキ|Tteokbokki
+김치찌개|キムチチゲ|Kimchi stew
+된장찌개|テンジャンチゲ(味噌チゲ)|Doenjang stew
+보쌈 / 수육|ポッサム / スユク(茹で豚)|Bossam / boiled pork
+족발|チョッパル(豚足)|Jokbal (pork trotters)
+소갈비찜|牛カルビの蒸し煮(カルビチム)|Braised beef short ribs
+잡채|チャプチェ|Japchae
+비빔밥|ビビンバ|Bibimbap
+광어회 / 흰살 생선회|ヒラメ・白身魚の刺身|Flatfish / white-fish sashimi
+간장게장|カンジャンケジャン|Soy-marinated crab
+고등어구이|サバの塩焼き|Grilled mackerel
+장어구이 (양념)|うなぎのタレ焼き|Grilled eel (glazed)
+물냉면|水冷麺|Cold buckwheat noodles
+순두부찌개|スンドゥブチゲ|Soft tofu stew
+낙지볶음 / 쭈꾸미볶음|テナガダコ・イイダコの辛炒め|Spicy stir-fried octopus
+초밥 (스시)|寿司|Sushi
+참치회 (도로)|マグロの刺身(トロ)|Tuna sashimi (toro)
+연어회|サーモンの刺身|Salmon sashimi
+덴푸라 (튀김)|天ぷら|Tempura
+야키토리 (타레)|焼き鳥(タレ)|Yakitori (tare)
+돈카츠|とんかつ|Tonkatsu
+돈코츠 라멘|豚骨ラーメン|Tonkotsu ramen
+오뎅탕 / 어묵탕|おでん|Oden (fish cake soup)
+스키야키|すき焼き|Sukiyaki
+아게다시 도후 / 두부 요리|揚げ出し豆腐・豆腐料理|Agedashi tofu
+사바 시오야키|サバの塩焼き|Saba shioyaki
+립아이 스테이크|リブアイステーキ|Ribeye steak
+안심 스테이크|ヒレステーキ|Tenderloin steak
+양갈비 구이|ラムチョップのグリル|Grilled lamb chops
+바비큐 립|バーベキューリブ|BBQ ribs
+로스트 치킨|ローストチキン|Roast chicken
+오리 가슴살 구이|鴨胸肉のロースト|Seared duck breast
+토마토 파스타|トマトパスタ|Tomato pasta
+까르보나라 / 크림 파스타|カルボナーラ・クリームパスタ|Carbonara / cream pasta
+마르게리타 피자|マルゲリータピザ|Pizza Margherita
+페퍼로니 피자|ペパロニピザ|Pepperoni pizza
+버섯 리조또|きのこのリゾット|Mushroom risotto
+버섯 리조토|きのこのリゾット|Mushroom risotto
+생굴|生牡蠣|Raw oysters
+랍스터 버터구이|オマール海老のバター焼き|Butter-grilled lobster
+흰살생선 구이 (레몬)|白身魚のグリル(レモン)|Grilled white fish (lemon)
+연어 스테이크|サーモンステーキ|Salmon steak
+샐러드|サラダ|Salad
+샤퀴테리 (하몽·살라미)|シャルキュトリー(生ハム・サラミ)|Charcuterie (jamón, salami)
+염소치즈 샐러드|シェーヴルチーズのサラダ|Goat cheese salad
+숙성 하드치즈 (파르미지아노·콩테)|熟成ハードチーズ(パルミジャーノ・コンテ)|Aged hard cheese (Parmigiano, Comté)
+블루치즈|ブルーチーズ|Blue cheese
+푸아그라|フォアグラ|Foie gras
+태국 그린커리|タイのグリーンカレー|Thai green curry
+마파두부|麻婆豆腐|Mapo tofu
+북경오리|北京ダック|Peking duck
+탕수육|酢豚(タンスユク)|Sweet & sour pork
+딤섬 / 만두|点心・餃子|Dim sum / dumplings
+초콜릿 케이크|チョコレートケーキ|Chocolate cake
+과일 타르트|フルーツタルト|Fruit tart
+치즈케이크|チーズケーキ|Cheesecake
+동파육|東坡肉(トンポーロー)|Dongpo pork
+깐풍기|カンプンギ(鶏の甘辛揚げ)|Kkanpunggi (spicy garlic chicken)
+짬뽕|チャンポン(韓国式辛い麺)|Jjamppong (spicy seafood noodles)
+대게찜 / 꽃게찜|ズワイガニ・ワタリガニの蒸し|Steamed snow crab / blue crab
+훈제연어|スモークサーモン|Smoked salmon
+홍어삼합|ホンオ三合(発酵エイ・豚・キムチ)|Hongeo samhap (fermented skate)
+육회|ユッケ|Yukhoe (beef tartare)
+견과·건과일 안주|ナッツ・ドライフルーツ|Nuts & dried fruit
+삼계탕|サムゲタン|Samgyetang
+감자탕|カムジャタン|Pork bone stew
+순대국밥|スンデクッパ|Sundae gukbap
+순대|スンデ(韓国の腸詰め)|Sundae (Korean blood sausage)
+곱창구이|コプチャン焼き(ホルモン焼き)|Grilled beef intestines
+닭볶음탕|タッポックムタン(鶏の辛煮)|Spicy braised chicken
+찜닭|チムタク|Jjimdak (braised chicken)
+아구찜|アンコウの辛い蒸し煮|Spicy braised monkfish
+갈치조림|タチウオの辛い煮付け|Braised cutlassfish
+갈치구이|タチウオの塩焼き|Grilled cutlassfish
+골뱅이무침|ツブ貝の和え物|Spicy sea snail salad
+꼬막무침|ハイガイの和え物|Seasoned cockles
+홍합탕|ムール貝のスープ|Mussel soup
+육전|牛肉のジョン|Beef jeon
+김치전|キムチチヂミ|Kimchi pancake
+부대찌개|プデチゲ|Budae jjigae (army stew)
+설렁탕|ソルロンタン|Seolleongtang (ox bone soup)
+갈비탕|カルビタン|Galbitang (short rib soup)
+물회|ムルフェ(冷たい刺身スープ)|Mulhoe (cold raw fish soup)
+산낙지|サンナクチ(生ダコ)|Live octopus
+닭발|鶏の足の辛炒め|Spicy chicken feet
+오징어숙회|茹でイカ|Blanched squid
+간장치킨|醤油チキン|Soy garlic chicken
+곰장어구이|ヌタウナギ焼き|Grilled hagfish
+떡갈비|トッカルビ|Tteokgalbi (grilled short-rib patty)
+라면|ラーメン(韓国インスタント麺)|Ramyeon
+김밥|キンパ|Gimbap
+차돌박이|チャドルバギ(牛バラ薄切り焼き)|Thin-sliced brisket
+한우 구이|韓牛の焼肉|Grilled Hanwoo beef
+목살 구이|豚肩ロース焼き|Grilled pork neck
+해물탕|ヘムルタン(海鮮鍋)|Spicy seafood stew
+두부김치|豆腐キムチ|Tofu with stir-fried kimchi
+어묵꼬치|おでん串|Fish cake skewers
+불도장|仏跳牆|Buddha jumps over the wall
+유산슬|三絲(ユサンスル)|Yusanseul (seafood stir-fry)
+팔보채|八宝菜|Palbochae (eight-treasure stir-fry)
+깐쇼새우|エビチリ(韓国式)|Kkanso shrimp
+깐풍새우|エビの甘辛揚げ|Kkanpung shrimp
+칠리새우|エビチリ|Chili shrimp
+크림새우|エビマヨ|Cream shrimp
+고추잡채|チンジャオロースー風炒め|Pepper japchae
+양장피|ヤンジャンピ(冷菜盛り合わせ)|Yangjangpi (cold platter)
+짜장면|ジャージャー麺|Jjajangmyeon
+볶음밥|チャーハン|Fried rice
+꿔바로우|鍋包肉(グオバオロウ)|Guobaorou
+유린기|油淋鶏(ユーリンチー)|Youlin chicken
+라조기|辣子鶏(ラーズーチー)|Lajogi (chili chicken)
+라즈지|辣子鶏(ラーズーチー)|Laziji (chili chicken)
+마라탕|麻辣湯|Malatang
+마라샹궈|麻辣香鍋|Mala xiang guo
+훠궈|火鍋|Hot pot
+양꼬치|羊肉串|Lamb skewers
+양고기 꼬치|羊肉串|Lamb skewers
+멘보샤|メンボシャ(エビパン)|Shrimp toast
+샤오롱바오|小籠包|Xiaolongbao
+군만두|焼き餃子|Pan-fried dumplings
+슈마이|焼売|Shumai
+춘권|春巻き|Spring rolls
+탄탄면|担々麺|Dan dan noodles
+우육면|牛肉麺|Beef noodle soup
+어향가지|魚香茄子|Fish-fragrant eggplant
+토마토 달걀볶음|トマトと卵の炒め物|Tomato & egg stir-fry
+오향장육|五香醤肉|Five-spice braised beef
+해파리냉채|クラゲの冷菜|Jellyfish salad
+궁보계정|宮保鶏丁|Kung pao chicken
+회과육|回鍋肉|Twice-cooked pork
+산라탕|酸辣湯|Hot & sour soup
+탕추위|糖醋魚|Sweet & sour fish
+광둥식 생선찜|広東風蒸し魚|Cantonese steamed fish
+차샤오|叉焼(チャーシュー)|Char siu
+해삼 요리|ナマコ料理|Sea cucumber
+전복 굴소스볶음|アワビのオイスターソース炒め|Abalone in oyster sauce
+소고기 굴소스볶음|牛肉のオイスターソース炒め|Beef in oyster sauce
+차우멘|焼きそば(炒麺)|Chow mein
+수자육|水煮肉|Shuizhu beef
+량피|涼皮|Liangpi
+피단두부|ピータン豆腐|Century egg tofu
+계란탕|卵スープ|Egg drop soup
+마늘 깐풍두부|豆腐のにんにく甘辛揚げ|Garlic kkanpung tofu
+규동|牛丼|Gyudon
+오야코동|親子丼|Oyakodon
+가츠동|カツ丼|Katsudon
+카이센동|海鮮丼|Kaisendon
+우나동|うな丼|Unadon
+가라아게|唐揚げ|Karaage
+오코노미야키|お好み焼き|Okonomiyaki
+타코야키|たこ焼き|Takoyaki
+샤브샤브|しゃぶしゃぶ|Shabu-shabu
+우동|うどん|Udon
+소바|そば|Soba
+야키소바|焼きそば|Yakisoba
+야키토리 (소금)|焼き鳥(塩)|Yakitori (salt)
+츠쿠네|つくね|Tsukune
+쿠시카츠|串カツ|Kushikatsu
+에다마메|枝豆|Edamame
+히야얏코|冷奴|Hiyayakko
+자완무시|茶碗蒸し|Chawanmushi
+고등어 미소니|サバの味噌煮|Mackerel simmered in miso
+방어 데리야키|ブリの照り焼き|Yellowtail teriyaki
+은대구 미소구이|銀ダラの西京焼き|Miso black cod
+니쿠자가|肉じゃが|Nikujaga
+카레라이스|カレーライス|Curry rice
+카츠카레|カツカレー|Katsu curry
+오므라이스|オムライス|Omurice
+쇼유 라멘|醤油ラーメン|Shoyu ramen
+미소 라멘|味噌ラーメン|Miso ramen
+방어회|ブリの刺身|Yellowtail sashimi
+성게알 (우니)|ウニ|Sea urchin (uni)
+연어알 (이쿠라)|イクラ|Salmon roe (ikura)
+다마고야키|卵焼き|Tamagoyaki
+유부초밥|いなり寿司|Inari sushi
+아부리 초밥|炙り寿司|Aburi sushi
+함박스테이크|ハンバーグ|Hamburg steak
+고로케|コロッケ|Croquettes
+에비후라이|エビフライ|Fried shrimp
+야키니쿠|焼肉|Yakiniku
+명란구이|焼き明太子|Grilled pollock roe
+시샤모구이|ししゃも焼き|Grilled shishamo
+이카야키|イカ焼き|Grilled squid
+요세나베|寄せ鍋|Yosenabe
+감바스 알 아히요|ガンバス・アル・アヒージョ|Gambas al ajillo
+봉골레 파스타|ボンゴレ|Vongole pasta
+알리오 올리오|ペペロンチーノ|Aglio e olio
+라자냐|ラザニア|Lasagna
+뇨끼|ニョッキ|Gnocchi
+파에야|パエリア|Paella
+비프 부르기뇽|ブフ・ブルギニョン|Boeuf bourguignon
+수제 햄버거|手作りハンバーガー|Gourmet burger
+피시 앤 칩스|フィッシュ&チップス|Fish & chips
+슈니첼|シュニッツェル|Schnitzel
+홍합 화이트와인찜|ムール貝の白ワイン蒸し|Mussels in white wine
+카프레제|カプレーゼ|Caprese
+부라타 샐러드|ブッラータのサラダ|Burrata salad
+치즈 플래터|チーズの盛り合わせ|Cheese platter
+치즈 퐁듀|チーズフォンデュ|Cheese fondue
+키슈|キッシュ|Quiche
+스테이크 타르타르|ステーキタルタル|Steak tartare
+코코뱅|コック・オ・ヴァン|Coq au vin
+오소부코|オッソブーコ|Osso buco
+포크 벨리 로스트|ローストポークベリー|Roast pork belly
+로스트비프|ローストビーフ|Roast beef
+양송이 수프|マッシュルームスープ|Mushroom soup
+클램 차우더|クラムチャウダー|Clam chowder
+세비체|セビーチェ|Ceviche
+타코|タコス|Tacos
+클럽 샌드위치|クラブサンドイッチ|Club sandwich
+에그 베네딕트|エッグベネディクト|Eggs Benedict
+부야베스|ブイヤベース|Bouillabaisse
+양고기 스튜|ラムシチュー|Lamb stew
+포르케타|ポルケッタ|Porchetta
+버팔로 윙|バッファローウィング|Buffalo wings
+콰트로 포르마지 피자|クアトロフォルマッジ|Quattro formaggi pizza
+참치 스테이크|マグロステーキ|Tuna steak
+오리 콩피|鴨のコンフィ|Duck confit
+라타투이|ラタトゥイユ|Ratatouille
+쌀국수|フォー|Pho
+팟타이|パッタイ|Pad thai
+똠얌꿍|トムヤムクン|Tom yum goong
+분짜|ブンチャー|Bun cha
+나시고렝|ナシゴレン|Nasi goreng
+탄두리 치킨|タンドリーチキン|Tandoori chicken
+버터치킨 커리|バターチキンカレー|Butter chicken curry
+반미|バインミー|Banh mi
+월남쌈|生春巻き|Vietnamese spring rolls
+쏨땀|ソムタム|Som tam
+마싸만 커리|マッサマンカレー|Massaman curry
+레드커리|レッドカレー|Red curry
+사테|サテ|Satay
+미고렝|ミーゴレン|Mie goreng
+락사|ラクサ|Laksa
+른당|ルンダン|Rendang
+카오팟|カオパット|Khao pad
+팟카파오|ガパオ|Pad kra pao
+무삥|ムーピン|Moo ping
+랍|ラープ|Larb
+분보후에|ブンボーフエ|Bun bo Hue
+반쎄오|バインセオ|Banh xeo
+짜조|揚げ春巻き(チャーゾー)|Cha gio
+껌땀|コムタム|Com tam
+비리야니|ビリヤニ|Biryani
+치킨 티카 마살라|チキンティッカマサラ|Chicken tikka masala
+팔락 파니르|パラックパニール|Palak paneer
+달 커리|ダルカレー|Dal curry
+사모사|サモサ|Samosa
+키마 커리|キーマカレー|Keema curry
+로건 조시|ローガンジョシュ|Rogan josh
+하이난 치킨라이스|海南チキンライス|Hainanese chicken rice
+칠리크랩|チリクラブ|Chili crab
+바쿠테|バクテー|Bak kut teh
+나시르막|ナシレマ|Nasi lemak
+차퀘이테우|チャークイティオ|Char kway teow
+케밥|ケバブ|Kebab
+샤와르마|シャワルマ|Shawarma
+팔라펠|ファラフェル|Falafel
+후무스|フムス|Hummus
+루러우판|魯肉飯(ルーローハン)|Lu rou fan
+과바오|割包(グアバオ)|Gua bao
+지파이|鶏排(ジーパイ)|Taiwanese fried chicken
+까코|カーコー(魚のスープ)|Ca kho
+똠카까이|トムカーガイ|Tom kha gai
+팟씨유|パッシーイウ|Pad see ew
+룸피아|ルンピア|Lumpia
+아도보|アドボ|Adobo
+시니강|シニガン|Sinigang
+레촌|レチョン|Lechon
+마른오징어|するめ|Dried squid
+노가리|干しスケトウダラ(ノガリ)|Dried pollock (nogari)
+감자튀김|フライドポテト|French fries
+나초|ナチョス|Nachos
+소시지 구이|焼きソーセージ|Grilled sausages
+육포|ビーフジャーキー|Beef jerky
+버터 팝콘|バターポップコーン|Butter popcorn
+땅콩|ピーナッツ|Peanuts
+올리브|オリーブ|Olives
+과일 플레이트|フルーツ盛り合わせ|Fruit plate
+콘치즈|コーンチーズ|Corn cheese
+계란말이|卵焼き(韓国式)|Rolled omelette
+치즈스틱|チーズスティック|Cheese sticks
+어니언링|オニオンリング|Onion rings
+김부각|海苔の天ぷら(キムブガク)|Seaweed chips
+프레첼|プレッツェル|Pretzels
+감자칩|ポテトチップス|Potato chips
+건과일|ドライフルーツ|Dried fruit
+버섯구이|きのこのグリル|Grilled mushrooms
+티라미수|ティラミス|Tiramisu
+마카롱|マカロン|Macarons
+크렘 브륄레|クレームブリュレ|Crème brûlée
+판나코타|パンナコッタ|Panna cotta
+바닐라 아이스크림|バニラアイス|Vanilla ice cream
+다크초콜릿|ダークチョコレート|Dark chocolate
+애플파이|アップルパイ|Apple pie
+피칸 파이|ピーカンパイ|Pecan pie
+까눌레|カヌレ|Canelé
+크루아상|クロワッサン|Croissant
+피낭시에|フィナンシェ|Financier
+약과|薬菓(ヤックァ)|Yakgwa (honey cookie)
+인절미|インジョルミ(きな粉餅)|Injeolmi (rice cake)
+호떡|ホットク|Hotteok
+팥빙수|パッピンス|Patbingsu
+다이후쿠|大福|Daifuku
+도라야키|どら焼き|Dorayaki
+말차 디저트|抹茶スイーツ|Matcha dessert
+망고 찹쌀밥|マンゴーもち米|Mango sticky rice
+에그타르트|エッグタルト|Egg tart
+츄러스|チュロス|Churros
+와플|ワッフル|Waffles
+크레페|クレープ|Crêpes
+딸기 생크림 케이크|いちごのショートケーキ|Strawberry cream cake
+레몬 타르트|レモンタルト|Lemon tart
+초콜릿 무스|チョコレートムース|Chocolate mousse
+브라우니|ブラウニー|Brownies
+당근 케이크|キャロットケーキ|Carrot cake
+드라이 에이징 립아이 스테이크|ドライエイジング・リブアイステーキ|Dry-aged ribeye
+양갈비 로즈메리 구이|ラムチョップのローズマリー焼き|Rosemary lamb chops
+베이징 카오야(북경오리)|北京ダック|Peking duck
+홍소육(동파육)|紅焼肉(東坡肉)|Red-braised pork
+돈코츠·사쓰마아게|豚骨・さつま揚げ|Tonkotsu & satsuma-age
+땅콩·짭짤한 냉채|ピーナッツ・塩味の冷菜|Peanuts & salty cold dishes
+말린 과일·견과|ドライフルーツ・ナッツ|Dried fruit & nuts
+숙성 체다·콩테|熟成チェダー・コンテ|Aged cheddar & Comté`.split("\n").map((l) => l.split("|")));

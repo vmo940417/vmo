@@ -37,7 +37,7 @@
     return card("d-drink", "🍷 오늘의 한 병 추천", `
       <a class="d-main" href="#/item/${enc(it.id)}/overview">
         <span class="dot cat-${esc(it.cat)}">${window.bottle(it.cat)}</span>
-        <span><div class="d-title">${esc(it.ko || it.en)}</div><div class="d-sub">${esc([it.en !== it.ko ? it.en : "", it.country, it.region].filter(Boolean).join(" · "))}</div></span></a>
+        <span><div class="d-title">${esc(A().nameOf ? A().nameOf(it) : it.ko || it.en)}</div><div class="d-sub">${esc([A().altNames ? A().altNames(it) : it.en !== it.ko ? it.en : "", it.country, it.region].filter(Boolean).join(" · "))}</div></span></a>
       <p class="d-why">${esc(it.desc)}</p>
       ${t.nose || t.palate ? `<p class="d-sub">향 ${esc(t.nose || "—")} · 맛 ${esc(t.palate || "—")}</p>` : ""}`);
   }

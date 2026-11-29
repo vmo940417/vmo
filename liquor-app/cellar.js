@@ -11,7 +11,7 @@ export function setupCellar(ctx) {
   const YEAR = () => new Date().getFullYear();
   const today = () => new Date().toISOString().slice(0, 10);
   const itemOf = (b) => (b.itemId && findById(b.itemId)) || null;
-  const nameOf = (b) => b.name || itemOf(b)?.ko || itemOf(b)?.en || "이름 없는 와인";
+  const nameOf = (b) => b.name || (itemOf(b) && window.SulApp?.nameOf ? window.SulApp.nameOf(itemOf(b)) : itemOf(b)?.ko || itemOf(b)?.en) || "이름 없는 와인";
   const catOf = (b) => itemOf(b)?.cat || b.cat || "wine";
   const active = () => C.bottles.filter((b) => b.qty > 0);
   const won = (n) => "₩" + Math.round(n).toLocaleString("ko-KR");
@@ -403,10 +403,10 @@ export function setupCellar(ctx) {
     const typeQ = new Map(WINE_TYPES.map((t) => [t, qOf(WA.filter((b) => wineType(b) === t))]).filter(([, q]) => q));
     let lt = store.get("cellar.t", "all"); if (lc !== "wine" || (lt !== "all" && !typeQ.has(lt))) lt = "all";
     const GROUPS = {
-      all: [["none", "묶지 않기"], ["cat", "술 종류"], ["country", "국가"]],
-      wine: [["none", "묶지 않기"], ["country", "국가"], ["region", "산지"], ["grape", "품종"], ...(lt === "all" ? [["type", "와인 종류"]] : []), ["vintage", "빈티지"]],
-      sake: [["none", "묶지 않기"], ["region", "현"], ["grade", "등급"]],
-    }[lc] || [["none", "묶지 않기"], ["country", "국가"], ["grade", "스타일"]];
+      all: [["none", "전체"], ["grape", "품종"], ["country", "국가"]],
+      wine: [["none", "전체"], ["country", "국가"], ["region", "산지"], ["grape", "품종"], ...(lt === "all" ? [["type", "와인 종류"]] : []), ["vintage", "빈티지"]],
+      sake: [["none", "전체"], ["region", "현"], ["grade", "등급"]],
+    }[lc] || [["none", "전체"], ["country", "국가"], ["grade", "스타일"]];
     let lg = store.get("cellar.g." + lc, lc === "wine" ? "country" : "none"); if (!GROUPS.some(([k]) => k === lg)) lg = "none";
     const GFN = { cat: (b) => CATS[catOf(b)]?.ko || "기타", country: countryOf, grape: grapeOf, type: wineType, grade: gradeOf, vintage: (b) => b.vintage || "NV",
       region: (b) => (lc === "wine" ? `${countryOf(b)} · ${regionOf(b)}` : regionOf(b)) };
@@ -448,7 +448,7 @@ export function setupCellar(ctx) {
       <div class="section-title">보유 목록 <small>${fl.length}종 · ${qOf(fl)}병</small></div>
       <div class="chips dchips" id="lcChips"><button class="chip ${lc === "all" ? "active" : ""}" data-lc="all">전체 <small>${n}</small></button>${[...catQ].map(([c, q]) => `<button class="chip ${lc === c ? "active" : ""}" data-lc="${c}">${CATS[c]?.emoji || ""} ${esc(CATS[c]?.ko || c)} <small>${q}</small></button>`).join("")}</div>
       ${lc === "wine" ? `<div class="chips dchips sub" id="ltChips"><button class="chip ${lt === "all" ? "active" : ""}" data-lt="all">와인 전체 <small>${qOf(WA)}</small></button>${[...typeQ].map(([t, q]) => `<button class="chip ${lt === t ? "active" : ""}" data-lt="${t}">${t} <small>${q}</small></button>`).join("")}</div>` : ""}
-      <div class="chips dchips sub lgroup" id="lgChips"><span class="lglab">묶어 보기</span>${GROUPS.map(([k, v]) => `<button class="chip ${lg === k ? "active" : ""}" data-lg="${k}">${v}</button>`).join("")}</div>
+      <div class="chips dchips sub lgroup" id="lgChips">${GROUPS.map(([k, v]) => `<button class="chip ${lg === k ? "active" : ""}" data-lg="${k}">${v}</button>`).join("")}</div>
       <div class="chips" id="cf">${[["all", "전체"], ["ready", "시음 적기"], ["aging", "숙성 중"], ["past", "지남"], ["any", "언제든"]].map(([k, v]) => `<button class="chip ${k === filt ? "active" : ""}" data-f="${k}">${v}</button>`).join("")}
         <span style="flex:none;width:8px"></span>${[["window", "적기순"], ["buy", "최근 구매"], ["price", "시세"], ["name", "이름"]].map(([k, v]) => `<button class="chip ${k === sort ? "active" : ""}" data-s="${k}">${v}</button>`).join("")}</div>
       <div id="clist">${listHTML()}</div></div>` : ""}

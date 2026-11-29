@@ -48,25 +48,96 @@
     ["점", "点", "pt"], ["더 보기", "もっと見る", "More"], ["구글 추천 검색어", "Googleのおすすめ検索", "Google suggestions"],
   ];
   const map = { ja: new Map(), en: new Map() };
-  for (const [ko, ja, en] of D) { map.ja.set(ko, ja); map.en.set(ko, en); }
   let lang = "ko";
   try { lang = JSON.parse(localStorage.getItem("sulsajeon.lang") || '"ko"') || "ko"; } catch {}
-  const t = (s) => (lang === "ko" ? s : map[lang]?.get(s) ?? s);
-  // 화면에 그려진 고정 문구를 통째로 바꾼다 (텍스트·placeholder·aria-label)
+  // 사전은 i18n-dict.js가 나중에 로드되므로 처음 쓸 때 만든다
+  let built = false, PAT = [], W = {};
+  function build() {
+    if (built) return; built = true;
+    const X = window.I18N_X || { ui: [], pat: [], wja: {}, wen: {} };
+    for (const [ko, ja, en] of [...D, ...X.ui]) { if (!ko) continue; if (ja) map.ja.set(ko, ja); if (en) map.en.set(ko, en); }
+    PAT = X.pat; W = lang === "ja" ? X.wja : X.wen;
+  }
+  const H = /[가-힣]/;
+  const UNIT = { ja: { 종: "種", 병: "本", 건: "件", 점: "点", 개: "件", 회: "回", 곳: "か所", 년: "年" }, en: { 종: "", 병: " btl", 건: "", 점: " pt", 개: "", 회: "×", 곳: "", 년: " yr" } };
+  // 한글 → 가타카나 (외래어 산지·이름용 마지막 수단)
+  const KC = ["g", "kk", "n", "d", "tt", "r", "m", "b", "pp", "s", "ss", "", "j", "jj", "ch", "k", "t", "p", "h"];
+  const KV = ["a", "e", "ya", "e", "o", "e", "yo", "ye", "o", "wa", "we", "we", "yo", "u", "wo", "we", "wi", "yu", "u", "ui", "i"];
+  const KF = ["", "ク", "ク", "ク", "ン", "ン", "ン", "ト", "ル", "ル", "ル", "ル", "ル", "ル", "ル", "ル", "ム", "プ", "プ", "ス", "ッ", "ン", "ジ", "チ", "ク", "ト", "プ", ""];
+  const R = (x) => x.split(" ");
+  const ROW = { "": R("ア イ ウ エ オ"), g: R("ガ ギ グ ゲ ゴ"), k: R("カ キ ク ケ コ"), n: R("ナ ニ ヌ ネ ノ"), d: R("ダ ディ ドゥ デ ド"), t: R("タ ティ トゥ テ ト"),
+    r: R("ラ リ ル レ ロ"), m: R("マ ミ ム メ モ"), b: R("バ ビ ブ ベ ボ"), p: R("パ ピ プ ペ ポ"), s: R("サ シ ス セ ソ"), j: R("ジャ ジ ジュ ジェ ジョ"), ch: R("チャ チ チュ チェ チョ"), h: R("ハ ヒ フ ヘ ホ") };
+  const ALIAS = { kk: "k", tt: "t", pp: "p", ss: "s", jj: "ch" };
+  const VI = { a: 0, i: 1, u: 2, e: 3, o: 4 };
+  const kana = (c, v) => {
+    c = ALIAS[c] ?? c; const r = ROW[c];
+    if (VI[v] != null) return r[VI[v]];
+    if (v === "ui") return r[2] + "イ";
+    const base = v.slice(1);
+    if (v[0] === "y") {
+      if (!c) return { a: "ヤ", u: "ユ", o: "ヨ", e: "イェ" }[base];
+      if (c === "s") return { a: "シャ", u: "シュ", o: "ショ", e: "シェ" }[base];
+      if (c === "j" || c === "ch") return r[VI[base]];
+      return r[1] + { a: "ャ", u: "ュ", o: "ョ", e: "ェ" }[base];
+    }
+    if (!c) return { a: "ワ", i: "ウィ", e: "ウェ", o: "ウォ" }[base];
+    return r[2] + { a: "ァ", i: "ィ", e: "ェ", o: "ォ" }[base];
+  };
+  function translit(s) {
+    let out = "";
+    for (const ch of s) {
+      const c = ch.charCodeAt(0) - 0xac00;
+      if (c < 0 || c > 11171) { out += ch; continue; }
+      const i = Math.floor(c / 588), v = Math.floor((c % 588) / 28), f = c % 28;
+      out += kana(KC[i], KV[v]) + KF[f];
+    }
+    return out;
+  }
+  const isSentence = (s) => /(니다|어요|에요|예요|해요|돼요|이다|한다|된다|있다|[다요음함]\.?)$/.test(s) || s.split(/\s+/).length > 5;
+  function core(k) {
+    let v = map[lang].get(k); if (v != null) return v;
+    const u = k.match(/^([\d,]+)\s*(종|병|건|점|개|회|곳|년)$/); if (u) return u[1] + UNIT[lang][u[2]];
+    for (const [re, ja, en] of PAT) { const r = k.match(re); const f = lang === "ja" ? ja : en; if (r && f) return f.replace(/\$(\d)/g, (_, i) => tr(r[+i] || "", false)); }
+    return null;
+  }
+  // 한 문구 번역: 통째 → 앞뒤 기호 떼고 → 패턴 → ' · ' 조각 → 단어 단위(데이터 문맥이면 가타카나)
+  function tr(s, data) {
+    if (!s || !H.test(s)) return s;
+    const pre = s.match(/^[^\p{L}\p{N}$’‘(]*/u)[0], suf = s.slice(pre.length).match(/[\s›↗:·]*$/)[0];
+    const k = s.slice(pre.length, s.length - suf.length);
+    let v = core(s) ?? (k !== s ? core(k) : null);
+    if (v != null) return core(s) != null ? v : pre + v + suf;
+    if (k.includes(" · ")) return pre + k.split(" · ").map((x) => tr(x, data)).join(" · ") + suf;
+    const all = (parts, j) => { const o = parts.map((x) => tr(x, data)); return o.some((x) => H.test(x)) ? s : pre + o.join(j) + suf; };
+    if (k.includes(", ") && !isSentence(k)) return all(k.split(", "), lang === "ja" ? "、" : ", ");
+    if (/[^\s]·[^\s]/.test(k) && !isSentence(k)) return all(k.split("·"), lang === "ja" ? "・" : " · ");
+    if (isSentence(k)) return s;
+    // (괄호) 안쪽도 따로
+    const pm = k.match(/^(.+?)\s*\((.+)\)$/); if (pm) { const a = tr(pm[1], data), b = tr(pm[2], data); if (a !== pm[1] || b !== pm[2]) return pre + a + (lang === "ja" ? "(" + b + ")" : ` (${b})`) + suf; }
+    const words = k.split(/\s+/); let hit = 0;
+    const one = (w) => { if (!H.test(w)) return w; const t = W[w] ?? map[lang].get(w); if (t != null) return t; const m = w.match(/^(.+?)\((.+)\)$/); if (m) { const x = one(m[1]); if (x != null) return x + "(" + (H.test(m[2]) ? one(m[2]) ?? m[2] : m[2]) + ")"; } return null; };
+    const out = words.map((w) => { const t = one(w); if (t != null && H.test(w)) hit++; return t; });
+    if (out.some((x) => x == null) && !(lang === "ja" && data === "name")) return s;
+    const res = words.map((w, i) => out[i] ?? translit(w));
+    return pre + (lang === "ja" ? res.join(res.every((x) => /^[゠-ヿ・ー]+$/.test(x)) ? "・" : " ") : res.join(" ")) + suf;
+  }
+  const t = (s) => { if (lang === "ko") return s; build(); return core(s) ?? s; };
+  const NAME = ".name,.names,.d-title,h2,#title";
+  // 화면에 그려진 문구를 바꾼다 (텍스트·placeholder·aria-label)
   function translate(root) {
     if (lang === "ko" || !root) return;
-    const m = map[lang];
+    build();
     const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n; (n = tw.nextNode());) {
-      const raw = n.nodeValue, k = raw.trim();
-      if (!k || !/[가-힣]/.test(k)) continue;
-      const v = m.get(k);
-      if (v != null) n.nodeValue = raw.replace(k, v);
-      else { const r = k.match(/^(\d[\d,]*)\s*(종|병|건|점)$/); if (r) n.nodeValue = raw.replace(k, r[1] + (lang === "ja" ? { 종: "種", 병: "本", 건: "件", 점: "点" }[r[2]] : { 종: "", 병: " btl", 건: "", 점: " pt" }[r[2]])); }
+      const raw = n.nodeValue; if (!H.test(raw)) continue;
+      const el = n.parentElement; if (!el || el.closest("script,style,input,textarea,[data-no-tr]")) continue;
+      const k = raw.trim(), v = tr(k, el.closest(NAME) ? "name" : "");
+      if (v !== k) n.nodeValue = raw.replace(k, v);
     }
-    root.querySelectorAll?.("[placeholder],[aria-label]").forEach((el) => {
-      for (const a of ["placeholder", "aria-label"]) { const v = el.getAttribute(a); if (v && m.has(v)) el.setAttribute(a, m.get(v)); }
+    root.querySelectorAll?.("[placeholder],[aria-label],[title]").forEach((el) => {
+      for (const a of ["placeholder", "aria-label", "title"]) { const v = el.getAttribute(a); if (v && H.test(v)) { const x = tr(v, false); if (x !== v) el.setAttribute(a, x); } }
     });
   }
-  window.I18N = { lang, t, translate, langs: [["ko", "한국어"], ["ja", "日本語"], ["en", "English"]] };
+  const add = (ko, v) => { build(); if (ko && v && !map[lang].has(ko)) map[lang].set(ko, v); };
+  window.I18N = { lang, t, translate, add, langs: [["ko", "한국어"], ["ja", "日本語"], ["en", "English"]] };
 })();
