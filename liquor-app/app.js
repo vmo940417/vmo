@@ -608,7 +608,7 @@ function topScore(it) {
 }
 // 언어에 맞는 대표 이름과 나머지 이름
 const nameOf = (it) => (LANG === "en" ? it.en || it.ko : LANG === "ja" ? it.ja || it.en || it.ko : it.ko || it.en);
-const altNames = (it) => [...new Set((LANG === "ko" ? [it.ko, it.en, it.ja || it.zh] : [it.en, it.ja]).filter((x) => x && x !== nameOf(it)))].join(" · ");
+const altNames = (it) => [...new Set((LANG === "ko" ? [it.ko, it.en, it.ja || it.zh] : LANG === "ja" ? [it.en, it.ja] : []).filter((x) => x && x !== nameOf(it)))].join(" · ");
 function itemRow(it) {
   const c = CATS[it.cat] || CATS.other;
   const sub2 = [c.ko, it.country, it.style, it.abv].filter((x) => !EMPTY(x)).join(" · ");
@@ -851,7 +851,7 @@ function renderItem(it, tab, base) {
   view.innerHTML = `
     <section class="hero cat-${esc(it.cat)}">
       <span class="glyph">${bottle(it.cat)}</span>
-      <span class="kind">${esc(c.en)} · ${esc(c.ko)}${it.web ? " · WEB" : ""}${it.user || it.edited ? " · 내 정보" : ""}</span>
+      <span class="kind">${esc(c.en)}${c.ko !== c.en ? ` · ${esc(c.ko)}` : ""}${it.web ? " · WEB" : ""}${it.user || it.edited ? " · 내 정보" : ""}</span>
       <h2>${esc(nameOf(it))}</h2>
       ${altNames(it) ? `<div class="names">${esc(altNames(it).replaceAll(" · ", "  ·  "))}</div>` : ""}
       ${stats.length ? `<div class="stats" style="grid-template-columns:repeat(${stats.length},1fr)">${stats.map(([k, v]) => `<div class="stat"><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
@@ -1483,7 +1483,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v100";
+const APP_VERSION = "2026.11-v101";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

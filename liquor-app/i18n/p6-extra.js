@@ -12,8 +12,41 @@ window.I18N_X.ui.push(...`미국 소매가에서 수입 마진 제외 추정|米
 함께 먹으면 좋은 음식|一緒に楽しみたい料理|Great with
 보유 목록|保有リスト|My bottles
 전체|すべて|All
-품종|品種|Grape
+품종|品種|Grapes
 없음|なし|None
+셀러가 비어 있어요|セラーは空です|Your cellar is empty
+와인을 추가하면 시음 적기와 페어링을 관리해 드려요|ワインを追加すると、飲み頃とペアリングを管理します|Add wine and we'll track drinking windows and pairings for you
+시세는 앱 내장 현지 참고가(추정치) 기준이에요. 최신 시세는 각 병 화면의 와인서쳐 링크에서 확인하세요. 막대·칸을 누르면 어떤 술인지 보여요.|相場はアプリ内蔵の現地参考価格(推定値)基準です。最新相場は各ボトル画面のWine-Searcherリンクで確認してください。グラフをタップすると該当するお酒が表示されます。|Values use built-in local price estimates. Check each bottle's Wine-Searcher link for current prices. Tap a bar or cell to see which bottles.
+시세는 앱 내장 현지 참고가 기준이에요. 셀러 화면의 ‘와인서쳐 시세 모두 불러오기’를 쓰면 와인은 더 정확해져요. 막대·칸을 누르면 어떤 술인지 보여요.|相場はアプリ内蔵の現地参考価格に基づきます。セラー画面の「Wine-Searcher相場をすべて取得」を使うとワインはより正確になります。グラフをタップすると該当するお酒が表示されます。|Values use built-in local reference prices. Use 'Load all Wine-Searcher prices' on the cellar screen for more accurate wine prices. Tap a bar or cell to see which bottles.
+점수는 최근 빈티지/출품 기준 통상 범위이며 '확인'은 출처에서 최신 점수를 보세요. 출처 링크는 해당 사이트로 한정한 구글 검색을 엽니다 — 맨 위 결과를 누르면 이 술의 페이지입니다. ‘실시간 점수 불러오기’를 한 번 하면 찾은 출처는 그 술의 페이지로 바로 연결됩니다.|スコアは最近のヴィンテージ・出品の通常範囲です。「確認」で出典の最新スコアを見てください。出典リンクはそのサイトに限定したGoogle検索を開きます — 一番上の結果がこのお酒のページです。「リアルタイムスコアを取得」を一度行うと、見つかった出典はそのお酒のページに直接つながります。|Scores show typical ranges for recent vintages or releases — tap 'Check' for the latest at each source. Source links open a Google search limited to that site; the top result is this drink's page. After you load live scores once, links go straight to the drink's page.
+글렌캐런|グレンケアン|Glencairn glass
+1월의 제철 술 추천|1月の旬のおすすめ|In season for January
+📅 1월의 제철 술 추천|📅 1月の旬のおすすめ|📅 In season for January
+2월의 제철 술 추천|2月の旬のおすすめ|In season for February
+📅 2월의 제철 술 추천|📅 2月の旬のおすすめ|📅 In season for February
+3월의 제철 술 추천|3月の旬のおすすめ|In season for March
+📅 3월의 제철 술 추천|📅 3月の旬のおすすめ|📅 In season for March
+4월의 제철 술 추천|4月の旬のおすすめ|In season for April
+📅 4월의 제철 술 추천|📅 4月の旬のおすすめ|📅 In season for April
+5월의 제철 술 추천|5月の旬のおすすめ|In season for May
+📅 5월의 제철 술 추천|📅 5月の旬のおすすめ|📅 In season for May
+6월의 제철 술 추천|6月の旬のおすすめ|In season for June
+📅 6월의 제철 술 추천|📅 6月の旬のおすすめ|📅 In season for June
+7월의 제철 술 추천|7月の旬のおすすめ|In season for July
+📅 7월의 제철 술 추천|📅 7月の旬のおすすめ|📅 In season for July
+8월의 제철 술 추천|8月の旬のおすすめ|In season for August
+📅 8월의 제철 술 추천|📅 8月の旬のおすすめ|📅 In season for August
+9월의 제철 술 추천|9月の旬のおすすめ|In season for September
+📅 9월의 제철 술 추천|📅 9月の旬のおすすめ|📅 In season for September
+10월의 제철 술 추천|10月の旬のおすすめ|In season for October
+📅 10월의 제철 술 추천|📅 10月の旬のおすすめ|📅 In season for October
+11월의 제철 술 추천|11月の旬のおすすめ|In season for November
+📅 11월의 제철 술 추천|📅 11月の旬のおすすめ|📅 In season for November
+12월의 제철 술 추천|12月の旬のおすすめ|In season for December
+📅 12월의 제철 술 추천|📅 12月の旬のおすすめ|📅 In season for December
+도수가 높아 식사 요리와는 술이 앞서기 쉽습니다|度数が高く、食事の料理ではお酒が勝ちやすいです|High proof can overpower a savory meal
+디저트 와인은 매운 식사 요리와 겉돕니다|デザートワインは辛い食事の料理とは合いません|Dessert wines clash with spicy savory dishes
+파나마-태평양 만국박람회|パナマ太平洋万国博覧会|Panama–Pacific International Exposition
 아주 작게|とても小さく|Extra small
 작게|小さく|Small
 음식 먼저|料理から|Food first
@@ -50,32 +83,43 @@ window.I18N_X.pat.push(
   [/^향 (.+)$/, "香り $1", "Nose: $1"], [/^맛 (.+)$/, "味わい $1", "Palate: $1"],
   [/^(.+) ([A-Z]+)급$/, "$1 $2クラス", "$1 $2 grade"],
   [/^Google 검색 연동 · (사용 중|사용 안 함)$/, "Google検索連携 · $1", "Google search · $1"], [/^사용 중$/, "使用中", "On"],
+  [/^(\d+)개 크뤼 블렌드$/, "$1つのクリュのブレンド", "blend of $1 crus"], [/^(\d+)점 등$/, "$1点など", "$1 pts and more"], [/^(.+) 1위\((\d+)\)$/, "$1 1位($2)", "#1 on $1 ($2)"],
   [/^평가 기준: (.+)$/, "評価基準: $1", "Rated by: $1"],
   [/^(\d{4}) 빈티지 (.+)$/, "$1年ヴィンテージ $2", "$1 vintage $2"],
   [/^([A-Z]+)급$/, "$1クラス", "$1 grade"],
 );
-for (const l of `더프타운|ダフタウン
-파리|パリ
-지라르두프|ジラルドゥフ
-나바리|名張
-산시성|山西省
-미들턴|ミドルトン
-코크|コーク
-금박|金箔
-라벨별|ラベル別
-카스티용|カスティヨン
-아몬티야도|アモンティリャード
-로카몬피나|ロッカモンフィーナ
-코르피나트|コルピナット
-블렌드|ブレンド
-맥아|麦芽
-옥수수|トウモロコシ
-수수|コーリャン
-호밀|ライ麦
-밀|小麦
-찹쌀|もち米
-포도|ブドウ
-글레라|グレーラ
-코르비나|コルヴィーナ
-네로|ネロ
-다볼라|ダーヴォラ`.split("\n")) { const [k, v] = l.split("|"); window.I18N_X.wja[k] = v; }
+for (const l of `더프타운|ダフタウン|Dufftown
+파리|パリ|Paris
+지라르두프|ジラルドゥフ|Żyrardów
+나바리|名張|Nabari
+산시성|山西省|Shanxi
+미들턴|ミドルトン|Midleton
+코크|コーク|Cork
+금박|金箔|gold leaf
+라벨별|ラベル別|varies by label
+카스티용|カスティヨン|Castillon
+아몬티야도|アモンティリャード|Amontillado
+로카몬피나|ロッカモンフィーナ|Roccamonfina
+코르피나트|コルピナット|Corpinnat
+블렌드|ブレンド|blend
+바이젠+자몽|ヴァイツェン+グレープフルーツ|Weizen + grapefruit
+하이트진로|ハイトジンロ|HiteJinro
+지평주조|砥平酒造|Jipyeong Brewery
+오비맥주|OBビール|OB Beer
+키야쇼주조|木屋正酒造|Kiyasho Shuzo
+등|など|etc.
+연분주|年份酒|Nianfen
+카베르네-쉬라즈|カベルネ・シラーズ|Cabernet–Shiraz
+행화촌|杏花村|Xinghuacun
+분주|汾酒|Fenjiu
+맥아|麦芽|Malted
+옥수수|トウモロコシ|Corn
+수수|コーリャン|Sorghum
+호밀|ライ麦|Rye
+밀|小麦|Wheat
+찹쌀|もち米|Glutinous rice
+포도|ブドウ|Grapes
+글레라|グレーラ|Glera
+코르비나|コルヴィーナ|Corvina
+네로|ネロ|Nero
+다볼라|ダーヴォラ|d'Avola`.split("\n")) { const [k, v, e] = l.split("|"); window.I18N_X.wja[k] = v; if (e) window.I18N_X.wen[k] = e; }
