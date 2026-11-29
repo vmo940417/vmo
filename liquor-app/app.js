@@ -1364,10 +1364,12 @@ function renderRanking(cat) {
 }
 
 /* ───────── 설정 ───────── */
-const STYLES_UI = [["wine", "와인 레드", "linear-gradient(140deg,#4a0d22,#7a1f3d 55%,#a3385a)"], ["navy", "미드나잇 네이비", "linear-gradient(140deg,#0f2340,#1f3f6e 55%,#3f6aa3)"],
-  ["forest", "포레스트 그린", "linear-gradient(140deg,#0f2a1f,#24503b 55%,#4f8a68)"], ["champagne", "샴페인 골드", "linear-gradient(140deg,#4a3712,#8a6a2a 55%,#c9a35a)"],
-  ["mono", "모노 미니멀", "linear-gradient(140deg,#111,#2b2b2b 55%,#4a4a4a)"],
-  ["portal", "그린 포털 (네이버풍)", "linear-gradient(90deg,#03c75a 0 50%,#f5f6f7 50%)"], ["clean", "클린 화이트 (구글풍)", "linear-gradient(90deg,#fff 0 55%,#1a73e8 55% 70%,#fff 70%)"]];
+// 견본: 왼쪽 = 대표색(상단 큰 카드 색), 오른쪽 = 앱 배경색 — 7종 모두 같은 형식
+const sw = (hero, bg) => `${hero} left/55% 100% no-repeat, ${bg}`;
+const STYLES_UI = [["wine", "와인 레드", sw("linear-gradient(140deg,#4a0d22,#7a1f3d 55%,#a3385a)", "#f7f2ea")], ["navy", "미드나잇 네이비", sw("linear-gradient(140deg,#0f2340,#1f3f6e 55%,#3f6aa3)", "#f3f5f8")],
+  ["forest", "포레스트 그린", sw("linear-gradient(140deg,#0f2a1f,#24503b 55%,#4f8a68)", "#f2f5f0")], ["champagne", "샴페인 골드", sw("linear-gradient(140deg,#4a3712,#8a6a2a 55%,#c9a35a)", "#faf6ee")],
+  ["mono", "모노 미니멀", sw("linear-gradient(140deg,#111,#2b2b2b 55%,#4a4a4a)", "#f4f4f4")],
+  ["portal", "그린 포털 (네이버풍)", sw("linear-gradient(#03c75a,#03c75a)", "#f5f6f7")], ["clean", "클린 화이트 (구글풍)", sw("linear-gradient(#1a73e8,#1a73e8)", "#ffffff")]];
 // 글꼴: body = 본문(--sans), head = 제목(--serif, 없으면 본문과 같게). gf = Google Fonts 패밀리 지정, css = 그 밖의 CSS 주소
 const FB = `-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif`;
 const PRET = `"Pretendard Variable", Pretendard, ${FB}`;
@@ -1502,7 +1504,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v111";
+const APP_VERSION = "2026.11-v112";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

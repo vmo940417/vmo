@@ -479,7 +479,8 @@ h1, h2, h3, .panel h3, .section-title, .hero h2, .sheet-h, .lgh b, .dgh b { lett
 /* 설정 — 화면 스타일 고르기 */
 .stylegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
 .stylepick { border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 14px; padding: 8px 8px 9px; text-align: left; font: inherit; font-size: calc(13px * var(--fs)); }
-.stylepick i { display: block; height: 34px; border-radius: 9px; margin-bottom: 6px; }
+.stylepick { display: flex; flex-direction: column; justify-content: flex-start; }
+.stylepick i { display: block; height: 34px; border-radius: 9px; margin-bottom: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
 .stylepick.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); font-weight: 700; }
 .fontpick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .fontpick button { border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 14px; padding: 10px 6px; font-size: calc(13px * var(--fs)); }
