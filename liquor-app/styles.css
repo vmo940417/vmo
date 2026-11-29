@@ -791,3 +791,8 @@ body { background: transparent; }
 .hero2 .h2-txt p.names { margin: 0; font-size: calc(13px * var(--fs)); opacity: .85; }
 .hero2 .h2-tag { max-width: 70%; overflow: hidden; text-overflow: ellipsis; }
 .hero2 .stats { margin-top: 2px; }
+
+/* '내 셀러' 바로가기 버튼도 위 큰 상자와 같은 테마 색으로 (예전엔 항상 와인색) */
+.cellar-cta { background: var(--g-hero, var(--g-wine)); }
+:root[data-style="clean"] .cellar-cta { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+/* 음식 먼저 상자도 테마가 있으면 같은 색 — 기본 테마는 원래대로 */
