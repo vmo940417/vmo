@@ -796,3 +796,17 @@ body { background: transparent; }
 .cellar-cta { background: var(--g-hero, var(--g-wine)); }
 :root[data-style="clean"] .cellar-cta { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
 /* 음식 먼저 상자도 테마가 있으면 같은 색 — 기본 테마는 원래대로 */
+
+/* 설정 — 화면 언어 선택 (휴대폰에서는 스크롤 목록으로 열림) */
+.lang-select { width: 100%; font: inherit; font-size: calc(15px * var(--fs)); padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--paper); color: var(--ink); appearance: auto; }
+
+/* 결과 나눔 버튼(보유 목록·페어링·시음 기록·백업 / 내 셀러에서 찾기·주종으로 찾기): 한 화면에 모두 보이게 */
+.segtabs { gap: 3px; padding: 4px; overflow-x: hidden; }
+.segtabs button { flex: 1 1 auto; min-width: 0; padding: 8px 4px; letter-spacing: -0.03em;
+  font-size: min(calc(13px * var(--fs)), 4.1vw); }
+.segtabs button small { font-size: .82em; margin-left: 1px; }
+.segtabs button { font-size: calc(14px * var(--fs)); }
+/* 병 모양 3칸의 글자도 칸 안에 들어오게 */
+.alerts.a3 .al span { font-size: min(calc(11.5px * var(--fs)), 3.6vw); line-height: 1.2; white-space: normal; text-align: center; padding: 0 4px; }
+.alerts.a3 .al b { font-size: min(calc(21px * var(--fs)), 7vw); }

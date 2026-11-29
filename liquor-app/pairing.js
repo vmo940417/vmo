@@ -194,7 +194,7 @@
     drawCellar(res.food);
     const rows = res.results.filter((r) => filter === "all" || r.beverage.type === filter);
     $("#presult").innerHTML = `
-      <div class="section-title">📋 목록에서 고르기 <small>${esc(res.food.name_ko)} · ${rows.length}종</small></div>
+      <div class="section-title">📋 주종으로 찾기 <small>${esc(res.food.name_ko)} · ${rows.length}종</small></div>
       ${res.source === "keyword" ? `<p class="hint">등록되지 않은 음식이라 이름으로 맛을 추정했어요. 결과가 대략적일 수 있습니다.</p>` : ""}
       <div class="chips" id="pfilter">${FILTERS.map(([k, v]) => `<button class="chip ${k === filter ? "active" : ""}" data-t="${k}">${v}</button>`).join("")}</div>
       <div class="list">${rows.map((r, i) => styleRow(r, i + 1, res.food.name_ko)).join("")}</div>`;
@@ -204,7 +204,8 @@
     $("#pcellar").dataset.paneOf = "pair"; $("#pcellar").dataset.pane = "cellar";
     $("#presult").dataset.paneOf = "pair"; $("#presult").dataset.pane = "list";
     // 술 종류 필터를 누른 뒤에는 목록을 열어 둔다
-    $("#pseg").innerHTML = segTabs("pair", [{ k: "cellar", label: "🍷 내 셀러에서 고르기" }, { k: "list", label: "📋 목록에서 고르기", n: rows.length }], filter !== "all" ? "list" : "");
+    // 검색하면 결과를 바로 펼친다: 셀러에 맞는 병이 있으면 '내 셀러에서 찾기', 없으면 '주종으로 찾기'
+    $("#pseg").innerHTML = segTabs("pair", [{ k: "cellar", label: "🍷 내 셀러에서 찾기" }, { k: "list", label: "📋 주종으로 찾기", n: rows.length }], filter !== "all" || !hasCellar ? "list" : "cellar");
     wireSeg(view, () => $("#pseg").scrollIntoView({ block: "start", behavior: "smooth" }));
     // 검색 결과가 화면 아래에 가려지지 않게: 결과 버튼 위치로 바로 내려 준다
     requestAnimationFrame(() => $("#pseg").scrollIntoView({ block: "start" }));
@@ -223,7 +224,7 @@
       box.innerHTML = `<a class="p-cellar-empty" href="#/cellar">🍷 셀러에 와인을 넣어 두면 ‘${esc(food.name_ko)}’에 맞는 병을 내 셀러에서 골라 드려요 ›</a>`;
       return;
     }
-    box.innerHTML = `<div class="section-title">🍷 내 셀러에서 고르기 <small>보유 ${list.length}종 중</small></div>${cellarPicksHTML(food, list)}`;
+    box.innerHTML = `<div class="section-title">🍷 내 셀러에서 찾기 <small>보유 ${list.length}종 중</small></div>${cellarPicksHTML(food, list)}`;
   }
   // 음식 하나에 대해 보유 병을 점수 매겨 목록 HTML로 (페어링 탭·셀러 화면 공용)
   function cellarPicksHTML(food, list) {

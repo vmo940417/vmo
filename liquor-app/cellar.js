@@ -460,7 +460,8 @@ export function setupCellar(ctx) {
       <div class="panel" ${n ? 'data-pane-of="cellar" data-pane="backup"' : ""}><h3>백업</h3><p class="hint" style="margin-top:0">셀러 기록은 이 휴대폰에만 저장돼요. 폰을 바꾸거나 앱 데이터를 지우기 전에 백업 파일을 저장해 두세요.</p>
         <div class="linkbtns"><button class="btn ghost" id="cExp">백업 파일 저장</button><button class="btn ghost" id="cImp">백업 불러오기</button><button class="btn ghost" id="cCsv">엑셀(CSV) 저장</button></div>
         <input type="file" id="cImpFile" accept="application/json,.json" class="hidden" /></div>`;
-    SA().wireSeg(view);
+    // '보유 목록'을 열 때마다 술 종류·묶기·상태 필터를 모두 '전체'로 되돌린다
+    SA().wireSeg(view, (k) => { if (k !== "list") return; ["cellar.c", "cellar.t", "cellar.f"].forEach((x) => store.set(x, "all")); store.set("cellar.g.all", "none"); renderCellar(); });
     $("#cAdd").onclick = () => openBottleSheet();
     $("#cDash")?.addEventListener("click", () => go("#/cellar/dash"));
     $("#cWsAll")?.addEventListener("click", async (e) => {

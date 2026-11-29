@@ -15,7 +15,7 @@
   ["와인 · 레드", "ワイン · 赤", "Wine · Red"], ["와인 · 화이트", "ワイン · 白", "Wine · White"],
   // 셀러
   ["현지 참고가 합계", "現地参考価格の合計", "Total local reference price"], ["＋ 셀러에 추가", "＋ セラーに追加", "＋ Add to cellar"], ["＋ 내 셀러에 추가", "＋ マイセラーに追加", "＋ Add to my cellar"],
-  ["📊 셀러 분석", "📊 セラー分析", "📊 Cellar analysis"], ["시음 기록", "テイスティング記録", "Tasting log"],
+  ["📊 셀러 분석", "📊 セラー分析", "📊 Cellar analysis"], ["시음 기록", "試飲記録", "Tasting log"],
   ["음식을 고르면 내 셀러에 있는 술 중에서만 어울리는 병을 점수 순으로 골라 드려요", "料理を選ぶと、マイセラーのお酒の中から合うボトルをスコア順に選びます", "Pick a dish and we'll rank the best matches from your cellar"],
   ["묶어 보기", "まとめて表示", "Group"], ["묶지 않기", "まとめない", "Ungroup"], ["술 종류", "お酒の種類", "Type"], ["국가", "国", "Country"],
   ["지남", "ピーク過ぎ", "Past peak"], ["언제든", "いつでも", "Anytime"], ["적기순", "飲み頃順", "Drinking window"], ["최근 구매", "最近購入", "Recently bought"],

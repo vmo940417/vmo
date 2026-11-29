@@ -176,7 +176,7 @@ function buildIndex() {
 }
 buildIndex();
 // 일본어·영어 화면: 한글 술 이름이 화면 어디에 나와도 그 언어 이름으로 바뀌게 등록
-if (LANG !== "ko" && window.I18N?.add) for (const it of DB) { const n = LANG === "ja" ? it.ja || it.en : it.en; if (it.ko && n) window.I18N.add(it.ko, n); }
+if (LANG !== "ko" && window.I18N?.add) for (const it of DB) { const n = LANG === "ja" ? it.ja || it.en : LANG === "zh" ? it.zh || it.en : it.en; if (it.ko && n) window.I18N.add(it.ko, n); }
 function searchScored(q, limit = 50) {
   const nq = norm(q); if (!nq) return [];
   const kor = hasHangul(nq);
@@ -613,7 +613,7 @@ function topScore(it) {
   return p ? `<div class="score"><b>${esc(p)}</b>현지가</div>` : "";
 }
 // 언어에 맞는 대표 이름과 나머지 이름
-const nameOf = (it) => (LANG === "en" ? it.en || it.ko : LANG === "ja" ? it.ja || it.en || it.ko : it.ko || it.en);
+const nameOf = (it) => (LANG === "ja" ? it.ja || it.en || it.ko : LANG === "zh" ? it.zh || it.en || it.ko : LANG === "ko" ? it.ko || it.en : it.en || it.ko);
 const altNames = (it) => [...new Set((LANG === "ko" ? [it.ko, it.en, it.ja || it.zh] : LANG === "ja" ? [it.en, it.ja] : []).filter((x) => x && x !== nameOf(it)))].join(" · ");
 function itemRow(it) {
   const c = CATS[it.cat] || CATS.other;
@@ -680,7 +680,7 @@ function voiceInput(onText) {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) return toast(t("이 브라우저는 음성 검색을 지원하지 않아요. Chrome·Safari 최신 버전에서 써 주세요."));
   const r = new SR();
-  r.lang = { ko: "ko-KR", ja: "ja-JP", en: "en-US" }[LANG] || "ko-KR";
+  r.lang = { ko: "ko-KR", ja: "ja-JP", en: "en-US", fr: "fr-FR", it: "it-IT", zh: "zh-CN" }[LANG] || "ko-KR";
   r.interimResults = false; r.maxAlternatives = 1;
   let got = false;
   r.onresult = (e) => { got = true; const v = (e.results[0]?.[0]?.transcript || "").trim().replace(/[.。]$/, ""); if (v) onText(v); };
@@ -716,7 +716,16 @@ function wireSeg(root, onChange) {
       SEG[id] = k; show(k); if (k) onChange?.(k);
     };
     show(nav.dataset.act);
+    fitSeg(nav); requestAnimationFrame(() => fitSeg(nav)); setTimeout(() => fitSeg(nav), 120);   // 번역이 적용된 뒤 한 번 더
   });
+}
+// 나눔 버튼 글자가 한 줄에 다 보이도록: 넘치면 글자를 한 단계씩 줄인다 (언어·글자 크기 설정에 맞춰 자동)
+function fitSeg(nav) {
+  const bs = [...nav.querySelectorAll("button")]; if (!bs.length) return;
+  bs.forEach((b) => (b.style.fontSize = ""));
+  let px = parseFloat(getComputedStyle(bs[0]).fontSize);
+  const over = () => nav.scrollWidth > nav.clientWidth + 1 || bs.some((b) => b.scrollWidth > b.clientWidth + 1);
+  for (let i = 0; i < 14 && over() && px > 11; i++) { px -= 1; bs.forEach((b) => (b.style.fontSize = px + "px")); }
 }
 const segOpen = (id, k) => { SEG[id] = k; };
 
@@ -750,7 +759,7 @@ function renderSearch(q) {
     const r = search(v, 30);
     drawAc(v, r);
     out.innerHTML = `
-      ${segTabs("search", [{ k: "db", label: "📚 수록된 술", n: r.length ? `${r.length}${r.length === 30 ? "+" : ""}` : 0 }, { k: "web", label: "🌐 웹에서 찾기" }])}
+      ${segTabs("search", [{ k: "db", label: "📚 수록된 술", n: r.length ? `${r.length}${r.length === 30 ? "+" : ""}` : 0 }, { k: "web", label: "🌐 웹에서 찾기" }], r.length ? "db" : "web")}
       <div data-pane-of="search" data-pane="db">
         ${r.length ? `<div class="list">${r.map(itemRow).join("")}</div>` : `<p class="hint">수록된 ${DB.length.toLocaleString()}종 중에는 없어요. ‘웹에서 찾기’를 눌러 보세요.</p>`}
       </div>
@@ -1416,7 +1425,7 @@ function renderSettings() {
   view.innerHTML = `
     <div class="panel">
       <h3>화면 언어</h3>
-      <div class="chips" id="langPick" style="margin:0;padding:0">${(window.I18N?.langs || [["ko", "한국어"]]).map(([k, v]) => `<button class="chip ${LANG === k ? "active" : ""}" data-lang="${k}">${v}</button>`).join("")}</div>
+      <select id="langPick" class="lang-select" aria-label="Language">${(window.I18N?.langs || [["ko", "한국어"]]).map(([k, v]) => `<option value="${k}" ${LANG === k ? "selected" : ""}>${v}</option>`).join("")}</select>
     </div>
     <div class="panel">
       <h3>화면 스타일</h3>
@@ -1479,7 +1488,7 @@ function renderSettings() {
     finally { e.target.disabled = false; e.target.textContent = "연결 테스트"; }
   };
   loadFontPreviews();
-  $("#langPick").onclick = (e) => { const b = e.target.closest("[data-lang]"); if (b && b.dataset.lang !== LANG) { store.set("lang", b.dataset.lang); location.reload(); } };
+  $("#langPick").onchange = (e) => { const v = e.target.value; if (v && v !== LANG) { store.set("lang", v); location.reload(); } };
   $("#stylePick").onclick = (e) => { const b = e.target.closest("[data-st]"); if (b) { store.set("style", b.dataset.st); applyTheme(); renderSettings(); } };
   view.querySelectorAll(".fontpick").forEach((el) => (el.onclick = (e) => { const b = e.target.closest("[data-fo]"); if (b) { store.set("font", b.dataset.fo); applyTheme(); renderSettings(); } }));
   $("#fsize").onclick = (e) => { const b = e.target.closest("[data-fs]"); if (b) { store.set("fs", +b.dataset.fs); applyTheme(); renderSettings(); } };
@@ -1493,7 +1502,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v110";
+const APP_VERSION = "2026.11-v111";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

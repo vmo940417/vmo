@@ -47,7 +47,8 @@
     ["예시 · 삼겹살 구이", "例 · サムギョプサル", "Example · grilled pork belly"], ["음식을 입력하면 바뀝니다", "料理を入れると変わります", "Changes when you enter a dish"],
     ["점", "点", "pts"], ["더 보기", "もっと見る", "More"], ["구글 추천 검색어", "Googleのおすすめ検索", "Google suggestions"],
   ];
-  const map = { ja: new Map(), en: new Map() };
+  const map = { ja: new Map(), en: new Map(), fr: new Map(), it: new Map(), zh: new Map() };
+  const ML = ["fr", "it", "zh"];   // 이 언어들은 없는 문구를 영어로 보여 준다
   let lang = "ko";
   try { lang = JSON.parse(localStorage.getItem("sulsajeon.lang") || '"ko"') || "ko"; } catch {}
   // 사전은 i18n-dict.js가 나중에 로드되므로 처음 쓸 때 만든다
@@ -57,6 +58,15 @@
     const X = window.I18N_X || { ui: [], pat: [], wja: {}, wen: {} };
     for (const [ko, ja, en] of [...D, ...X.ui]) { if (!ko) continue; if (ja) map.ja.set(ko, ja); if (en) map.en.set(ko, en); }
     PAT = X.pat; W = lang === "ja" ? X.wja : X.wen;
+    if (ML.includes(lang)) {
+      for (const [ko, v] of Object.entries(X.ml?.[lang] || {})) map[lang].set(ko, v);
+      for (const [ko, v] of map.en) if (!map[lang].has(ko)) map[lang].set(ko, v);   // 번역이 없으면 영어
+      const PL = X.pml?.[lang] || {};
+      PAT = X.pat.map(([re, ja, en]) => [re, ja, PL[re.source] ?? en]);
+      // 단어: 그 언어 사전 → (중국어는 한자로만 된 일본어 표기) → 영어
+      const kanjiOnly = (x) => x && !/[\u3040-\u30ff]/.test(x);
+      W = { ...X.wen, ...(lang === "zh" ? Object.fromEntries(Object.entries(X.wja).filter(([, v]) => kanjiOnly(v))) : {}), ...(X.wml?.[lang] || {}) };
+    }
   }
   const H = /[가-힣]/;
   const UNIT = { ja: { 종: "種", 병: "本", 건: "件", 점: "点", 개: "件", 회: "回", 곳: "か所", 년: "年" }, en: { 종: "", 병: " btl", 건: "", 점: " pt", 개: "", 회: "×", 곳: "", 년: " yr" } };
@@ -97,8 +107,13 @@
   function core(k) {
     let v = map[lang].get(k); if (v != null) return v;
     const u = k.match(/^([\d,]+)\s*(종|병|건|점|개|회|곳|년)$/);
-    if (u) { if (lang !== "en") return u[1] + UNIT.ja[u[2]]; const one = u[1] === "1";   // 영어는 단수·복수
-      return u[1] + ({ 종: one ? " type" : " types", 병: one ? " bottle" : " bottles", 건: "", 점: one ? " pt" : " pts", 개: "", 회: "×", 곳: one ? " place" : " places", 년: one ? " yr" : " yrs" }[u[2]]); }
+    if (u) { const one = u[1] === "1", n = u[1], w = u[2];   // 언어별 단위 (영어·프랑스어·이탈리아어는 단수·복수)
+      if (lang === "ja") return n + UNIT.ja[w];
+      if (lang === "zh") return n + { 종: "款", 병: "瓶", 건: "条", 점: "分", 개: "个", 회: "次", 곳: "处", 년: "年" }[w];
+      const U = { en: { 종: ["type", "types"], 병: ["bottle", "bottles"], 점: ["pt", "pts"], 곳: ["place", "places"], 년: ["yr", "yrs"] },
+        fr: { 종: ["sorte", "sortes"], 병: ["bouteille", "bouteilles"], 점: ["pt", "pts"], 곳: ["lieu", "lieux"], 년: ["an", "ans"] },
+        it: { 종: ["tipo", "tipi"], 병: ["bottiglia", "bottiglie"], 점: ["pt", "pt"], 곳: ["luogo", "luoghi"], 년: ["anno", "anni"] } }[lang];
+      if (w === "회") return n + "×"; const pair = U?.[w]; return pair ? n + " " + pair[one ? 0 : 1] : n; }
     for (const [re, ja, en] of PAT) { const r = k.match(re); const f = lang === "ja" ? ja : en; if (r && f) return f.replace(/\$(\d)/g, (_, i) => tr(r[+i] || "", false)); }
     return null;
   }
@@ -135,7 +150,7 @@
       const el = n.parentElement; if (!el || el.closest("script,style,input,textarea,[data-no-tr]")) continue;
       const k = raw.trim();
       // 영어: 숫자 바로 뒤에 따로 붙은 단위(예: <b>1</b>병)는 단수·복수를 맞춘다
-      if (lang === "en" && (k === "병" || k === "종") && n.previousSibling?.textContent?.trim() === "1") { n.nodeValue = raw.replace(k, k === "병" ? "bottle" : "type"); continue; }
+      if ((k === "병" || k === "종") && ["en", "fr", "it"].includes(lang) && n.previousSibling?.textContent?.trim() === "1") { n.nodeValue = raw.replace(k, { en: { 병: "bottle", 종: "type" }, fr: { 병: "bouteille", 종: "sorte" }, it: { 병: "bottiglia", 종: "tipo" } }[lang][k]); continue; }
       const v = tr(k, el.closest(NAME) ? "name" : "");
       if (v !== k) n.nodeValue = raw.replace(k, v);
     }
@@ -144,5 +159,5 @@
     });
   }
   const add = (ko, v) => { build(); if (ko && v && !map[lang].has(ko)) map[lang].set(ko, v); };
-  window.I18N = { lang, t, translate, add, langs: [["ko", "한국어"], ["ja", "日本語"], ["en", "English"]] };
+  window.I18N = { lang, t, translate, add, langs: [["ko", "한국어"], ["ja", "日本語"], ["en", "English"], ["fr", "Français"], ["zh", "中文"], ["it", "Italiano"]] };
 })();
