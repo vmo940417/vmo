@@ -9,6 +9,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const LANG = window.I18N?.lang || "ko";
 const t = window.I18N?.t || ((s) => s);
 document.documentElement.lang = LANG;
+if (LANG !== "ko") document.title = t("오늘술상");
 // 한국어가 아니면 새로 그려지는 화면의 고정 문구를 자동 번역
 if (LANG !== "ko" && window.I18N) {
   const tr = (root) => window.I18N.translate(root);
@@ -1481,7 +1482,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v89";
+const APP_VERSION = "2026.11-v90";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

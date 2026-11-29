@@ -1,6 +1,6 @@
 /* 화면 고정 문구 [한국어, 日本語, English] */
 (window.I18N_X = window.I18N_X || { ui: [], pat: [], wja: {}, wen: {} }).ui.push(
-  ["오늘술상", "今日の酒膳", "Today's Pairing"], ["Food First · 오늘술상", "Food First · 今日の酒膳", "Food First · Today's Pairing"],
+  ["오늘술상", "今宵の酒肴", "Today's Pairing"], ["Food First · 오늘술상", "Food First · 今宵の酒肴", "Food First · Today's Pairing"],
   ["오늘의 추천", "今日のおすすめ", "Today's picks"],
   ["🍽 오늘의 페어링 추천", "🍽 今日のおすすめペアリング", "🍽 Today's pairing pick"],
   ["🍷 오늘의 한 병 추천", "🍷 今日のおすすめの一本", "🍷 Today's bottle pick"],
