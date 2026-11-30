@@ -4,7 +4,7 @@ window.I18N_X.ui.push(...`술과 음식의 페어링 원칙|お酒と料理の�
 핵심 개념|基本の考え方|Key idea
 좋은 페어링은 술과 음식이|良いペアリングとは、お酒と料理が|Good pairing means combining drink and food so they
 서로의 장점을 살리고 단점을 보완|互いの長所を活かし、短所を補い合う|bring out each other's strengths and offset weaknesses
-하도록 조합하는 것이다. 술의 산도·당도·타닌·알코올·바디감·향과 음식의 지방·염도·산미·단맛·매운맛·감칠맛이 어떻게 상호작용하는지 이해하면 훨씬 쉽게 선택할 수 있다.|ように組み合わせることです。お酒の酸味・甘さ・タンニン・アルコール・ボディ・香りと、料理の脂・塩気・酸味・甘み・辛味・旨味がどう作用し合うかを知れば、ずっと選びやすくなります。|. Once you understand how acidity, sweetness, tannin, alcohol, body and aroma interact with fat, salt, acid, sweetness, heat and umami, choosing gets much easier.
+하도록 조합하는 것이다. 술의 산도·당도·탄닌·알코올·바디감·향과 음식의 지방·염도·산미·단맛·매운맛·감칠맛이 어떻게 상호작용하는지 이해하면 훨씬 쉽게 선택할 수 있다.|ように組み合わせることです。お酒の酸味・甘さ・タンニン・アルコール・ボディ・香りと、料理の脂・塩気・酸味・甘み・辛味・旨味がどう作用し合うかを知れば、ずっと選びやすくなります。|. Once you understand how acidity, sweetness, tannin, alcohol, body and aroma interact with fat, salt, acid, sweetness, heat and umami, choosing gets much easier.
 🎯 술을 마셨을 때 음식이 더 맛있어지고, 음식을 먹었을 때 술이 더 맛있어지는 것.|🎯 お酒を飲むと料理がもっとおいしく、料理を食べるとお酒がもっとおいしくなること。|🎯 The drink makes the food taste better, and the food makes the drink taste better.
 1. 페어링 7가지 핵심 원칙|1. ペアリング7つの基本原則|1. The 7 core principles
 점수 배점 포함|配点つき|with scoring
@@ -15,11 +15,11 @@ window.I18N_X.ui.push(...`술과 음식의 페어링 원칙|お酒と料理の�
 예) 풀바디 레드 + 스테이크 / 라이트 화이트 + 흰살생선|例) フルボディの赤 + ステーキ / 軽い白 + 白身魚|e.g. full-bodied red + steak / light white + white fish
 산도는 기름지고 느끼한 음식 뒤에 입안을 상쾌하게 정리한다.|酸味は脂っこい料理の後の口の中をさっぱりさせる。|Acidity refreshes the palate after rich, fatty food.
 예) 샴페인 + 튀김·전 / 산도 높은 화이트 + 크림소스|例) シャンパーニュ + 揚げ物・チヂミ / 酸の高い白 + クリームソース|e.g. Champagne + fried food / high-acid white + cream sauce
-타닌이 높은 레드와인은 단백질과 지방이 풍부한 육류와 잘 맞을 수 있다.|タンニンの多い赤ワインは、たんぱく質と脂が豊富な肉とよく合う。|High-tannin reds can suit meat rich in protein and fat.
+탄닌이 높은 레드와인은 단백질과 지방이 풍부한 육류와 잘 맞을 수 있다.|タンニンの多い赤ワインは、たんぱく質と脂が豊富な肉とよく合う。|High-tannin reds can suit meat rich in protein and fat.
 예) 카베르네 소비뇽 + 소고기 / 시라 + 양고기|例) カベルネ・ソーヴィニヨン + 牛肉 / シラー + ラム肉|e.g. Cabernet Sauvignon + beef / Syrah + lamb
 디저트와 함께 마실 술은 음식보다 같거나 더 달게 선택한다.|デザートに合わせるお酒は、料理と同じかそれ以上に甘いものを選ぶ。|With dessert, choose a drink at least as sweet as the food.
 예) 포트 + 다크초콜릿 / 소테른 + 블루치즈|例) ポート + ダークチョコレート / ソーテルヌ + ブルーチーズ|e.g. Port + dark chocolate / Sauternes + blue cheese
-높은 알코올과 강한 타닌은 매운 자극을 키울 수 있다. 낮은 도수와 약간의 당도를 고려한다.|高いアルコールと強いタンニンは辛さを強めることがある。低めの度数とほのかな甘さを考える。|High alcohol and firm tannin can amplify heat. Consider lower alcohol and a touch of sweetness.
+높은 알코올과 강한 탄닌은 매운 자극을 키울 수 있다. 낮은 도수와 약간의 당도를 고려한다.|高いアルコールと強いタンニンは辛さを強めることがある。低めの度数とほのかな甘さを考える。|High alcohol and firm tannin can amplify heat. Consider lower alcohol and a touch of sweetness.
 예) 오프드라이 리슬링 + 매콤한 아시아 음식|例) やや甘口のリースリング + 辛いアジア料理|e.g. off-dry Riesling + spicy Asian food
 음식과 술에 공통으로 나타나는 향을 연결하면 풍미가 입체적으로 느껴진다.|料理とお酒に共通する香りをつなげると、風味が立体的に感じられる。|Linking aromas shared by food and drink adds depth.
 예) 피노 누아 + 버섯 / 오크 샤르도네 + 버터구이 관자|例) ピノ・ノワール + きのこ / 樽熟成シャルドネ + ホタテのバター焼き|e.g. Pinot Noir + mushrooms / oaked Chardonnay + buttered scallops
@@ -36,11 +36,11 @@ window.I18N_X.ui.push(...`술과 음식의 페어링 원칙|お酒と料理の�
 맥주 스타일|ビールのスタイル|Beer style
 주요 특성|主な特徴|Key traits
 추천 음식|おすすめの料理|Recommended food
-높은 타닌, 묵직한 구조|高いタンニン、どっしりした骨格|High tannin, firm structure
+높은 탄닌, 묵직한 구조|高いタンニン、どっしりした骨格|High tannin, firm structure
 스테이크, 양고기, 진한 육류 요리|ステーキ、ラム肉、濃厚な肉料理|Steak, lamb, rich meat dishes
 검은 과실, 후추·향신료, 풍부한 바디|黒い果実、胡椒・スパイス、豊かなボディ|Black fruit, pepper and spice, full body
 양갈비, 바비큐, 훈연육|ラムチョップ、バーベキュー、燻製肉|Lamb chops, BBQ, smoked meat
-섬세한 과실향, 산도, 비교적 낮은 타닌|繊細な果実香、酸味、比較的低いタンニン|Delicate fruit, acidity, fairly low tannin
+섬세한 과실향, 산도, 비교적 낮은 탄닌|繊細な果実香、酸味、比較的低いタンニン|Delicate fruit, acidity, fairly low tannin
 오리, 버섯, 연어, 닭고기|鴨、きのこ、サーモン、鶏肉|Duck, mushrooms, salmon, chicken
 산뜻한 산도, 허브·시트러스|爽やかな酸味、ハーブ・柑橘|Bright acidity, herbs and citrus
 굴, 흰살생선, 샐러드|牡蠣、白身魚、サラダ|Oysters, white fish, salads
@@ -91,7 +91,7 @@ window.I18N_X.ui.push(...`술과 음식의 페어링 원칙|お酒と料理の�
 산도와 탄산이 기름진 느낌을 정리|酸味と炭酸が脂っこさを流す|Acidity and bubbles cut the fat
 붉은 육류|赤身肉|Red meat
 구조감 있는 레드와인|骨格のある赤ワイン|Structured red wine
-단백질·지방과 타닌의 조화|たんぱく質・脂とタンニンの調和|Protein/fat in harmony with tannin
+단백질·지방과 탄닌의 조화|たんぱく質・脂とタンニンの調和|Protein/fat in harmony with tannin
 흰살생선|白身魚|White fish
 소비뇽 블랑, 섬세한 사케|ソーヴィニヨン・ブラン、繊細な日本酒|Sauvignon Blanc, delicate sake
 음식의 섬세한 풍미를 보존|料理の繊細な風味を活かす|Preserves the delicate flavor
@@ -123,16 +123,16 @@ window.I18N_X.ui.push(...`술과 음식의 페어링 원칙|お酒と料理の�
 매운 음식 + 고도수 술|辛い料理 + 高アルコールのお酒|Spicy food + strong spirits
 알코올의 열감이 매운 자극을 키움|アルコールの熱さが辛さを強める|Alcohol heat amplifies the spice
 낮은 도수, 약간의 당도|低めの度数、ほのかな甘さ|Lower alcohol, a touch of sweetness
-기름진 생선 + 타닌 강한 레드|脂ののった魚 + タンニンの強い赤|Oily fish + tannic red
+기름진 생선 + 탄닌 강한 레드|脂ののった魚 + タンニンの強い赤|Oily fish + tannic red
 금속성·비린 풍미가 두드러질 수 있음|金属的な生臭さが目立つことがある|Metallic, fishy notes may stand out
-산도 높고 타닌 낮은 술|酸が高くタンニンの低いお酒|High-acid, low-tannin drinks
+산도 높고 탄닌 낮은 술|酸が高くタンニンの低いお酒|High-acid, low-tannin drinks
 섬세한 음식 + 강한 피트 위스키|繊細な料理 + ピートの強いウイスキー|Delicate food + heavily peated whisky
 음식의 향이 술에 묻힘|料理の香りがお酒に負ける|The food's aroma gets buried
 섬세한 화이트와인·사케|繊細な白ワイン・日本酒|Delicate whites or sake
 기름진 음식 + 산도 낮은 술|脂っこい料理 + 酸の低いお酒|Fatty food + low-acid drink
 느끼함이 오래 남을 수 있음|脂っこさが長く残ることがある|Richness may linger
 산도와 탄산이 있는 술|酸味と炭酸のあるお酒|Drinks with acidity and bubbles
-참고: 생선에는 레드와인이 절대 안 된다는 식의 규칙은 지나친 일반화다. 타닌이 낮고 산도가 적절한 피노 누아 등은 연어·참치·참치 타다키와 좋은 조합이 될 수 있다. 생선의 지방, 소스, 조리법까지 함께 고려한다.|参考: 「魚に赤ワインは絶対NG」というルールは行き過ぎた一般化です。タンニンが低く酸味がほどよいピノ・ノワールなどは、サーモンやマグロ、マグロのたたきとよく合います。魚の脂、ソース、調理法まで合わせて考えましょう。|Note: "never red wine with fish" is an overgeneralization. Low-tannin, fresh reds like Pinot Noir can be great with salmon or tuna tataki. Consider the fish's fat, sauce and cooking method.
+참고: 생선에는 레드와인이 절대 안 된다는 식의 규칙은 지나친 일반화다. 탄닌이 낮고 산도가 적절한 피노 누아 등은 연어·참치·참치 타다키와 좋은 조합이 될 수 있다. 생선의 지방, 소스, 조리법까지 함께 고려한다.|参考: 「魚に赤ワインは絶対NG」というルールは行き過ぎた一般化です。タンニンが低く酸味がほどよいピノ・ノワールなどは、サーモンやマグロ、マグロのたたきとよく合います。魚の脂、ソース、調理法まで合わせて考えましょう。|Note: "never red wine with fish" is an overgeneralization. Low-tannin, fresh reds like Pinot Noir can be great with salmon or tuna tataki. Consider the fish's fat, sauce and cooking method.
 5. 한 단계 높은 페어링: 유사성과 대조성|5. 一歩進んだペアリング: 同調と対比|5. Next level: congruent vs. contrasting
 접근법|アプローチ|Approach
 개념|考え方|Concept
@@ -148,13 +148,13 @@ window.I18N_X.ui.push(...`술과 음식의 페어링 원칙|お酒と料理の�
 조리 방식: 생식·구이·튀김·찜·훈연 중 무엇인가?|調理法: 生・焼き・揚げ・蒸し・燻製のどれか?|Cooking method: raw, grilled, fried, steamed or smoked?
 맛의 강도: 담백한가, 짠가, 맵거나 달콤한가?|味の強さ: 淡白か、塩辛いか、辛いか甘いか?|Intensity: light, salty, spicy or sweet?
 소스와 양념: 버터·크림·간장·고추장·레몬 중 무엇이 중심인가?|ソースと味付け: バター・クリーム・醤油・コチュジャン・レモンのどれが中心か?|Sauce: butter, cream, soy, gochujang or lemon?
-술의 구조: 산도·당도·타닌·알코올·바디·향이 음식과 어떻게 작용하는가?|お酒の構成: 酸味・甘さ・タンニン・アルコール・ボディ・香りが料理とどう作用するか?|Drink structure: how do acidity, sweetness, tannin, alcohol, body and aroma interact with the food?
+술의 구조: 산도·당도·탄닌·알코올·바디·향이 음식과 어떻게 작용하는가?|お酒の構成: 酸味・甘さ・タンニン・アルコール・ボディ・香りが料理とどう作用するか?|Drink structure: how do acidity, sweetness, tannin, alcohol, body and aroma interact with the food?
 7. 핵심 요약|7. まとめ|7. Summary
 무게감은 비슷하게 맞춘다.|重さは同じくらいにそろえる。|Match the weight.
 산도는 지방을 정리하고 입안을 상쾌하게 한다.|酸味は脂を流し、口の中を爽やかにする。|Acidity cuts fat and refreshes.
-타닌은 단백질·지방이 풍부한 육류와 조화를 이룰 수 있다.|タンニンはたんぱく質・脂の豊富な肉と調和しうる。|Tannin can harmonize with protein- and fat-rich meat.
+탄닌은 단백질·지방이 풍부한 육류와 조화를 이룰 수 있다.|タンニンはたんぱく質・脂の豊富な肉と調和しうる。|Tannin can harmonize with protein- and fat-rich meat.
 디저트와 함께할 술은 음식보다 같거나 더 달게 선택한다.|デザートに合わせるお酒は料理と同じかそれ以上に甘く。|With dessert, the drink should be at least as sweet.
-매운 음식에는 알코올과 타닌을 낮추는 편이 안전하다.|辛い料理にはアルコールとタンニンを控えめにするのが無難。|With spicy food, lower alcohol and tannin are safer.
+매운 음식에는 알코올과 탄닌을 낮추는 편이 안전하다.|辛い料理にはアルコールとタンニンを控えめにするのが無難。|With spicy food, lower alcohol and tannin are safer.
 공통된 향을 연결하거나, 대조되는 요소로 균형을 만든다.|共通する香りをつなぐか、対照的な要素でバランスをとる。|Link shared aromas, or balance with contrasts.
 탄산과 산미는 다음 한입을 위한 입안 정리에 도움을 준다.|炭酸と酸味は次の一口のために口を整えてくれる。|Bubbles and acidity reset the palate for the next bite.
 참고 자료|参考資料|References

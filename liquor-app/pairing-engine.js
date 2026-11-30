@@ -17,13 +17,13 @@
 
   /* 술과 음식 페어링 7원칙 (사용자 제공 「술과 음식의 페어링 원칙 | 실전 가이드」 기준)
      원칙마다 0~1 로 평가해 배점을 곱해 더한다. 해당 없는 원칙은 '무난(0.7)'.
-     ① 무게감과 강도 20 · ② 산도와 지방 15 · ③ 타닌과 단백질·지방 15 · ④ 당도 15
+     ① 무게감과 강도 20 · ② 산도와 지방 15 · ③ 탄닌과 단백질·지방 15 · ④ 당도 15
      ⑤ 매운맛 15 · ⑥ 향의 연결 10 · ⑦ 탄산과 청량감 10  = 100
-     + 「피해야 할 조합」(매우 단 음식+드라이, 매운 음식+고도수, 기름진 생선+강한 타닌, 섬세한 음식+강한 피트)은 추가 감점 */
+     + 「피해야 할 조합」(매우 단 음식+드라이, 매운 음식+고도수, 기름진 생선+강한 탄닌, 섬세한 음식+강한 피트)은 추가 감점 */
   const PRINCIPLES = [
     { k: 'weight', label: '① 무게감과 강도', max: 20 },
     { k: 'acid', label: '② 산도와 지방', max: 15 },
-    { k: 'tannin', label: '③ 타닌과 단백질·지방', max: 15 },
+    { k: 'tannin', label: '③ 탄닌과 단백질·지방', max: 15 },
     { k: 'sweet', label: '④ 당도', max: 15 },
     { k: 'spice', label: '⑤ 매운맛', max: 15 },
     { k: 'aroma', label: '⑥ 향의 연결', max: 10 },
@@ -66,19 +66,19 @@
         if (f.salt >= 3.5 && b.acidity >= 3) { v += (f.salt - 3) * 0.1; text = text || '짠맛이 술의 산도·과실 풍미를 돋웁니다'; }
         return text ? [clamp01(v), text] : null;
       },
-      // ③ 타닌은 단백질·지방이 풍부한 육류와 조화 · 기름진 생선과는 금속성·비린 맛 (타닌 낮은 피노 누아는 예외)
+      // ③ 탄닌은 단백질·지방이 풍부한 육류와 조화 · 기름진 생선과는 금속성·비린 맛 (탄닌 낮은 피노 누아는 예외)
       tannin(b, f, food) {
         const t = b.tannin;
-        if (t < 1) return food.protein === 'red_meat' && f.fat >= 3 ? [0.6, '타닌이 적어 육류의 단백질·지방을 받쳐 주기엔 약합니다'] : null;
+        if (t < 1) return food.protein === 'red_meat' && f.fat >= 3 ? [0.6, '탄닌이 적어 육류의 단백질·지방을 받쳐 주기엔 약합니다'] : null;
         let v = NEUTRAL; const notes = [];
-        if (food.protein === 'red_meat') { v += t * (f.fat / 5) * 0.09; notes.push([1, '타닌이 육류의 단백질·지방과 만나 부드러워집니다']); }
-        else if (food.protein === 'pork') { v += t * (f.fat / 5) * 0.05; notes.push([1, '타닌이 돼지고기의 단백질·지방과 어울립니다']); }
+        if (food.protein === 'red_meat') { v += t * (f.fat / 5) * 0.09; notes.push([1, '탄닌이 육류의 단백질·지방과 만나 부드러워집니다']); }
+        else if (food.protein === 'pork') { v += t * (f.fat / 5) * 0.05; notes.push([1, '탄닌이 돼지고기의 단백질·지방과 어울립니다']); }
         else if (SEAFOOD.has(food.protein)) {
-          if (t <= 2 && (has(food, 'salmon', 'grilled_fish') || f.fat >= 3)) notes.push([1, '타닌이 낮아 기름진 생선과도 잘 어울립니다']);
-          else { v -= (t - 1) * 0.13 * (f.fat >= 3 ? 1.3 : 1); notes.push([-1, '타닌이 생선과 만나 금속성·비린 맛이 두드러질 수 있습니다']); }
+          if (t <= 2 && (has(food, 'salmon', 'grilled_fish') || f.fat >= 3)) notes.push([1, '탄닌이 낮아 기름진 생선과도 잘 어울립니다']);
+          else { v -= (t - 1) * 0.13 * (f.fat >= 3 ? 1.3 : 1); notes.push([-1, '탄닌이 생선과 만나 금속성·비린 맛이 두드러질 수 있습니다']); }
         }
-        if (t >= 2 && has(food, 'cream_sauce')) { v -= t * 0.07; notes.push([-1, '타닌이 크림소스와 부딪혀 떫게 느껴집니다']); }
-        if (t >= 2 && f.umami > 3) { v -= t * (f.umami - 3) * 0.05; notes.push([-1, '강한 감칠맛이 타닌을 더 쓰게 만듭니다']); }
+        if (t >= 2 && has(food, 'cream_sauce')) { v -= t * 0.07; notes.push([-1, '탄닌이 크림소스와 부딪혀 떫게 느껴집니다']); }
+        if (t >= 2 && f.umami > 3) { v -= t * (f.umami - 3) * 0.05; notes.push([-1, '강한 감칠맛이 탄닌을 더 쓰게 만듭니다']); }
         if (!notes.length) return null;
         const pick = notes.find(([sg]) => (v >= NEUTRAL ? sg > 0 : sg < 0)) || notes[0];
         return [clamp01(v), pick[1]];
@@ -97,7 +97,7 @@
         if (excess > 0) return [0.95, '단맛이 짭짤한 치즈·푸아그라와 대비를 이룹니다'];
         return null;
       },
-      // ⑤ 높은 알코올과 강한 타닌은 매운 자극을 키운다 — 낮은 도수 + 약간의 당도
+      // ⑤ 높은 알코올과 강한 탄닌은 매운 자극을 키운다 — 낮은 도수 + 약간의 당도
       spice(b, f) {
         if (f.spice < 2) return null;
         // 당도는 '약간'(오프드라이 1.5~3)이 가장 좋고, 디저트급(3.5 초과)으로 달면 오히려 겉돈다
@@ -110,7 +110,7 @@
         const v = clamp01(0.6 + sweet + alcohol + tannin + fresh);
         if (v >= 0.75) return [v, '약간의 당도와 낮은 도수가 매운 자극을 진정시킵니다'];
         if (alcohol <= tannin && alcohol < -0.1) return [v, '높은 알코올의 열감이 매운 자극을 키웁니다'];
-        if (tannin < -0.1) return [v, '강한 타닌이 매운맛과 만나 거칠어집니다'];
+        if (tannin < -0.1) return [v, '강한 탄닌이 매운맛과 만나 거칠어집니다'];
         return [v, '당도가 부족해 매운맛이 그대로 느껴집니다'];
       },
       // ⑥ 공통된 향을 연결(유사성) — 오크·버터, 흙내음·버섯, 훈연, 감칠맛, 향신료, 초콜릿·견과 / 섬세한 음식엔 강한 향 피하기

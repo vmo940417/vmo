@@ -101,6 +101,7 @@
   A("나초 치즈 딥 (살사·과카몰리)", "Nachos, sauce fromage, salsa et guacamole", "Nachos con salsa al formaggio, salsa e guacamole", "玉米片配芝士酱(莎莎酱·牛油果酱)");
   A("뚝배기 계란찜", "Œufs vapeur en pot de pierre", "Uova al vapore in pentola di pietra", "砂锅蒸蛋");
   A("명란 계란탕", "Soupe aux œufs et œufs de colin", "Zuppa d'uovo con uova di merluzzo", "明太子鸡蛋汤");
+  A("테네시 린치버그", "Lynchburg, Tennessee", "Lynchburg, Tennessee", "田纳西州林奇堡");
   A("가나다순", "A–Z", "A–Z", "按名称");
   A("스타일 소개", "À propos du style", "Lo stile", "风格介绍");
   A("내 셀러에서 찾기", "Dans ma cave", "Nella mia cantina", "从我的酒窖找");

@@ -18,6 +18,7 @@ window.I18N_X.ui.push(...`미국 소매가에서 수입 마진 제외 추정|米
 📋 주종으로 찾기|📋 お酒の種類で探す|📋 Find by drink type
 내 셀러에서 찾기|マイセラーから探す|Find in my cellar
 가나다순|名前順|A–Z
+테네시 린치버그|テネシー州リンチバーグ|Lynchburg, Tennessee
 헤레스, 산루카르 데 바라메다|ヘレス、サンルーカル・デ・バラメーダ|Jerez, Sanlúcar de Barrameda
 올로로소 셰리|オロロソ・シェリー|Oloroso sherry
 만사니야 셰리|マンサニーリャ・シェリー|Manzanilla sherry

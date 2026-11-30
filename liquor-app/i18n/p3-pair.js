@@ -181,14 +181,14 @@ window.I18N_X.ui.push(...`카베르네 소비뇽|カベルネ・ソーヴィニ�
 게 요리|カニ料理|Crab dishes
 ① 무게감과 강도|① 重さと強さ|① Weight & intensity
 ② 산도와 지방|② 酸味と脂|② Acidity & fat
-③ 타닌과 단백질·지방|③ タンニンとたんぱく質・脂|③ Tannin & protein/fat
+③ 탄닌과 단백질·지방|③ タンニンとたんぱく質・脂|③ Tannin & protein/fat
 ④ 당도|④ 甘さ|④ Sweetness
 ⑤ 매운맛|⑤ 辛味|⑤ Spice
 ⑥ 향의 연결|⑥ 香りのつながり|⑥ Aroma bridge
 ⑦ 탄산과 청량감|⑦ 炭酸と爽快感|⑦ Bubbles & freshness
 무난(0.7)|可もなく不可もなく(0.7)|Neutral (0.7)
-강한 감칠맛이 타닌을 더 쓰게 만듭니다|強い旨味がタンニンをより苦く感じさせます|Strong umami makes the tannin taste more bitter
-강한 타닌이 매운맛과 만나 거칠어집니다|強いタンニンが辛味とぶつかって荒く感じます|Firm tannin turns harsh with chili heat
+강한 감칠맛이 탄닌을 더 쓰게 만듭니다|強い旨味がタンニンをより苦く感じさせます|Strong umami makes the tannin taste more bitter
+강한 탄닌이 매운맛과 만나 거칠어집니다|強いタンニンが辛味とぶつかって荒く感じます|Firm tannin turns harsh with chili heat
 건과일·견과·캐러멜 향이 초콜릿·견과·숙성 치즈와 이어집니다|ドライフルーツ・ナッツ・キャラメルの香りがチョコ・ナッツ・熟成チーズとつながります|Dried fruit, nut and caramel notes echo chocolate, nuts and aged cheese
 기름진 뒤 입안을 정리해 줄 탄산·산미가 부족합니다|脂っこさを流す炭酸や酸味が足りません|Lacks the bubbles or acidity to cut through the fat
 높은 알코올의 열감이 매운 자극을 키웁니다|高いアルコールの熱さが辛さを強めます|High alcohol amplifies the heat
@@ -210,12 +210,12 @@ window.I18N_X.ui.push(...`카베르네 소비뇽|カベルネ・ソーヴィニ�
 음식의 신맛이 술보다 강해 술이 밋밋하게 느껴집니다|料理の酸味がお酒より強く、お酒が平板に感じます|The dish is more acidic, so the drink tastes flat
 음식이 술보다 달아 술이 시고 밋밋하게 느껴집니다|料理がお酒より甘く、お酒が酸っぱく平板に感じます|The dish is sweeter, so the drink tastes sour and flat
 짠맛이 술의 산도·과실 풍미를 돋웁니다|塩気がお酒の酸味と果実味を引き立てます|Saltiness lifts the drink's acidity and fruit
-타닌이 낮아 기름진 생선과도 잘 어울립니다|タンニンが低く、脂ののった魚とも合います|Low tannin, so it works even with oily fish
-타닌이 돼지고기의 단백질·지방과 어울립니다|タンニンが豚肉のたんぱく質・脂と合います|Tannin suits pork's protein and fat
-타닌이 생선과 만나 금속성·비린 맛이 두드러질 수 있습니다|タンニンが魚と合わさると金属的な生臭さが出ることがあります|Tannin with fish can bring out a metallic, fishy taste
-타닌이 육류의 단백질·지방과 만나 부드러워집니다|タンニンが肉のたんぱく質・脂と合わさってまろやかになります|Tannin softens against meat's protein and fat
-타닌이 적어 육류의 단백질·지방을 받쳐 주기엔 약합니다|タンニンが少なく、肉のたんぱく質・脂を支えるには弱いです|Too little tannin to stand up to rich meat
-타닌이 크림소스와 부딪혀 떫게 느껴집니다|タンニンがクリームソースとぶつかり渋く感じます|Tannin clashes with cream and tastes astringent
+탄닌이 낮아 기름진 생선과도 잘 어울립니다|タンニンが低く、脂ののった魚とも合います|Low tannin, so it works even with oily fish
+탄닌이 돼지고기의 단백질·지방과 어울립니다|タンニンが豚肉のたんぱく質・脂と合います|Tannin suits pork's protein and fat
+탄닌이 생선과 만나 금속성·비린 맛이 두드러질 수 있습니다|タンニンが魚と合わさると金属的な生臭さが出ることがあります|Tannin with fish can bring out a metallic, fishy taste
+탄닌이 육류의 단백질·지방과 만나 부드러워집니다|タンニンが肉のたんぱく質・脂と合わさってまろやかになります|Tannin softens against meat's protein and fat
+탄닌이 적어 육류의 단백질·지방을 받쳐 주기엔 약합니다|タンニンが少なく、肉のたんぱく質・脂を支えるには弱いです|Too little tannin to stand up to rich meat
+탄닌이 크림소스와 부딪혀 떫게 느껴집니다|タンニンがクリームソースとぶつかり渋く感じます|Tannin clashes with cream and tastes astringent
 탄산은 없지만 높은 산미가 입안을 정돈합니다|炭酸はなくても高い酸味が口をリセットします|No bubbles, but high acidity resets the palate
 탄산이 기름진 맛을 씻어 다음 한입을 돕습니다|炭酸が脂を洗い流し、次の一口を進ませます|Bubbles wash away the fat and ready you for the next bite
 특별히 부딪히거나 돋보이는 점이 없어 무난합니다|特にぶつかる点も際立つ点もなく、無難です|No clash, no standout — a safe match
