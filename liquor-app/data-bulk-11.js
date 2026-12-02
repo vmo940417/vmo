@@ -742,4 +742,19 @@
     ["베리에이션 원", "Variation One", RED("메를로 시라 블렌드"), 14.5, 90000, "Merlot/Syrah"],
     ["온 더 화이트 키스", "On The White Keys", WHT("소비뇽 블랑 세미용 블렌드"), 13.5, 80000, "Sauvignon Blanc/Semillon", W],
   ]);
+
+  /* ═════ 사용자 요청 추가: 비비 그라츠 ═════ */
+  P(IT, "비비 그라츠", "Bibi Graetz", I, "이탈리아 토스카나", "Bibi Graetz", [
+    ["테스타마타", "Testamatta", RED("토스카나 IGT"), 14, 250000, SAN, RI_],
+    ["콜로레", "Colore", RED("토스카나 IGT"), 14, 70000, SAN],
+    ["소포코네 디 빈치글리아타", "Soffocone di Vincigliata", RED("토스카나 IGT"), 14, 120000, SAN],
+    ["소포코네 디 나탈레", "Soffocone di Natale", RED("토스카나 IGT"), 14, 100000, SAN],
+    ["카나이올로", "Canaiolo", RED("토스카나 IGT"), 14, 120000, "Canaiolo"],
+    ["카사마타 로쏘", "Casamatta Rosso", RED("토스카나 IGT"), 13.5, 30000, SAN],
+    ["카사마타 비앙코", "Casamatta Bianco", WHT("토스카나 IGT"), 12.5, 30000, "Vermentino/Ansonica", W],
+    ["그릴리 디 테스타마타", "Grilli di Testamatta", RED("토스카나 IGT"), 14, 70000, SAN],
+    ["테스타마타 비앙코", "Testamatta Bianco", WHT("토스카나 IGT"), 13, 90000, "Ansonica", W],
+    ["콜로레 비앙코", "Colore Bianco", WHT("토스카나 IGT"), 13, 50000, "Ansonica/Vermentino", W],
+    ["부지아", "Bugia", WHT("토스카나 IGT 질리오 섬"), 13, 60000, "Ansonica", W],
+  ]);
 })();
