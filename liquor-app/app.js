@@ -856,35 +856,61 @@ function renderBrowse(cat) {
       ${Object.entries(CATS).filter(([k]) => DB.some((x) => x.cat === k)).map(([k, c]) => `<button class="chip ${sel === k ? "active" : ""}" data-c="${k}">${c.emoji} ${c.ko}</button>`).join("")}
     </div>
     <div class="chips" id="sortChips" style="padding-top:0">${Object.entries(sorts).map(([k, v]) => `<button class="chip ${sort === k ? "active" : ""}" data-s="${k}">${v}</button>`).join("")}</div>
-    ${sel === "wine" ? wineFilterHTML() : ""}
+    ${FILTERS[sel] ? filterHTML(sel) : ""}
     ${sel !== "all" ? `<p class="hint">평가 기준: ${CATS[sel].sources.join(" · ")}</p>` : ""}
     <div id="blist"></div>`;
   let items = DB.filter((x) => sel === "all" || x.cat === sel);
-  if (sel === "wine") { const fc = store.get("wfC", ""), fg = store.get("wfG", ""); items = items.filter((x) => (!fc || x.country === fc) && (!fg || wineGrape(x) === fg)); }
+  if (FILTERS[sel]) items = items.filter((x) => FILTERS[sel].every((f) => { const v = store.get(`f_${sel}_${f.k}`, ""); return !v || [].concat(f.fn(x)).includes(v); }));
   items.sort(sort === "price" ? (a, b) => priceVal(b) - priceVal(a) : sort === "priceLow" ? (a, b) => (priceVal(a) || 1e12) - (priceVal(b) || 1e12) : (a, b) => (a.ko || "").localeCompare(b.ko || "", "ko"));
   pagedList($("#blist"), items, 60, { price: sort !== "name" });
   $("#catChips").onclick = (e) => { const b = e.target.closest("[data-c]"); if (b) go("#/browse/" + b.dataset.c); };
   $("#sortChips").onclick = (e) => { const b = e.target.closest("[data-s]"); if (b) { store.set("sort", b.dataset.s); render(); } };
-  ["#wfC", "#wfG"].forEach((q) => { const c = $(q + " .chip.active"); if (c) $(q).scrollLeft = Math.max(0, c.offsetLeft - 70); });
-  $("#wfC")?.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) { store.set("wfC", b.dataset.v); render(); } });
-  $("#wfG")?.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) { store.set("wfG", b.dataset.v); render(); } });
+  (FILTERS[sel] || []).forEach((f) => { const q = `#f_${f.k}`, c = $(q + " .chip.active"); if (c) $(q).scrollLeft = Math.max(0, c.offsetLeft - 70); });
+  (FILTERS[sel] || []).forEach((f) => $(`#f_${f.k}`)?.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) { store.set(`f_${sel}_${f.k}`, b.dataset.v); render(); } }));
 }
 /* 와인 분류 필터: 국가 · 품종(가장 비중이 큰 품종 기준) */
 const GRAPE_ALIAS = { Shiraz: "Syrah", Garnacha: "Grenache", "Pinot Nero": "Pinot Noir", "Pinot Gris": "Pinot Grigio", Semillon: "Sémillon", "Moscato Bianco": "Moscato", Muscat: "Moscato", Carignano: "Carignan", "Pinot Blanc": "Pinot Bianco", Monastrell: "Mourvèdre", "Tinta de Toro": "Tempranillo", Aragonez: "Tempranillo", Viura: "Macabeo" };
 const GRAPE_KO = { "Cabernet Sauvignon": "까베르네 소비뇽", Chardonnay: "샤르도네", "Pinot Noir": "피노 누아", Merlot: "메를로", "Sauvignon Blanc": "소비뇽 블랑", Sangiovese: "산지오베제", Riesling: "리슬링", Nebbiolo: "네비올로", Syrah: "쉬라즈/시라", Tempranillo: "템프라니요", Grenache: "그르나슈", Malbec: "말벡", "Touriga Nacional": "투리가 나시오날", Corvina: "코르비나", Zinfandel: "진판델", Carmenère: "까르메네르", Glera: "글레라(프로세코)", "Pinot Grigio": "피노 그리지오", "Chenin Blanc": "슈냉 블랑", "Cabernet Franc": "까베르네 프랑", Viognier: "비오니에", "Nero d'Avola": "네로 다볼라", Barbera: "바르베라", Sémillon: "세미용", Gamay: "가메", Palomino: "팔로미노", "Grüner Veltliner": "그뤼너 펠트리너", Gewürztraminer: "게뷔르츠트라미너", Garganega: "가르가네가", Aglianico: "아글리아니코", Montepulciano: "몬테풀치아노", Moscato: "모스카토", Albariño: "알바리뇨", "Touriga Franca": "투리가 프랑카", Furmint: "푸르민트", Primitivo: "프리미티보", Marsanne: "마르산", "Nerello Mascalese": "네렐로 마스칼레제", Mourvèdre: "무르베드르", Vermentino: "베르멘티노", "Ribolla Gialla": "리볼라 지알라", Cinsault: "생소", Assyrtiko: "아시르티코", Macabeo: "마카베오", Malvasia: "말바시아", Roussanne: "루산", Negroamaro: "네그로아마로", "Pinot Bianco": "피노 비앙코", "Petite Sirah": "쁘띠 시라", Xinomavro: "크시노마브로", Pinotage: "피노타주", Fiano: "피아노", Verdejo: "베르데호", Koshu: "고슈", Tannat: "타나", Cortese: "코르테제", Arneis: "아르네이스", "Pedro Ximénez": "페드로 히메네스", Saperavi: "사페라비", Verdicchio: "베르디키오", Greco: "그레코", Carignan: "카리냥", Brachetto: "브라케토", Friulano: "프리울라노" };
 const wineGrape = (x) => { const g = (x.ingredients || []).reduce((m, i) => (!m || (i.pct || 0) > (m.pct || 0) ? i : m), null)?.name; return g ? GRAPE_ALIAS[g] || g : ""; };
-let _wf = null;
-function wineFilterHTML() {
-  if (!_wf) {
-    const C = {}, G = {};
-    DB.forEach((x) => { if (x.cat !== "wine") return; if (x.country) C[x.country] = (C[x.country] || 0) + 1; const g = wineGrape(x); if (g) G[g] = (G[g] || 0) + 1; });
-    const top = (o, min) => Object.entries(o).filter(([, n]) => n >= min).sort((a, b) => b[1] - a[1]);
-    _wf = { C: top(C, 3), G: top(G, 5) };
+const SAKE_GRADE = (x) => { const t = x.style || ""; return /리큐어|우메슈/.test(t) ? "리큐어·우메슈" : /스파클링/.test(t) ? "스파클링" : /니고리/.test(t) ? "니고리" : /숙성|고슈/.test(t) ? "숙성(고슈)" : /생원주|생쓰메|나마|생주/.test(t) ? "생주·한정" : /한정/.test(t) ? "생주·한정" : /준마이.*다이긴죠/.test(t) ? "준마이 다이긴죠" : /준마이.*긴죠/.test(t) ? "준마이 긴죠" : /다이긴죠/.test(t) ? "다이긴죠" : /긴죠/.test(t) ? "긴죠" : /준마이/.test(t) ? "준마이" : /혼죠조/.test(t) ? "혼죠조" : /보통주|후쓰슈/.test(t) ? "보통주" : "기타"; };
+const SAKE_RICE = (x) => { const n = ((x.ingredients || [])[0]?.name || "").split(/[ (]/)[0]; return /^(주조호적미|쌀|$)/.test(n) || /[^산]산$/.test(n) ? "" : n; };
+const WHISKY_KIND = (x) => { const t = x.style || ""; return /버번/.test(t) ? "버번" : /라이/.test(t) ? "라이" : /테네시/.test(t) ? "테네시" : /블렌디드 몰트/.test(t) ? "블렌디드 몰트" : /블렌디드|블렌드/.test(t) ? "블렌디드" : /그레인/.test(t) ? "그레인" : /팟 ?스틸/.test(t) ? "싱글 팟 스틸" : /싱글 몰트|몰트/.test(t) ? "싱글 몰트" : "기타"; };
+const WHISKY_TRAIT = (x) => { const t = x.style || "", o = []; if (/피트|피티드/.test(t)) o.push("피티드"); if (/캐스크 스트렝스/.test(t)) o.push("캐스크 스트렝스"); if (/싱글 배럴/.test(t)) o.push("싱글 배럴"); if (/배럴 프루프|BiB/.test(t)) o.push("배럴 프루프·BiB"); if (/피니시|더블/.test(t)) o.push("피니시·더블우드"); return o; };
+const firstTok = (r) => { const v = (r || "").split(/[ /]/)[0].replace(/(.)현$/, "$1"); return /^(—|블렌디드|)$/.test(v) ? "" : v; };
+const FILTERS = {
+  wine: [
+    { k: "country", label: "국가", fn: (x) => x.country || "", min: 3 },
+    { k: "grape", label: "품종", fn: wineGrape, ko: GRAPE_KO, min: 5 },
+  ],
+  sake: [
+    { k: "grade", label: "등급", fn: SAKE_GRADE, min: 1, order: ["준마이 다이긴죠", "다이긴죠", "준마이 긴죠", "긴죠", "준마이", "혼죠조", "보통주", "생주·한정", "숙성(고슈)", "니고리", "스파클링", "리큐어·우메슈"] },
+    { k: "pref", label: "지역", fn: (x) => firstTok(x.region), min: 8 },
+    { k: "rice", label: "쌀", fn: SAKE_RICE, min: 5 },
+  ],
+  whisky: [
+    { k: "country", label: "국가", fn: (x) => x.country || "", min: 2 },
+    { k: "kind", label: "종류", fn: WHISKY_KIND, min: 1, order: ["싱글 몰트", "블렌디드", "블렌디드 몰트", "그레인", "버번", "라이", "테네시", "싱글 팟 스틸"] },
+    { k: "reg", label: "지역", fn: (x) => firstTok(x.region), min: 5 },
+    { k: "trait", label: "특징", fn: WHISKY_TRAIT, min: 3 },
+  ],
+};
+const _fc = {};
+function filterHTML(cat) {
+  const rowsDef = FILTERS[cat];
+  if (!_fc[cat]) {
+    const all = DB.filter((x) => x.cat === cat);
+    _fc[cat] = rowsDef.map((f) => {
+      const c = {}; all.forEach((x) => [].concat(f.fn(x)).forEach((v) => { if (v) c[v] = (c[v] || 0) + 1; }));
+      let list = Object.entries(c).filter(([k, n]) => n >= (f.min || 1) && k !== "기타");
+      list = f.order ? f.order.map((k) => [k, c[k]]).filter(([, n]) => n) : list.sort((a, b) => b[1] - a[1]);
+      return list;
+    });
   }
-  const fc = store.get("wfC", ""), fg = store.get("wfG", "");
-  const row = (id, label, list, cur, ko) => `<div class="chips" id="${id}" style="padding-top:0"><span class="chip-lab" style="align-self:center;color:var(--muted);font-size:12px;white-space:nowrap">${label}</span>
-    <button class="chip ${cur ? "" : "active"}" data-v="">전체</button>${list.map(([k, n]) => `<button class="chip ${cur === k ? "active" : ""}" data-v="${esc(k)}">${esc(ko[k] || k)} <small>${n}</small></button>`).join("")}</div>`;
-  return row("wfC", "국가", _wf.C, fc, {}) + row("wfG", "품종", _wf.G, fg, GRAPE_KO);
+  return rowsDef.map((f, i) => {
+    const cur = store.get(`f_${cat}_${f.k}`, ""), ko = f.ko || {};
+    return `<div class="chips" id="f_${f.k}" style="padding-top:0"><span class="chip-lab" style="align-self:center;color:var(--muted);font-size:12px;white-space:nowrap">${f.label}</span>
+    <button class="chip ${cur ? "" : "active"}" data-v="">전체</button>${_fc[cat][i].map(([k, n]) => `<button class="chip ${cur === k ? "active" : ""}" data-v="${esc(k)}">${esc(ko[k] || k)} <small>${n}</small></button>`).join("")}</div>`;
+  }).join("");
 }
 
 /* ───────── 상세 ───────── */
@@ -1537,7 +1563,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v125";
+const APP_VERSION = "2026.11-v126";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
