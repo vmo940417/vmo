@@ -876,7 +876,15 @@ const SAKE_GRADE = (x) => { const t = x.style || ""; return /리큐어|우메슈
 const SAKE_RICE = (x) => { const n = ((x.ingredients || [])[0]?.name || "").split(/[ (]/)[0]; return /^(주조호적미|쌀|$)/.test(n) || /[^산]산$/.test(n) ? "" : n; };
 const WHISKY_KIND = (x) => { const t = x.style || ""; return /버번/.test(t) ? "버번" : /라이/.test(t) ? "라이" : /테네시/.test(t) ? "테네시" : /블렌디드 몰트/.test(t) ? "블렌디드 몰트" : /블렌디드|블렌드/.test(t) ? "블렌디드" : /그레인/.test(t) ? "그레인" : /팟 ?스틸/.test(t) ? "싱글 팟 스틸" : /싱글 몰트|몰트/.test(t) ? "싱글 몰트" : "기타"; };
 const WHISKY_TRAIT = (x) => { const t = x.style || "", o = []; if (/피트|피티드/.test(t)) o.push("피티드"); if (/캐스크 스트렝스/.test(t)) o.push("캐스크 스트렝스"); if (/싱글 배럴/.test(t)) o.push("싱글 배럴"); if (/배럴 프루프|BiB/.test(t)) o.push("배럴 프루프·BiB"); if (/피니시|더블/.test(t)) o.push("피니시·더블우드"); return o; };
-const firstTok = (r) => { const v = (r || "").split(/[ /]/)[0].replace(/(.)현$/, "$1"); return /^(—|블렌디드|)$/.test(v) ? "" : v; };
+const firstTok = (r) => { const v = (r || "").split(/[ /]/)[0].replace(/[(（].*$/, "").replace(/(.)현$/, "$1"); return /^(—|블렌디드|)$/.test(v) ? "" : v; };
+const T = (x) => `${x.style || ""} ${x.ko || ""} ${x.en || ""}`;
+const KOR_KIND = (x) => { const t = x.style || ""; return /리큐어|과일 소주/.test(t) ? "과일·리큐어 소주" : /희석식/.test(t) ? "희석식 소주" : /증류/.test(t) ? "증류식 소주" : /막걸리|탁주/.test(t) ? "막걸리" : /약주|청주/.test(t) ? "약주·청주" : /매실|복분자|와인|과실|오미자/.test(t) ? "과실주·와인" : "기타"; };
+const KOR_ING = (x) => { const n = ((x.ingredients || [])[0]?.name || "").replace(/^(국내산|여주|문경|예산|원주)\s*/, "").split(/[ (]/)[0]; return n; };
+const OTHER_KIND = (x) => { const t = x.style || ""; return /칵테일/.test(t) ? "칵테일" : /보드카/.test(t) ? "보드카" : /(^|\s)진(\s|$)|드라이 진/.test(t) ? "진" : /럼/.test(t) ? "럼" : /데킬라|메스칼/.test(t) ? "데킬라·메스칼" : /리큐어|베르무트|비터|아페리티프|아마로/.test(t) ? "리큐어·베르무트" : /소주|쇼추/.test(t) ? "소주(쇼추)" : "기타"; };
+const BRANDY_KIND = (x) => { const t = x.style || ""; return /꼬냑|코냑/.test(t) ? "꼬냑" : /아르마냑/.test(t) ? "아르마냑" : /칼바도스/.test(t) ? "칼바도스" : /그라파/.test(t) ? "그라파" : /피스코/.test(t) ? "피스코" : /팔링카/.test(t) ? "팔링카" : /오 드 비/.test(t) ? "오 드 비" : /헤레스|스페인/.test(t) ? "스페인 브랜디" : /브랜디/.test(t) ? "그 외 브랜디" : "기타"; };
+const BRANDY_GRADE = (x) => { const t = T(x); return /VSOP/i.test(t) ? "VSOP" : /\bXO\b|엑스오/i.test(t) ? "XO" : /\bVS\b/i.test(t) ? "VS" : /나폴레옹/.test(t) ? "나폴레옹" : /최고급|Hors|엑스트라|Extra|이니셜|Initio|Louis XIII|루이 13/i.test(t) ? "최고급·엑스트라" : ""; };
+const BAIJIU_KIND = (x) => { const t = x.style || ""; const m = t.match(/(농향|장향|청향|겸향|봉향|노백간향|지마향|복욱향|특향|동향|형향|면유)(형)?/); return /황주/.test(t) ? "황주" : m ? m[1] + "형" : "기타"; };
+const BEER_KIND = (x) => { const t = x.style || ""; return /밀|바이젠|위트/.test(t) ? "밀맥주" : /필스너/.test(t) ? "필스너" : /스타우트|포터/.test(t) ? "스타우트·포터" : /에일|IPA/.test(t) ? "에일·IPA" : /사이더/.test(t) ? "사이더" : /라거|발포주/.test(t) ? "라거" : "기타"; };
 const FILTERS = {
   wine: [
     { k: "country", label: "국가", fn: (x) => x.country || "", min: 3 },
@@ -886,6 +894,29 @@ const FILTERS = {
     { k: "grade", label: "등급", fn: SAKE_GRADE, min: 1, order: ["준마이 다이긴죠", "다이긴죠", "준마이 긴죠", "긴죠", "준마이", "혼죠조", "보통주", "생주·한정", "숙성(고슈)", "니고리", "스파클링", "리큐어·우메슈"] },
     { k: "pref", label: "지역", fn: (x) => firstTok(x.region), min: 8 },
     { k: "rice", label: "쌀", fn: SAKE_RICE, min: 5 },
+  ],
+  makgeolli: [
+    { k: "kind", label: "종류", fn: KOR_KIND, min: 1, order: ["희석식 소주", "증류식 소주", "과일·리큐어 소주", "막걸리", "약주·청주", "과실주·와인"] },
+    { k: "reg", label: "지역", fn: (x) => firstTok(x.region), min: 3 },
+    { k: "ing", label: "원료", fn: KOR_ING, min: 2 },
+  ],
+  other: [
+    { k: "kind", label: "종류", fn: OTHER_KIND, min: 1, order: ["칵테일", "보드카", "진", "럼", "데킬라·메스칼", "리큐어·베르무트", "소주(쇼추)"] },
+    { k: "country", label: "국가", fn: (x) => x.country || "", min: 2 },
+  ],
+  cognac: [
+    { k: "kind", label: "종류", fn: BRANDY_KIND, min: 1, order: ["꼬냑", "아르마냑", "칼바도스", "스페인 브랜디", "그라파", "피스코", "오 드 비", "팔링카", "그 외 브랜디"] },
+    { k: "grade", label: "등급", fn: BRANDY_GRADE, min: 1, order: ["VS", "VSOP", "XO", "나폴레옹", "최고급·엑스트라"] },
+    { k: "country", label: "국가", fn: (x) => x.country || "", min: 3 },
+  ],
+  baijiu: [
+    { k: "kind", label: "향형", fn: BAIJIU_KIND, min: 3 },
+    { k: "reg", label: "지역", fn: (x) => firstTok(x.region), min: 5 },
+    { k: "ing", label: "원료", fn: (x) => ((x.ingredients || [])[0]?.name || "").split(/[ (]/)[0], min: 5 },
+  ],
+  beer: [
+    { k: "kind", label: "종류", fn: BEER_KIND, min: 1, order: ["라거", "필스너", "에일·IPA", "밀맥주", "스타우트·포터", "사이더"] },
+    { k: "country", label: "국가", fn: (x) => x.country || "", min: 3 },
   ],
   whisky: [
     { k: "country", label: "국가", fn: (x) => x.country || "", min: 2 },
@@ -1563,7 +1594,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v126";
+const APP_VERSION = "2026.11-v127";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
