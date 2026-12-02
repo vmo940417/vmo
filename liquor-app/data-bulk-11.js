@@ -727,4 +727,19 @@
   ]);
   P(R, "도멘 폴 마스", "Domaines Paul Mas", F, "프랑스 랑그독", "Domaines Paul Mas", [
   ]);
+
+  /* ═════ 사용자 요청 추가 (캘리포니아 부티크) ═════ */
+  P(PI, "쓰리 스틱스", "Three Sticks", US, "캘리포니아 소노마", "Three Sticks Wines", [
+    ["듀렐 샤르도네", "Durell Vineyard Chardonnay", WHT("샤르도네"), 14, 110000, CH, W],
+    ["갭스 크라운 피노 누아", "Gap's Crown Vineyard Pinot Noir", RED("피노 누아"), 14, 150000, PN],
+    ["프라이스 패밀리 에스테이트 피노 누아", "Price Family Estates Pinot Noir", RED("피노 누아"), 14, 120000, PN],
+  ]);
+  P(R, "아리에타", "Arietta", US, "캘리포니아 나파 밸리", "Arietta Wines", [
+    ["H 블록 허드슨 빈야즈", "H Block Hudson Vineyards", RED("까베르네 프랑"), 14.5, 180000, CF],
+    ["허드슨 빈야즈 메를로", "Hudson Vineyards Merlot", RED("메를로"), 14.5, 170000, ME],
+    ["카베르네 소비뇽", "Cabernet Sauvignon", RED("까베르네 소비뇽"), 14.5, 190000, CS],
+    ["콰르텟", "Quartet", RED("보르도 블렌드"), 14.5, 110000, BDX],
+    ["베리에이션 원", "Variation One", RED("메를로 시라 블렌드"), 14.5, 90000, "Merlot/Syrah"],
+    ["온 더 화이트 키스", "On The White Keys", WHT("소비뇽 블랑 세미용 블렌드"), 13.5, 80000, "Sauvignon Blanc/Semillon", W],
+  ]);
 })();
