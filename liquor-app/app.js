@@ -856,13 +856,35 @@ function renderBrowse(cat) {
       ${Object.entries(CATS).filter(([k]) => DB.some((x) => x.cat === k)).map(([k, c]) => `<button class="chip ${sel === k ? "active" : ""}" data-c="${k}">${c.emoji} ${c.ko}</button>`).join("")}
     </div>
     <div class="chips" id="sortChips" style="padding-top:0">${Object.entries(sorts).map(([k, v]) => `<button class="chip ${sort === k ? "active" : ""}" data-s="${k}">${v}</button>`).join("")}</div>
+    ${sel === "wine" ? wineFilterHTML() : ""}
     ${sel !== "all" ? `<p class="hint">평가 기준: ${CATS[sel].sources.join(" · ")}</p>` : ""}
     <div id="blist"></div>`;
-  const items = DB.filter((x) => sel === "all" || x.cat === sel);
+  let items = DB.filter((x) => sel === "all" || x.cat === sel);
+  if (sel === "wine") { const fc = store.get("wfC", ""), fg = store.get("wfG", ""); items = items.filter((x) => (!fc || x.country === fc) && (!fg || wineGrape(x) === fg)); }
   items.sort(sort === "price" ? (a, b) => priceVal(b) - priceVal(a) : sort === "priceLow" ? (a, b) => (priceVal(a) || 1e12) - (priceVal(b) || 1e12) : (a, b) => (a.ko || "").localeCompare(b.ko || "", "ko"));
   pagedList($("#blist"), items, 60, { price: sort !== "name" });
   $("#catChips").onclick = (e) => { const b = e.target.closest("[data-c]"); if (b) go("#/browse/" + b.dataset.c); };
   $("#sortChips").onclick = (e) => { const b = e.target.closest("[data-s]"); if (b) { store.set("sort", b.dataset.s); render(); } };
+  ["#wfC", "#wfG"].forEach((q) => { const c = $(q + " .chip.active"); if (c) $(q).scrollLeft = Math.max(0, c.offsetLeft - 70); });
+  $("#wfC")?.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) { store.set("wfC", b.dataset.v); render(); } });
+  $("#wfG")?.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) { store.set("wfG", b.dataset.v); render(); } });
+}
+/* 와인 분류 필터: 국가 · 품종(가장 비중이 큰 품종 기준) */
+const GRAPE_ALIAS = { Shiraz: "Syrah", Garnacha: "Grenache", "Pinot Nero": "Pinot Noir", "Pinot Gris": "Pinot Grigio", Semillon: "Sémillon", "Moscato Bianco": "Moscato", Muscat: "Moscato", Carignano: "Carignan", "Pinot Blanc": "Pinot Bianco", Monastrell: "Mourvèdre", "Tinta de Toro": "Tempranillo", Aragonez: "Tempranillo", Viura: "Macabeo" };
+const GRAPE_KO = { "Cabernet Sauvignon": "까베르네 소비뇽", Chardonnay: "샤르도네", "Pinot Noir": "피노 누아", Merlot: "메를로", "Sauvignon Blanc": "소비뇽 블랑", Sangiovese: "산지오베제", Riesling: "리슬링", Nebbiolo: "네비올로", Syrah: "쉬라즈/시라", Tempranillo: "템프라니요", Grenache: "그르나슈", Malbec: "말벡", "Touriga Nacional": "투리가 나시오날", Corvina: "코르비나", Zinfandel: "진판델", Carmenère: "까르메네르", Glera: "글레라(프로세코)", "Pinot Grigio": "피노 그리지오", "Chenin Blanc": "슈냉 블랑", "Cabernet Franc": "까베르네 프랑", Viognier: "비오니에", "Nero d'Avola": "네로 다볼라", Barbera: "바르베라", Sémillon: "세미용", Gamay: "가메", Palomino: "팔로미노", "Grüner Veltliner": "그뤼너 펠트리너", Gewürztraminer: "게뷔르츠트라미너", Garganega: "가르가네가", Aglianico: "아글리아니코", Montepulciano: "몬테풀치아노", Moscato: "모스카토", Albariño: "알바리뇨", "Touriga Franca": "투리가 프랑카", Furmint: "푸르민트", Primitivo: "프리미티보", Marsanne: "마르산", "Nerello Mascalese": "네렐로 마스칼레제", Mourvèdre: "무르베드르", Vermentino: "베르멘티노", "Ribolla Gialla": "리볼라 지알라", Cinsault: "생소", Assyrtiko: "아시르티코", Macabeo: "마카베오", Malvasia: "말바시아", Roussanne: "루산", Negroamaro: "네그로아마로", "Pinot Bianco": "피노 비앙코", "Petite Sirah": "쁘띠 시라", Xinomavro: "크시노마브로", Pinotage: "피노타주", Fiano: "피아노", Verdejo: "베르데호", Koshu: "고슈", Tannat: "타나", Cortese: "코르테제", Arneis: "아르네이스", "Pedro Ximénez": "페드로 히메네스", Saperavi: "사페라비", Verdicchio: "베르디키오", Greco: "그레코", Carignan: "카리냥", Brachetto: "브라케토", Friulano: "프리울라노" };
+const wineGrape = (x) => { const g = (x.ingredients || []).reduce((m, i) => (!m || (i.pct || 0) > (m.pct || 0) ? i : m), null)?.name; return g ? GRAPE_ALIAS[g] || g : ""; };
+let _wf = null;
+function wineFilterHTML() {
+  if (!_wf) {
+    const C = {}, G = {};
+    DB.forEach((x) => { if (x.cat !== "wine") return; if (x.country) C[x.country] = (C[x.country] || 0) + 1; const g = wineGrape(x); if (g) G[g] = (G[g] || 0) + 1; });
+    const top = (o, min) => Object.entries(o).filter(([, n]) => n >= min).sort((a, b) => b[1] - a[1]);
+    _wf = { C: top(C, 3), G: top(G, 5) };
+  }
+  const fc = store.get("wfC", ""), fg = store.get("wfG", "");
+  const row = (id, label, list, cur, ko) => `<div class="chips" id="${id}" style="padding-top:0"><span class="chip-lab" style="align-self:center;color:var(--muted);font-size:12px;white-space:nowrap">${label}</span>
+    <button class="chip ${cur ? "" : "active"}" data-v="">전체</button>${list.map(([k, n]) => `<button class="chip ${cur === k ? "active" : ""}" data-v="${esc(k)}">${esc(ko[k] || k)} <small>${n}</small></button>`).join("")}</div>`;
+  return row("wfC", "국가", _wf.C, fc, {}) + row("wfG", "품종", _wf.G, fg, GRAPE_KO);
 }
 
 /* ───────── 상세 ───────── */
@@ -1515,7 +1537,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v124";
+const APP_VERSION = "2026.11-v125";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
