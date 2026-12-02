@@ -81,7 +81,7 @@ window.I18N_X.ui.push(...`미국 소매가에서 수입 마진 제외 추정|米
 고급 기능|高度な機能|Advanced
 ⚠️ 사용 전에 알아 두세요|⚠️ ご利用前にお読みください|⚠️ Before you turn this on
 없어도 앱은 그대로 쓸 수 있어요.|なくてもアプリはそのまま使えます。|The app works fine without it.
-수록된 6,600여 종 검색, 페어링 점수, 셀러, 랭킹은 이 기능과 상관없이 작동합니다.|収録された6,600種以上の検索、ペアリングスコア、セラー、ランキングはこの機能と関係なく動作します。|Search across 6,600+ drinks, pairing scores, cellar and rankings all work regardless.
+수록된 6,900여 종 검색, 페어링 점수, 셀러, 랭킹은 이 기능과 상관없이 작동합니다.|収録された6,900種以上の検索、ペアリングスコア、セラー、ランキングはこの機能と関係なく動作します。|Search across 6,900+ drinks, pairing scores, cellar and rankings all work regardless.
 켜면 더해지는 것:|オンにすると追加されるもの:|When on, you also get:
 앱에 없는 술을 구글 검색 결과로 채우기 · 술 사진 찾기 · 평점·수상 이력 실시간 불러오기 · 셀러의 와인서쳐 시세 불러오기|アプリにないお酒をGoogle検索結果で補完 · お酒の写真を探す · 評価・受賞歴をリアルタイム取得 · セラーのWine-Searcher相場を取得|Fill in drinks missing from the app via Google · find bottle photos · live ratings & awards · Wine-Searcher prices for your cellar
 끄면 달라지는 것:|オフにすると変わること:|When off:
