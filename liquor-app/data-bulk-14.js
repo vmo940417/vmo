@@ -321,4 +321,15 @@
     ["벤티스케로 그레이 샤르도네","Ventisquero Grey Chardonnay","화이트 · 샤르도네",13.5,"칠레","칠레 마이포 밸리","Viña Ventisquero",38000,"Chardonnay","whiteCrisp"],
     ["벤티스케로 엔클라베 레드","Ventisquero Grey Enclave Red","레드 · 보르도 블렌드",14,"칠레","칠레 마이포 밸리","Viña Ventisquero",28000,"Cabernet Sauvignon/Merlot/Cabernet Franc","redFull"],
   ]);
+  /* ═════ 로저 구라트 까바 ═════ */
+  rows("wine", "bubbly", [
+    ["로저 구라트 브뤼 레세르바 까바", "Roger Goulart Brut Reserva Cava", "스파클링 · 까바", 11.5, "스페인", "카탈루냐 페네데스", "Roger Goulart", 22000, "Macabeo/Xarel·lo/Parellada"],
+    ["로저 구라트 브뤼 나투레 레세르바 까바", "Roger Goulart Brut Nature Reserva Cava", "스파클링 · 까바 브뤼 나투레", 11.5, "스페인", "카탈루냐 페네데스", "Roger Goulart", 24000, "Macabeo/Xarel·lo/Parellada"],
+    ["로저 구라트 세미 세코 레세르바 까바", "Roger Goulart Semi Seco Reserva Cava", "스파클링 · 까바 세미 세코", 11.5, "스페인", "카탈루냐 페네데스", "Roger Goulart", 22000, "Macabeo/Xarel·lo/Parellada"],
+    ["로저 구라트 로제 브뤼 까바", "Roger Goulart Rosé Brut Cava", "스파클링 · 까바 로제", 11.5, "스페인", "카탈루냐 페네데스", "Roger Goulart", 26000, "Garnacha/Pinot Noir"],
+    ["로저 구라트 그란 레세르바 브뤼 까바", "Roger Goulart Gran Reserva Brut Cava", "스파클링 · 까바 그란 레세르바", 11.5, "스페인", "카탈루냐 페네데스", "Roger Goulart", 38000, "Macabeo/Xarel·lo/Parellada"],
+    ["로저 구라트 그란 레세르바 브뤼 나투레 까바", "Roger Goulart Gran Reserva Brut Nature Cava", "스파클링 · 까바 그란 레세르바", 11.5, "스페인", "카탈루냐 페네데스", "Roger Goulart", 40000, "Macabeo/Xarel·lo/Parellada"],
+    ["로저 구라트 밀레짐 브뤼 나투레 까바", "Roger Goulart Millésimé Brut Nature Cava", "스파클링 · 까바 밀레짐", 11.5, "스페인", "카탈루냐 페네데스", "Roger Goulart", 42000, "Macabeo/Xarel·lo/Parellada"],
+    ["로저 구라트 퀴베 에스페시알 브뤼 까바", "Roger Goulart Cuvée Especial Brut Cava", "스파클링 · 까바 그란 레세르바", 11.5, "스페인", "카탈루냐 페네데스", "Roger Goulart", 55000, "Xarel·lo/Chardonnay"],
+  ]);
 })();
