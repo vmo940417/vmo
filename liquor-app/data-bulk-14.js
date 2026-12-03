@@ -332,4 +332,28 @@
     ["로저 구라트 밀레짐 브뤼 나투레 까바", "Roger Goulart Millésimé Brut Nature Cava", "스파클링 · 까바 밀레짐", 11.5, "스페인", "카탈루냐 페네데스", "Roger Goulart", 42000, "Macabeo/Xarel·lo/Parellada"],
     ["로저 구라트 퀴베 에스페시알 브뤼 까바", "Roger Goulart Cuvée Especial Brut Cava", "스파클링 · 까바 그란 레세르바", 11.5, "스페인", "카탈루냐 페네데스", "Roger Goulart", 55000, "Xarel·lo/Chardonnay"],
   ]);
+  /* ═════ 사케·소주 추가 (사용자 요청) ═════ */
+  rows("sake", "sakeGinjo", [
+    ["준마이 긴죠 아카후지", "Junmai Ginjo Akafuji", "준마이 긴죠", 15.5, "일본", "", "", 45000, "쌀", "sakeGinjo"],
+    ["다이긴죠 히야시보리", "Daiginjo Hiyashibori", "다이긴죠", 16, "일본", "", "", 55000, "쌀", "sakeGinjo"],
+    ["준마이 다이긴죠 치쿠수이", "Junmai Daiginjo Chikusui", "준마이 다이긴죠", 15.5, "일본", "", "", 60000, "쌀", "sakeGinjo"],
+    ["준마이 다이긴죠 승리마", "Junmai Daiginjo Shorima", "준마이 다이긴죠", 15.5, "일본", "", "", 60000, "쌀", "sakeGinjo"],
+    ["후지노 시라유키 준마이 다이긴죠", "Fuji no Shirayuki Junmai Daiginjo|白雪 純米大吟醸 富士の白雪", "준마이 다이긴죠", 15.5, "일본", "효고현", "小西酒造", 77900, "야마다니시키", "sakeGinjo"],
+    ["시라유키 다이긴죠", "Shirayuki Daiginjo|白雪 大吟醸", "다이긴죠", 16, "일본", "효고현", "小西酒造", 43200, "쌀", "sakeGinjo"],
+    ["칠복신 준마이 다이긴죠 테즈쿠리", "Shichifukujin Junmai Daiginjo Tezukuri|七福神 純米大吟醸 てづくり", "준마이 다이긴죠", 15.5, "일본", "이와테현", "菊の司酒造", 53900, "쌀", "sakeGinjo"],
+    ["플라잉 펭귄 다이긴죠", "Flying Penguin Daiginjo|空飛ぶペンギン 大吟醸", "다이긴죠", 15.5, "일본", "", "", 53900, "쌀", "sakeGinjo"],
+  ]);
+  rows("sake", "sakeJunmai", [
+    ["준마이 시바노에가오", "Junmai Shibanoegao", "준마이", 15.5, "일본", "", "", 35000, "쌀", "sakeJunmai"],
+    ["칠복신 초카라구치 준마이", "Shichifukujin Cho Karakuchi Junmai|七福神 超辛口 純米酒", "준마이", 15.5, "일본", "이와테현", "菊の司酒造", 42300, "쌀", "sakeJunmai"],
+    ["칠복신 가라구치 준마이", "Shichifukujin Karakuchi Junmai|七福神 辛口 純米酒", "준마이", 15.5, "일본", "이와테현", "菊の司酒造", 39000, "쌀", "sakeJunmai"],
+    ["준마이 다이죠부", "Junmai Daijobu|純米 だいじょうぶ", "준마이", 15.5, "일본", "", "", 24000, "쌀", "sakeJunmai"],
+    ["메이조 금박주", "Meijo Kinpaku-iri Sake|名城 純金箔入", "금박 청주 (보통주)", 15, "일본", "효고현", "名城酒造", 54900, "쌀", "sakeJunmai"],
+  ]);
+  rows("other", "shochu", [
+    ["아즈키 31년산 팟 소주", "Azuki 31 Years Pot Still Shochu|あずき 31年", "소주 (쇼추) 장기숙성", 25, "일본", "", "", 42000, "", "shochu"],
+    ["갓파노 카쿠시 다루 금박소주", "Kappa no Kakushidaru Kinpaku Shochu|河童の隠し樽 金箔入", "보리 소주 (무기 쇼추)", 25, "일본", "", "", 62500, "보리", "shochu"],
+  ]);
+  { const ph = { "Fuji no Shirayuki Junmai Daiginjo": "fuji-shirayuki", "Shirayuki Daiginjo": "shirayuki-daiginjo", "Shichifukujin Junmai Daiginjo Tezukuri": "shichifuku-tezukuri", "Flying Penguin Daiginjo": "flying-penguin", "Shichifukujin Cho Karakuchi Junmai": "shichifuku-cho-karakuchi", "Shichifukujin Karakuchi Junmai": "shichifuku-karakuchi", "Junmai Daijobu": "daijobu", "Meijo Kinpaku-iri Sake": "kinpaku", "Azuki 31 Years Pot Still Shochu": "azuki31", "Kappa no Kakushidaru Kinpaku Shochu": "kappa-kinpaku" };
+    window.LIQUORS.forEach((x) => { if (ph[x.en]) x.photo = "photos/" + ph[x.en] + ".jpg"; }); }
 })();
