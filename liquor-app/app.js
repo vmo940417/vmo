@@ -885,8 +885,10 @@ const BRANDY_KIND = (x) => { const t = x.style || ""; return /꼬냑|코냑/.tes
 const BRANDY_GRADE = (x) => { const t = T(x); return /VSOP/i.test(t) ? "VSOP" : /\bXO\b|엑스오/i.test(t) ? "XO" : /\bVS\b/i.test(t) ? "VS" : /나폴레옹/.test(t) ? "나폴레옹" : /최고급|Hors|엑스트라|Extra|이니셜|Initio|Louis XIII|루이 13/i.test(t) ? "최고급·엑스트라" : ""; };
 const BAIJIU_KIND = (x) => { const t = x.style || ""; const m = t.match(/(농향|장향|청향|겸향|봉향|노백간향|지마향|복욱향|특향|동향|형향|면유)(형)?/); return /황주/.test(t) ? "황주" : m ? m[1] + "형" : "기타"; };
 const BEER_KIND = (x) => { const t = x.style || ""; return /밀|바이젠|위트/.test(t) ? "밀맥주" : /필스너/.test(t) ? "필스너" : /스타우트|포터/.test(t) ? "스타우트·포터" : /에일|IPA/.test(t) ? "에일·IPA" : /사이더/.test(t) ? "사이더" : /라거|발포주/.test(t) ? "라거" : "기타"; };
+const WINE_COLOR = (x) => { const t = (x.style || "").split(" · ")[0]; return /스파클링|샴페인/.test(t) ? "스파클링" : /^레드/.test(t) ? "레드" : /^화이트/.test(t) ? "화이트" : /로제/.test(t) ? "로제" : /오렌지/.test(t) ? "오렌지" : /스위트|주정강화|셰리/.test(t) ? "스위트·주정강화" : "기타"; };
 const FILTERS = {
   wine: [
+    { k: "color", label: "종류", fn: WINE_COLOR, min: 1, order: ["레드", "화이트", "스파클링", "로제", "스위트·주정강화", "오렌지"] },
     { k: "country", label: "국가", fn: (x) => x.country || "", min: 3 },
     { k: "grape", label: "품종", fn: wineGrape, ko: GRAPE_KO, min: 5 },
   ],
@@ -1594,7 +1596,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v129";
+const APP_VERSION = "2026.11-v130";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
