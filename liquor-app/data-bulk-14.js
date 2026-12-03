@@ -356,4 +356,11 @@
   ]);
   { const ph = { "Fuji no Shirayuki Junmai Daiginjo": "fuji-shirayuki", "Shirayuki Daiginjo": "shirayuki-daiginjo", "Shichifukujin Junmai Daiginjo Tezukuri": "shichifuku-tezukuri", "Flying Penguin Daiginjo": "flying-penguin", "Shichifukujin Cho Karakuchi Junmai": "shichifuku-cho-karakuchi", "Shichifukujin Karakuchi Junmai": "shichifuku-karakuchi", "Junmai Daijobu": "daijobu", "Meijo Kinpaku-iri Sake": "kinpaku", "Azuki 31 Years Pot Still Shochu": "azuki31", "Kappa no Kakushidaru Kinpaku Shochu": "kappa-kinpaku" };
     window.LIQUORS.forEach((x) => { if (ph[x.en]) x.photo = "photos/" + ph[x.en] + ".jpg"; }); }
+  /* ═════ 야나레(Janare) 캄파니아 화이트 ═════ */
+  rows("wine", "italian", [
+    ["야나레 팔랑기나 델 산니오", "Janare Falanghina del Sannio", "화이트 · 팔랑기나", 13, "이탈리아", "캄파니아 산니오", "La Guardiense", 34800, "Falanghina", "whiteCrisp"],
+    ["야나레 그레코 산니오", "Janare Greco Sannio", "화이트 · 그레코", 13, "이탈리아", "캄파니아 산니오", "La Guardiense", 34800, "Greco", "whiteCrisp"],
+    ["야나레 피아노 산니오", "Janare Fiano Sannio", "화이트 · 피아노", 13, "이탈리아", "캄파니아 산니오", "La Guardiense", 34800, "Fiano", "whiteCrisp"],
+  ]);
+  window.LIQUORS.forEach((x) => { const m = { "Janare Falanghina del Sannio": "falanghina", "Janare Greco Sannio": "greco", "Janare Fiano Sannio": "fiano" }[x.en]; if (m) x.photo = "photos/janare-" + m + ".jpg"; });
 })();
