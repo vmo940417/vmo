@@ -375,4 +375,13 @@
   ]);
   { const ph = { "Craggy Range Te Muna Sauvignon Blanc": "craggy-temuna-sb", "Santa Rita Triple C": "santa-rita-triple-c", "Trapiche Iscay Malbec Cabernet Franc": "iscay", "Casa de los Andes Malbec": "casa-andes-malbec", "Undivided Pinot Noir": "undivided-pinot", "Eden Hills Napa Valley Cabernet Sauvignon": "eden-hills-cab", "Textbook Napa Valley Cabernet Sauvignon": "textbook-cab", "Babich Black Label Sauvignon Blanc": "babich-black-sb" };
     window.LIQUORS.forEach((x) => { if (ph[x.en]) x.photo = "photos/" + ph[x.en] + ".jpg"; }); }
+  /* ═════ 오토코야마(男山) 추가 (사용자 요청) ═════ */
+  rows("sake", "sakeGinjo", [
+    ["오토코야마 기타노이나호 다이긴죠", "Otokoyama Kita no Inaho Daiginjo|男山 北の稲穂 大吟醸", "다이긴죠", 15.5, "일본", "홋카이도", "男山", 64800, "쌀", "sakeGinjo"],
+  ]);
+  rows("sake", "sakeJunmai", [
+    ["오토코야마 스시부스터", "Otokoyama Sushi Booster", "혼죠조", 15, "일본", "홋카이도", "男山", 49800, "쌀", "sakeJunmai"],
+  ]);
+  { const ph = { "Otokoyama Junmai Daiginjo": "otokoyama-junmai-daiginjo", "Otokoyama Tokubetsu Junmai": "otokoyama-tokubetsu", "Otokoyama Sushi Booster": "otokoyama-sushi-booster", "Otokoyama Kita no Inaho Daiginjo": "otokoyama-kita-no-inaho" };
+    window.LIQUORS.forEach((x) => { if (ph[x.en]) x.photo = "photos/" + ph[x.en] + ".jpg"; }); }
 })();
