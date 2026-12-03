@@ -363,4 +363,16 @@
     ["야나레 피아노 산니오", "Janare Fiano Sannio", "화이트 · 피아노", 13, "이탈리아", "캄파니아 산니오", "La Guardiense", 34800, "Fiano", "whiteCrisp"],
   ]);
   window.LIQUORS.forEach((x) => { const m = { "Janare Falanghina del Sannio": "falanghina", "Janare Greco Sannio": "greco", "Janare Fiano Sannio": "fiano" }[x.en]; if (m) x.photo = "photos/janare-" + m + ".jpg"; });
+  /* ═════ 사진 속 와인 추가 (사용자 요청) ═════ */
+  rows("wine", "redFull", [
+    ["로스 안데스 말벡", "Casa de los Andes Malbec", "레드 · 말벡", 14, "아르헨티나", "멘도사", "Casa de los Andes", 20000, "Malbec", "redFull"],
+    ["언디바이디드 피노 누아", "Undivided Pinot Noir", "레드 · 피노 누아", 13.5, "미국", "캘리포니아", "Undivided", 30000, "Pinot Noir", "pinot"],
+    ["에덴 힐스 나파 밸리 까베르네 소비뇽", "Eden Hills Napa Valley Cabernet Sauvignon", "레드 · 까베르네 소비뇽", 14.5, "미국", "캘리포니아 나파 밸리", "", 40000, "Cabernet Sauvignon", "redFull"],
+    ["텍스트북 나파 까베르네 소비뇽", "Textbook Napa Valley Cabernet Sauvignon", "레드 · 까베르네 소비뇽", 14.5, "미국", "캘리포니아 나파 밸리", "Textbook", 55000, "Cabernet Sauvignon", "redFull"],
+  ]);
+  rows("wine", "whiteCrisp", [
+    ["배비치 블랙 라벨 소비뇽 블랑", "Babich Black Label Sauvignon Blanc", "화이트 · 소비뇽 블랑", 13, "뉴질랜드", "말버러", "Babich Wines", 28000, "Sauvignon Blanc", "whiteCrisp"],
+  ]);
+  { const ph = { "Craggy Range Te Muna Sauvignon Blanc": "craggy-temuna-sb", "Santa Rita Triple C": "santa-rita-triple-c", "Trapiche Iscay Malbec Cabernet Franc": "iscay", "Casa de los Andes Malbec": "casa-andes-malbec", "Undivided Pinot Noir": "undivided-pinot", "Eden Hills Napa Valley Cabernet Sauvignon": "eden-hills-cab", "Textbook Napa Valley Cabernet Sauvignon": "textbook-cab", "Babich Black Label Sauvignon Blanc": "babich-black-sb" };
+    window.LIQUORS.forEach((x) => { if (ph[x.en]) x.photo = "photos/" + ph[x.en] + ".jpg"; }); }
 })();
