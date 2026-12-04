@@ -886,3 +886,7 @@ body { background: transparent; }
 .hist-day{position:sticky;top:0;z-index:2;background:var(--paper,var(--bg));color:var(--muted);font-size:12px;font-weight:700;padding:6px 4px 4px;margin-top:2px}
 .hist-scroll .list{margin:0}
 #pcats:empty{display:none}
+.hist-scroll.hist-foods{max-height:210px;border:1px solid var(--line,#8886);border-radius:16px;padding:2px 8px 8px;background:color-mix(in srgb,var(--paper) 78%,transparent);scrollbar-width:thin}
+.hist-scroll.hist-foods::-webkit-scrollbar{width:5px}
+.hist-scroll.hist-foods::-webkit-scrollbar-thumb{background:var(--muted,#888);border-radius:4px}
+.hist-scroll.hist-foods .hist-day{background:var(--paper)}
