@@ -12,6 +12,7 @@
   ["한식 음식", "韓国料理", "Korean dishes"], ["중식 음식", "中華料理", "Chinese dishes"], ["일식 음식", "和食", "Japanese dishes"],
   ["양식 음식", "洋食", "Western dishes"],
   ["상황으로 고르기", "シーンから選ぶ", "By occasion"], ["하이볼·혼술·해장 등", "ハイボール・一人酒・二日酔い など", "Highball, solo, hangover…"], ["하이볼 안주", "ハイボールのおつまみ", "Highball snacks"], ["위스키 안주", "ウイスキーのおつまみ", "Whisky pairings"], ["와인 안주", "ワインのおつまみ", "Wine pairings"], ["막걸리 안주", "マッコリのおつまみ", "Makgeolli pairings"], ["맥주 안주", "ビールのおつまみ", "Beer snacks"], ["혼술 안주", "一人酒のおつまみ", "Solo drinking"], ["홈파티", "ホームパーティー", "Home party"], ["캠핑·바비큐", "キャンプ・BBQ", "Camping & BBQ"], ["배달 안주", "デリバリーのおつまみ", "Delivery"], ["해장", "二日酔い対策", "Hangover cure"], ["겨울 (따뜻한)", "冬(温かい)", "Winter (warm)"], ["여름 (시원한)", "夏(冷たい)", "Summer (cool)"],
+  ["분류", "分類", "Category"], ["상황", "シーン", "Occasion"], ["상황을 고르면 어울리는 음식이 나와요", "シーンを選ぶと合う料理が表示されます", "Pick an occasion to see matching dishes"],
   ["이탈리아식", "イタリア料理", "Italian"], ["프랑스식", "フランス料理", "French"], ["스페인식", "スペイン料理", "Spanish"], ["아시아 음식", "アジア料理", "Asian dishes"], ["안주·디저트 음식", "おつまみ・デザート", "Snacks & desserts"],
   ["전통주", "韓国の伝統酒", "Korean traditional"],
   ["와인 · 레드", "ワイン · 赤", "Wine · Red"], ["와인 · 화이트", "ワイン · 白", "Wine · White"],
@@ -2526,4 +2527,7 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   A("해장", "Contre la gueule de bois", "Anti-sbornia", "解酒");
   A("겨울 (따뜻한)", "Hiver (chaud)", "Inverno (caldo)", "冬季(热食)");
   A("여름 (시원한)", "Été (frais)", "Estate (fresco)", "夏季(冷食)");
+  A("분류", "Catégorie", "Categoria", "分类");
+  A("상황", "Occasion", "Occasione", "场景");
+  A("상황을 고르면 어울리는 음식이 나와요", "Choisissez une occasion pour voir les plats adaptés", "Scegli un'occasione per vedere i piatti adatti", "选择场景即可看到合适的菜品");
 })();

@@ -835,4 +835,6 @@ body { background: transparent; }
 .rq { margin: 4px 0 10px; }
 .rq .section-title { display: flex; align-items: center; justify-content: space-between; }
 .rq .linkbtn { background: none; border: 0; color: var(--sub, #888); font-size: calc(12px * var(--fs)); padding: 4px 6px; cursor: pointer; }
-.p-occ { margin: 0 -4px 8px; padding-left: 4px; flex-wrap: wrap; overflow-x: visible; }
+.p-tabs { grid-column: 1 / -1; display: flex; gap: 4px; padding: 3px; margin-bottom: 2px; background: color-mix(in srgb, var(--line) 45%, transparent); border-radius: 12px; }
+.p-tabs button { flex: 1; border: 0; background: transparent; color: var(--ink-2); font: inherit; font-weight: 600; font-size: calc(13.5px * var(--fs)); padding: 7px 0; border-radius: 9px; }
+.p-tabs button.on { background: var(--paper); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }

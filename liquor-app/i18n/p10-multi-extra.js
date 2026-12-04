@@ -326,4 +326,7 @@
   A("해장", "Contre la gueule de bois", "Anti-sbornia", "解酒");
   A("겨울 (따뜻한)", "Hiver (chaud)", "Inverno (caldo)", "冬季(热食)");
   A("여름 (시원한)", "Été (frais)", "Estate (fresco)", "夏季(冷食)");
+  A("분류", "Catégorie", "Categoria", "分类");
+  A("상황", "Occasion", "Occasione", "场景");
+  A("상황을 고르면 어울리는 음식이 나와요", "Choisissez une occasion pour voir les plats adaptés", "Scegli un'occasione per vedere i piatti adatti", "选择场景即可看到合适的菜品");
 })();
