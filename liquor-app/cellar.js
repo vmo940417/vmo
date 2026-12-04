@@ -60,20 +60,22 @@ export function setupCellar(ctx) {
   const BDX_AREA = /보르도|bordeaux|메독|médoc|medoc|포므롤|pomerol|생테밀리옹|생떼밀리옹|saint[- ]émilion|saint-emilion|그라브|graves|페삭|pessac|마고|margaux|포이약|pauillac|생쥘리앙|saint[- ]julien|생에스테프|saint[- ]est[eè]phe|프롱삭|fronsac|코트 드 부르|côtes de bourg|카스티용|castillon/i;
   const BDX_T1 = /라피트|lafite|라투르|\blatour\b|château latour|샤또 라투르|샤또 마고|château margaux|chateau margaux|오 ?브리옹|haut-brion|무통 로칠드|mouton[- ]rothschild|오존|ausone|슈발 블랑|cheval blanc|페트뤼스|pétrus|petrus|르 팽|le pin|라플뢰르|lafleur/i;
   const BDX_SECOND = /세컨드 와인|second wine|카뤼아드|carruades|파비용 루즈|pavillon rouge|레 포르 드 라투르|les forts de latour|쁘띠 무통|petit mouton|클라랑스|clarence|바앙|bahans|샤펠 도존|chapelle d.ausone|르 프티 슈발|petit cheval|레 자모뢰르|le petit lion|프티 리옹|alter ego|알테르 에고|아모뢰|amiral|리브르|l.eglise-clinet/i;
-  const BDX_T2 = /레오빌|léoville|leoville|피숑|pichon|코스 데스투르넬|cos d.estournel|뒤크루|ducru|몽로즈|montrose|팔메|palmer|칼롱|calon|지스쿠르|giscours|그뤼오|gruaud|로장|rauzan|랭슈 ?바주|lynch|브란 ?캉트냑|brane|트로타누아|trotanoy|콩세이앙트|conseillante|클리네|clinet|세르탕|certan|레방질|l.évangile|evangile|라 미션|la mission|파프 클레망|pape clément|앙젤뤼스|angélus|angelus|파비|pavie|라 가펠리에르|la gaffelière|클로 푸르테|clos fourtet|보세주|beau-séjour|벨레르|belair|라 몽도트|la mondotte|트롱 ?롱드|troplong|라 콩세이앙트/i;
+  const BDX_T3 = /지스쿠르|giscours|파프 클레망|pape cl[ée]ment|탈보|talbot|슈발리에|chevalier|퐁테 ?카네|pontet[- ]canet/i;
+  const BDX_T2 = /레오빌|léoville|leoville|피숑|pichon|코스 데스투르넬|cos d.estournel|뒤크루|ducru|몽로즈|montrose|팔메|palmer|칼롱|calon|그뤼오|gruaud|로장|rauzan|랭슈 ?바주|lynch|브란 ?캉트냑|brane|트로타누아|trotanoy|콩세이앙트|conseillante|클리네|clinet|세르탕|certan|레방질|l.évangile|evangile|라 미션|la mission|앙젤뤼스|angélus|angelus|파비|pavie|라 가펠리에르|la gaffelière|클로 푸르테|clos fourtet|보세주|beau-séjour|벨레르|belair|라 몽도트|la mondotte|트롱 ?롱드|troplong|라 콩세이앙트/i;
   const BDX_GOOD = new Set([1982, 1989, 1990, 1995, 1996, 2000, 2005, 2009, 2010, 2015, 2016, 2018, 2019, 2020, 2022]);
   const BDX_WEAK = new Set([1984, 1987, 1991, 1992, 1993, 1994, 1997, 1999, 2002, 2006, 2007, 2008, 2011, 2012, 2013, 2014, 2017, 2021]);
   function bordeauxWindow(t, it, usd, vint) {
     const style = String(it?.style || "");
     if (!/^(레드|red)/i.test(style) && it) return null;                  // 레드만 (화이트·스위트는 따로 처리)
     const area = BDX_AREA.test(`${style} ${it?.region || ""}`) || (!it && BDX_AREA.test(t));
-    const named = BDX_T1.test(t) || BDX_T2.test(t);
+    const named = BDX_T1.test(t) || BDX_T2.test(t) || BDX_T3.test(t);
     if (!area) return null;                                              // 부르고뉴 ‘루이 라투르’ 같은 동명 오인 방지: 보르도 산지일 때만
     if (/보르도 블렌드|나파|napa|블렌드/.test(style) && !named && !/보르도 그랑|그랑 크뤼|메독|포므롤|생테밀리옹/.test(style)) return null;
     const grade = (style.match(/(\d)\s*등급/) || [])[1];
     const right = /포므롤|pomerol|생테밀리옹|생떼밀리옹|saint[- ]émilion|saint-emilion|프롱삭|fronsac|카스티용|castillon|\bA\s*등급|\bB\s*등급/i.test(`${style} ${t}`) || /슈발 블랑|cheval blanc|페트뤼스|pétrus|petrus|르 팽|le pin|라플뢰르|ausone|오존|앙젤뤼스|angelus|angélus|파비|pavie/i.test(t);
     let s, e, why;
     if (BDX_SECOND.test(`${style} ${t}`)) { [s, e] = [7, 25]; why = "보르도 세컨드 와인 — 1등급급보다 일찍 열림"; }
+    else if (BDX_T3.test(t) && !BDX_T2.test(t) && !BDX_T1.test(t)) { [s, e] = [7, 25]; why = "보르도 3·4·5등급·크뤼 클라세"; }
     else if (BDX_T1.test(t) || grade === "1" || /A\s*등급/.test(style)) { [s, e] = [15, 50]; why = "보르도 1등급급 — 어릴 때 닫혀 있고 매우 오래 감"; }
     else if (BDX_T2.test(t) || grade === "2" || grade === "3" || /B\s*등급/.test(style)) { [s, e] = [10, 35]; why = "보르도 2·3등급급 — 중장기 숙성형"; }
     else if (grade === "4" || grade === "5" || /크뤼 클라세|cru class[eé]/i.test(style)) { [s, e] = [7, 25]; why = "보르도 4·5등급·크뤼 클라세"; }
@@ -122,10 +124,18 @@ export function setupCellar(ctx) {
       else if (/fino|manzanilla|피노 셰리|만자니야/i.test(t)) { [s, e] = [0, 2]; why = "피노·만자니야 셰리 — 신선할 때"; }
       else if (/tawny|토니|ruby|루비|lbv|late bottled|reserve|리저브|sherry|셰리|oloroso|amontillado|올로로소|아몬티야도|pedro|페드로/i.test(t)) { [s, e] = [0, 15]; why = "토니·루비·LBV·셰리 — 출시 때 바로 마시도록 숙성 완료"; }
       else { [s, e] = usd >= 50 ? [8, 40] : [0, 15]; why = "주정강화 — 장기 숙성형"; }
-    } else if (is("sweet", RE.sweet)) { [s, e] = usd >= 50 ? [8, 45] : [5, 30]; why = "귀부·아이스 스위트 — 장기 숙성형"; }
+    } else if (is("sweet", RE.sweet)) {
+      if (/asti|아스티|moscato|모스카토|lambrusco|람브루스코/i.test(t)) { [s, e] = [0, 3]; why = "모스카토 다스티 — 신선한 향이 장점이라 2~3년 내"; }
+      else {
+        [s, e] = usd >= 80 ? [8, 45] : usd >= 40 ? [5, 30] : usd >= 20 ? [3, 12] : [1, 6];
+        why = usd >= 40 ? "귀부·아이스 스위트 — 장기 숙성형" : "스위트 — 가격대가 낮아 비교적 일찍";
+        if (/sauternes|소테른|tokaj|토카이|eiswein|아이스바인|beerenauslese|trockenbeeren/i.test(t)) { s = Math.max(s, 3); e = Math.max(e, 15); }   // 귀부·아이스는 싸도 10년 이상
+        if (+b.size && +b.size <= 500) e = Math.max(s + 3, Math.round(e * 0.7));   // 하프 병은 숙성이 빠르다
+      }
+    }
     else if (is("spark", RE.spark)) {
       if (/prosecco|프로세코|asti|아스티|moscato|모스카토|lambrusco|람브루스코/i.test(t)) { [s, e] = [0, 3]; why = "프로세코·아스티 — 신선한 과실이 장점이라 2~3년 내"; }
-      else { [s, e] = b.vintage ? (usd >= 100 ? [6, 25] : [3, 12]) : [0, 3]; why = b.vintage ? "빈티지 샴페인·스파클링" : "논빈티지 스파클링 — 구매 후 2~3년"; }
+      else { [s, e] = b.vintage ? (usd >= 100 ? [6, 25] : usd >= 40 ? [3, 12] : [1, 6]) : (usd >= 100 ? [0, 8] : usd >= 40 ? [0, 5] : [0, 3]); why = b.vintage ? "빈티지 샴페인·스파클링" : usd >= 100 ? "프레스티지 논빈티지 — 구매 후 3년 안팎, 더 두어도 좋음" : "논빈티지 스파클링 — 구매 후 2~3년"; }
     }
     else if (is("rose", RE.rose)) { [s, e] = [0, 2]; why = "로제 — 어릴 때"; }
     else if (isWhite) {
