@@ -810,4 +810,154 @@ BLT 샌드위치|BLTサンド|BLT sandwich
 돌마|ドルマ|Dolma (stuffed vine leaves)
 쉬시 타북|シシタウク|Shish taouk
 오아젠|牡蠣オムレツ(蚵仔煎)|Oyster omelette (oa-jian)
-대만 소시지|台湾ソーセージ|Taiwanese sausage`.split("\n").map((l) => l.split("|")));
+대만 소시지|台湾ソーセージ|Taiwanese sausage
+아라비아타|アラビアータ|Penne all'arrabbiata
+푸타네스카|プッタネスカ|Spaghetti alla puttanesca
+리코타 라비올리|リコッタのラビオリ|Ricotta ravioli
+토르텔리니 인 브로도|ブロード入りトルテッリーニ|Tortellini in brodo
+오레키에테 치마 디 라파|オレキエッテ・チーマ・ディ・ラーパ|Orecchiette with turnip tops
+페투치네 알프레도|フェットチーネ・アルフレード|Fettuccine Alfredo
+오징어먹물 스파게티|イカ墨のスパゲッティ|Squid ink spaghetti
+카넬로니|カネロニ|Cannelloni
+파스타 에 파지올리|パスタ・エ・ファジョーリ|Pasta e fagioli
+해산물 스파게티|海の幸のスパゲッティ|Seafood spaghetti
+트러플 탈리아텔레|トリュフのタリアテッレ|Tagliatelle with truffle
+리가토니 알라 그리차|リガトーニ・アッラ・グリーチャ|Rigatoni alla gricia
+파케리 새우 토마토|パッケリとエビ|Paccheri with prawns
+파파르델레 알 친기알레|イノシシのラグーのパッパルデッレ|Pappardelle with wild boar ragù
+파스타 콘 레 사르데|イワシのパスタ|Pasta con le sarde
+마리나라 피자|マリナーラピザ|Pizza marinara
+디아볼라 피자|ディアボラピザ|Pizza diavola
+프로슈토 에 풍기 피자|プロシュートとキノコのピザ|Pizza prosciutto e funghi
+피자 비앙카|ピッツァ・ビアンカ|Pizza bianca
+칼조네|カルツォーネ|Calzone
+포카치아|フォカッチャ|Focaccia
+오징어먹물 리조또|イカ墨のリゾット|Squid ink risotto
+아스파라거스 리조또|アスパラガスのリゾット|Asparagus risotto
+라디키오 리조또|ラディッキオのリゾット|Radicchio risotto
+아마로네 리조또|アマローネのリゾット|Amarone risotto
+뇨끼 알 고르곤졸라|ニョッキのゴルゴンゾーラソース|Gnocchi al gorgonzola
+로마식 뇨끼|ローマ風ニョッキ|Gnocchi alla romana
+미네스트로네|ミネストローネ|Minestrone
+판차넬라|パンツァネッラ|Panzanella
+해산물 샐러드|魚介のサラダ|Seafood salad
+모짜렐라 인 카로차|モッツァレラ・イン・カロッツァ|Mozzarella in carrozza
+아티초크 로마식|アーティチョークのローマ風|Roman-style artichokes
+살루미 모듬|サルーミ盛り合わせ|Salumi & cheese board
+숙성 파르미지아노|熟成パルミジャーノ|Aged Parmigiano Reggiano
+페코리노 꿀|ペコリーノとハチミツ|Pecorino with honey
+브레사올라 루콜라|ブレザオラとルッコラ|Bresaola with rocket
+카포나타|カポナータ|Caponata
+치킨 카치아토라|チキンのカチャトーラ|Chicken cacciatore
+코톨레타 알라 밀라네제|ミラノ風カツレツ|Cotoletta alla milanese
+타글리아타|牛肉のタリアータ|Beef tagliata
+소금 농어구이|スズキの塩釜焼き|Sea bass baked in salt
+바칼라 만테카토|干しダラのマンテカート|Baccalà mantecato
+문어 감자|タコとジャガイモ|Octopus with potatoes
+트리파 알라 로마나|トリッパのローマ風|Trippa alla romana
+바롤로 브라사토|バローロ煮込み|Brasato al Barolo
+카치우코|カッチュッコ|Cacciucco
+양갈비 스코타디토|仔羊のスコッタディート|Agnello scottadito
+인볼티니|仔牛のインヴォルティーニ|Veal involtini
+코다 알라 바치나라|牛テールのバッチナーラ風|Coda alla vaccinara
+치킨 파르미자나|チキンパルミジャーナ|Chicken parmigiana
+비시수아즈|ヴィシソワーズ|Vichyssoise
+랍스터 비스크|オマールのビスク|Lobster bisque
+프랑스식 생선 수프|魚のスープ|Provençal fish soup
+따뜻한 염소치즈 샐러드|温かいシェーヴルチーズのサラダ|Warm goat cheese salad
+시골풍 테린|田舎風テリーヌ|Country terrine
+리옹식 샐러드|リヨン風サラダ|Salade lyonnaise
+대파 비네그레트|リーキのヴィネグレット|Leeks vinaigrette
+셀러리악 레물라드|セロリラヴのレムラード|Céleri rémoulade
+단호박 수프|カボチャのヴルーテ|Pumpkin velouté
+타프나드|タプナード|Tapenade
+달걀 마요|ゆで卵のマヨネーズ添え|Oeufs mayonnaise
+잠봉 페르시예|ハムのパセリゼリー寄せ|Jambon persillé
+랍스터 테르미도르|オマール・テルミドール|Lobster Thermidor
+연어 소렐소스|サーモンのオゼイユソース|Salmon with sorrel sauce
+굴 미뇨네트|牡蠣のミニョネット|Oysters with mignonnette
+코키유 생 자크|コキーユ・サン・ジャック|Coquilles Saint-Jacques
+아귀 로스트|アンコウのロースト|Roasted monkfish
+소금 크러스트 농어|スズキの塩包み焼き|Sea bass in salt crust
+부리드|ブリード|Bourride
+홍합 프리트|ムール貝とフライドポテト|Moules-frites
+해산물 플래터|フリュイ・ド・メール盛り合わせ|Seafood platter
+송어 아망딘|マスのアマンディーヌ|Trout almondine
+마그레 드 카나르|鴨胸肉のロースト|Duck magret
+포토푀|ポトフ|Pot-au-feu
+나바랭|ナヴァラン|Navarin of lamb
+바스크식 닭요리|バスク風チキン|Poulet basquaise
+타라곤 치킨|タラゴンチキン|Tarragon chicken
+토끼 머스터드|ウサギのマスタード煮|Rabbit in mustard
+앙트르코트 보르들레즈|アントルコート・ボルドレーズ|Entrecôte bordelaise
+스테이크 오 푸아브르|ステーキ・オ・ポワヴル|Steak au poivre
+투르느도 로시니|トゥルヌド・ロッシーニ|Tournedos Rossini
+도브 프로방살|プロヴァンス風牛肉の煮込み|Daube provençale
+양갈비 허브 크러스트|仔羊のハーブ焼き|Herb-crusted rack of lamb
+앙두이예트|アンドゥイエット|Andouillette
+부댕 누아르|ブーダン・ノワールとリンゴ|Boudin noir with apples
+송아지 갈비 구이|仔牛のコートレット|Veal chop
+프티 살레|プティ・サレ|Petit salé aux lentilles
+풀 오 포|プール・オ・ポ|Poule au pot
+크로크 마담|クロック・マダム|Croque madame
+잠봉뵈르|ジャンボン・ブール|Jambon-beurre
+팽 바냐|パン・バニャ|Pan bagnat
+플람쿠헤|フラムクーヘン|Flammekueche
+브리 앙 크루트|ブリー・アン・クルート|Brie en croûte
+구운 카망베르|焼きカマンベール|Baked camembert
+프랑스 치즈 플래터|フランスのチーズ盛り合わせ|French cheese platter
+햄 치즈 크루아상|ハムチーズのクロワッサン|Ham & cheese croissant
+팽 오 쇼콜라|パン・オ・ショコラ|Pain au chocolat
+마들렌|マドレーヌ|Madeleine
+타르트 타탱|タルト・タタン|Tarte Tatin
+밀푀유|ミルフィーユ|Mille-feuille
+발렌시아 빠에야|バレンシア風パエリア|Paella valenciana
+믹스 빠에야|ミックスパエリア|Paella mixta
+피데우아|フィデウア|Fideuà
+해물 국물밥|海鮮のスープごはん|Arroz caldoso
+랍스터 밥|ロブスターのご飯|Lobster rice
+바칼라오 알 필필|バカラオ・アル・ピルピル|Bacalao al pil-pil
+바칼라오 비스카이나|バカラオ・ビスカイナ|Bacalao a la vizcaína
+사르수엘라|サルスエラ|Zarzuela
+메를루사 소스 베르데|メルルーサのグリーンソース|Hake in green sauce
+도미 오븐구이|鯛のオーブン焼き|Oven-baked sea bream
+마르미타코|マルミタコ|Marmitako
+치피로네스 엔 수 틴타|イカ墨煮のチピロネス|Chipirones en su tinta
+감바스 가바르디나|エビの衣揚げ|Gambas en gabardina
+맛조개 철판구이|マテ貝の鉄板焼き|Grilled razor clams
+바지락 마리네라|アサリのマリネラ|Almejas a la marinera
+페르세베스|カメノテ|Percebes (goose barnacles)
+왕새우 철판구이|大エビの鉄板焼き|Grilled langoustines
+가리비 그라탱|ホタテのグラタン|Gratinated scallops
+엔살라디야 루사|ロシア風サラダ|Ensaladilla rusa
+후에보스 로토스|ウエボス・ロトス|Huevos rotos
+길다 핀초|ギルダ|Gilda pintxo
+하몽 토스트|ハモンのトースト|Jamón toast
+만체고 치즈|マンチェゴチーズ|Manchego cheese
+카브랄레스 치즈|カブラレス|Cabrales cheese
+이베리코 모듬 햄|イベリコ生ハム盛り合わせ|Iberian charcuterie board
+로모 이베리코|ロモ・イベリコ|Lomo ibérico
+초리소 구이|チョリソーのグリル|Grilled chorizo
+모르시야 데 부르고스|ブルゴス風モルシージャ|Morcilla de Burgos
+대구 크로케타|タラのコロッケ|Salt cod croquettes
+가지 꿀튀김|ナスの蜂蜜がけ揚げ|Fried aubergine with honey
+마늘 버섯 볶음|マッシュルームのガーリック炒め|Garlic mushrooms
+대구 속 채운 피망|タラ詰めピキージョ|Piquillo peppers stuffed with cod
+반데리야스|バンデリージャ|Banderillas
+안초비 토스트|アンチョビトースト|Anchovy toast
+핀초 모루노|ピンチョ・モルノ|Pincho moruno
+알리올리 감자|アリオリポテト|Patatas alioli
+몬타디토 데 로모|ロモのモンタディート|Montadito de lomo
+피스토 만체고|ピスト・マンチェゴ|Pisto manchego
+살모레호|サルモレホ|Salmorejo
+마늘 수프|ニンニクのスープ|Garlic soup
+코시도 마드릴레뇨|マドリード風コシード|Cocido madrileño
+소꼬리 스튜|牛テールの煮込み|Rabo de toro
+양고기 로스트|仔羊のロースト|Roast lamb
+이베리코 볼살 스튜|イベリコ豚ほほ肉の煮込み|Iberian pork cheeks
+세크레토 이베리코|セクレート・イベリコ|Secreto ibérico
+추레톤|チュレトン|Chuletón
+마늘 닭구이|鶏肉のガーリック焼き|Garlic chicken
+렌틸콩 초리소 스튜|レンズ豆とチョリソーの煮込み|Lentils with chorizo
+카요스|カージョス|Callos a la madrileña
+소고기 스튜|ビーフシチュー|Beef stew`.split("\n").map((l) => l.split("|")));
