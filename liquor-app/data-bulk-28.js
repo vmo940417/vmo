@@ -49,7 +49,6 @@
     ["보데가 벰베르그 레세르바 말벡","Bodega Bemberg Reserva Malbec","레드 · 말벡",14,"아르헨티나","멘도사","Bodega Bemberg",36000,"Malbec","redFull"],
     ["보데가 졸로 말벡","Bodega Zolo Malbec","레드 · 말벡",14,"아르헨티나","멘도사","Bodega Zolo",16000,"Malbec","redFull"],
     ["보데가 졸로 까베르네 소비뇽","Bodega Zolo Cabernet Sauvignon","레드 · 까베르네 소비뇽",14,"아르헨티나","멘도사","Bodega Zolo",16000,"Cabernet Sauvignon","redFull"],
-    ["보데가 엘 에네미고 그란 레세르바 말벡","Bodega El Enemigo Gran Reserva Malbec","레드 · 말벡",14,"아르헨티나","멘도사","Bodega El Enemigo",63000,"Malbec","redFull"],
     ["보데가 펠레리티 말벡","Bodega Pelleriti Malbec","레드 · 말벡",14,"아르헨티나","우코 밸리","Bodega Pelleriti",42000,"Malbec","redFull"],
     ["보데가 펠레리티 그란 레세르바 말벡","Bodega Pelleriti Gran Reserva Malbec","레드 · 말벡",14,"아르헨티나","우코 밸리","Bodega Pelleriti",63000,"Malbec","redFull"],
     ["보데가 로셀 보헤르 말벡","Bodega Rosell Boher Malbec","레드 · 말벡",14,"아르헨티나","우코 밸리","Bodega Rosell Boher",42000,"Malbec","redFull"],
@@ -178,7 +177,6 @@
     ["보데가 파사리사 까베르네 소비뇽","Bodega Pasarisa Cabernet Sauvignon","레드 · 까베르네 소비뇽",14,"아르헨티나","멘도사","Bodega Pasarisa",24000,"Cabernet Sauvignon","redFull"],
   ]);
   rows("wine", "whiteCrisp", [
-    ["보데가 엘 에네미고 샤르도네","Bodega El Enemigo Chardonnay","화이트 · 샤르도네",13.5,"아르헨티나","멘도사","Bodega El Enemigo",42000,"Chardonnay","whiteCrisp"],
     ["보데가 오트로니아 샤르도네","Bodega Otronia Chardonnay","화이트 · 샤르도네",13.5,"아르헨티나","파타고니아","Bodega Otronia",42000,"Chardonnay","whiteCrisp"],
     ["보데가 카바스 데 돈 아르투로 토론테스","Bodega Cavas de Don Arturo Torrontés","화이트 · 토론테스",13,"아르헨티나","살타","Bodega Cavas de Don Arturo",20000,"Torrontés","whiteCrisp"],
     ["보데가 핀카 콰라 토론테스","Bodega Finca Quara Torrontés","화이트 · 토론테스",13,"아르헨티나","살타","Bodega Finca Quara",20000,"Torrontés","whiteCrisp"],
@@ -211,5 +209,16 @@
   ]);
   rows("wine", "redMed", [
     ["보데가 스피릿 오브 우코 까베르네 프랑","Bodega Spirit of Uco Cabernet Franc","레드 · 까베르네 프랑",13.5,"아르헨티나","우코 밸리","Bodega Spirit of Uco",26000,"Cabernet Franc","redMed"],
+  ]);
+  rows("wine", "redFull", [
+    ["엘 에네미고 보나르다", "El Enemigo Bonarda", "레드 · 보나르다", 14, "아르헨티나", "멘도사", "Aleanna (El Enemigo)", 45000, "보나르다"],
+    ["엘 에네미고 까베르네 소비뇽", "El Enemigo Cabernet Sauvignon", "레드 · 까베르네 소비뇽", 14, "아르헨티나", "멘도사", "Aleanna (El Enemigo)", 45000, "까베르네 소비뇽"],
+    ["엘 에네미고 샤르도네", "El Enemigo Chardonnay", "화이트 · 샤르도네", 13.5, "아르헨티나", "멘도사", "Aleanna (El Enemigo)", 50000, "샤르도네"],
+    ["그란 에네미고", "Gran Enemigo", "레드 · 블렌드", 14, "아르헨티나", "멘도사 우코 밸리", "Aleanna (El Enemigo)", 200000, "까베르네 프랑/말벡"],
+    ["그란 에네미고 까베르네 프랑", "Gran Enemigo Cabernet Franc", "레드 · 까베르네 프랑", 13.5, "아르헨티나", "멘도사 우코 밸리", "Aleanna (El Enemigo)", 220000, "까베르네 프랑"],
+    ["그란 에네미고 구알탈라리", "Gran Enemigo Gualtallary", "레드 · 까베르네 프랑", 13.5, "아르헨티나", "멘도사 구알탈라리", "Aleanna (El Enemigo)", 250000, "까베르네 프랑"],
+    ["그란 에네미고 아그렐로", "Gran Enemigo Agrelo", "레드 · 블렌드", 14, "아르헨티나", "멘도사 아그렐로", "Aleanna (El Enemigo)", 250000, "까베르네 프랑/말벡"],
+    ["그란 에네미고 엘 세피요", "Gran Enemigo El Cepillo", "레드 · 블렌드", 14, "아르헨티나", "멘도사 엘 세피요", "Aleanna (El Enemigo)", 250000, "까베르네 프랑/말벡"],
+    ["그란 에네미고 로스 차카예스", "Gran Enemigo Los Chacayes", "레드 · 블렌드", 14, "아르헨티나", "멘도사 로스 차카예스", "Aleanna (El Enemigo)", 250000, "까베르네 프랑/말벡"],
   ]);
 })();
