@@ -11,6 +11,7 @@
   ["페어링 원칙", "ペアリング原則", "Pairing guide"], ["페어링", "ペアリング", "Pairing"],
   ["한식 음식", "韓国料理", "Korean dishes"], ["중식 음식", "中華料理", "Chinese dishes"], ["일식 음식", "和食", "Japanese dishes"],
   ["양식 음식", "洋食", "Western dishes"],
+  ["미국식·퓨전", "アメリカン・フュージョン", "American & fusion"], ["스테이크·그릴", "ステーキ・グリル", "Steak & grill"], ["샌드위치·버거", "サンドイッチ・バーガー", "Sandwiches & burgers"], ["해산물 서양식", "西洋風シーフード", "Western seafood"], ["독일·중부유럽", "ドイツ・中欧", "German & Central European"], ["멕시코·중남미", "メキシコ・中南米", "Mexican & Latin American"], ["샐러드·치즈", "サラダ・チーズ", "Salad & cheese"], ["태국", "タイ", "Thai"], ["베트남", "ベトナム", "Vietnamese"], ["인도·남아시아", "インド・南アジア", "Indian & South Asian"], ["동남아 기타", "その他の東南アジア", "Other Southeast Asian"], ["중동·터키", "中東・トルコ", "Middle Eastern & Turkish"], ["전체", "すべて", "All"],
   ["상황으로 고르기", "シーンから選ぶ", "By occasion"], ["하이볼·혼술·해장 등", "ハイボール・一人酒・二日酔い など", "Highball, solo, hangover…"], ["하이볼 안주", "ハイボールのおつまみ", "Highball snacks"], ["위스키 안주", "ウイスキーのおつまみ", "Whisky pairings"], ["와인 안주", "ワインのおつまみ", "Wine pairings"], ["막걸리 안주", "マッコリのおつまみ", "Makgeolli pairings"], ["맥주 안주", "ビールのおつまみ", "Beer snacks"], ["혼술 안주", "一人酒のおつまみ", "Solo drinking"], ["홈파티", "ホームパーティー", "Home party"], ["캠핑·바비큐", "キャンプ・BBQ", "Camping & BBQ"], ["배달 안주", "デリバリーのおつまみ", "Delivery"], ["해장", "二日酔い対策", "Hangover cure"], ["겨울 (따뜻한)", "冬(温かい)", "Winter (warm)"], ["여름 (시원한)", "夏(冷たい)", "Summer (cool)"],
   ["분류/상황별 검색", "分類・シーン検索", "Category / occasion"], ["한식·중식 등 분류나 하이볼·혼술 등 상황에서 골라요", "韓食・中華などの分類や、ハイボール・一人酒などのシーンから選べます", "Browse by cuisine or by occasion like highball or solo drinking"], ["분류", "分類", "Category"], ["상황", "シーン", "Occasion"], ["상황을 고르면 어울리는 음식이 나와요", "シーンを選ぶと合う料理が表示されます", "Pick an occasion to see matching dishes"],
   ["이탈리아식", "イタリア料理", "Italian"], ["프랑스식", "フランス料理", "French"], ["스페인식", "スペイン料理", "Spanish"], ["아시아 음식", "アジア料理", "Asian dishes"], ["안주·디저트 음식", "おつまみ・デザート", "Snacks & desserts"],
@@ -900,7 +901,72 @@ BLT 샌드위치|BLTサンド|BLT sandwich
 미소니코미 우동|味噌煮込みうどん|Miso nikomi udon (Nagoya miso udon)
 마제소바|まぜそば|Mazesoba (brothless ramen)
 일본식 탄탄멘|担々麺|Japanese-style tantanmen
-돈지루|豚汁|Tonjiru (pork miso soup)`.split("\n").map((l) => l.split("|")));
+돈지루|豚汁|Tonjiru (pork miso soup)
+비스킷 앤 그레이비|ビスケット&グレービー|Biscuits and gravy
+콘브레드|コーンブレッド|Cornbread
+바비큐 치킨|バーベキューチキン|BBQ chicken
+뉴욕 스트립 스테이크|ニューヨークストリップステーキ|New York strip steak
+토마호크 스테이크|トマホークステーキ|Tomahawk steak
+포터하우스 스테이크|ポーターハウスステーキ|Porterhouse steak
+비프 웰링턴|ビーフウェリントン|Beef Wellington
+파스트라미 샌드위치|パストラミサンド|Pastrami sandwich
+몬테크리스토 샌드위치|モンテクリスト|Monte Cristo sandwich
+치킨 샌드위치|チキンサンド|Crispy chicken sandwich
+베이글 락스|ベーグルとスモークサーモン|Bagel and lox
+새우 칵테일|シュリンプカクテル|Shrimp cocktail
+굴 록펠러|オイスターロックフェラー|Oysters Rockefeller
+연어 타르타르|サーモンタルタル|Salmon tartare
+브라트부르스트|ブラートヴルスト|Bratwurst
+소프트 프레첼|ソフトプレッツェル|Soft pretzel
+굴라시|グヤーシュ|Goulash
+과카몰리 & 칩스|グアカモーレとチップス|Guacamole and chips
+엠파나다|エンパナーダ|Empanadas
+아르헨티나 아사도|アサード(アルゼンチン式BBQ)|Asado (Argentine barbecue)
+엔칠라다|エンチラーダ|Enchiladas
+타말레|タマレス|Tamales
+몰레 포블라노 치킨|モーレ・ポブラーノ|Mole poblano chicken
+웨지 샐러드|ウェッジサラダ|Wedge salad
+베이크드 브리|ブリーのベイク|Baked brie
+카오소이|カオソーイ|Khao soi
+카오만까이|カオマンガイ|Khao man gai (Thai chicken rice)
+얌운센|ヤムウンセン|Yum woon sen (glass noodle salad)
+파인애플 볶음밥|パイナップルチャーハン|Pineapple fried rice
+쁠라능마나오|プラーヌンマナオ|Pla neung manao (steamed fish with lime)
+꿍채남쁠라|生エビのライムニンニク和え|Goong chae nam pla (raw shrimp in lime-garlic sauce)
+껭쏨|ゲーンソム|Kaeng som (sour fish curry)
+반꾸온|バインクオン|Bánh cuốn (steamed rice rolls)
+넴루이|ネムルイ|Nem lụi (lemongrass pork skewers)
+미꽝|ミークアン|Mì Quảng
+까오러우|カオラウ|Cao lầu (Hoi An noodles)
+퍼가|フォーガー|Phở gà (chicken pho)
+보코|ボーコー|Bò kho (Vietnamese beef stew)
+고이가|ゴイガー|Gỏi gà (chicken salad)
+마살라 도사|マサラドーサ|Masala dosa
+차나 마살라|チャナマサラ|Chana masala
+알루 고비|アルゴビ|Aloo gobi
+파니르 티카|パニールティッカ|Paneer tikka
+치킨 65|チキン65|Chicken 65
+탄두리 새우|タンドールエビ|Tandoori prawns
+램 비리야니|ラムビリヤニ|Lamb biryani
+야채 풀라오|野菜プラオ|Vegetable pulao
+소토 아얌|ソトアヤム|Soto ayam
+가도가도|ガドガド|Gado-gado
+호키엔 미|ホッケンミー|Hokkien mee
+로티 차나이|ロティチャナイ|Roti canai
+시시그|シシグ|Sisig
+크리스피 파타|クリスピーパタ|Crispy pata
+칼데레타|カルデレータ|Kaldereta
+아얌 고렝|アヤムゴレン|Ayam goreng
+바바 가누쉬|ババガヌーシュ|Baba ganoush
+타불레|タブーレ|Tabbouleh
+양고기 타진|ラムのタジン|Lamb tagine
+라흐마준|ラフマジュン|Lahmacun
+아다나 케밥|アダナケバブ|Adana kebab
+이스켄데르 케밥|イスケンデルケバブ|Iskender kebab
+돌마|ドルマ|Dolma (stuffed vine leaves)
+쉬시 타북|シシタウク|Shish taouk
+오아젠|牡蠣オムレツ(蚵仔煎)|Oyster omelette (oa-jian)
+대만 소시지|台湾ソーセージ|Taiwanese sausage`.split("\n").map((l) => l.split("|")));
 /* 술 스타일·페어링 이유·원칙 — 한국어|日本語|English */
 window.I18N_X.ui.push(...`카베르네 소비뇽|カベルネ・ソーヴィニヨン|Cabernet Sauvignon
 까베르네 소비뇽|カベルネ・ソーヴィニヨン|Cabernet Sauvignon
@@ -2532,4 +2598,82 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   A("상황을 고르면 어울리는 음식이 나와요", "Choisissez une occasion pour voir les plats adaptés", "Scegli un'occasione per vedere i piatti adatti", "选择场景即可看到合适的菜品");
   A("분류/상황별 검색", "Catégorie / occasion", "Categoria / occasione", "分类/场景搜索");
   A("한식·중식 등 분류나 하이볼·혼술 등 상황에서 골라요", "Parcourez par cuisine ou par occasion (highball, en solo…)", "Sfoglia per cucina o per occasione (highball, da soli…)", "按菜系或场景(嗨棒、独酌等)挑选");
+  A("비스킷 앤 그레이비", "Biscuits à la sauce gravy", "Biscotti con salsa gravy", "美式饼干配肉汁");
+  A("콘브레드", "Pain de maïs", "Pane di mais", "玉米面包");
+  A("바비큐 치킨", "Poulet barbecue", "Pollo alla griglia BBQ", "美式烧烤鸡");
+  A("뉴욕 스트립 스테이크", "Faux-filet (New York strip)", "Bistecca New York strip", "纽约客牛排");
+  A("토마호크 스테이크", "Côte de bœuf tomahawk", "Tomahawk", "战斧牛排");
+  A("포터하우스 스테이크", "Porterhouse", "Porterhouse", "牛里脊T骨牛排");
+  A("비프 웰링턴", "Bœuf Wellington", "Manzo alla Wellington", "威灵顿牛排");
+  A("파스트라미 샌드위치", "Sandwich au pastrami", "Panino al pastrami", "熏牛肉三明治");
+  A("몬테크리스토 샌드위치", "Sandwich Monte Cristo", "Panino Monte Cristo", "基督山三明治");
+  A("치킨 샌드위치", "Sandwich au poulet croustillant", "Panino al pollo croccante", "脆皮鸡肉三明治");
+  A("베이글 락스", "Bagel au saumon fumé", "Bagel con salmone affumicato", "熏三文鱼贝果");
+  A("새우 칵테일", "Cocktail de crevettes", "Cocktail di gamberi", "鲜虾鸡尾酒");
+  A("굴 록펠러", "Huîtres Rockefeller", "Ostriche Rockefeller", "洛克菲勒焗生蚝");
+  A("연어 타르타르", "Tartare de saumon", "Tartare di salmone", "三文鱼鞑靼");
+  A("브라트부르스트", "Bratwurst", "Bratwurst", "德式烤香肠");
+  A("소프트 프레첼", "Bretzel moelleux", "Pretzel morbido", "软椒盐卷饼");
+  A("굴라시", "Goulash", "Gulasch", "匈牙利炖牛肉");
+  A("과카몰리 & 칩스", "Guacamole et chips", "Guacamole e nachos", "牛油果酱配玉米片");
+  A("엠파나다", "Empanadas", "Empanadas", "恩潘纳达");
+  A("아르헨티나 아사도", "Asado argentin", "Asado argentino", "阿根廷烤肉");
+  A("엔칠라다", "Enchiladas", "Enchiladas", "墨西哥卷饼");
+  A("타말레", "Tamales", "Tamales", "墨西哥玉米粽");
+  A("몰레 포블라노 치킨", "Poulet au mole poblano", "Pollo al mole poblano", "波布拉诺巧克力酱鸡");
+  A("웨지 샐러드", "Salade wedge", "Insalata wedge", "楔形沙拉");
+  A("베이크드 브리", "Brie au four", "Brie al forno", "烤布里奶酪");
+  A("카오소이", "Khao soi", "Khao soi", "咖喱鸡肉面");
+  A("카오만까이", "Khao man gai", "Khao man gai", "海南鸡饭(泰式)");
+  A("얌운센", "Salade de vermicelles thaï", "Insalata thai di vermicelli", "泰式凉拌粉丝");
+  A("파인애플 볶음밥", "Riz sauté à l'ananas", "Riso fritto all'ananas", "菠萝炒饭");
+  A("쁠라능마나오", "Poisson vapeur au citron vert", "Pesce al vapore al lime", "青柠蒸鱼");
+  A("꿍채남쁠라", "Crevettes crues au citron vert", "Gamberi crudi al lime", "青柠蒜蓉生虾");
+  A("껭쏨", "Kaeng som (curry acide au poisson)", "Kaeng som (curry acido di pesce)", "泰式酸辣鱼汤");
+  A("반꾸온", "Bánh cuốn", "Bánh cuốn", "越南蒸卷粉");
+  A("넴루이", "Nem lụi", "Nem lụi", "越南香茅烤肉串");
+  A("미꽝", "Mì Quảng", "Mì Quảng", "广南面");
+  A("까오러우", "Cao lầu", "Cao lầu", "会安拌面");
+  A("퍼가", "Phở au poulet", "Phở di pollo", "越南鸡肉河粉");
+  A("보코", "Bò kho", "Bò kho", "越南炖牛肉");
+  A("고이가", "Salade de poulet vietnamienne", "Insalata di pollo vietnamita", "越南鸡肉沙拉");
+  A("마살라 도사", "Masala dosa", "Masala dosa", "马萨拉薄饼");
+  A("차나 마살라", "Chana masala", "Chana masala", "鹰嘴豆咖喱");
+  A("알루 고비", "Aloo gobi", "Aloo gobi", "土豆花菜咖喱");
+  A("파니르 티카", "Paneer tikka", "Paneer tikka", "印度奶酪烤串");
+  A("치킨 65", "Poulet 65", "Pollo 65", "印度辣炸鸡");
+  A("탄두리 새우", "Crevettes tandoori", "Gamberi tandoori", "唐杜里烤虾");
+  A("램 비리야니", "Biryani à l'agneau", "Biryani di agnello", "羊肉饭");
+  A("야채 풀라오", "Pulao aux légumes", "Pulao di verdure", "蔬菜抓饭");
+  A("소토 아얌", "Soto ayam", "Soto ayam", "印尼鸡汤");
+  A("가도가도", "Gado-gado", "Gado-gado", "印尼花生酱沙拉");
+  A("호키엔 미", "Hokkien mee", "Hokkien mee", "福建炒虾面");
+  A("로티 차나이", "Roti canai", "Roti canai", "印度煎饼(马来式)");
+  A("시시그", "Sisig", "Sisig", "菲律宾酸辣猪头肉");
+  A("크리스피 파타", "Crispy pata", "Crispy pata", "菲律宾脆皮猪蹄");
+  A("칼데레타", "Kaldereta", "Kaldereta", "菲律宾炖牛肉");
+  A("아얌 고렝", "Ayam goreng", "Ayam goreng", "印尼炸鸡");
+  A("바바 가누쉬", "Baba ganoush", "Baba ganoush", "烤茄子泥");
+  A("타불레", "Taboulé", "Tabulè", "塔布勒沙拉");
+  A("양고기 타진", "Tajine d'agneau", "Tajine di agnello", "羊肉塔吉锅");
+  A("라흐마준", "Lahmacun", "Lahmacun", "土耳其肉馅薄饼");
+  A("아다나 케밥", "Adana kebab", "Adana kebab", "阿达纳烤肉串");
+  A("이스켄데르 케밥", "Iskender kebab", "Iskender kebab", "伊斯肯德烤肉");
+  A("돌마", "Dolma", "Dolma", "葡萄叶包饭");
+  A("쉬시 타북", "Shish taouk", "Shish taouk", "中东烤鸡肉串");
+  A("오아젠", "Omelette aux huîtres taïwanaise", "Frittata di ostriche taiwanese", "蚵仔煎");
+  A("대만 소시지", "Saucisse taïwanaise", "Salsiccia taiwanese", "台式香肠");
+  A("미국식·퓨전", "Américain & fusion", "Americano e fusion", "美式·融合");
+  A("스테이크·그릴", "Steak & grill", "Bistecche e grill", "牛排·烧烤");
+  A("샌드위치·버거", "Sandwichs & burgers", "Panini e burger", "三明治·汉堡");
+  A("해산물 서양식", "Fruits de mer à l'occidentale", "Frutti di mare all'occidentale", "西式海鲜");
+  A("독일·중부유럽", "Allemand & Europe centrale", "Tedesco e Europa centrale", "德国·中欧");
+  A("멕시코·중남미", "Mexicain & Amérique latine", "Messicano e America latina", "墨西哥·拉美");
+  A("샐러드·치즈", "Salades & fromages", "Insalate e formaggi", "沙拉·奶酪");
+  A("태국", "Thaï", "Thailandese", "泰国");
+  A("베트남", "Vietnamien", "Vietnamita", "越南");
+  A("인도·남아시아", "Indien & Asie du Sud", "Indiano e Asia meridionale", "印度·南亚");
+  A("동남아 기타", "Autre Asie du Sud-Est", "Altro Sud-est asiatico", "其他东南亚");
+  A("중동·터키", "Moyen-Orient & Turquie", "Medio Oriente e Turchia", "中东·土耳其");
+  A("전체", "Tout", "Tutti", "全部");
 })();

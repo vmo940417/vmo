@@ -858,3 +858,8 @@ body { background: transparent; }
 #pcats .lede { color: var(--ink-2); }
 #pcats .p-catbox button.active, #pcats .p-catbox button.active b { color: var(--on-accent, #fff); }
 #pcats .p-tabs button.on { background: var(--ink); color: var(--paper); }
+/* 양식·아시아 세부 분류 (박스 안 2단) */
+#pcats .p-sub{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;padding-top:10px;border-top:1px dashed var(--line,#9994)}
+#pcats .p-sub button{font:inherit;font-size:.84rem;font-weight:700;padding:8px 4px;border-radius:12px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2}
+#pcats .p-sub button small{font-size:.7rem;font-weight:600;opacity:.8}
+#pcats .p-sub button.active{background:var(--ink);color:var(--paper)}

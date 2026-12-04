@@ -11,6 +11,10 @@
   const STYLES = Object.fromEntries(DATA.beverages.map((b) => [b.id, b]));
   const TYPE_LABEL = { wine: "와인", sake: "사케", whisky: "위스키", brandy: "꼬냑", chinese: "중국술", korean: "전통주" };
   const FILTERS = [["all", "전체"], ...Object.entries(TYPE_LABEL)];
+  const SUBS = {
+    "양식": ["미국식·퓨전", "스테이크·그릴", "샌드위치·버거", "해산물 서양식", "독일·중부유럽", "멕시코·중남미", "샐러드·치즈"],
+    "아시아": ["태국", "베트남", "인도·남아시아", "동남아 기타", "중동·터키"],
+  };
   const CUISINES = ["한식", "중식", "일식", "이탈리아식", "프랑스식", "스페인식", "양식", "아시아", "안주·디저트"];
   const SUGGEST = ["삼겹살", "스테이크", "광어회", "해물파전", "동파육", "떡볶이", "후라이드 치킨", "초콜릿 케이크"];
   const AXES = [["acidity", "산도"], ["sweetness", "당도"], ["body", "바디"], ["tannin", "탄닌"], ["umami", "감칠맛"], ["aroma", "향 강도"], ["alcohol", "알코올"], ["oak", "오크"]];
@@ -189,7 +193,9 @@
 
     // 분류로 검색: 분류 → 그 분류의 음식 → (누르면) 내 셀러에서 고르기 → 목록에서 고르기
     if (catMode) {
-      const catFoods = byIngredient(occ ? DATA.foods.filter((f) => (f.occ || []).includes(occ)) : occTab ? [] : DATA.foods.filter((f) => f.cuisine === cat));
+      const subs = SUBS[cat] || [];
+      const sub = subs.includes(queryParam("s")) ? queryParam("s") : "";
+      const catFoods = byIngredient(occ ? DATA.foods.filter((f) => (f.occ || []).includes(occ)) : occTab ? [] : DATA.foods.filter((f) => f.cuisine === cat && (!sub || f.sub === sub)));
       const hasOcc = (DATA.occasions || []).length > 0;
       const btns = occTab
         ? DATA.occasions.map((o) => `<button class="${o === occ ? "active" : ""}" data-o="${esc(o)}" aria-pressed="${o === occ}"><b>${esc(o)}</b><small>${DATA.foods.filter((f) => (f.occ || []).includes(o)).length}</small></button>`).join("")
@@ -199,6 +205,7 @@
         <div class="p-catbox">
           ${hasOcc ? `<div class="p-tabs" role="tablist"><button role="tab" class="${occTab ? "" : "on"}" data-t="cat" aria-selected="${!occTab}">분류</button><button role="tab" class="${occTab ? "on" : ""}" data-t="occ" aria-selected="${occTab}">상황</button></div>` : ""}
           ${btns}
+          ${!occTab && subs.length ? `<div class="p-sub" role="group" aria-label="${esc(cat)} 세부 분류"><button class="${!sub ? "active" : ""}" data-s="" aria-pressed="${!sub}">전체<small>${DATA.foods.filter((f) => f.cuisine === cat).length}</small></button>${subs.map((s) => `<button class="${s === sub ? "active" : ""}" data-s="${esc(s)}" aria-pressed="${s === sub}">${esc(s)}<small>${DATA.foods.filter((f) => f.cuisine === cat && f.sub === s).length}</small></button>`).join("")}</div>` : ""}
         </div>
         ${occTab && !occ ? `<p class="lede" style="text-align:center;margin:4px 0 12px">상황을 고르면 어울리는 음식이 나와요</p>` : ""}
         <div class="p-foodgrid" role="list" aria-label="${esc(occ || cat)} 음식">${catFoods.map((f) =>
@@ -206,6 +213,8 @@
       $("#pcats").onclick = (e) => {
         const c = e.target.closest("[data-c]");
         if (c) return go(`#/pair?m=cat&c=${enc(c.dataset.c)}`);
+        const sb = e.target.closest("[data-s]");
+        if (sb) return go(`#/pair?m=cat&c=${enc(cat)}${sb.dataset.s ? `&s=${enc(sb.dataset.s)}` : ""}`);
         const tb = e.target.closest("[data-t]");
         if (tb) return go(tb.dataset.t === "occ" ? "#/pair?m=cat&t=occ" : `#/pair?m=cat&c=${enc(CUISINES[0])}`);
         const o = e.target.closest("[data-o]");

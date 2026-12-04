@@ -745,4 +745,69 @@ BLT 샌드위치|BLTサンド|BLT sandwich
 미소니코미 우동|味噌煮込みうどん|Miso nikomi udon (Nagoya miso udon)
 마제소바|まぜそば|Mazesoba (brothless ramen)
 일본식 탄탄멘|担々麺|Japanese-style tantanmen
-돈지루|豚汁|Tonjiru (pork miso soup)`.split("\n").map((l) => l.split("|")));
+돈지루|豚汁|Tonjiru (pork miso soup)
+비스킷 앤 그레이비|ビスケット&グレービー|Biscuits and gravy
+콘브레드|コーンブレッド|Cornbread
+바비큐 치킨|バーベキューチキン|BBQ chicken
+뉴욕 스트립 스테이크|ニューヨークストリップステーキ|New York strip steak
+토마호크 스테이크|トマホークステーキ|Tomahawk steak
+포터하우스 스테이크|ポーターハウスステーキ|Porterhouse steak
+비프 웰링턴|ビーフウェリントン|Beef Wellington
+파스트라미 샌드위치|パストラミサンド|Pastrami sandwich
+몬테크리스토 샌드위치|モンテクリスト|Monte Cristo sandwich
+치킨 샌드위치|チキンサンド|Crispy chicken sandwich
+베이글 락스|ベーグルとスモークサーモン|Bagel and lox
+새우 칵테일|シュリンプカクテル|Shrimp cocktail
+굴 록펠러|オイスターロックフェラー|Oysters Rockefeller
+연어 타르타르|サーモンタルタル|Salmon tartare
+브라트부르스트|ブラートヴルスト|Bratwurst
+소프트 프레첼|ソフトプレッツェル|Soft pretzel
+굴라시|グヤーシュ|Goulash
+과카몰리 & 칩스|グアカモーレとチップス|Guacamole and chips
+엠파나다|エンパナーダ|Empanadas
+아르헨티나 아사도|アサード(アルゼンチン式BBQ)|Asado (Argentine barbecue)
+엔칠라다|エンチラーダ|Enchiladas
+타말레|タマレス|Tamales
+몰레 포블라노 치킨|モーレ・ポブラーノ|Mole poblano chicken
+웨지 샐러드|ウェッジサラダ|Wedge salad
+베이크드 브리|ブリーのベイク|Baked brie
+카오소이|カオソーイ|Khao soi
+카오만까이|カオマンガイ|Khao man gai (Thai chicken rice)
+얌운센|ヤムウンセン|Yum woon sen (glass noodle salad)
+파인애플 볶음밥|パイナップルチャーハン|Pineapple fried rice
+쁠라능마나오|プラーヌンマナオ|Pla neung manao (steamed fish with lime)
+꿍채남쁠라|生エビのライムニンニク和え|Goong chae nam pla (raw shrimp in lime-garlic sauce)
+껭쏨|ゲーンソム|Kaeng som (sour fish curry)
+반꾸온|バインクオン|Bánh cuốn (steamed rice rolls)
+넴루이|ネムルイ|Nem lụi (lemongrass pork skewers)
+미꽝|ミークアン|Mì Quảng
+까오러우|カオラウ|Cao lầu (Hoi An noodles)
+퍼가|フォーガー|Phở gà (chicken pho)
+보코|ボーコー|Bò kho (Vietnamese beef stew)
+고이가|ゴイガー|Gỏi gà (chicken salad)
+마살라 도사|マサラドーサ|Masala dosa
+차나 마살라|チャナマサラ|Chana masala
+알루 고비|アルゴビ|Aloo gobi
+파니르 티카|パニールティッカ|Paneer tikka
+치킨 65|チキン65|Chicken 65
+탄두리 새우|タンドールエビ|Tandoori prawns
+램 비리야니|ラムビリヤニ|Lamb biryani
+야채 풀라오|野菜プラオ|Vegetable pulao
+소토 아얌|ソトアヤム|Soto ayam
+가도가도|ガドガド|Gado-gado
+호키엔 미|ホッケンミー|Hokkien mee
+로티 차나이|ロティチャナイ|Roti canai
+시시그|シシグ|Sisig
+크리스피 파타|クリスピーパタ|Crispy pata
+칼데레타|カルデレータ|Kaldereta
+아얌 고렝|アヤムゴレン|Ayam goreng
+바바 가누쉬|ババガヌーシュ|Baba ganoush
+타불레|タブーレ|Tabbouleh
+양고기 타진|ラムのタジン|Lamb tagine
+라흐마준|ラフマジュン|Lahmacun
+아다나 케밥|アダナケバブ|Adana kebab
+이스켄데르 케밥|イスケンデルケバブ|Iskender kebab
+돌마|ドルマ|Dolma (stuffed vine leaves)
+쉬시 타북|シシタウク|Shish taouk
+오아젠|牡蠣オムレツ(蚵仔煎)|Oyster omelette (oa-jian)
+대만 소시지|台湾ソーセージ|Taiwanese sausage`.split("\n").map((l) => l.split("|")));
