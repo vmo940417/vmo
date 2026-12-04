@@ -612,4 +612,5 @@
   A("어제", "Hier", "Ieri", "昨天");
   A("이전", "Plus tôt", "Prima", "更早");
   A("📚 술사전에서 찾기", "📚 Chercher dans le guide", "📚 Cerca nella guida", "📚 在酒类词典中查找");
+  A("구글 지도 ↗", "Google Maps ↗", "Google Maps ↗", "谷歌地图 ↗");
 })();

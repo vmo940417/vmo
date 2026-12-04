@@ -1048,9 +1048,8 @@ function buyPanel(it) {
       <h3>살 수 있는 곳</h3>
       <a class="buy-main" href="${safeUrl(DAILYSHOT(name))}" target="_blank" rel="noopener">
         <span><b>데일리샷에서 ‘${esc(name)}’ 찾기</b><small>온라인으로 주문하고 가까운 매장에서 픽업</small></span><i>↗</i></a>
-      <div class="linkbtns">
-        <a href="${safeUrl(`https://map.naver.com/p/search/${enc(shop)}`)}" target="_blank" rel="noopener">네이버 지도 ↗<small>내 주변 ${esc(shop)}</small></a>
-        <a href="${safeUrl(`https://map.kakao.com/link/search/${enc(shop)}`)}" target="_blank" rel="noopener">카카오맵 ↗<small>내 주변 ${esc(shop)}</small></a>
+      <div class="linkbtns" style="grid-template-columns:1fr">
+        <a href="${safeUrl(`https://www.google.com/maps/search/${enc(shop)}`)}" target="_blank" rel="noopener">구글 지도 ↗<small>내 주변 ${esc(shop)}</small></a>
       </div>
       <p class="hint" style="margin:10px 2px 0">지도는 휴대폰 위치로 가까운 매장을 보여줘요. 오늘술상은 위치를 받거나 저장하지 않아요.</p>
     </div>`;
@@ -1613,7 +1612,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v179";
+const APP_VERSION = "2026.11-v180";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
