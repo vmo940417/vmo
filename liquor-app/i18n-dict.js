@@ -697,7 +697,57 @@ BLT 샌드위치|BLTサンド|BLT sandwich
 스모어 딥|スモアディップ|S'mores dip
 나초 치즈 딥 (살사·과카몰리)|ナチョス・チーズディップ(サルサ・ワカモレ)|Nachos with cheese dip, salsa & guacamole
 뚝배기 계란찜|トゥッペギ茶碗蒸し|Fluffy steamed egg in a stone pot
-명란 계란탕|明太子入り卵スープ|Egg soup with pollock roe`.split("\n").map((l) => l.split("|")));
+명란 계란탕|明太子入り卵スープ|Egg soup with pollock roe
+가리비 버터구이|ホタテのバター焼き|Butter-grilled scallops
+가오리찜|エイの蒸し煮(辛口)|Spicy braised skate
+가자미구이|カレイの塩焼き|Grilled flounder
+가지볶음|ナスの炒め物(醤油味)|Stir-fried eggplant in soy sauce
+간장 닭구이|鶏の醤油焼き|Soy-glazed grilled chicken
+갓김치|カラシナキムチ|Mustard-leaf kimchi
+과메기|クァメギ(干しサンマ)|Gwamegi (semi-dried saury)
+굴국밥|牡蠣クッパ|Oyster rice soup
+굴무침|牡蠣の和え物(辛口)|Spicy seasoned raw oysters
+굴전|牡蠣のチヂミ(ジョン)|Oyster pancake (jeon)
+꽁치 김치조림|サンマとキムチの煮込み|Braised saury with kimchi
+꽁치구이|サンマの塩焼き|Grilled Pacific saury
+꽃게탕|ワタリガニ鍋(辛口)|Spicy blue crab stew
+낙곱새|ナクコプセ(タコ・ホルモン・エビの辛炒め鍋)|Spicy octopus, tripe and shrimp hot pot
+노가리구이|干しスケトウダラ焼き(ノガリ)|Grilled dried baby pollock
+닭강정|タッカンジョン(甘辛揚げ鶏)|Sweet and spicy fried chicken bites
+닭곰탕|鶏のコムタン(あっさりスープ)|Clear chicken bone soup
+닭꼬치|韓国風焼き鳥|Korean chicken skewers
+대구탕|タラのスープ鍋|Cod soup
+대하구이|大正エビの塩焼き|Salt-grilled king prawns
+도가니탕|牛すね軟骨スープ|Beef knee cartilage soup
+도토리묵무침|ドングリ寒天の和え物|Seasoned acorn jelly salad
+두루치기|トゥルチギ(豚肉の辛炒め煮)|Spicy stir-braised pork
+멍게 (우렁쉥이)|ホヤの刺身|Sea squirt (raw)
+메밀전병|そば粉のチヂミ(巻き)|Buckwheat crêpe rolls
+모듬전|盛り合わせチヂミ|Assorted Korean pancakes (jeon)
+문어숙회|ゆでダコ|Boiled octopus
+병어조림|マナガツオの煮付け|Braised butterfish
+보리굴비|干しイシモチ(クルビ)|Dried yellow croaker with barley
+불낙|プルナク(プルコギとタコの炒め)|Bulgogi with stir-fried octopus
+뼈해장국|豚骨スープ(ペヘジャンクク)|Pork bone hangover soup
+새우전|エビのチヂミ|Shrimp pancake (jeon)
+소고기 뭇국|牛肉と大根のスープ|Beef and radish soup
+소꼬리찜|牛テールの蒸し煮|Braised oxtail
+순대볶음|スンデ炒め|Spicy stir-fried blood sausage
+알탕|魚卵の辛口鍋(アルタン)|Spicy fish roe stew
+양곱창구이|牛ホルモン焼き(ヤンゴプチャン)|Grilled beef tripe and intestines
+오리로스구이|鴨ロース焼き|Grilled duck loin
+오징어순대|イカのスンデ(詰め物)|Stuffed squid
+육개장|ユッケジャン(辛口牛肉スープ)|Spicy beef and vegetable soup
+전복구이|アワビ焼き|Grilled abalone
+전어구이|コノシロの塩焼き(チョノ)|Grilled gizzard shad
+청국장|チョングクジャン(納豆チゲ)|Fermented soybean stew (cheonggukjang)
+추어탕|ドジョウ汁|Loach soup
+코다리찜|半干しスケトウダラの蒸し煮(辛口)|Spicy braised half-dried pollock
+파김치|ネギキムチ|Green-onion kimchi
+해물찜|海鮮の辛口蒸し煮|Spicy steamed seafood
+홍어무침|ガンギエイの和え物(ホンオ)|Spicy fermented skate salad
+황태해장국|干しスケトウダラのスープ|Dried pollock hangover soup
+훈제오리|燻製鴨|Smoked duck`.split("\n").map((l) => l.split("|")));
 /* 술 스타일·페어링 이유·원칙 — 한국어|日本語|English */
 window.I18N_X.ui.push(...`카베르네 소비뇽|カベルネ・ソーヴィニヨン|Cabernet Sauvignon
 까베르네 소비뇽|カベルネ・ソーヴィニヨン|Cabernet Sauvignon
@@ -2107,4 +2157,54 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   A("시음 기록", "Dégustations", "Degustazioni", "品饮记录");
   A("보유 목록", "Ma cave", "Cantina", "我的藏酒");
   A("백업", "Sauvegarde", "Backup", "备份");
+  A("가리비 버터구이", "Coquilles Saint-Jacques grillées au beurre", "Capesante grigliate al burro", "黄油烤扇贝");
+  A("가오리찜", "Raie braisée épicée", "Razza brasata piccante", "辣炖鳐鱼");
+  A("가자미구이", "Flet grillé", "Passera di mare alla griglia", "烤鲽鱼");
+  A("가지볶음", "Aubergines sautées à la sauce soja", "Melanzane saltate alla soia", "酱炒茄子");
+  A("간장 닭구이", "Poulet grillé laqué à la sauce soja", "Pollo grigliato glassato alla soia", "酱烤鸡肉");
+  A("갓김치", "Kimchi de feuilles de moutarde", "Kimchi di foglie di senape", "芥菜泡菜");
+  A("과메기", "Gwamegi (balaou mi-séché)", "Gwamegi (costardella semi-essiccata)", "鲜干秋刀鱼");
+  A("굴국밥", "Soupe de riz aux huîtres", "Zuppa di riso alle ostriche", "牡蛎汤饭");
+  A("굴무침", "Huîtres crues épicées assaisonnées", "Ostriche crude piccanti", "凉拌生蚝");
+  A("굴전", "Beignets d'huîtres à la coréenne", "Frittelle di ostriche alla coreana", "煎牡蛎饼");
+  A("꽁치 김치조림", "Balaou braisé au kimchi", "Costardella brasata con kimchi", "泡菜炖秋刀鱼");
+  A("꽁치구이", "Balaou grillé", "Costardella alla griglia", "烤秋刀鱼");
+  A("꽃게탕", "Ragoût épicé de crabe bleu", "Stufato piccante di granchio blu", "辣炖花蟹");
+  A("낙곱새", "Marmite épicée de poulpe, tripes et crevettes", "Pentola piccante di polpo, trippa e gamberi", "章鱼牛肠虾辣锅");
+  A("노가리구이", "Jeune lieu séché grillé", "Merluzzo giovane essiccato alla griglia", "烤小黄线鳕干");
+  A("닭강정", "Bouchées de poulet frit aigres-douces épicées", "Bocconcini di pollo fritto agrodolce piccante", "韩式甜辣炸鸡块");
+  A("닭곰탕", "Soupe claire de poulet", "Zuppa chiara di pollo", "清炖鸡汤");
+  A("닭꼬치", "Brochettes de poulet à la coréenne", "Spiedini di pollo alla coreana", "韩式烤鸡串");
+  A("대구탕", "Soupe de morue", "Zuppa di merluzzo", "鳕鱼汤");
+  A("대하구이", "Gambas géantes grillées au sel", "Gamberoni alla griglia al sale", "盐烤大虾");
+  A("도가니탕", "Soupe de cartilage de bœuf", "Zuppa di cartilagine di manzo", "牛膝软骨汤");
+  A("도토리묵무침", "Salade de gelée de gland assaisonnée", "Insalata di gelatina di ghianda", "凉拌橡子凉粉");
+  A("두루치기", "Porc braisé épicé à la coréenne", "Maiale brasato piccante", "辣炒猪肉");
+  A("멍게 (우렁쉥이)", "Ascidie crue", "Ascidia cruda", "海鞘刺身");
+  A("메밀전병", "Crêpes de sarrasin farcies", "Involtini di grano saraceno", "荞麦煎饼卷");
+  A("모듬전", "Assortiment de beignets coréens (jeon)", "Assortimento di frittelle coreane", "什锦煎饼");
+  A("문어숙회", "Poulpe poché", "Polpo bollito", "白灼章鱼");
+  A("병어조림", "Stromatée braisée", "Pampo brasato", "红烧鲳鱼");
+  A("보리굴비", "Courbine jaune séchée", "Corvina gialla essiccata", "大麦腌黄鱼干");
+  A("불낙", "Bulgogi au poulpe sauté", "Bulgogi con polpo", "烤肉章鱼锅");
+  A("뼈해장국", "Soupe d'os de porc épicée", "Zuppa di ossa di maiale", "猪骨醒酒汤");
+  A("새우전", "Beignets de crevettes (jeon)", "Frittelle di gamberi alla coreana", "煎虾饼");
+  A("소고기 뭇국", "Soupe de bœuf et de radis", "Zuppa di manzo e daikon", "牛肉萝卜汤");
+  A("소꼬리찜", "Queue de bœuf braisée", "Coda di bue brasata", "红烧牛尾");
+  A("순대볶음", "Boudin coréen sauté épicé", "Sanguinaccio coreano saltato piccante", "辣炒血肠");
+  A("알탕", "Ragoût épicé d'œufs de poisson", "Stufato piccante di uova di pesce", "辣鱼籽汤");
+  A("양곱창구이", "Tripes et intestins de bœuf grillés", "Trippa e intestino di manzo alla griglia", "烤牛杂");
+  A("오리로스구이", "Magret de canard grillé", "Petto d'anatra alla griglia", "烤鸭里脊");
+  A("오징어순대", "Calmar farci à la coréenne", "Calamari ripieni alla coreana", "酿鱿鱼");
+  A("육개장", "Soupe épicée de bœuf et légumes", "Zuppa piccante di manzo e verdure", "辣牛肉汤");
+  A("전복구이", "Ormeau grillé", "Abalone alla griglia", "烤鲍鱼");
+  A("전어구이", "Alose gésier grillée", "Alosa grigliata", "烤鰶鱼");
+  A("청국장", "Ragoût de soja fermenté (cheonggukjang)", "Stufato di soia fermentata", "清麴酱汤");
+  A("추어탕", "Soupe de loche", "Zuppa di cobite", "泥鳅汤");
+  A("코다리찜", "Lieu mi-séché braisé épicé", "Merluzzo semi-essiccato brasato piccante", "辣炖半干鳕鱼");
+  A("파김치", "Kimchi d'oignons verts", "Kimchi di cipollotti", "小葱泡菜");
+  A("해물찜", "Fruits de mer braisés épicés", "Frutti di mare brasati piccanti", "辣炖海鲜");
+  A("홍어무침", "Salade de raie fermentée épicée", "Insalata di razza fermentata piccante", "凉拌发酵鳐鱼");
+  A("황태해장국", "Soupe de lieu séché", "Zuppa di merluzzo essiccato", "黄太鱼醒酒汤");
+  A("훈제오리", "Canard fumé", "Anatra affumicata", "烟熏鸭肉");
 })();

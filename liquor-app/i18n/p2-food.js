@@ -545,4 +545,54 @@ BLT 샌드위치|BLTサンド|BLT sandwich
 스모어 딥|スモアディップ|S'mores dip
 나초 치즈 딥 (살사·과카몰리)|ナチョス・チーズディップ(サルサ・ワカモレ)|Nachos with cheese dip, salsa & guacamole
 뚝배기 계란찜|トゥッペギ茶碗蒸し|Fluffy steamed egg in a stone pot
-명란 계란탕|明太子入り卵スープ|Egg soup with pollock roe`.split("\n").map((l) => l.split("|")));
+명란 계란탕|明太子入り卵スープ|Egg soup with pollock roe
+가리비 버터구이|ホタテのバター焼き|Butter-grilled scallops
+가오리찜|エイの蒸し煮(辛口)|Spicy braised skate
+가자미구이|カレイの塩焼き|Grilled flounder
+가지볶음|ナスの炒め物(醤油味)|Stir-fried eggplant in soy sauce
+간장 닭구이|鶏の醤油焼き|Soy-glazed grilled chicken
+갓김치|カラシナキムチ|Mustard-leaf kimchi
+과메기|クァメギ(干しサンマ)|Gwamegi (semi-dried saury)
+굴국밥|牡蠣クッパ|Oyster rice soup
+굴무침|牡蠣の和え物(辛口)|Spicy seasoned raw oysters
+굴전|牡蠣のチヂミ(ジョン)|Oyster pancake (jeon)
+꽁치 김치조림|サンマとキムチの煮込み|Braised saury with kimchi
+꽁치구이|サンマの塩焼き|Grilled Pacific saury
+꽃게탕|ワタリガニ鍋(辛口)|Spicy blue crab stew
+낙곱새|ナクコプセ(タコ・ホルモン・エビの辛炒め鍋)|Spicy octopus, tripe and shrimp hot pot
+노가리구이|干しスケトウダラ焼き(ノガリ)|Grilled dried baby pollock
+닭강정|タッカンジョン(甘辛揚げ鶏)|Sweet and spicy fried chicken bites
+닭곰탕|鶏のコムタン(あっさりスープ)|Clear chicken bone soup
+닭꼬치|韓国風焼き鳥|Korean chicken skewers
+대구탕|タラのスープ鍋|Cod soup
+대하구이|大正エビの塩焼き|Salt-grilled king prawns
+도가니탕|牛すね軟骨スープ|Beef knee cartilage soup
+도토리묵무침|ドングリ寒天の和え物|Seasoned acorn jelly salad
+두루치기|トゥルチギ(豚肉の辛炒め煮)|Spicy stir-braised pork
+멍게 (우렁쉥이)|ホヤの刺身|Sea squirt (raw)
+메밀전병|そば粉のチヂミ(巻き)|Buckwheat crêpe rolls
+모듬전|盛り合わせチヂミ|Assorted Korean pancakes (jeon)
+문어숙회|ゆでダコ|Boiled octopus
+병어조림|マナガツオの煮付け|Braised butterfish
+보리굴비|干しイシモチ(クルビ)|Dried yellow croaker with barley
+불낙|プルナク(プルコギとタコの炒め)|Bulgogi with stir-fried octopus
+뼈해장국|豚骨スープ(ペヘジャンクク)|Pork bone hangover soup
+새우전|エビのチヂミ|Shrimp pancake (jeon)
+소고기 뭇국|牛肉と大根のスープ|Beef and radish soup
+소꼬리찜|牛テールの蒸し煮|Braised oxtail
+순대볶음|スンデ炒め|Spicy stir-fried blood sausage
+알탕|魚卵の辛口鍋(アルタン)|Spicy fish roe stew
+양곱창구이|牛ホルモン焼き(ヤンゴプチャン)|Grilled beef tripe and intestines
+오리로스구이|鴨ロース焼き|Grilled duck loin
+오징어순대|イカのスンデ(詰め物)|Stuffed squid
+육개장|ユッケジャン(辛口牛肉スープ)|Spicy beef and vegetable soup
+전복구이|アワビ焼き|Grilled abalone
+전어구이|コノシロの塩焼き(チョノ)|Grilled gizzard shad
+청국장|チョングクジャン(納豆チゲ)|Fermented soybean stew (cheonggukjang)
+추어탕|ドジョウ汁|Loach soup
+코다리찜|半干しスケトウダラの蒸し煮(辛口)|Spicy braised half-dried pollock
+파김치|ネギキムチ|Green-onion kimchi
+해물찜|海鮮の辛口蒸し煮|Spicy steamed seafood
+홍어무침|ガンギエイの和え物(ホンオ)|Spicy fermented skate salad
+황태해장국|干しスケトウダラのスープ|Dried pollock hangover soup
+훈제오리|燻製鴨|Smoked duck`.split("\n").map((l) => l.split("|")));
