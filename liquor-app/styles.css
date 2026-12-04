@@ -863,3 +863,4 @@ body { background: transparent; }
 #pcats .p-sub button{font:inherit;font-size:.84rem;font-weight:700;padding:8px 4px;border-radius:12px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2}
 #pcats .p-sub button small{font-size:.7rem;font-weight:600;opacity:.8}
 #pcats .p-sub button.active{background:var(--ink);color:var(--paper)}
+#pcats .p-sub button{font-size:.8rem;justify-content:center;word-break:keep-all}

@@ -12,6 +12,7 @@
   ["한식 음식", "韓国料理", "Korean dishes"], ["중식 음식", "中華料理", "Chinese dishes"], ["일식 음식", "和食", "Japanese dishes"],
   ["양식 음식", "洋食", "Western dishes"],
   ["미국식·퓨전", "アメリカン・フュージョン", "American & fusion"], ["스테이크·그릴", "ステーキ・グリル", "Steak & grill"], ["샌드위치·버거", "サンドイッチ・バーガー", "Sandwiches & burgers"], ["해산물 서양식", "西洋風シーフード", "Western seafood"], ["독일·중부유럽", "ドイツ・中欧", "German & Central European"], ["멕시코·중남미", "メキシコ・中南米", "Mexican & Latin American"], ["샐러드·치즈", "サラダ・チーズ", "Salad & cheese"], ["태국", "タイ", "Thai"], ["베트남", "ベトナム", "Vietnamese"], ["인도·남아시아", "インド・南アジア", "Indian & South Asian"], ["동남아 기타", "その他の東南アジア", "Other Southeast Asian"], ["중동·터키", "中東・トルコ", "Middle Eastern & Turkish"], ["전체", "すべて", "All"],
+  ["고기·직화구이", "肉の直火焼き", "Grilled meat"], ["생선·해산물 구이", "魚・海鮮の焼き物", "Grilled fish & seafood"], ["볶음·철판", "炒め・鉄板", "Stir-fry & hot plate"], ["찜·조림", "蒸し・煮付け", "Steamed & braised"], ["국·탕·찌개", "スープ・鍋・チゲ", "Soups, stews & jjigae"], ["전·치킨·튀김", "チヂミ・チキン・揚げ物", "Jeon, chicken & fried"], ["회·무침·김치", "刺身・和え物・キムチ", "Raw, salads & kimchi"], ["보쌈·족발·수육", "ポッサム・チョッパル・茹で豚", "Bossam, jokbal & boiled pork"], ["면·밥·분식", "麺・ご飯・粉食", "Noodles, rice & snacks"], ["마라·훠궈", "麻辣・火鍋", "Mala & hotpot"], ["사천·두반장", "四川・豆板醤", "Sichuan & doubanjiang"], ["튀김·탕수", "揚げ物・酢豚風", "Fried & sweet-sour"], ["딤섬·만두", "点心・餃子", "Dim sum & dumplings"], ["수프·탕", "スープ", "Soups"], ["해산물·생선", "海鮮・魚料理", "Seafood & fish"], ["고기·오리·양고기", "肉・鴨・羊", "Pork, duck & lamb"], ["채소·두부", "野菜・豆腐", "Vegetables & tofu"], ["면·밥·죽", "麺・ご飯・粥", "Noodles, rice & congee"], ["초밥·군함", "寿司・軍艦", "Sushi & gunkan"], ["사시미·타다키", "刺身・たたき", "Sashimi & tataki"], ["면·라멘", "麺・ラーメン", "Noodles & ramen"], ["덮밥·카레·밥", "丼・カレー・ご飯", "Donburi, curry & rice"], ["튀김·카츠", "揚げ物・カツ", "Tempura & katsu"], ["야키토리·꼬치", "焼き鳥・串", "Yakitori & skewers"], ["구이·철판", "焼き物・鉄板", "Grilled & teppan"], ["나베·조림·반찬", "鍋・煮物・小鉢", "Nabe, simmered & sides"], ["파스타·라자냐", "パスタ・ラザニア", "Pasta & lasagna"], ["피자·브루스케타", "ピザ・ブルスケッタ", "Pizza & bruschetta"], ["리조또·뇨끼", "リゾット・ニョッキ", "Risotto & gnocchi"], ["전채·치즈·샐러드", "前菜・チーズ・サラダ", "Antipasti, cheese & salad"], ["고기·생선 요리", "肉・魚料理", "Meat & fish mains"], ["푸아그라·전채·수프", "フォアグラ・前菜・スープ", "Foie gras, starters & soup"], ["치즈·빵·간식", "チーズ・パン・軽食", "Cheese, bread & light bites"], ["고기·스튜", "肉・シチュー", "Meat & stews"], ["해산물·빠에야", "海鮮・パエリア", "Seafood & paella"], ["하몽·타파스", "ハモン・タパス", "Jamón & tapas"], ["고기·스튜·수프", "肉・シチュー・スープ", "Meat, stews & soup"], ["전통·아시안 디저트", "伝統・アジアのデザート", "Traditional & Asian desserts"], ["케이크·빵·구움과자", "ケーキ・パン・焼き菓子", "Cakes, bread & pastries"], ["초콜릿·아이스크림·빙수", "チョコ・アイス・かき氷", "Chocolate, ice cream & bingsu"], ["과일·견과", "フルーツ・ナッツ", "Fruit & nuts"], ["마른안주·건어물", "乾き物・干物", "Dried snacks & dried fish"], ["스낵·치즈·튀김", "スナック・チーズ・揚げ物", "Snacks, cheese & fried"],
   ["상황으로 고르기", "シーンから選ぶ", "By occasion"], ["하이볼·혼술·해장 등", "ハイボール・一人酒・二日酔い など", "Highball, solo, hangover…"], ["하이볼 안주", "ハイボールのおつまみ", "Highball snacks"], ["위스키 안주", "ウイスキーのおつまみ", "Whisky pairings"], ["와인 안주", "ワインのおつまみ", "Wine pairings"], ["막걸리 안주", "マッコリのおつまみ", "Makgeolli pairings"], ["맥주 안주", "ビールのおつまみ", "Beer snacks"], ["혼술 안주", "一人酒のおつまみ", "Solo drinking"], ["홈파티", "ホームパーティー", "Home party"], ["캠핑·바비큐", "キャンプ・BBQ", "Camping & BBQ"], ["배달 안주", "デリバリーのおつまみ", "Delivery"], ["해장", "二日酔い対策", "Hangover cure"], ["겨울 (따뜻한)", "冬(温かい)", "Winter (warm)"], ["여름 (시원한)", "夏(冷たい)", "Summer (cool)"],
   ["분류/상황별 검색", "分類・シーン検索", "Category / occasion"], ["한식·중식 등 분류나 하이볼·혼술 등 상황에서 골라요", "韓食・中華などの分類や、ハイボール・一人酒などのシーンから選べます", "Browse by cuisine or by occasion like highball or solo drinking"], ["분류", "分類", "Category"], ["상황", "シーン", "Occasion"], ["상황을 고르면 어울리는 음식이 나와요", "シーンを選ぶと合う料理が表示されます", "Pick an occasion to see matching dishes"],
   ["이탈리아식", "イタリア料理", "Italian"], ["프랑스식", "フランス料理", "French"], ["스페인식", "スペイン料理", "Spanish"], ["아시아 음식", "アジア料理", "Asian dishes"], ["안주·디저트 음식", "おつまみ・デザート", "Snacks & desserts"],
@@ -2676,4 +2677,47 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   A("동남아 기타", "Autre Asie du Sud-Est", "Altro Sud-est asiatico", "其他东南亚");
   A("중동·터키", "Moyen-Orient & Turquie", "Medio Oriente e Turchia", "中东·土耳其");
   A("전체", "Tout", "Tutti", "全部");
+  A("고기·직화구이", "Viandes grillées", "Carne alla griglia", "烤肉");
+  A("생선·해산물 구이", "Poissons & fruits de mer grillés", "Pesce e frutti di mare alla griglia", "烤鱼·烤海鲜");
+  A("볶음·철판", "Sautés & plancha", "Saltati e piastra", "炒菜·铁板");
+  A("찜·조림", "Étuvés & mijotés", "Al vapore e brasati", "蒸菜·炖菜");
+  A("국·탕·찌개", "Soupes & ragoûts", "Zuppe e stufati", "汤·锅·炖汤");
+  A("전·치킨·튀김", "Jeon, poulet & fritures", "Jeon, pollo e fritti", "煎饼·炸鸡·油炸");
+  A("회·무침·김치", "Cru, salades & kimchi", "Crudi, insalate e kimchi", "生鱼片·凉拌·泡菜");
+  A("보쌈·족발·수육", "Bossam, jokbal & porc bouilli", "Bossam, jokbal e maiale bollito", "菜包肉·猪蹄·白切肉");
+  A("면·밥·분식", "Nouilles, riz & snacks", "Noodles, riso e snack", "面·饭·小吃");
+  A("마라·훠궈", "Mala & fondue chinoise", "Mala e hotpot", "麻辣·火锅");
+  A("사천·두반장", "Sichuan & doubanjiang", "Sichuan e doubanjiang", "川菜·豆瓣酱");
+  A("튀김·탕수", "Fritures & aigre-doux", "Fritti e agrodolce", "油炸·糖醋");
+  A("딤섬·만두", "Dim sum & raviolis", "Dim sum e ravioli", "点心·饺子");
+  A("수프·탕", "Soupes", "Zuppe", "汤羹");
+  A("해산물·생선", "Fruits de mer & poissons", "Frutti di mare e pesce", "海鲜·鱼");
+  A("고기·오리·양고기", "Porc, canard & agneau", "Maiale, anatra e agnello", "猪肉·鸭·羊肉");
+  A("채소·두부", "Légumes & tofu", "Verdure e tofu", "蔬菜·豆腐");
+  A("면·밥·죽", "Nouilles, riz & congee", "Noodles, riso e congee", "面·饭·粥");
+  A("초밥·군함", "Sushi & gunkan", "Sushi e gunkan", "寿司·军舰卷");
+  A("사시미·타다키", "Sashimi & tataki", "Sashimi e tataki", "刺身·炙烤");
+  A("면·라멘", "Nouilles & ramen", "Noodles e ramen", "面·拉面");
+  A("덮밥·카레·밥", "Donburi, curry & riz", "Donburi, curry e riso", "盖饭·咖喱·饭");
+  A("튀김·카츠", "Tempura & katsu", "Tempura e katsu", "天妇罗·炸猪排");
+  A("야키토리·꼬치", "Yakitori & brochettes", "Yakitori e spiedini", "烤鸡肉串·串烧");
+  A("구이·철판", "Grillades & teppan", "Griglia e teppan", "烧烤·铁板");
+  A("나베·조림·반찬", "Nabe, mijotés & accompagnements", "Nabe, stufati e contorni", "火锅·炖煮·小菜");
+  A("파스타·라자냐", "Pâtes & lasagnes", "Pasta e lasagne", "意面·千层面");
+  A("피자·브루스케타", "Pizza & bruschetta", "Pizza e bruschetta", "披萨·意式烤面包");
+  A("리조또·뇨끼", "Risotto & gnocchi", "Risotto e gnocchi", "烩饭·团子");
+  A("전채·치즈·샐러드", "Antipasti, fromage & salade", "Antipasti, formaggi e insalate", "前菜·奶酪·沙拉");
+  A("고기·생선 요리", "Plats de viande & poisson", "Secondi di carne e pesce", "肉类·鱼类主菜");
+  A("푸아그라·전채·수프", "Foie gras, entrées & soupes", "Foie gras, antipasti e zuppe", "鹅肝·前菜·汤");
+  A("치즈·빵·간식", "Fromage, pain & snacks", "Formaggi, pane e snack", "奶酪·面包·小食");
+  A("고기·스튜", "Viandes & ragoûts", "Carne e stufati", "肉类·炖菜");
+  A("해산물·빠에야", "Fruits de mer & paella", "Frutti di mare e paella", "海鲜·西班牙海鲜饭");
+  A("하몽·타파스", "Jamón & tapas", "Jamón e tapas", "火腿·塔帕斯");
+  A("고기·스튜·수프", "Viandes, ragoûts & soupes", "Carne, stufati e zuppe", "肉类·炖菜·汤");
+  A("전통·아시안 디저트", "Desserts traditionnels & asiatiques", "Dolci tradizionali e asiatici", "传统·亚洲甜点");
+  A("케이크·빵·구움과자", "Gâteaux, pain & pâtisseries", "Torte, pane e pasticceria", "蛋糕·面包·烘焙点心");
+  A("초콜릿·아이스크림·빙수", "Chocolat, glaces & bingsu", "Cioccolato, gelato e bingsu", "巧克力·冰淇淋·刨冰");
+  A("과일·견과", "Fruits & noix", "Frutta e noci", "水果·坚果");
+  A("마른안주·건어물", "Snacks secs & poissons séchés", "Snack secchi e pesce essiccato", "干货·鱼干下酒菜");
+  A("스낵·치즈·튀김", "Snacks, fromage & fritures", "Snack, formaggi e fritti", "小食·奶酪·油炸");
 })();
