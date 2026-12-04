@@ -150,7 +150,13 @@
     `<li class="${r.impact >= 0 ? "plus" : "minus"}"><b>${r.impact >= 0 ? "✓" : "✗"}</b>${A().esc(r.text)}</li>`).join("")}</ul>`;
   const recent = {
     get: () => A().store.get("pairRecent", []),
-    add: (f) => A().store.set("pairRecent", [f, ...recent.get().filter((x) => x !== f)].slice(0, 12)),
+    add: (f) => {
+      const keep = [f, ...recent.get().filter((x) => x !== f)].slice(0, 100);
+      A().store.set("pairRecent", keep);
+      const at = A().store.get("pairRecentAt", {}); at[f] = Date.now();
+      for (const k of Object.keys(at)) if (!keep.includes(k)) delete at[k];
+      A().store.set("pairRecentAt", at);
+    },
   };
   const queryParam = (k) => new URLSearchParams(location.hash.split("?")[1] || "").get(k) || "";
 
@@ -241,11 +247,23 @@
     }
 
     const rec = recent.get();
-    const chipFoods = food ? rec.filter((x) => x !== food).slice(0, 8) : (rec.length ? rec.slice(0, 8) : SUGGEST);
+    const chipFoods = food ? rec.filter((x) => x !== food).slice(0, 10) : (rec.length ? rec.slice(0, 10) : SUGGEST);
     $("#pchips").innerHTML = chipFoods.length && !food ? `
       <div class="section-title">${rec.length ? "최근 검색한 음식" : "이런 음식은 어때요?"}</div>
-      <div class="chips">${chipFoods.map((f) => `<button class="chip" data-f="${esc(f)}">${esc(f)}</button>`).join("")}</div>` : "";
-    $("#pchips").onclick = (e) => { const b = e.target.closest("[data-f]"); if (b) submit(b.dataset.f); };
+      <div class="chips" style="flex-wrap:wrap;overflow:visible">${chipFoods.map((f) => `<button class="chip" data-f="${esc(f)}">${esc(f)}</button>`).join("")}</div>
+      ${rec.length > 10 && !food ? `<button class="linkbtn" id="pHistMore" type="button" style="display:block;margin:8px auto">${t("히스토리 전체 보기")} (${rec.length})</button>` : ""}` : "";
+    $("#pchips").onclick = (e) => {
+      const b = e.target.closest("[data-f]"); if (b) return submit(b.dataset.f);
+      if (e.target.closest("#pHistMore")) {
+        const at = A().store.get("pairRecentAt", {});
+        const day = (ts) => { if (!ts) return "이전"; const d = new Date(ts), n = new Date(); const diff = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); return diff <= 0 ? "오늘" : diff === 1 ? "어제" : `${d.getMonth() + 1}월 ${d.getDate()}일`; };
+        let last = "", html = "";
+        for (const f of rec) { const g = day(at[f]); if (g !== last) { html += `${last ? "</div>" : ""}<div class="section-title" style="margin-top:10px">${esc(t(g))}</div><div class="chips" style="flex-wrap:wrap;overflow:visible">`; last = g; } html += `<button class="chip" data-f="${esc(f)}">${esc(f)}</button>`; }
+        $("#pchips").innerHTML = `<div class="section-title">${t("최근 검색한 음식")}</div>${html}</div><button class="linkbtn" id="pHistLess" type="button" style="display:block;margin:10px auto">${t("접기")}</button>`;
+        return;
+      }
+      if (e.target.closest("#pHistLess")) go("#/pair");
+    };
     if (!food) { drawExample(); return; }
 
     recent.add(food);
