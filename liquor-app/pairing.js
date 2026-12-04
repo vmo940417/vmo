@@ -253,9 +253,12 @@
     let hist = "";
     if (rec.length) { let last = "", open = false; for (const f of chipFoods) { const g = day(at[f]); if (g !== last) { hist += `${open ? "</div>" : ""}<div class="hist-day">${esc(t(g))}</div><div class="chips" style="flex-wrap:wrap;overflow:visible">`; last = g; open = true; } hist += `<button class="chip" data-f="${esc(f)}">${esc(f)}</button>`; } hist += open ? "</div>" : ""; }
     else hist = `<div class="chips" style="flex-wrap:wrap;overflow:visible">${chipFoods.map((f) => `<button class="chip" data-f="${esc(f)}">${esc(f)}</button>`).join("")}</div>`;
-    $("#pchips").innerHTML = chipFoods.length && !food ? `
-      <div class="section-title">${rec.length ? "최근 검색한 음식" : "이런 음식은 어때요?"}${rec.length > 10 ? ` <small>${rec.length}</small>` : ""}</div>
-      <div class="hist-scroll hist-foods">${hist}</div>` : "";
+    $("#pchips").innerHTML = !chipFoods.length || food ? "" : rec.length ? `
+      <div class="home-tiles solo"><nav class="segtabs"><button type="button" role="tab" id="pRecTile" data-k="recent" aria-expanded="false"><b>🕘 ${t("최근 검색한 음식")}</b><span>${rec.length}</span></button></nav></div>
+      <div class="hist-scroll hist-foods hidden" id="pRecBox">${hist}</div>` : `
+      <div class="section-title">이런 음식은 어때요?</div>
+      ${hist}`;
+    $("#pRecTile")?.addEventListener("click", () => { const box = $("#pRecBox"), tile = $("#pRecTile"); const open = box.classList.toggle("hidden") === false; tile.classList.toggle("active", open); tile.setAttribute("aria-expanded", open); });
     $("#pchips").onclick = (e) => { const b = e.target.closest("[data-f]"); if (b) submit(b.dataset.f); };
     if (!food) { drawExample(); return; }
 

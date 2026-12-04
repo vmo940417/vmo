@@ -885,3 +885,4 @@ body { background: transparent; }
 .hist-scroll.hist-foods{max-height:min(34vh,250px)}
 .hist-day{position:sticky;top:0;z-index:2;background:var(--paper,var(--bg));color:var(--muted);font-size:12px;font-weight:700;padding:6px 4px 4px;margin-top:2px}
 .hist-scroll .list{margin:0}
+#pcats:empty{display:none}
