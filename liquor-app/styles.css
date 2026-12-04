@@ -895,3 +895,6 @@ body { background: transparent; }
 .hist-row small{font-size:calc(12px * var(--fs));color:var(--muted);white-space:nowrap}
 .hist-row:last-child{border-bottom:0}
 .hist-scroll.hist-foods{max-height:min(46vh,360px)}
+.home-tiles .segtabs button[data-k="cats"]{order:1}
+.home-tiles .cellar-cta{order:2}
+.home-tiles .segtabs button[data-k="recent"]{order:3}
