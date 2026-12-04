@@ -1558,7 +1558,7 @@ function renderSettings() {
       <div class="adv-warn">
         <b>⚠️ 사용 전에 알아 두세요</b>
         <ul>
-          <li><b>없어도 앱은 그대로 쓸 수 있어요.</b> 수록된 9,000여 종 검색, 페어링 점수, 셀러, 랭킹은 이 기능과 상관없이 작동합니다.</li>
+          <li><b>없어도 앱은 그대로 쓸 수 있어요.</b> 수록된 10,000여 종 검색, 페어링 점수, 셀러, 랭킹은 이 기능과 상관없이 작동합니다.</li>
           <li><b>라벨 사진 검색과 구글 렌즈는 이 설정과 상관없이 쓸 수 있어요.</b> 사진 속 글자는 휴대폰 안에서 읽고, 구글 렌즈는 무료 앱이라 키가 필요 없어요.</li>
           <li><b>켜면 더해지는 것:</b> 앱에 없는 술을 구글 검색 결과로 채우기 · 술 사진 찾기 · 평점·수상 이력 실시간 불러오기 · 셀러의 와인서쳐 시세 불러오기</li>
           <li><b>끄면 달라지는 것:</b> 앱에 없는 술은 위키백과·위키데이터 정보만 보여요. 시세는 앱 내장 참고가(추정치)이고, 최신 값은 링크로 직접 확인합니다.</li>
@@ -1606,7 +1606,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v137";
+const APP_VERSION = "2026.11-v138";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
