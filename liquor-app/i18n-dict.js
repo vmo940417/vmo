@@ -14,6 +14,7 @@
   ["미국식·퓨전", "アメリカン・フュージョン", "American & fusion"], ["스테이크·그릴", "ステーキ・グリル", "Steak & grill"], ["샌드위치·버거", "サンドイッチ・バーガー", "Sandwiches & burgers"], ["해산물 서양식", "西洋風シーフード", "Western seafood"], ["독일·중부유럽", "ドイツ・中欧", "German & Central European"], ["멕시코·중남미", "メキシコ・中南米", "Mexican & Latin American"], ["샐러드·치즈", "サラダ・チーズ", "Salad & cheese"], ["태국", "タイ", "Thai"], ["베트남", "ベトナム", "Vietnamese"], ["인도·남아시아", "インド・南アジア", "Indian & South Asian"], ["동남아 기타", "その他の東南アジア", "Other Southeast Asian"], ["중동·터키", "中東・トルコ", "Middle Eastern & Turkish"], ["전체", "すべて", "All"],
   ["구글 지도 ↗", "Googleマップ ↗", "Google Maps ↗"],
   ["📚 술사전에서 찾기", "📚 酒辞典から探す", "📚 Search the liquor guide"],
+  ["뒤로가기를 두 번 더 누르면 앱이 종료돼요", "戻るをあと2回押すとアプリが終了します", "Press back two more times to exit"], ["한 번 더 누르면 앱이 종료돼요", "もう一度押すとアプリが終了します", "Press back once more to exit"],
   ["📚 주종으로 찾기", "📚 酒の種類から探す", "📚 Browse by drink type"],
   ["히스토리 전체 보기", "履歴をすべて見る", "View full history"], ["접기", "閉じる", "Collapse"], ["오늘", "今日", "Today"], ["어제", "昨日", "Yesterday"], ["이전", "以前", "Earlier"],
   ["술사전에서 찾기", "酒辞典から探す", "Search the liquor guide"], ["최근 본 술", "最近見たお酒", "Recently viewed"],
@@ -3036,6 +3037,7 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   A("어제", "Hier", "Ieri", "昨天");
   A("이전", "Plus tôt", "Prima", "更早");
   A("📚 술사전에서 찾기", "📚 Chercher dans le guide", "📚 Cerca nella guida", "📚 在酒类词典中查找");
+  A("뒤로가기를 두 번 더 누르면 앱이 종료돼요", "Appuyez encore deux fois sur retour pour quitter", "Premi indietro altre due volte per uscire", "再按两次返回键退出应用"); A("한 번 더 누르면 앱이 종료돼요", "Appuyez encore une fois pour quitter", "Premi ancora una volta per uscire", "再按一次返回键退出应用");
   A("📚 주종으로 찾기", "📚 Chercher par type de boisson", "📚 Cerca per tipo di bevanda", "📚 按酒类查找");
   A("구글 지도 ↗", "Google Maps ↗", "Google Maps ↗", "谷歌地图 ↗");
 })();

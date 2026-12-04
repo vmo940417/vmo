@@ -513,6 +513,19 @@ window.addEventListener("popstate", () => {
   const w = document.querySelectorAll(".sheet-wrap"); if (!w.length) return;
   w.forEach((x) => { x.__popped = true; x.remove(); });   // 뒤로 = 시트만 닫기
 });
+// 첫 화면에서 뒤로가기를 눌러도 바로 닫히지 않게: 세 번째에 종료 (실수로 닫히는 것 방지)
+try {
+  if (!history.state?.xg && history.state == null) {
+    history.replaceState({ xg: 0 }, "", location.href);
+    history.pushState({ xg: 1 }, "", location.href);
+    history.pushState({ xg: 2 }, "", location.href);
+  }
+  window.addEventListener("popstate", (e) => {
+    const n = e.state?.xg;
+    if (n === 1) toast("뒤로가기를 두 번 더 누르면 앱이 종료돼요");
+    else if (n === 0) toast("한 번 더 누르면 앱이 종료돼요");
+  });
+} catch {}
 $("#backBtn").onclick = () => (history.length > 1 ? history.back() : go("#/search"));
 $("#tabbar").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-tab]"); if (!b) return;
@@ -1612,7 +1625,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v184";
+const APP_VERSION = "2026.11-v185";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
