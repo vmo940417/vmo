@@ -828,14 +828,23 @@ function saveRecentQ(v) {
   const a = store.get(RQ_KEY, []).filter((x) => x !== v); a.unshift(v); store.set(RQ_KEY, a.slice(0, 10));
 }
 function drawHome(out) {
-  const recent = store.get("recent", []).map(findById).filter(Boolean).slice(0, 6);
+  const recentAll = store.get("recent", []).map(findById).filter(Boolean);
+  const recent = recentAll.slice(0, 10);
   const rq = store.get(RQ_KEY, []);
   const due = CELLAR.dueSummary();
   out.innerHTML = `${rq.length ? `<div class="rq"><div class="section-title">🔎 ${t("최근 검색")} <button class="linkbtn" id="rqClear" type="button">${t("지우기")}</button></div><div class="chips">${rq.map((q) => `<button class="chip" type="button" data-rq="${esc(q)}">${esc(q)}</button>`).join("")}</div></div>` : ""}<div class="home-tiles ${due.late || due.ready ? "" : "solo"}">${due.late || due.ready ? `<button class="cellar-cta" id="cellarCta"><b>🍷 ${t("내 셀러")} · ${due.total}${t("병")}</b><span>${t("지금 시음 적기")} ${due.late + due.ready}${t("병")}</span></button>` : ""}
-    ${segTabs("home", [{ k: "cats", label: `<b>📚 ${t("술사전에서 찾기")}</b><span>${t("총")} ${DB.length.toLocaleString()}${t("종 수록")}</span>` }, ...(recent.length ? [{ k: "recent", label: `<b>🕘 ${t("최근 본 술")}</b><span>${recent.length}</span>` }] : [])])}</div>
+    ${segTabs("home", [{ k: "cats", label: `<b>📚 ${t("술사전에서 찾기")}</b><span>${t("총")} ${DB.length.toLocaleString()}${t("종 수록")}</span>` }, ...(recent.length ? [{ k: "recent", label: `<b>🕘 ${t("최근 본 술")}</b><span>${recentAll.length}</span>` }] : [])])}</div>
     <div data-pane-of="home" data-pane="cats">${catGrid()}</div>
-    ${recent.length ? `<div data-pane-of="home" data-pane="recent"><div class="list">${recent.map(itemRow).join("")}</div></div>` : ""}`;
+    ${recent.length ? `<div data-pane-of="home" data-pane="recent"><div class="list">${recent.map(itemRow).join("")}</div>${recentAll.length > 10 ? `<button class="linkbtn hist-more" id="histMore" type="button" style="display:block;margin:10px auto">${t("히스토리 전체 보기")} (${recentAll.length})</button>` : ""}</div>` : ""}`;
   wireSeg(out);
+  out.querySelector("#histMore")?.addEventListener("click", () => {
+    const at = store.get("recentAt", {}); const day = (ts) => { if (!ts) return "이전"; const d = new Date(ts), n = new Date(); const diff = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); return diff <= 0 ? "오늘" : diff === 1 ? "어제" : `${d.getMonth() + 1}월 ${d.getDate()}일`; };
+    let last = "", html = "";
+    for (const it of recentAll) { const g = day(at[it.id]); if (g !== last) { html += `<div class="section-title" style="margin-top:12px">${esc(t(g))}</div>`; last = g; } html += itemRow(it); }
+    const pane = out.querySelector('[data-pane="recent"]'); pane.innerHTML = `<div class="list">${html}</div><button class="linkbtn" id="histLess" type="button" style="display:block;margin:10px auto">${t("접기")}</button>`;
+    pane.querySelector("#histLess").onclick = () => drawHome(out);
+    bindItems(pane);
+  });
   window.Daily?.mount(out, "search");
   out.querySelectorAll(".cat-tile").forEach((t) => (t.onclick = () => go("#/browse/" + t.dataset.cat)));
   $("#cellarCta")?.addEventListener("click", () => go("#/cellar"));
@@ -961,7 +970,8 @@ const ING_LABEL = { wine: "품종", sake: "쌀·정미", whisky: "원료·캐스
 function renderDetail(id, tab) {
   const it = findById(id);
   if (!it) { setChrome("search", "오늘술상", true); view.innerHTML = `<div class="empty">항목을 찾을 수 없습니다.</div>`; return; }
-  const recent = store.get("recent", []).filter((x) => x !== id); recent.unshift(id); store.set("recent", recent.slice(0, 20));
+  const recent = store.get("recent", []).filter((x) => x !== id); recent.unshift(id); const keep = recent.slice(0, 100); store.set("recent", keep);
+  const at = store.get("recentAt", {}); at[id] = Date.now(); for (const k of Object.keys(at)) if (!keep.includes(k)) delete at[k]; store.set("recentAt", at);
   renderItem(it, tab, `#/item/${enc(id)}/`);
 }
 function renderItem(it, tab, base) {
@@ -1597,7 +1607,7 @@ function renderSettings() {
   view.querySelectorAll(".fontpick").forEach((el) => (el.onclick = (e) => { const b = e.target.closest("[data-fo]"); if (b) { store.set("font", b.dataset.fo); applyTheme(); renderSettings(); } }));
   $("#fsize").onclick = (e) => { const b = e.target.closest("[data-fs]"); if (b) { store.set("fs", +b.dataset.fs); applyTheme(); renderSettings(); fitTabbar(); } };
   $("#theme").onclick = (e) => { const b = e.target.closest("[data-t]"); if (b) { store.set("theme", b.dataset.t); renderSettings(); applyTheme(); } };
-  $("#clear").onclick = () => { store.del("recent"); toast("최근 본 기록을 지웠습니다"); };
+  $("#clear").onclick = () => { store.del("recent"); store.del("recentAt"); toast("최근 본 기록을 지웠습니다"); };
   $("#clearCache").onclick = () => { Object.keys(localStorage).filter((k) => /^sulsajeon\.(web2?|img)\./.test(k)).forEach((k) => localStorage.removeItem(k)); toast("캐시를 지웠습니다"); };
   $("#clearMine").onclick = () => { if (!confirm("직접 수정·저장한 정보를 모두 지울까요?")) return; store.del("edits"); store.del("useritems"); location.reload(); };
 }
@@ -1606,7 +1616,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v171";
+const APP_VERSION = "2026.11-v172";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

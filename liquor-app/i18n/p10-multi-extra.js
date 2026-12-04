@@ -606,4 +606,9 @@
   A("위에서 분류를 고르면 음식이 나와요", "Choisissez une catégorie ci-dessus pour voir les plats", "Scegli una categoria qui sopra per vedere i piatti", "在上方选择分类即可看到菜品");
   A("술사전에서 찾기", "Chercher dans le guide", "Cerca nella guida", "在酒类词典中查找");
   A("최근 본 술", "Vus récemment", "Visti di recente", "最近浏览");
+  A("히스토리 전체 보기", "Voir tout l'historique", "Vedi tutta la cronologia", "查看全部历史");
+  A("접기", "Réduire", "Comprimi", "收起");
+  A("오늘", "Aujourd'hui", "Oggi", "今天");
+  A("어제", "Hier", "Ieri", "昨天");
+  A("이전", "Plus tôt", "Prima", "更早");
 })();
