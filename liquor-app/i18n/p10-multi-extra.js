@@ -611,4 +611,5 @@
   A("오늘", "Aujourd'hui", "Oggi", "今天");
   A("어제", "Hier", "Ieri", "昨天");
   A("이전", "Plus tôt", "Prima", "更早");
+  A("📚 술사전에서 찾기", "📚 Chercher dans le guide", "📚 Cerca nella guida", "📚 在酒类词典中查找");
 })();
