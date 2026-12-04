@@ -595,4 +595,54 @@ BLT 샌드위치|BLTサンド|BLT sandwich
 해물찜|海鮮の辛口蒸し煮|Spicy steamed seafood
 홍어무침|ガンギエイの和え物(ホンオ)|Spicy fermented skate salad
 황태해장국|干しスケトウダラのスープ|Dried pollock hangover soup
-훈제오리|燻製鴨|Smoked duck`.split("\n").map((l) => l.split("|")));
+훈제오리|燻製鴨|Smoked duck
+가지찜 (마늘소스)|ナスの蒸し物(ニンニクソース)|Steamed eggplant with garlic sauce
+간장 닭날개 튀김|鶏手羽の甘辛揚げ(中華風)|Chinese-style soy fried chicken wings
+게살 수프|カニ肉スープ|Crab meat soup
+궁보두부|宮保豆腐|Kung Pao tofu
+누룽지탕|おこげスープ(海鮮)|Crispy rice with seafood soup
+동파 양고기|羊肉の紅焼き|Red-braised lamb
+돼지 등갈비 소금구이|豚スペアリブの塩胡椒揚げ|Salt and pepper pork ribs
+돼지고기 궁보|豚肉の宮保炒め|Kung Pao pork
+돼지고기 마늘 편육|豚肉の薄切りニンニクソース|Sliced pork with garlic sauce
+두반장 생선조림|魚の豆板醤煮|Fish braised in doubanjiang
+두반장 소고기볶음|豆板醤牛肉炒め|Beef stir-fried with doubanjiang
+두부 해물 조림|海鮮と豆腐の煮込み|Braised tofu with seafood
+마라 새우볶음|麻辣エビ炒め|Mala stir-fried shrimp
+마라 양고기 샤브|麻辣羊肉しゃぶ|Mala lamb hot pot
+마라 오리목|麻辣鴨の首|Spicy mala duck neck
+마오쉐왕 (돼지 선지탕)|毛血旺|Mao xue wang (spicy blood curd stew)
+부추 새우 볶음|エビとニラの炒め物|Stir-fried shrimp with chives
+사천 닭 고추볶음|四川風鶏の唐辛子炒め|Sichuan chili fried chicken
+산라 생선전골|酸辣魚鍋|Hot and sour fish pot
+삼선 간짜장|三鮮乾ジャージャー麺|Three-seafood dry jjajang
+삼선 짜장|三鮮ジャージャー麺|Three-seafood jjajang
+삼선 짬뽕|三鮮チャンポン|Three-seafood spicy noodle soup
+새우 계란볶음|エビ入り卵炒め|Stir-fried eggs with shrimp
+새우 마늘 소스찜|エビのニンニク蒸し|Steamed shrimp with garlic
+새우 칠리 마요|エビマヨ(中華風)|Crispy shrimp with mayo sauce
+생강파 닭찜|鶏のネギ生姜蒸し|Ginger-scallion chicken
+샥스핀 수프|フカヒレスープ|Shark fin soup
+소흥 취계|紹興酒漬けの鶏(酔鶏)|Drunken chicken (Shaoxing wine)
+수이주 소고기|水煮牛肉|Sichuan boiled beef in chili oil
+양고기 찜|羊肉の蒸し煮|Braised lamb stew
+어향 새우|エビの魚香ソース炒め|Shrimp in yuxiang sauce
+오이 닭고기 냉채 (방방지)|棒棒鶏|Bang bang chicken
+오징어 소금후추튀김|イカの塩胡椒揚げ|Salt and pepper squid
+오징어 채소볶음|イカと野菜の炒め|Stir-fried squid with vegetables
+옥수수 수프 (위미컹)|コーンスープ(中華風)|Chinese sweet corn egg soup
+완탕탕|ワンタンスープ|Wonton soup
+전가복|全家福(海鮮煮込み)|Family-style seafood medley (jeongabok)
+전복죽 (중식)|アワビ粥|Abalone congee
+짜장 가지볶음|ナスのジャージャー炒め|Eggplant in black bean sauce
+짜장 두부|ジャージャー豆腐|Tofu with black bean sauce
+채소 담담면|野菜担々麺|Vegetable dandan noodles
+청경채 굴소스|チンゲン菜のオイスターソース炒め|Bok choy in oyster sauce
+탕수 새우|エビの甘酢炒め|Sweet and sour shrimp
+탕추 생선|魚の甘酢あんかけ|Sweet and sour whole fried fish
+토마토 소고기탕면|トマト牛肉麺|Tomato beef noodle soup
+표고버섯 굴소스볶음|椎茸のオイスターソース炒め|Shiitake in oyster sauce
+해물 탕수|海鮮の甘酢あんかけ|Sweet and sour seafood
+해삼 파볶음|ナマコのネギ炒め|Sea cucumber with scallions
+홍소육|豚の角煮(紅焼肉)|Red-braised pork belly
+홍유 초수|ラー油ワンタン|Wontons in chili oil`.split("\n").map((l) => l.split("|")));

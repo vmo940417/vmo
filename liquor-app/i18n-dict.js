@@ -747,7 +747,57 @@ BLT 샌드위치|BLTサンド|BLT sandwich
 해물찜|海鮮の辛口蒸し煮|Spicy steamed seafood
 홍어무침|ガンギエイの和え物(ホンオ)|Spicy fermented skate salad
 황태해장국|干しスケトウダラのスープ|Dried pollock hangover soup
-훈제오리|燻製鴨|Smoked duck`.split("\n").map((l) => l.split("|")));
+훈제오리|燻製鴨|Smoked duck
+가지찜 (마늘소스)|ナスの蒸し物(ニンニクソース)|Steamed eggplant with garlic sauce
+간장 닭날개 튀김|鶏手羽の甘辛揚げ(中華風)|Chinese-style soy fried chicken wings
+게살 수프|カニ肉スープ|Crab meat soup
+궁보두부|宮保豆腐|Kung Pao tofu
+누룽지탕|おこげスープ(海鮮)|Crispy rice with seafood soup
+동파 양고기|羊肉の紅焼き|Red-braised lamb
+돼지 등갈비 소금구이|豚スペアリブの塩胡椒揚げ|Salt and pepper pork ribs
+돼지고기 궁보|豚肉の宮保炒め|Kung Pao pork
+돼지고기 마늘 편육|豚肉の薄切りニンニクソース|Sliced pork with garlic sauce
+두반장 생선조림|魚の豆板醤煮|Fish braised in doubanjiang
+두반장 소고기볶음|豆板醤牛肉炒め|Beef stir-fried with doubanjiang
+두부 해물 조림|海鮮と豆腐の煮込み|Braised tofu with seafood
+마라 새우볶음|麻辣エビ炒め|Mala stir-fried shrimp
+마라 양고기 샤브|麻辣羊肉しゃぶ|Mala lamb hot pot
+마라 오리목|麻辣鴨の首|Spicy mala duck neck
+마오쉐왕 (돼지 선지탕)|毛血旺|Mao xue wang (spicy blood curd stew)
+부추 새우 볶음|エビとニラの炒め物|Stir-fried shrimp with chives
+사천 닭 고추볶음|四川風鶏の唐辛子炒め|Sichuan chili fried chicken
+산라 생선전골|酸辣魚鍋|Hot and sour fish pot
+삼선 간짜장|三鮮乾ジャージャー麺|Three-seafood dry jjajang
+삼선 짜장|三鮮ジャージャー麺|Three-seafood jjajang
+삼선 짬뽕|三鮮チャンポン|Three-seafood spicy noodle soup
+새우 계란볶음|エビ入り卵炒め|Stir-fried eggs with shrimp
+새우 마늘 소스찜|エビのニンニク蒸し|Steamed shrimp with garlic
+새우 칠리 마요|エビマヨ(中華風)|Crispy shrimp with mayo sauce
+생강파 닭찜|鶏のネギ生姜蒸し|Ginger-scallion chicken
+샥스핀 수프|フカヒレスープ|Shark fin soup
+소흥 취계|紹興酒漬けの鶏(酔鶏)|Drunken chicken (Shaoxing wine)
+수이주 소고기|水煮牛肉|Sichuan boiled beef in chili oil
+양고기 찜|羊肉の蒸し煮|Braised lamb stew
+어향 새우|エビの魚香ソース炒め|Shrimp in yuxiang sauce
+오이 닭고기 냉채 (방방지)|棒棒鶏|Bang bang chicken
+오징어 소금후추튀김|イカの塩胡椒揚げ|Salt and pepper squid
+오징어 채소볶음|イカと野菜の炒め|Stir-fried squid with vegetables
+옥수수 수프 (위미컹)|コーンスープ(中華風)|Chinese sweet corn egg soup
+완탕탕|ワンタンスープ|Wonton soup
+전가복|全家福(海鮮煮込み)|Family-style seafood medley (jeongabok)
+전복죽 (중식)|アワビ粥|Abalone congee
+짜장 가지볶음|ナスのジャージャー炒め|Eggplant in black bean sauce
+짜장 두부|ジャージャー豆腐|Tofu with black bean sauce
+채소 담담면|野菜担々麺|Vegetable dandan noodles
+청경채 굴소스|チンゲン菜のオイスターソース炒め|Bok choy in oyster sauce
+탕수 새우|エビの甘酢炒め|Sweet and sour shrimp
+탕추 생선|魚の甘酢あんかけ|Sweet and sour whole fried fish
+토마토 소고기탕면|トマト牛肉麺|Tomato beef noodle soup
+표고버섯 굴소스볶음|椎茸のオイスターソース炒め|Shiitake in oyster sauce
+해물 탕수|海鮮の甘酢あんかけ|Sweet and sour seafood
+해삼 파볶음|ナマコのネギ炒め|Sea cucumber with scallions
+홍소육|豚の角煮(紅焼肉)|Red-braised pork belly
+홍유 초수|ラー油ワンタン|Wontons in chili oil`.split("\n").map((l) => l.split("|")));
 /* 술 스타일·페어링 이유·원칙 — 한국어|日本語|English */
 window.I18N_X.ui.push(...`카베르네 소비뇽|カベルネ・ソーヴィニヨン|Cabernet Sauvignon
 까베르네 소비뇽|カベルネ・ソーヴィニヨン|Cabernet Sauvignon
@@ -2207,4 +2257,54 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   A("홍어무침", "Salade de raie fermentée épicée", "Insalata di razza fermentata piccante", "凉拌发酵鳐鱼");
   A("황태해장국", "Soupe de lieu séché", "Zuppa di merluzzo essiccato", "黄太鱼醒酒汤");
   A("훈제오리", "Canard fumé", "Anatra affumicata", "烟熏鸭肉");
+  A("가지찜 (마늘소스)", "Aubergine vapeur à la sauce à l'ail", "Melanzane al vapore con salsa all'aglio", "蒜蓉蒸茄子");
+  A("간장 닭날개 튀김", "Ailes de poulet frites sauce soja", "Alette di pollo fritte alla soia", "酱油炸鸡翅");
+  A("게살 수프", "Soupe à la chair de crabe", "Zuppa di polpa di granchio", "蟹肉羹");
+  A("궁보두부", "Tofu Kung Pao", "Tofu Kung Pao", "宫保豆腐");
+  A("누룽지탕", "Soupe de riz croustillant aux fruits de mer", "Zuppa di riso croccante ai frutti di mare", "锅巴海鲜汤");
+  A("동파 양고기", "Agneau braisé à la chinoise", "Agnello brasato alla cinese", "红烧羊肉");
+  A("돼지 등갈비 소금구이", "Travers de porc au sel et poivre", "Costine di maiale sale e pepe", "椒盐排骨");
+  A("돼지고기 궁보", "Porc Kung Pao", "Maiale Kung Pao", "宫保肉丁");
+  A("돼지고기 마늘 편육", "Porc tranché à la sauce à l'ail", "Maiale a fette con salsa all'aglio", "白肉");
+  A("두반장 생선조림", "Poisson braisé au doubanjiang", "Pesce brasato al doubanjiang", "豆瓣鱼");
+  A("두반장 소고기볶음", "Bœuf sauté au doubanjiang", "Manzo saltato con doubanjiang", "豆瓣牛肉");
+  A("두부 해물 조림", "Tofu braisé aux fruits de mer", "Tofu brasato ai frutti di mare", "海鲜烩豆腐");
+  A("마라 새우볶음", "Crevettes sautées mala", "Gamberi saltati mala", "麻辣虾");
+  A("마라 양고기 샤브", "Fondue pimentée d'agneau mala", "Hot pot di agnello mala", "麻辣羊肉锅");
+  A("마라 오리목", "Cou de canard épicé mala", "Collo d'anatra piccante mala", "麻辣鸭脖");
+  A("마오쉐왕 (돼지 선지탕)", "Mao xue wang (ragoût épicé de caillé de sang)", "Mao xue wang (stufato piccante)", "毛血旺");
+  A("부추 새우 볶음", "Crevettes sautées à la ciboulette chinoise", "Gamberi saltati all'erba cipollina cinese", "韭菜炒虾仁");
+  A("사천 닭 고추볶음", "Poulet frit aux piments du Sichuan", "Pollo fritto ai peperoncini del Sichuan", "辣子鸡");
+  A("산라 생선전골", "Marmite de poisson aigre-piquante", "Pentola di pesce agropiccante", "酸辣鱼锅");
+  A("삼선 간짜장", "Jjajang sec aux trois fruits de mer", "Jjajang secco ai tre frutti di mare", "三鲜干炸酱面");
+  A("삼선 짜장", "Nouilles jjajang aux trois fruits de mer", "Jjajang ai tre frutti di mare", "三鲜炸酱面");
+  A("삼선 짬뽕", "Soupe épicée aux trois fruits de mer", "Zuppa piccante ai tre frutti di mare", "三鲜海鲜面");
+  A("새우 계란볶음", "Œufs sautés aux crevettes", "Uova saltate con gamberi", "虾仁炒蛋");
+  A("새우 마늘 소스찜", "Crevettes vapeur à l'ail", "Gamberi al vapore con aglio", "蒜蓉蒸虾");
+  A("새우 칠리 마요", "Crevettes croustillantes à la sauce mayo", "Gamberi croccanti con maionese", "蛋黄酱虾");
+  A("생강파 닭찜", "Poulet au gingembre et à l'oignon vert", "Pollo allo zenzero e cipollotto", "姜葱鸡");
+  A("샥스핀 수프", "Soupe d'ailerons de requin", "Zuppa di pinna di squalo", "鱼翅羹");
+  A("소흥 취계", "Poulet ivre au vin de Shaoxing", "Pollo ubriaco al vino di Shaoxing", "绍兴醉鸡");
+  A("수이주 소고기", "Bœuf poché à l'huile pimentée du Sichuan", "Manzo bollito al peperoncino del Sichuan", "水煮牛肉");
+  A("양고기 찜", "Ragoût d'agneau braisé", "Stufato di agnello brasato", "清炖羊肉");
+  A("어향 새우", "Crevettes sauce yuxiang", "Gamberi in salsa yuxiang", "鱼香虾仁");
+  A("오이 닭고기 냉채 (방방지)", "Poulet bang bang", "Pollo bang bang", "棒棒鸡");
+  A("오징어 소금후추튀김", "Calmar au sel et au poivre", "Calamari sale e pepe", "椒盐鱿鱼");
+  A("오징어 채소볶음", "Calmar sauté aux légumes", "Calamari saltati con verdure", "鱿鱼炒蔬菜");
+  A("옥수수 수프 (위미컹)", "Soupe de maïs aux œufs", "Zuppa di mais e uova", "玉米羹");
+  A("완탕탕", "Soupe de wontons", "Zuppa di wonton", "馄饨汤");
+  A("전가복", "Pot-pourri de fruits de mer à la chinoise", "Medley di frutti di mare", "全家福");
+  A("전복죽 (중식)", "Congee à l'ormeau", "Congee all'abalone", "鲍鱼粥");
+  A("짜장 가지볶음", "Aubergines sauce haricots noirs", "Melanzane in salsa di fagioli neri", "酱爆茄子");
+  A("짜장 두부", "Tofu à la sauce de haricots noirs", "Tofu in salsa di fagioli neri", "炸酱豆腐");
+  A("채소 담담면", "Nouilles dandan aux légumes", "Noodles dandan alle verdure", "蔬菜担担面");
+  A("청경채 굴소스", "Pak choï sauce aux huîtres", "Pak choi in salsa di ostriche", "蚝油青菜");
+  A("탕수 새우", "Crevettes aigres-douces", "Gamberi in agrodolce", "糖醋虾");
+  A("탕추 생선", "Poisson entier frit aigre-doux", "Pesce intero fritto in agrodolce", "糖醋整鱼");
+  A("토마토 소고기탕면", "Soupe de nouilles au bœuf et à la tomate", "Zuppa di noodles con manzo e pomodoro", "番茄牛肉面");
+  A("표고버섯 굴소스볶음", "Shiitakés sauce aux huîtres", "Shiitake in salsa di ostriche", "蚝油香菇");
+  A("해물 탕수", "Fruits de mer aigres-doux", "Frutti di mare in agrodolce", "糖醋海鲜");
+  A("해삼 파볶음", "Concombre de mer aux oignons verts", "Cetriolo di mare con cipollotti", "葱烧海参");
+  A("홍소육", "Poitrine de porc braisée rouge", "Pancetta di maiale brasata rossa", "红烧肉");
+  A("홍유 초수", "Raviolis au piment", "Wonton al peperoncino", "红油抄手");
 })();
