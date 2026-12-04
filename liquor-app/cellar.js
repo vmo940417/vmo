@@ -72,17 +72,60 @@ export function setupCellar(ctx) {
     if (cat !== "wine") return { from: null, to: null, why: "증류주는 병 숙성이 거의 없어 언제든 (개봉 후 1~2년 내 권장)" };
     if (RE.nouveau.test(t)) return { from: buyY, to: buyY + 1, why: "누보 — 출시 직후" };
     const usd = wsVal(b) || (it && usdOf(it)) || 30;
-    let [s, e] = usd >= 400 ? [8, 30] : usd >= 150 ? [6, 22] : usd >= 60 ? [4, 14] : usd >= 30 ? [2, 8] : usd >= 15 ? [1, 5] : [0, 3];
+    // 색·유형은 DB 스타일의 첫 단어(레드·화이트·로제·스파클링·스위트·주정강화)를 우선하고, 없으면 이름으로 추정
+    const head = String(it?.style || "").split("·")[0];
+    const color = /레드|red/i.test(head) ? "red" : /화이트|white/i.test(head) ? "white" : /로제|rosé/i.test(head) ? "rose" : /스파클링|sparkling/i.test(head) ? "spark" : /스위트|sweet/i.test(head) ? "sweet" : /주정강화|fortified/i.test(head) ? "fort" : "";
+    const is = (k, re) => (color ? color === k : re.test(t));
+    const isWhite = color ? color === "white" : RE.white.test(t) && !/cheval blanc|슈발 ?블랑/i.test(t);
+    // 가격대별 기본 구간: 레드는 장기 숙성을 반영해 넉넉하게, 화이트(wb)는 기존 기준
+    const wb = usd >= 400 ? [8, 30] : usd >= 150 ? [6, 22] : usd >= 60 ? [4, 14] : usd >= 30 ? [2, 8] : usd >= 15 ? [1, 5] : [0, 3];
+    let [s, e] = usd >= 1000 ? [12, 50] : usd >= 400 ? [10, 35] : usd >= 150 ? [7, 24] : usd >= 60 ? [4, 16] : usd >= 30 ? [2, 10] : usd >= 15 ? [1, 6] : [0, 4];
     let why = `가격대($${Math.round(usd)}) 기준`;
-    if (RE.port.test(t)) { [s, e] = usd >= 50 ? [12, 45] : [2, 15]; why = "포트·마데이라 — 장기 숙성형"; }
-    else if (RE.sweet.test(t)) { [s, e] = usd >= 50 ? [6, 40] : [2, 15]; why = "귀부·아이스 스위트 — 장기 숙성형"; }
-    else if (RE.spark.test(t)) { [s, e] = b.vintage ? (usd >= 100 ? [6, 25] : [3, 12]) : [0, 3]; why = b.vintage ? "빈티지 샴페인·스파클링" : "논빈티지 스파클링 — 구매 후 2~3년"; }
-    else if (RE.rose.test(t)) { [s, e] = [0, 2]; why = "로제 — 어릴 때"; }
-    else if (RE.white.test(t)) {
-      const longW = RE.long.test(t) || usd >= 80 || /riesling|리슬링/i.test(t) && usd >= 40;
-      [s, e] = longW ? [Math.max(2, Math.round(s * 0.6)), Math.max(10, Math.round(e * 0.7))] : [Math.round(s * 0.4), Math.max(4, Math.round(e * 0.6))];
-      why = longW ? "장기 숙성형 화이트" : "화이트 — 과실이 살아 있을 때";
-    } else if (RE.long.test(t) && usd >= 40) { s = Math.max(s, 5); e = Math.max(e, 20); why = "장기 숙성형 산지·생산자"; }
+    if (is("fort", RE.port)) {
+      if (/madeira|마데이라|말름지|세르시알|버델류|부알|malmsey|sercial|verdelho|bual/i.test(t)) { [s, e] = [0, 60]; why = "마데이라 — 산화 숙성이라 병 안에서 거의 변하지 않아 언제든"; }
+      else if (/vintage port|빈티지 포트/i.test(t) && !/late bottled|lbv/i.test(t)) { [s, e] = [15, 50]; why = "빈티지 포트 — 장기 숙성형"; }
+      else if (/colheita|콜레이타/i.test(t)) { [s, e] = [0, 40]; why = "콜레이타 토니 — 출시 때 이미 숙성 완료"; }
+      else if (/fino|manzanilla|피노 셰리|만자니야/i.test(t)) { [s, e] = [0, 2]; why = "피노·만자니야 셰리 — 신선할 때"; }
+      else if (/tawny|토니|ruby|루비|lbv|late bottled|reserve|리저브|sherry|셰리|oloroso|amontillado|올로로소|아몬티야도|pedro|페드로/i.test(t)) { [s, e] = [0, 15]; why = "토니·루비·LBV·셰리 — 출시 때 바로 마시도록 숙성 완료"; }
+      else { [s, e] = usd >= 50 ? [8, 40] : [0, 15]; why = "주정강화 — 장기 숙성형"; }
+    } else if (is("sweet", RE.sweet)) { [s, e] = usd >= 50 ? [8, 45] : [5, 30]; why = "귀부·아이스 스위트 — 장기 숙성형"; }
+    else if (is("spark", RE.spark)) {
+      if (/prosecco|프로세코|asti|아스티|moscato|모스카토|lambrusco|람브루스코/i.test(t)) { [s, e] = [0, 3]; why = "프로세코·아스티 — 신선한 과실이 장점이라 2~3년 내"; }
+      else { [s, e] = b.vintage ? (usd >= 100 ? [6, 25] : [3, 12]) : [0, 3]; why = b.vintage ? "빈티지 샴페인·스파클링" : "논빈티지 스파클링 — 구매 후 2~3년"; }
+    }
+    else if (is("rose", RE.rose)) { [s, e] = [0, 2]; why = "로제 — 어릴 때"; }
+    else if (isWhite) {
+      if (/auslese|아우스레제/i.test(t)) { [s, e] = [6, 35]; why = "리슬링 아우스레제 — 산미와 당도로 장기 숙성"; }
+      else if (/spätlese|spatlese|슈페트레제/i.test(t)) { [s, e] = [4, 25]; why = "리슬링 슈페트레제 — 장기 숙성형"; }
+      else if (/kabinett|카비네트/i.test(t)) { [s, e] = [3, 18]; why = "리슬링 카비네트 — 가벼워도 10년 이상 숙성"; }
+      else if (/grand cru|그랑 ?크뤼/i.test(t)) { [s, e] = [5, 22]; why = "화이트 그랑 크뤼 — 장기 숙성형"; }
+      else if (/1er cru|premier cru|프리미에 크뤼|프르미에 크뤼/i.test(t)) { [s, e] = [3, 12]; why = "화이트 프리미에 크뤼"; }
+      else {
+        const longW = RE.long.test(t) || usd >= 80 || (/riesling|리슬링/i.test(t) && usd >= 40);
+        [s, e] = longW ? [Math.max(2, Math.round(wb[0] * 0.6)), Math.max(10, Math.round(wb[1] * 0.7))] : [Math.round(wb[0] * 0.4), Math.max(4, Math.round(wb[1] * 0.6))];
+        if (/riesling|리슬링/i.test(t)) e = Math.max(e, 10);   // 리슬링은 산미 덕에 보통 10년은 간다
+        why = longW ? "장기 숙성형 화이트" : /riesling|리슬링/i.test(t) ? "리슬링 — 산미 덕에 비교적 오래" : "화이트 — 과실이 살아 있을 때";
+      }
+    } else {
+      // 레드: 산지·등급은 가격과 별개로 숙성 구간이 정해져 있다 (싼 바롤로도 어릴 땐 닫혀 있음)
+      const R = [
+        [/crozes|크로즈/i, [2, 9], "크로즈 에르미타주 — 비교적 일찍 즐기는 북부 론"],
+        [/barolo|바롤로|barbaresco|바르바레스코/i, usd >= 80 ? [10, 35] : [7, 22], "바롤로·바르바레스코 — 네비올로는 타닌이 강해 오래 숙성"],
+        [/brunello|브루넬로/i, usd >= 80 ? [10, 35] : [6, 22], "브루넬로 — 산지오베제 장기 숙성형"],
+        [/amarone|아마로네/i, [6, 22], "아마로네 — 건조 포도 와인, 장기 숙성형"],
+        [/hermitage|에르미타주|côte[- ]r[oô]tie|코트 로티/i, usd >= 80 ? [10, 35] : [6, 22], "북부 론 시라 — 장기 숙성형"],
+        [/ch[aâ]teauneuf|샤토뇌프|샤또네프|샤토네프|샤또뇌프/i, [4, 16], "샤토뇌프 뒤 파프 — 중장기 숙성"],
+        [/gran reserva|그란 레세르바/i, [8, 25], "그란 레세르바 — 오크·병 숙성을 거쳐 출시, 장기 보관 가능"],
+        [/(rioja|리오하|ribera|리베라|chianti|키안티).*(reserva|레세르바|riserva|리제르바)|(reserva|레세르바|riserva|리제르바).*(rioja|리오하|ribera|리베라|chianti|키안티)/i, [4, 14], "레세르바·리제르바 — 중기 숙성형"],
+        [/크리안자|crianza/i, [2, 7], "크리안자 — 출시 후 몇 년 내"],
+        [/chianti classico|키안티 클라시코/i, [2, 8], "키안티 클라시코 — 출시 후 몇 년 내"],
+        [/grand cru|그랑 ?크뤼/i, [10, 35], "그랑 크뤼 — 장기 숙성형"],
+        [/1er cru|premier cru|프리미에 크뤼|프르미에 크뤼/i, usd >= 80 ? [8, 28] : [6, 20], "프리미에 크뤼 — 중장기 숙성형"],
+      ];
+      const hit = R.find(([re]) => re.test(t));
+      if (hit) { const top = /그랑 ?크뤼|grand cru|1er cru|premier cru|프리미에 크뤼|프르미에 크뤼/i.test(hit[2] + hit[0].source) && !/barolo|brunello|hermitage|amarone|crozes/i.test(hit[0].source); [s, e] = top ? [Math.max(s, hit[1][0]), Math.max(e, hit[1][1])] : hit[1]; why = hit[2]; }
+      else if (RE.long.test(t)) { if (usd >= 40) { s = Math.max(s, 5); e = Math.max(e, 20); why = "장기 숙성형 산지·생산자"; } else { s = Math.max(s, 3); e = Math.max(e, 12); why = "장기 숙성형 산지(가격대는 낮음)"; } }
+    }
     if (!b.vintage) return { from: buyY, to: buyY + Math.max(2, Math.round(e / 3)), why: why + " · 빈티지 미입력이라 구매일 기준" };
     return { from: +b.vintage + s, to: +b.vintage + e, why };
   }
