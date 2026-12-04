@@ -864,3 +864,19 @@ body { background: transparent; }
 #pcats .p-sub button small{font-size:.7rem;font-weight:600;opacity:.8}
 #pcats .p-sub button.active{background:var(--ink);color:var(--paper)}
 #pcats .p-sub button{font-size:.8rem;justify-content:center;word-break:keep-all}
+/* 홈: 내 셀러 · 술사전에서 찾기 · 최근 본 술 — 같은 크기의 타일 */
+.home-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px}
+.home-tiles .segtabs{display:contents}
+.home-tiles .cellar-cta,.home-tiles .segtabs button{margin:0;min-height:62px;border-radius:16px;padding:13px 15px;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left;width:100%;box-shadow:var(--shadow);letter-spacing:0}
+.home-tiles .segtabs button{flex:none;border:1px solid var(--line,#8884);background:var(--paper);color:var(--ink);font-size:calc(13px * var(--fs))}
+.home-tiles .segtabs button b{font-size:calc(14.5px * var(--fs))}
+.home-tiles .segtabs button span{font-size:calc(12.5px * var(--fs));opacity:.8}
+.home-tiles .segtabs button.active{background:var(--accent);color:var(--on-accent,#fff);border-color:transparent}
+.home-tiles .segtabs button[data-k="recent"]{grid-column:1/-1;min-height:0}
+.home-tiles.solo .segtabs button[data-k="cats"]{grid-column:1/-1}
+.home-tiles .cellar-cta,.home-tiles .segtabs button{min-width:0;padding:12px 12px;min-height:58px}
+.home-tiles .cellar-cta b,.home-tiles .segtabs button b{font-size:calc(13.5px * var(--fs));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.home-tiles .cellar-cta span,.home-tiles .segtabs button span{font-size:calc(11.5px * var(--fs));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.home-tiles .segtabs button[data-k="recent"]{min-height:58px}
+.home-tiles .cellar-cta b,.home-tiles .segtabs button b{white-space:normal;overflow:visible;font-size:calc(13px * var(--fs));line-height:1.25}
+.home-tiles .cellar-cta span,.home-tiles .segtabs button span{white-space:normal;overflow:visible;font-size:calc(11.5px * var(--fs));line-height:1.3}
