@@ -612,6 +612,7 @@
   A("어제", "Hier", "Ieri", "昨天");
   A("이전", "Plus tôt", "Prima", "更早");
   A("📚 술사전에서 찾기", "📚 Chercher dans le guide", "📚 Cerca nella guida", "📚 在酒类词典中查找");
+  A("사케&쇼추", "Saké et shochu", "Sake e shochu", "清酒与烧酎");
   A("뒤로가기를 두 번 더 누르면 앱이 종료돼요", "Appuyez encore deux fois sur retour pour quitter", "Premi indietro altre due volte per uscire", "再按两次返回键退出应用"); A("한 번 더 누르면 앱이 종료돼요", "Appuyez encore une fois pour quitter", "Premi ancora una volta per uscire", "再按一次返回键退出应用");
   A("📚 주종으로 찾기", "📚 Chercher par type de boisson", "📚 Cerca per tipo di bevanda", "📚 按酒类查找");
   A("구글 지도 ↗", "Google Maps ↗", "Google Maps ↗", "谷歌地图 ↗");

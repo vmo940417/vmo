@@ -140,7 +140,7 @@ for (const u of Object.values(USER)) { if (!DB.some((x) => x.id === u.id)) DB.pu
 const fixCat = (it) => { if (it.cat === "soju") it.cat = "makgeolli"; else if (it.cat === "other" && /일본|japan/i.test(it.country || "")) it.cat = "sake"; return it; };
 DB.forEach(fixCat);
 if (CATS.makgeolli) Object.assign(CATS.makgeolli, { ko: "한국술", en: "Korean Sool" });
-if (CATS.sake) Object.assign(CATS.sake, { ko: "사케", en: "Sake & Japanese" });
+if (CATS.sake) Object.assign(CATS.sake, { ko: "사케&쇼추", en: "Sake & Shochu" });
 if (CATS.other) Object.assign(CATS.other, { ko: "칵테일·보드카 등", en: "Cocktails & Spirits" });
 delete CATS.soju;
 if (LANG !== "ko") for (const c of Object.values(CATS)) c.ko = t(c.ko);
@@ -1634,7 +1634,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v186";
+const APP_VERSION = "2026.11-v187";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

@@ -9,7 +9,7 @@
   const DATA = window.PAIRING_DATA;
   const engine = window.PairingEngine.createEngine(DATA);
   const STYLES = Object.fromEntries(DATA.beverages.map((b) => [b.id, b]));
-  const TYPE_LABEL = { wine: "와인", sake: "사케", whisky: "위스키", brandy: "꼬냑", chinese: "중국술", korean: "전통주" };
+  const TYPE_LABEL = { wine: "와인", sake: "사케&쇼추", whisky: "위스키", brandy: "꼬냑", chinese: "중국술", korean: "전통주" };
   const FILTERS = [["all", "전체"], ...Object.entries(TYPE_LABEL)];
   const SUBS = {
     "한식": ["고기·직화구이", "생선·해산물 구이", "볶음·철판", "찜·조림", "국·탕·찌개", "전·치킨·튀김", "회·무침·김치", "보쌈·족발·수육", "면·밥·분식"],
