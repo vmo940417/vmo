@@ -56,10 +56,44 @@ export function setupCellar(ctx) {
     white: /화이트|white|blanc\b|bianco|blanco|riesling|리슬링|chardonnay|샤르도네|sauvignon blanc|소비뇽 블랑|chablis|샤블리|sancerre|상세르|pouilly|meursault|뫼르소|montrachet|몽라셰|gewurz|게뷔르츠|moscato|모스카토|pinot gri|피노 그리|albariño|알바리뇨|grüner|vermentino|viognier|비오니에|chenin|슈냉|semillon|세미용/i,
     long: /\bkai\b|에라주리즈 카이|purple angel|퍼플 엔젤|almaviva|알마비바|don melchor|돈 멜초|\bsena\b|세냐|오렌지|skin.?contact|스킨 컨택트|vitovska|비토브스카|크뤼 클라세|cru class[eé]|pessac|페삭|1er cru|premier cru|프리미에 크뤼|프르미에 크뤼|flaccianello|플라치아넬로|플라차넬로|fontodi|폰토디|tignanello|티냐넬로|solaia|솔라이아|masseto|마세토|barolo|바롤로|barbaresco|바르바레스코|brunello|브루넬로|hermitage|에르미타주|grand cru|그랑 ?크뤼|grange|그랜지|vega sicilia|베가 시실리아|unico|côte[- ]r[oô]tie|코트 로티|amarone|아마로네|pauillac|포이악|margaux|마고|saint[- ]julien|생 ?쥘리앙|saint[- ]est[eè]phe|pomerol|포므롤|petrus|페트뤼스|ch[aâ]teauneuf|샤토뇌프|romanée|로마네|musigny|chambertin|샹베르탱|sassicaia|사시카이아|ornellaia|오르넬라이아|opus one|오퍼스 원|screaming eagle|harlan|할란|penfolds|펜폴즈/i,
   };
+  // 보르도 레드: 1등급급 → 2·3등급급 → 4·5등급·세컨드 와인 → 일반 순으로 구간을 정하고, 우안(메를로)은 조금 일찍, 좋은 해는 늦게·길게
+  const BDX_AREA = /보르도|bordeaux|메독|médoc|medoc|포므롤|pomerol|생테밀리옹|생떼밀리옹|saint[- ]émilion|saint-emilion|그라브|graves|페삭|pessac|마고|margaux|포이약|pauillac|생쥘리앙|saint[- ]julien|생에스테프|saint[- ]est[eè]phe|프롱삭|fronsac|코트 드 부르|côtes de bourg|카스티용|castillon/i;
+  const BDX_T1 = /라피트|lafite|라투르|\blatour\b|château latour|샤또 라투르|샤또 마고|château margaux|chateau margaux|오 ?브리옹|haut-brion|무통 로칠드|mouton[- ]rothschild|오존|ausone|슈발 블랑|cheval blanc|페트뤼스|pétrus|petrus|르 팽|le pin|라플뢰르|lafleur/i;
+  const BDX_SECOND = /세컨드 와인|second wine|카뤼아드|carruades|파비용 루즈|pavillon rouge|레 포르 드 라투르|les forts de latour|쁘띠 무통|petit mouton|클라랑스|clarence|바앙|bahans|샤펠 도존|chapelle d.ausone|르 프티 슈발|petit cheval|레 자모뢰르|le petit lion|프티 리옹|alter ego|알테르 에고|아모뢰|amiral|리브르|l.eglise-clinet/i;
+  const BDX_T2 = /레오빌|léoville|leoville|피숑|pichon|코스 데스투르넬|cos d.estournel|뒤크루|ducru|몽로즈|montrose|팔메|palmer|칼롱|calon|지스쿠르|giscours|그뤼오|gruaud|로장|rauzan|랭슈 ?바주|lynch|브란 ?캉트냑|brane|트로타누아|trotanoy|콩세이앙트|conseillante|클리네|clinet|세르탕|certan|레방질|l.évangile|evangile|라 미션|la mission|파프 클레망|pape clément|앙젤뤼스|angélus|angelus|파비|pavie|라 가펠리에르|la gaffelière|클로 푸르테|clos fourtet|보세주|beau-séjour|벨레르|belair|라 몽도트|la mondotte|트롱 ?롱드|troplong|라 콩세이앙트/i;
+  const BDX_GOOD = new Set([1982, 1989, 1990, 1995, 1996, 2000, 2005, 2009, 2010, 2015, 2016, 2018, 2019, 2020, 2022]);
+  const BDX_WEAK = new Set([1984, 1987, 1991, 1992, 1993, 1994, 1997, 1999, 2002, 2006, 2007, 2008, 2011, 2012, 2013, 2014, 2017, 2021]);
+  function bordeauxWindow(t, it, usd, vint) {
+    const style = String(it?.style || "");
+    if (!/^(레드|red)/i.test(style) && it) return null;                  // 레드만 (화이트·스위트는 따로 처리)
+    const area = BDX_AREA.test(`${style} ${it?.region || ""}`) || (!it && BDX_AREA.test(t));
+    const named = BDX_T1.test(t) || BDX_T2.test(t);
+    if (!area) return null;                                              // 부르고뉴 ‘루이 라투르’ 같은 동명 오인 방지: 보르도 산지일 때만
+    if (/보르도 블렌드|나파|napa|블렌드/.test(style) && !named && !/보르도 그랑|그랑 크뤼|메독|포므롤|생테밀리옹/.test(style)) return null;
+    const grade = (style.match(/(\d)\s*등급/) || [])[1];
+    const right = /포므롤|pomerol|생테밀리옹|생떼밀리옹|saint[- ]émilion|saint-emilion|프롱삭|fronsac|카스티용|castillon|\bA\s*등급|\bB\s*등급/i.test(`${style} ${t}`) || /슈발 블랑|cheval blanc|페트뤼스|pétrus|petrus|르 팽|le pin|라플뢰르|ausone|오존|앙젤뤼스|angelus|angélus|파비|pavie/i.test(t);
+    let s, e, why;
+    if (BDX_SECOND.test(`${style} ${t}`)) { [s, e] = [7, 25]; why = "보르도 세컨드 와인 — 1등급급보다 일찍 열림"; }
+    else if (BDX_T1.test(t) || grade === "1" || /A\s*등급/.test(style)) { [s, e] = [15, 50]; why = "보르도 1등급급 — 어릴 때 닫혀 있고 매우 오래 감"; }
+    else if (BDX_T2.test(t) || grade === "2" || grade === "3" || /B\s*등급/.test(style)) { [s, e] = [10, 35]; why = "보르도 2·3등급급 — 중장기 숙성형"; }
+    else if (grade === "4" || grade === "5" || /크뤼 클라세|cru class[eé]/i.test(style)) { [s, e] = [7, 25]; why = "보르도 4·5등급·크뤼 클라세"; }
+    else if (/포므롤|pomerol/i.test(style)) { [s, e] = [8, 30]; why = "포므롤 — 메를로 중심이라 일찍 열리고 오래 감"; }
+    else if (/생테밀리옹|생떼밀리옹|saint[- ]émilion/i.test(style)) { [s, e] = [5, 18]; why = "생테밀리옹 그랑 크뤼"; }
+    else if (/메독|médoc|그라브|graves|페삭|pessac|마고|포이약|생쥘리앙/i.test(style)) { [s, e] = [6, 22]; why = "메독·그라브 — 카베르네 중심 중장기 숙성"; }
+    else if (/코트|côtes|프롱삭|카스티용|보르도$|^레드 · 보르도 *$/i.test(style)) { [s, e] = [2, 9]; why = "보르도 일반 급(코트·수페리외르) — 비교적 일찍"; }
+    else return null;
+    if (right && s > 4 && !/1등급|A\s*등급/.test(style) && !BDX_T1.test(t)) { s = Math.max(4, s - 2); why += " · 우안(메를로) 중심이라 시작을 조금 앞당김"; }
+    if (BDX_GOOD.has(vint)) { s += 2; e += 5; why += ` · ${vint} 좋은 작황 보정`; }
+    else if (BDX_WEAK.has(vint)) { s = Math.max(1, s - 2); e = Math.max(s + 4, e - 5); why += ` · ${vint} 약한 작황 보정`; }
+    return { s, e, why };
+  }
   // [시작, 끝] = 빈티지 + 년수. 근거: 가격대(품질 등급 대용) × 와인 유형 × 장기 숙성형 산지·생산자
   function estimateWindow(b) {
     const it = itemOf(b), cat = catOf(b);
     const buyY = +(b.buyDate || today()).slice(0, 4);
+    // 사용자가 직접 입력한 시음 시기가 있으면 그대로 쓴다 (비우면 자동 추정)
+    const mf = +String(b.winFrom || "").slice(0, 4) || null, mt = +String(b.winTo || "").slice(0, 4) || null;
+    if (mf || mt) return { from: mf, to: mt, why: "직접 입력한 시음 시기", manual: true };
     const t = `${it?.en || ""} ${it?.ko || ""} ${it?.style || ""} ${it?.region || ""} ${b.name || ""}`;
     // 한국술 중 소주·증류주, 사케 중 쇼추·우메슈·진은 증류주처럼 '언제든'
     if ((cat === "makgeolli" && /소주|soju|증류|화요|문배|안동|일품|이강|감홍로|고량|보드카|\d{2}도|4[0-9]%|2[5-9]%|3[0-9]%/i.test(t)) ||
@@ -122,6 +156,9 @@ export function setupCellar(ctx) {
         [/grand cru|그랑 ?크뤼/i, [10, 35], "그랑 크뤼 — 장기 숙성형"],
         [/1er cru|premier cru|프리미에 크뤼|프르미에 크뤼/i, usd >= 80 ? [8, 28] : [6, 20], "프리미에 크뤼 — 중장기 숙성형"],
       ];
+      // ── 보르도 전용: 등급·좌우안·작황 ──
+      const bdx = b.vintage ? bordeauxWindow(t, it, usd, +b.vintage) : null;
+      if (bdx) return { from: +b.vintage + bdx.s, to: +b.vintage + bdx.e, why: bdx.why };
       const hit = R.find(([re]) => re.test(t));
       if (hit) { const top = /그랑 ?크뤼|grand cru|1er cru|premier cru|프리미에 크뤼|프르미에 크뤼/i.test(hit[2] + hit[0].source) && !/barolo|brunello|hermitage|amarone|crozes/i.test(hit[0].source); [s, e] = top ? [Math.max(s, hit[1][0]), Math.max(e, hit[1][1])] : hit[1]; why = hit[2]; }
       else if (RE.long.test(t)) { if (usd >= 40) { s = Math.max(s, 5); e = Math.max(e, 20); why = "장기 숙성형 산지·생산자"; } else { s = Math.max(s, 3); e = Math.max(e, 12); why = "장기 숙성형 산지(가격대는 낮음)"; } }
@@ -602,7 +639,7 @@ export function setupCellar(ctx) {
           <div class="stat"><small>시음 적기</small><b>${esc(winText(w))}</b></div><div class="stat"><small>상태</small><b>${st.t}</b></div></div></section>
       ${b.photo ? `<figure class="photo"><img src="${esc(b.photo)}" alt="라벨 사진" /></figure>` : ""}
       <div class="panel"><h3>시음 적기</h3>${winBar(b)}
-        <p class="hint" style="margin:8px 0 0">자동 추정 — ${esc(w.why)}. 실제 적기는 빈티지 작황·보관 상태에 따라 달라요.</p></div>
+        <p class="hint" style="margin:8px 0 0">${w.manual ? `직접 입력한 시음 시기예요. 수정에서 비우면 자동 추정으로 돌아갑니다.` : `자동 추정 — ${esc(w.why)}. 실제 적기는 빈티지 작황·보관 상태에 따라 달라요. 수정에서 직접 입력할 수도 있어요.`}</p></div>
       <div class="linkbtns" style="margin-top:10px"><button class="btn" id="bDrink" ${b.qty ? "" : "disabled"}>🍷 한 병 마셨어요</button><button class="btn ghost" id="bEdit">수정</button></div>
       ${cat === "wine" || !it ? `<div class="panel"><h3>와인서쳐 시세 <small class="prov">Wine-Searcher</small></h3>
         ${b.ws ? `<div class="price-card"><div class="price-big">${fmtUSDv(b.ws.usd)}</div>
@@ -663,6 +700,9 @@ export function setupCellar(ctx) {
         <div class="field"><label>수량(병)</label><input name="qty" type="number" min="0" inputmode="numeric" value="${esc(b.qty)}" /></div></div>
       <div class="frow"><div class="field"><label>구매일</label><input name="buyDate" type="date" value="${esc(b.buyDate)}" /></div>
         <div class="field"><label>용량</label><select name="size">${[[375, "375ml (하프)"], [500, "500ml"], [750, "750ml"], [1500, "1.5L (매그넘)"], [3000, "3L"]].map(([v, t]) => `<option value="${v}" ${+b.size === v ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
+      <div class="field"><label>시음 시기 직접 입력 <small style="color:var(--muted);font-weight:500">(비우면 자동 추정)</small></label>
+        <div class="frow" style="margin:0"><input name="winFrom" inputmode="numeric" maxlength="4" placeholder="시작 연도" value="${esc(b.winFrom || "")}" /><input name="winTo" inputmode="numeric" maxlength="4" placeholder="끝 연도" value="${esc(b.winTo || "")}" /></div>
+        <p class="hint" id="bWinAuto" style="margin:6px 2px 0"></p></div>
       <a class="wslink" id="bWsLink" target="_blank" rel="noopener" href="#">와인서쳐에서 시세 보기 ↗</a>
       <div class="field"><label>보관 위치</label><input name="loc" placeholder="예: 셀러 A · 3단 · 왼쪽 2번째" value="${esc(b.loc)}" /></div>
       <div class="field"><label>메모</label><textarea name="note" rows="2" placeholder="선물 받음, 결혼기념일용 등">${esc(b.note)}</textarea></div>
@@ -677,6 +717,8 @@ export function setupCellar(ctx) {
       const lk = el.querySelector("#bWsLink"), nm = wsName(b);
       lk.classList.toggle("hidden", !nm); lk.href = wsUrl({ ...b, vintage: String(f.get("vintage") || "").replace(/\D/g, "").slice(0, 4) });
       lk.textContent = `와인서쳐에서 ‘${nm}${f.get("vintage") ? " " + f.get("vintage") : ""}’ 시세 보기 ↗`;
+      const au = estimateWindow({ ...b, winFrom: "", winTo: "", vintage: String(f.get("vintage") || "").replace(/\D/g, "").slice(0, 4), buyDate: f.get("buyDate") || b.buyDate });
+      el.querySelector("#bWinAuto").textContent = `자동 추정: ${winText(au)} (${au.why})`;
     };
     const pick = (it) => { b.itemId = it.id; b.name = ""; q.value = it.ko || it.en; res.innerHTML = ""; picked.innerHTML = `✓ ${esc(it.ko)} <small>${esc(it.en || "")}</small>`; hint(); };
     q.oninput = () => {
@@ -706,6 +748,10 @@ export function setupCellar(ctx) {
       Object.assign(b, { vintage: num(f.vintage).slice(0, 4), qty: Math.max(0, parseInt(f.qty) || 0), buyDate: f.buyDate, size: +f.size,
         loc: f.loc.trim(), note: f.note.trim() });
       delete b.from; delete b.to;
+      const wf = num(f.winFrom).slice(0, 4), wt = num(f.winTo).slice(0, 4);
+      if (wf && wt && +wf > +wt) { toast("시음 시작 연도가 끝 연도보다 늦어요"); return; }
+      if (wf) b.winFrom = wf; else delete b.winFrom;
+      if (wt) b.winTo = wt; else delete b.winTo;
       if (!b.itemId) b.cat = "wine";
       if (b0 && (b0.vintage !== b.vintage || b0.itemId !== b.itemId || b0.name !== b.name)) delete b.ws;
       C = load();
