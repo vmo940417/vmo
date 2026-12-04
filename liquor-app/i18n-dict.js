@@ -10,7 +10,8 @@
   ["함께 먹으면 좋은 음식", "一緒に楽しみたい料理", "Great with"],
   ["페어링 원칙", "ペアリング原則", "Pairing guide"], ["페어링", "ペアリング", "Pairing"],
   ["한식 음식", "韓国料理", "Korean dishes"], ["중식 음식", "中華料理", "Chinese dishes"], ["일식 음식", "和食", "Japanese dishes"],
-  ["양식 음식", "洋食", "Western dishes"], ["아시아 음식", "アジア料理", "Asian dishes"], ["안주·디저트 음식", "おつまみ・デザート", "Snacks & desserts"],
+  ["양식 음식", "洋食", "Western dishes"],
+  ["이탈리아식", "イタリア料理", "Italian"], ["프랑스식", "フランス料理", "French"], ["스페인식", "スペイン料理", "Spanish"], ["아시아 음식", "アジア料理", "Asian dishes"], ["안주·디저트 음식", "おつまみ・デザート", "Snacks & desserts"],
   ["전통주", "韓国の伝統酒", "Korean traditional"],
   ["와인 · 레드", "ワイン · 赤", "Wine · Red"], ["와인 · 화이트", "ワイン · 白", "Wine · White"],
   // 셀러
@@ -797,7 +798,57 @@ BLT 샌드위치|BLTサンド|BLT sandwich
 해물 탕수|海鮮の甘酢あんかけ|Sweet and sour seafood
 해삼 파볶음|ナマコのネギ炒め|Sea cucumber with scallions
 홍소육|豚の角煮(紅焼肉)|Red-braised pork belly
-홍유 초수|ラー油ワンタン|Wontons in chili oil`.split("\n").map((l) => l.split("|")));
+홍유 초수|ラー油ワンタン|Wontons in chili oil
+비텔로 토나토|冷製子牛のツナソース|Vitello tonnato (veal with tuna sauce)
+살팀보카|サルティンボッカ|Saltimbocca (veal with prosciutto and sage)
+소고기 카르파초|牛肉のカルパッチョ|Beef carpaccio
+프로슈토 멜론|生ハムメロン|Prosciutto and melon
+브루스케타|ブルスケッタ|Bruschetta
+밀라노식 리조또|ミラノ風リゾット|Risotto alla milanese (saffron risotto)
+해산물 리조또|海鮮リゾット|Seafood risotto
+아란치니|アランチーニ|Arancini (fried rice balls)
+페스토 파스타|ジェノベーゼパスタ|Pesto pasta (Genovese)
+아마트리치아나|アマトリチャーナ|Pasta all'amatriciana
+카초 에 페페|カチョ・エ・ペペ|Cacio e pepe
+해산물 링귀네|海鮮リングイネ|Linguine allo scoglio (seafood linguine)
+오리 라구 파파르델레|鴨のラグー パッパルデッレ|Pappardelle with duck ragù
+파스타 알라 노르마|ナスのトマトパスタ(ノルマ風)|Pasta alla Norma (eggplant and tomato)
+폴렌타 버섯|ポレンタとキノコ|Polenta with mushrooms
+비스테카 알라 피오렌티나|ビステッカ・フィオレンティーナ|Bistecca alla fiorentina (Florentine T-bone)
+폴페테|ミートボールのトマト煮|Polpette al sugo (meatballs in tomato sauce)
+가지 파르미자나|ナスのパルミジャーナ|Melanzane alla parmigiana
+프리토 미스토|フリット・ミスト|Fritto misto (mixed fried seafood)
+가스파초|ガスパチョ|Gazpacho
+판 콘 토마테|パン・コン・トマテ|Pan con tomate
+토르티야 에스파뇰라|スペイン風ポテトオムレツ|Tortilla española (Spanish potato omelette)
+파타타스 브라바스|パタタス・ブラバス|Patatas bravas
+하몽 크로케타|ハモンコロッケ|Croquetas de jamón
+이베리코 하몽|イベリコ生ハム|Jamón ibérico
+문어 갈리시아식|ガリシア風タコ|Pulpo a la gallega (Galician octopus)
+피미엔토스 데 파드론|パドロン唐辛子|Pimientos de Padrón
+알본디가스|アルボンディガス|Albóndigas (Spanish meatballs)
+코치니요 아사도|コチニーリョ・アサード|Cochinillo asado (roast suckling pig)
+칼라마레스 프리토스|イカのフリット|Calamares fritos
+파바다 아스투리아나|ファバダ(アストゥリアス風豆煮込み)|Fabada asturiana
+아로스 네그로|イカ墨のパエリア|Arroz negro (squid ink rice)
+사이다 초리소|チョリソのシードラ煮|Chorizo a la sidra
+에스카르고|エスカルゴ|Escargots de Bourgogne
+프렌치 어니언 수프|オニオングラタンスープ|French onion soup
+니수아즈 샐러드|ニース風サラダ|Salade niçoise
+슈크루트 가르니|シュークルート・ガルニ|Choucroute garnie
+카술레|カスレ|Cassoulet
+블랑케트 드 보|仔牛のブランケット|Blanquette de veau
+스테이크 프리트|ステーク・フリット|Steak frites
+솔 뫼니에르|舌平目のムニエル|Sole meunière
+가리비 구이|ホタテのポワレ|Coquilles Saint-Jacques
+갈레트|ガレット|Galette bretonne (buckwheat crêpe)
+크로크 무슈|クロック・ムッシュ|Croque monsieur
+파테 앙 크루트|パテ・アン・クルート|Pâté en croûte
+리예트|リエット|Rillettes
+라클레트|ラクレット|Raclette
+타르티플레트|タルティフレット|Tartiflette
+지고 다뇨|仔羊のロースト|Gigot d'agneau (roast leg of lamb)
+브랑다드 드 모뤼|タラのブランダード|Brandade de morue`.split("\n").map((l) => l.split("|")));
 /* 술 스타일·페어링 이유·원칙 — 한국어|日本語|English */
 window.I18N_X.ui.push(...`카베르네 소비뇽|カベルネ・ソーヴィニヨン|Cabernet Sauvignon
 까베르네 소비뇽|カベルネ・ソーヴィニヨン|Cabernet Sauvignon
@@ -2307,4 +2358,57 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   A("해삼 파볶음", "Concombre de mer aux oignons verts", "Cetriolo di mare con cipollotti", "葱烧海参");
   A("홍소육", "Poitrine de porc braisée rouge", "Pancetta di maiale brasata rossa", "红烧肉");
   A("홍유 초수", "Raviolis au piment", "Wonton al peperoncino", "红油抄手");
+  A("비텔로 토나토", "Vitello tonnato (veau sauce au thon)", "Vitello tonnato", "意式冷小牛肉配金枪鱼酱");
+  A("살팀보카", "Saltimbocca", "Saltimbocca alla romana", "罗马式火腿鼠尾草小牛肉");
+  A("소고기 카르파초", "Carpaccio de bœuf", "Carpaccio di manzo", "意式生牛肉薄片");
+  A("프로슈토 멜론", "Jambon cru et melon", "Prosciutto e melone", "火腿配蜜瓜");
+  A("브루스케타", "Bruschetta", "Bruschetta", "意式烤面包片");
+  A("밀라노식 리조또", "Risotto à la milanaise", "Risotto alla milanese", "米兰藏红花烩饭");
+  A("해산물 리조또", "Risotto aux fruits de mer", "Risotto ai frutti di mare", "海鲜烩饭");
+  A("아란치니", "Arancini", "Arancini", "西西里炸饭团");
+  A("페스토 파스타", "Pâtes au pesto", "Trofie al pesto", "青酱意面");
+  A("아마트리치아나", "Pâtes à l'amatriciana", "Bucatini all'amatriciana", "阿马特里切风味意面");
+  A("카초 에 페페", "Cacio e pepe", "Cacio e pepe", "黑胡椒奶酪意面");
+  A("해산물 링귀네", "Linguine aux fruits de mer", "Linguine allo scoglio", "海鲜扁面");
+  A("오리 라구 파파르델레", "Pappardelle au ragoût de canard", "Pappardelle al ragù d'anatra", "鸭肉酱宽面");
+  A("파스타 알라 노르마", "Pâtes alla Norma", "Pasta alla Norma", "诺尔玛茄子意面");
+  A("폴렌타 버섯", "Polenta aux champignons", "Polenta ai funghi", "玉米糊配蘑菇");
+  A("비스테카 알라 피오렌티나", "Bistecca alla fiorentina", "Bistecca alla fiorentina", "佛罗伦萨T骨牛排");
+  A("폴페테", "Boulettes de viande à la sauce tomate", "Polpette al sugo", "意式肉丸配番茄酱");
+  A("가지 파르미자나", "Aubergines à la parmigiana", "Melanzane alla parmigiana", "帕尔马干酪焗茄子");
+  A("프리토 미스토", "Friture mixte de fruits de mer", "Fritto misto di mare", "意式炸海鲜拼盘");
+  A("가스파초", "Gaspacho", "Gazpacho", "西班牙冷汤");
+  A("판 콘 토마테", "Pain à la tomate", "Pan con tomate", "番茄面包");
+  A("토르티야 에스파뇰라", "Tortilla espagnole", "Tortilla española", "西班牙土豆蛋饼");
+  A("파타타스 브라바스", "Patatas bravas", "Patatas bravas", "辣酱炸土豆");
+  A("하몽 크로케타", "Croquettes au jambon", "Crocchette di prosciutto", "火腿可乐饼");
+  A("이베리코 하몽", "Jambon ibérique", "Prosciutto iberico", "伊比利亚火腿");
+  A("문어 갈리시아식", "Poulpe à la galicienne", "Polpo alla galiziana", "加利西亚章鱼");
+  A("피미엔토스 데 파드론", "Piments de Padrón", "Peperoncini di Padrón", "帕德龙青椒");
+  A("알본디가스", "Boulettes à l'espagnole", "Albóndigas", "西班牙肉丸");
+  A("코치니요 아사도", "Cochon de lait rôti", "Maialino arrosto", "烤乳猪");
+  A("칼라마레스 프리토스", "Calmars frits", "Calamari fritti", "炸鱿鱼圈");
+  A("파바다 아스투리아나", "Fabada asturienne", "Fabada asturiana", "阿斯图里亚斯炖豆");
+  A("아로스 네그로", "Riz noir à l'encre de seiche", "Arroz negro", "墨鱼汁饭");
+  A("사이다 초리소", "Chorizo au cidre", "Chorizo al sidro", "苹果酒炖辣肠");
+  A("에스카르고", "Escargots de Bourgogne", "Lumache alla borgognona", "勃艮第焗蜗牛");
+  A("프렌치 어니언 수프", "Soupe à l'oignon gratinée", "Zuppa di cipolle gratinata", "法式洋葱汤");
+  A("니수아즈 샐러드", "Salade niçoise", "Insalata nizzarda", "尼斯沙拉");
+  A("슈크루트 가르니", "Choucroute garnie", "Crauti con salumi", "酸菜炖猪肉香肠");
+  A("카술레", "Cassoulet", "Cassoulet", "卡酥来砂锅");
+  A("블랑케트 드 보", "Blanquette de veau", "Blanquette di vitello", "奶油炖小牛肉");
+  A("스테이크 프리트", "Steak frites", "Bistecca con patatine", "牛排薯条");
+  A("솔 뫼니에르", "Sole meunière", "Sogliola alla mugnaia", "法式煎鳎目鱼");
+  A("가리비 구이", "Coquilles Saint-Jacques", "Capesante alla francese", "法式煎扇贝");
+  A("갈레트", "Galette bretonne", "Galette bretone", "布列塔尼荞麦饼");
+  A("크로크 무슈", "Croque-monsieur", "Croque monsieur", "法式火腿芝士三明治");
+  A("파테 앙 크루트", "Pâté en croûte", "Pâté en croûte", "酥皮肉酱派");
+  A("리예트", "Rillettes", "Rillettes", "法式猪肉酱");
+  A("라클레트", "Raclette", "Raclette", "拉可雷特奶酪");
+  A("타르티플레트", "Tartiflette", "Tartiflette", "萨瓦焗土豆");
+  A("지고 다뇨", "Gigot d'agneau", "Cosciotto d'agnello", "法式烤羊腿");
+  A("브랑다드 드 모뤼", "Brandade de morue", "Brandade di baccalà", "鳕鱼土豆泥");
+  A("이탈리아식", "Italien", "Italiana", "意大利菜");
+  A("프랑스식", "Français", "Francese", "法国菜");
+  A("스페인식", "Espagnol", "Spagnola", "西班牙菜");
 })();

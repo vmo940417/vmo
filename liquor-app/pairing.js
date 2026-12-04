@@ -11,7 +11,7 @@
   const STYLES = Object.fromEntries(DATA.beverages.map((b) => [b.id, b]));
   const TYPE_LABEL = { wine: "와인", sake: "사케", whisky: "위스키", brandy: "꼬냑", chinese: "중국술", korean: "전통주" };
   const FILTERS = [["all", "전체"], ...Object.entries(TYPE_LABEL)];
-  const CUISINES = ["한식", "중식", "일식", "양식", "아시아", "안주·디저트"];
+  const CUISINES = ["한식", "중식", "일식", "이탈리아식", "프랑스식", "스페인식", "양식", "아시아", "안주·디저트"];
   const SUGGEST = ["삼겹살", "스테이크", "광어회", "해물파전", "동파육", "떡볶이", "후라이드 치킨", "초콜릿 케이크"];
   const AXES = [["acidity", "산도"], ["sweetness", "당도"], ["body", "바디"], ["tannin", "탄닌"], ["umami", "감칠맛"], ["aroma", "향 강도"], ["alcohol", "알코올"], ["oak", "오크"]];
 

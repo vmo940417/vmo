@@ -645,4 +645,54 @@ BLT 샌드위치|BLTサンド|BLT sandwich
 해물 탕수|海鮮の甘酢あんかけ|Sweet and sour seafood
 해삼 파볶음|ナマコのネギ炒め|Sea cucumber with scallions
 홍소육|豚の角煮(紅焼肉)|Red-braised pork belly
-홍유 초수|ラー油ワンタン|Wontons in chili oil`.split("\n").map((l) => l.split("|")));
+홍유 초수|ラー油ワンタン|Wontons in chili oil
+비텔로 토나토|冷製子牛のツナソース|Vitello tonnato (veal with tuna sauce)
+살팀보카|サルティンボッカ|Saltimbocca (veal with prosciutto and sage)
+소고기 카르파초|牛肉のカルパッチョ|Beef carpaccio
+프로슈토 멜론|生ハムメロン|Prosciutto and melon
+브루스케타|ブルスケッタ|Bruschetta
+밀라노식 리조또|ミラノ風リゾット|Risotto alla milanese (saffron risotto)
+해산물 리조또|海鮮リゾット|Seafood risotto
+아란치니|アランチーニ|Arancini (fried rice balls)
+페스토 파스타|ジェノベーゼパスタ|Pesto pasta (Genovese)
+아마트리치아나|アマトリチャーナ|Pasta all'amatriciana
+카초 에 페페|カチョ・エ・ペペ|Cacio e pepe
+해산물 링귀네|海鮮リングイネ|Linguine allo scoglio (seafood linguine)
+오리 라구 파파르델레|鴨のラグー パッパルデッレ|Pappardelle with duck ragù
+파스타 알라 노르마|ナスのトマトパスタ(ノルマ風)|Pasta alla Norma (eggplant and tomato)
+폴렌타 버섯|ポレンタとキノコ|Polenta with mushrooms
+비스테카 알라 피오렌티나|ビステッカ・フィオレンティーナ|Bistecca alla fiorentina (Florentine T-bone)
+폴페테|ミートボールのトマト煮|Polpette al sugo (meatballs in tomato sauce)
+가지 파르미자나|ナスのパルミジャーナ|Melanzane alla parmigiana
+프리토 미스토|フリット・ミスト|Fritto misto (mixed fried seafood)
+가스파초|ガスパチョ|Gazpacho
+판 콘 토마테|パン・コン・トマテ|Pan con tomate
+토르티야 에스파뇰라|スペイン風ポテトオムレツ|Tortilla española (Spanish potato omelette)
+파타타스 브라바스|パタタス・ブラバス|Patatas bravas
+하몽 크로케타|ハモンコロッケ|Croquetas de jamón
+이베리코 하몽|イベリコ生ハム|Jamón ibérico
+문어 갈리시아식|ガリシア風タコ|Pulpo a la gallega (Galician octopus)
+피미엔토스 데 파드론|パドロン唐辛子|Pimientos de Padrón
+알본디가스|アルボンディガス|Albóndigas (Spanish meatballs)
+코치니요 아사도|コチニーリョ・アサード|Cochinillo asado (roast suckling pig)
+칼라마레스 프리토스|イカのフリット|Calamares fritos
+파바다 아스투리아나|ファバダ(アストゥリアス風豆煮込み)|Fabada asturiana
+아로스 네그로|イカ墨のパエリア|Arroz negro (squid ink rice)
+사이다 초리소|チョリソのシードラ煮|Chorizo a la sidra
+에스카르고|エスカルゴ|Escargots de Bourgogne
+프렌치 어니언 수프|オニオングラタンスープ|French onion soup
+니수아즈 샐러드|ニース風サラダ|Salade niçoise
+슈크루트 가르니|シュークルート・ガルニ|Choucroute garnie
+카술레|カスレ|Cassoulet
+블랑케트 드 보|仔牛のブランケット|Blanquette de veau
+스테이크 프리트|ステーク・フリット|Steak frites
+솔 뫼니에르|舌平目のムニエル|Sole meunière
+가리비 구이|ホタテのポワレ|Coquilles Saint-Jacques
+갈레트|ガレット|Galette bretonne (buckwheat crêpe)
+크로크 무슈|クロック・ムッシュ|Croque monsieur
+파테 앙 크루트|パテ・アン・クルート|Pâté en croûte
+리예트|リエット|Rillettes
+라클레트|ラクレット|Raclette
+타르티플레트|タルティフレット|Tartiflette
+지고 다뇨|仔羊のロースト|Gigot d'agneau (roast leg of lamb)
+브랑다드 드 모뤼|タラのブランダード|Brandade de morue`.split("\n").map((l) => l.split("|")));

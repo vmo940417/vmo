@@ -10,7 +10,8 @@
   ["함께 먹으면 좋은 음식", "一緒に楽しみたい料理", "Great with"],
   ["페어링 원칙", "ペアリング原則", "Pairing guide"], ["페어링", "ペアリング", "Pairing"],
   ["한식 음식", "韓国料理", "Korean dishes"], ["중식 음식", "中華料理", "Chinese dishes"], ["일식 음식", "和食", "Japanese dishes"],
-  ["양식 음식", "洋食", "Western dishes"], ["아시아 음식", "アジア料理", "Asian dishes"], ["안주·디저트 음식", "おつまみ・デザート", "Snacks & desserts"],
+  ["양식 음식", "洋食", "Western dishes"],
+  ["이탈리아식", "イタリア料理", "Italian"], ["프랑스식", "フランス料理", "French"], ["스페인식", "スペイン料理", "Spanish"], ["아시아 음식", "アジア料理", "Asian dishes"], ["안주·디저트 음식", "おつまみ・デザート", "Snacks & desserts"],
   ["전통주", "韓国の伝統酒", "Korean traditional"],
   ["와인 · 레드", "ワイン · 赤", "Wine · Red"], ["와인 · 화이트", "ワイン · 白", "Wine · White"],
   // 셀러
