@@ -835,3 +835,4 @@ body { background: transparent; }
 .rq { margin: 4px 0 10px; }
 .rq .section-title { display: flex; align-items: center; justify-content: space-between; }
 .rq .linkbtn { background: none; border: 0; color: var(--sub, #888); font-size: calc(12px * var(--fs)); padding: 4px 6px; cursor: pointer; }
+.p-occ { margin: 0 -4px 8px; padding-left: 4px; flex-wrap: wrap; overflow-x: visible; }

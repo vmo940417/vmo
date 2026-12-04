@@ -11,6 +11,7 @@
   ["페어링 원칙", "ペアリング原則", "Pairing guide"], ["페어링", "ペアリング", "Pairing"],
   ["한식 음식", "韓国料理", "Korean dishes"], ["중식 음식", "中華料理", "Chinese dishes"], ["일식 음식", "和食", "Japanese dishes"],
   ["양식 음식", "洋食", "Western dishes"],
+  ["상황으로 고르기", "シーンから選ぶ", "By occasion"], ["하이볼·혼술·해장 등", "ハイボール・一人酒・二日酔い など", "Highball, solo, hangover…"], ["하이볼 안주", "ハイボールのおつまみ", "Highball snacks"], ["위스키 안주", "ウイスキーのおつまみ", "Whisky pairings"], ["와인 안주", "ワインのおつまみ", "Wine pairings"], ["막걸리 안주", "マッコリのおつまみ", "Makgeolli pairings"], ["맥주 안주", "ビールのおつまみ", "Beer snacks"], ["혼술 안주", "一人酒のおつまみ", "Solo drinking"], ["홈파티", "ホームパーティー", "Home party"], ["캠핑·바비큐", "キャンプ・BBQ", "Camping & BBQ"], ["배달 안주", "デリバリーのおつまみ", "Delivery"], ["해장", "二日酔い対策", "Hangover cure"], ["겨울 (따뜻한)", "冬(温かい)", "Winter (warm)"], ["여름 (시원한)", "夏(冷たい)", "Summer (cool)"],
   ["이탈리아식", "イタリア料理", "Italian"], ["프랑스식", "フランス料理", "French"], ["스페인식", "スペイン料理", "Spanish"], ["아시아 음식", "アジア料理", "Asian dishes"], ["안주·디저트 음식", "おつまみ・デザート", "Snacks & desserts"],
   ["전통주", "韓国の伝統酒", "Korean traditional"],
   ["와인 · 레드", "ワイン · 赤", "Wine · Red"], ["와인 · 화이트", "ワイン · 白", "Wine · White"],
@@ -848,7 +849,57 @@ BLT 샌드위치|BLTサンド|BLT sandwich
 라클레트|ラクレット|Raclette
 타르티플레트|タルティフレット|Tartiflette
 지고 다뇨|仔羊のロースト|Gigot d'agneau (roast leg of lamb)
-브랑다드 드 모뤼|タラのブランダード|Brandade de morue`.split("\n").map((l) => l.split("|")));
+브랑다드 드 모뤼|タラのブランダード|Brandade de morue
+참치 아카미 초밥|赤身握り|Akami nigiri (lean tuna sushi)
+주도로 초밥|中トロ握り|Chutoro nigiri (medium fatty tuna sushi)
+오도로 초밥|大トロ握り|Otoro nigiri (fatty tuna belly sushi)
+광어 초밥|ヒラメ握り|Hirame nigiri (flounder sushi)
+광어 엔가와 초밥|エンガワ握り|Engawa nigiri (flounder fin sushi)
+도미 초밥|鯛握り|Tai nigiri (sea bream sushi)
+전갱이 초밥|鯵握り|Aji nigiri (horse mackerel sushi)
+갑오징어 초밥|スミイカ握り|Cuttlefish nigiri
+문어 초밥|タコ握り|Tako nigiri (octopus sushi)
+가리비 초밥|ホタテ握り|Hotate nigiri (scallop sushi)
+단새우 초밥|甘エビ握り|Amaebi nigiri (sweet shrimp sushi)
+장어 초밥|ウナギ握り|Unagi nigiri (grilled eel sushi)
+붕장어 초밥|アナゴ握り|Anago nigiri (conger eel sushi)
+성게알 군함말이|ウニ軍艦|Uni gunkan (sea urchin sushi)
+연어알 군함말이|イクラ軍艦|Ikura gunkan (salmon roe sushi)
+네기토로 군함말이|ネギトロ軍艦|Negitoro gunkan (minced fatty tuna sushi)
+계란 초밥|玉子握り|Tamago nigiri (sweet egg sushi)
+방어 초밥|ブリ握り|Buri nigiri (yellowtail sushi)
+가다랑어 초밥|カツオ握り|Katsuo nigiri (bonito sushi)
+연어 초밥|サーモン握り|Salmon nigiri
+광어회|ヒラメの刺身|Hirame sashimi (flounder)
+도미회|鯛の刺身|Tai sashimi (sea bream)
+전갱이 사시미|鯵の刺身|Aji sashimi (horse mackerel)
+가리비 사시미|ホタテの刺身|Hotate sashimi (scallop)
+단새우 사시미|甘エビの刺身|Amaebi sashimi (sweet shrimp)
+이카소멘|イカ素麺|Ika somen (squid noodle sashimi)
+시메사바|しめ鯖|Shime saba (vinegared mackerel)
+문어 사시미|タコの刺身|Tako sashimi (octopus)
+가지 덴푸라|ナスの天ぷら|Eggplant tempura
+오징어 덴푸라|イカ天|Squid tempura (ikaten)
+고구마 덴푸라|さつまいもの天ぷら|Sweet potato tempura
+가키아게|かき揚げ|Kakiage (mixed tempura fritter)
+시소 덴푸라|大葉の天ぷら|Shiso tempura
+닭다리살 꼬치|もも串|Momo skewer (chicken thigh)
+네기마 꼬치|ねぎま串|Negima skewer (chicken and leek)
+닭간 꼬치|レバー串|Reba skewer (chicken liver)
+닭똥집 꼬치|砂肝串|Sunagimo skewer (chicken gizzard)
+닭연골 꼬치|軟骨串|Nankotsu skewer (chicken cartilage)
+닭날개 꼬치|手羽先串|Tebasaki skewer (chicken wing)
+닭목살 꼬치|せせり串|Seseri skewer (chicken neck)
+닭꼬리 꼬치|ぼんじり串|Bonjiri skewer (chicken tail)
+메추리알 꼬치|うずら串|Uzura skewer (quail egg)
+아스파라거스 베이컨말이|アスパラベーコン巻き|Asparagus bacon roll skewer
+히야시 우동|冷やしうどん|Hiyashi udon (cold udon)
+붓카케 우동|ぶっかけうどん|Bukkake udon
+카마타마 우동|釜玉うどん|Kamatama udon (egg udon)
+미소니코미 우동|味噌煮込みうどん|Miso nikomi udon (Nagoya miso udon)
+마제소바|まぜそば|Mazesoba (brothless ramen)
+일본식 탄탄멘|担々麺|Japanese-style tantanmen
+돈지루|豚汁|Tonjiru (pork miso soup)`.split("\n").map((l) => l.split("|")));
 /* 술 스타일·페어링 이유·원칙 — 한국어|日本語|English */
 window.I18N_X.ui.push(...`카베르네 소비뇽|カベルネ・ソーヴィニヨン|Cabernet Sauvignon
 까베르네 소비뇽|カベルネ・ソーヴィニヨン|Cabernet Sauvignon
@@ -2411,4 +2462,68 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   A("이탈리아식", "Italien", "Italiana", "意大利菜");
   A("프랑스식", "Français", "Francese", "法国菜");
   A("스페인식", "Espagnol", "Spagnola", "西班牙菜");
+  A("참치 아카미 초밥", "Nigiri de thon maigre", "Nigiri di tonno magro", "金枪鱼赤身握寿司");
+  A("주도로 초밥", "Nigiri de chūtoro", "Nigiri di chutoro", "中腹金枪鱼握寿司");
+  A("오도로 초밥", "Nigiri d'ōtoro", "Nigiri di otoro", "大腹金枪鱼握寿司");
+  A("광어 초밥", "Nigiri de flétan", "Nigiri di rombo", "比目鱼握寿司");
+  A("광어 엔가와 초밥", "Nigiri d'engawa", "Nigiri di engawa", "比目鱼鳍边肉握寿司");
+  A("도미 초밥", "Nigiri de dorade", "Nigiri di orata", "鲷鱼握寿司");
+  A("전갱이 초밥", "Nigiri de chinchard", "Nigiri di sugarello", "竹荚鱼握寿司");
+  A("갑오징어 초밥", "Nigiri de seiche", "Nigiri di seppia", "墨鱼握寿司");
+  A("문어 초밥", "Nigiri de poulpe", "Nigiri di polpo", "章鱼握寿司");
+  A("가리비 초밥", "Nigiri de Saint-Jacques", "Nigiri di capasanta", "扇贝握寿司");
+  A("단새우 초밥", "Nigiri d'amaebi", "Nigiri di gambero dolce", "甜虾握寿司");
+  A("장어 초밥", "Nigiri d'anguille", "Nigiri di anguilla", "鳗鱼握寿司");
+  A("붕장어 초밥", "Nigiri d'anago", "Nigiri di grongo", "星鳗握寿司");
+  A("성게알 군함말이", "Gunkan d'oursin", "Gunkan di riccio di mare", "海胆军舰卷");
+  A("연어알 군함말이", "Gunkan d'œufs de saumon", "Gunkan di uova di salmone", "三文鱼籽军舰卷");
+  A("네기토로 군함말이", "Gunkan de négitoro", "Gunkan di negitoro", "葱花金枪鱼蓉军舰卷");
+  A("계란 초밥", "Nigiri de tamago", "Nigiri di tamago", "玉子烧握寿司");
+  A("방어 초밥", "Nigiri de sériole", "Nigiri di ricciola", "鰤鱼握寿司");
+  A("가다랑어 초밥", "Nigiri de bonite", "Nigiri di tonnetto", "鲣鱼握寿司");
+  A("연어 초밥", "Nigiri de saumon", "Nigiri di salmone", "三文鱼握寿司");
+  A("광어회", "Sashimi de flétan", "Sashimi di rombo", "比目鱼刺身");
+  A("도미회", "Sashimi de dorade", "Sashimi di orata", "鲷鱼刺身");
+  A("전갱이 사시미", "Sashimi de chinchard", "Sashimi di sugarello", "竹荚鱼刺身");
+  A("가리비 사시미", "Sashimi de Saint-Jacques", "Sashimi di capasanta", "扇贝刺身");
+  A("단새우 사시미", "Sashimi d'amaebi", "Sashimi di gambero dolce", "甜虾刺身");
+  A("이카소멘", "Sashimi de calmar en lanières", "Sashimi di calamaro a filetti", "鱿鱼丝刺身");
+  A("시메사바", "Maquereau mariné au vinaigre", "Sgombro marinato", "醋腌青花鱼");
+  A("문어 사시미", "Sashimi de poulpe", "Sashimi di polpo", "章鱼刺身");
+  A("가지 덴푸라", "Tempura d'aubergine", "Tempura di melanzana", "茄子天妇罗");
+  A("오징어 덴푸라", "Tempura de calmar", "Tempura di calamaro", "鱿鱼天妇罗");
+  A("고구마 덴푸라", "Tempura de patate douce", "Tempura di patata dolce", "红薯天妇罗");
+  A("가키아게", "Kakiage (beignet mixte)", "Kakiage (frittella mista)", "什锦天妇罗");
+  A("시소 덴푸라", "Tempura de shiso", "Tempura di shiso", "紫苏天妇罗");
+  A("닭다리살 꼬치", "Brochette de cuisse de poulet", "Spiedino di coscia di pollo", "鸡腿肉串");
+  A("네기마 꼬치", "Brochette négima (poulet et poireau)", "Spiedino negima (pollo e porro)", "葱鸡肉串");
+  A("닭간 꼬치", "Brochette de foie de poulet", "Spiedino di fegato di pollo", "鸡肝串");
+  A("닭똥집 꼬치", "Brochette de gésier de poulet", "Spiedino di ventriglio di pollo", "鸡胗串");
+  A("닭연골 꼬치", "Brochette de cartilage de poulet", "Spiedino di cartilagine di pollo", "鸡软骨串");
+  A("닭날개 꼬치", "Brochette d'aile de poulet", "Spiedino di ala di pollo", "鸡翅串");
+  A("닭목살 꼬치", "Brochette de cou de poulet", "Spiedino di collo di pollo", "鸡颈肉串");
+  A("닭꼬리 꼬치", "Brochette de croupion de poulet", "Spiedino di codrione di pollo", "鸡尾串");
+  A("메추리알 꼬치", "Brochette d'œuf de caille", "Spiedino di uova di quaglia", "鹌鹑蛋串");
+  A("아스파라거스 베이컨말이", "Brochette d'asperge au bacon", "Spiedino di asparagi e pancetta", "芦笋培根卷");
+  A("히야시 우동", "Udon froid", "Udon freddi", "冷乌冬面");
+  A("붓카케 우동", "Udon bukkake", "Udon bukkake", "淋汁乌冬");
+  A("카마타마 우동", "Udon kamatama", "Udon kamatama", "釜玉乌冬");
+  A("미소니코미 우동", "Udon au miso de Nagoya", "Udon al miso di Nagoya", "名古屋味噌煮乌冬");
+  A("마제소바", "Mazesoba (ramen sans bouillon)", "Mazesoba (ramen senza brodo)", "日式拌面");
+  A("일본식 탄탄멘", "Tantanmen japonais", "Tantanmen giapponese", "日式担担面");
+  A("돈지루", "Tonjiru (soupe miso au porc)", "Tonjiru (zuppa di miso al maiale)", "猪肉味噌汤");
+  A("상황으로 고르기", "Par occasion", "Per occasione", "按场景选择");
+  A("하이볼·혼술·해장 등", "Highball, en solo, lendemain…", "Highball, da soli, post-sbornia…", "嗨棒、独酌、解酒等");
+  A("하이볼 안주", "Avec un highball", "Per highball", "嗨棒下酒菜");
+  A("위스키 안주", "Avec un whisky", "Per whisky", "威士忌下酒菜");
+  A("와인 안주", "Avec un vin", "Per vino", "葡萄酒下酒菜");
+  A("막걸리 안주", "Avec du makgeolli", "Per makgeolli", "马格利下酒菜");
+  A("맥주 안주", "Avec une bière", "Per birra", "啤酒下酒菜");
+  A("혼술 안주", "Pour boire en solo", "Per bere da soli", "独酌下酒菜");
+  A("홈파티", "Soirée à la maison", "Festa in casa", "家庭聚会");
+  A("캠핑·바비큐", "Camping & barbecue", "Campeggio e barbecue", "露营烧烤");
+  A("배달 안주", "En livraison", "A domicilio", "外卖下酒菜");
+  A("해장", "Contre la gueule de bois", "Anti-sbornia", "解酒");
+  A("겨울 (따뜻한)", "Hiver (chaud)", "Inverno (caldo)", "冬季(热食)");
+  A("여름 (시원한)", "Été (frais)", "Estate (fresco)", "夏季(冷食)");
 })();

@@ -695,4 +695,54 @@ BLT 샌드위치|BLTサンド|BLT sandwich
 라클레트|ラクレット|Raclette
 타르티플레트|タルティフレット|Tartiflette
 지고 다뇨|仔羊のロースト|Gigot d'agneau (roast leg of lamb)
-브랑다드 드 모뤼|タラのブランダード|Brandade de morue`.split("\n").map((l) => l.split("|")));
+브랑다드 드 모뤼|タラのブランダード|Brandade de morue
+참치 아카미 초밥|赤身握り|Akami nigiri (lean tuna sushi)
+주도로 초밥|中トロ握り|Chutoro nigiri (medium fatty tuna sushi)
+오도로 초밥|大トロ握り|Otoro nigiri (fatty tuna belly sushi)
+광어 초밥|ヒラメ握り|Hirame nigiri (flounder sushi)
+광어 엔가와 초밥|エンガワ握り|Engawa nigiri (flounder fin sushi)
+도미 초밥|鯛握り|Tai nigiri (sea bream sushi)
+전갱이 초밥|鯵握り|Aji nigiri (horse mackerel sushi)
+갑오징어 초밥|スミイカ握り|Cuttlefish nigiri
+문어 초밥|タコ握り|Tako nigiri (octopus sushi)
+가리비 초밥|ホタテ握り|Hotate nigiri (scallop sushi)
+단새우 초밥|甘エビ握り|Amaebi nigiri (sweet shrimp sushi)
+장어 초밥|ウナギ握り|Unagi nigiri (grilled eel sushi)
+붕장어 초밥|アナゴ握り|Anago nigiri (conger eel sushi)
+성게알 군함말이|ウニ軍艦|Uni gunkan (sea urchin sushi)
+연어알 군함말이|イクラ軍艦|Ikura gunkan (salmon roe sushi)
+네기토로 군함말이|ネギトロ軍艦|Negitoro gunkan (minced fatty tuna sushi)
+계란 초밥|玉子握り|Tamago nigiri (sweet egg sushi)
+방어 초밥|ブリ握り|Buri nigiri (yellowtail sushi)
+가다랑어 초밥|カツオ握り|Katsuo nigiri (bonito sushi)
+연어 초밥|サーモン握り|Salmon nigiri
+광어회|ヒラメの刺身|Hirame sashimi (flounder)
+도미회|鯛の刺身|Tai sashimi (sea bream)
+전갱이 사시미|鯵の刺身|Aji sashimi (horse mackerel)
+가리비 사시미|ホタテの刺身|Hotate sashimi (scallop)
+단새우 사시미|甘エビの刺身|Amaebi sashimi (sweet shrimp)
+이카소멘|イカ素麺|Ika somen (squid noodle sashimi)
+시메사바|しめ鯖|Shime saba (vinegared mackerel)
+문어 사시미|タコの刺身|Tako sashimi (octopus)
+가지 덴푸라|ナスの天ぷら|Eggplant tempura
+오징어 덴푸라|イカ天|Squid tempura (ikaten)
+고구마 덴푸라|さつまいもの天ぷら|Sweet potato tempura
+가키아게|かき揚げ|Kakiage (mixed tempura fritter)
+시소 덴푸라|大葉の天ぷら|Shiso tempura
+닭다리살 꼬치|もも串|Momo skewer (chicken thigh)
+네기마 꼬치|ねぎま串|Negima skewer (chicken and leek)
+닭간 꼬치|レバー串|Reba skewer (chicken liver)
+닭똥집 꼬치|砂肝串|Sunagimo skewer (chicken gizzard)
+닭연골 꼬치|軟骨串|Nankotsu skewer (chicken cartilage)
+닭날개 꼬치|手羽先串|Tebasaki skewer (chicken wing)
+닭목살 꼬치|せせり串|Seseri skewer (chicken neck)
+닭꼬리 꼬치|ぼんじり串|Bonjiri skewer (chicken tail)
+메추리알 꼬치|うずら串|Uzura skewer (quail egg)
+아스파라거스 베이컨말이|アスパラベーコン巻き|Asparagus bacon roll skewer
+히야시 우동|冷やしうどん|Hiyashi udon (cold udon)
+붓카케 우동|ぶっかけうどん|Bukkake udon
+카마타마 우동|釜玉うどん|Kamatama udon (egg udon)
+미소니코미 우동|味噌煮込みうどん|Miso nikomi udon (Nagoya miso udon)
+마제소바|まぜそば|Mazesoba (brothless ramen)
+일본식 탄탄멘|担々麺|Japanese-style tantanmen
+돈지루|豚汁|Tonjiru (pork miso soup)`.split("\n").map((l) => l.split("|")));

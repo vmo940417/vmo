@@ -150,7 +150,8 @@
     const food = queryParam("f");
     const filter = queryParam("t") || "all";
     const catMode = queryParam("m") === "cat";
-    const cat = CUISINES.includes(queryParam("c")) ? queryParam("c") : (catMode ? CUISINES[0] : "");
+    const occ = (DATA.occasions || []).includes(queryParam("o")) ? queryParam("o") : "";
+    const cat = occ ? "" : CUISINES.includes(queryParam("c")) ? queryParam("c") : (catMode ? CUISINES[0] : "");
     view.innerHTML = `
       <section class="home-hero pair-hero hero2 ${food || catMode ? "compact" : ""}">
         <div class="h2-top"><span class="h2-tag">Food First</span><span class="h2-idx">01 / FOOD</span></div>
@@ -187,15 +188,19 @@
 
     // 분류로 검색: 분류 → 그 분류의 음식 → (누르면) 내 셀러에서 고르기 → 목록에서 고르기
     if (catMode) {
-      const catFoods = byIngredient(DATA.foods.filter((f) => f.cuisine === cat));
+      const catFoods = byIngredient(occ ? DATA.foods.filter((f) => (f.occ || []).includes(occ)) : DATA.foods.filter((f) => f.cuisine === cat));
       $("#pcats").innerHTML = `
         <div class="section-title">분류로 고르기 <small>음식 ${DATA.foods.length}종</small></div>
         <div class="p-catbox">${CUISINES.map((c) => `<button class="${c === cat ? "active" : ""}" data-c="${esc(c)}" aria-pressed="${c === cat}"><b>${esc(c)}</b><small>${DATA.foods.filter((f) => f.cuisine === c).length}</small></button>`).join("")}</div>
-        <div class="p-foodgrid" role="list" aria-label="${esc(cat)} 음식">${catFoods.map((f) =>
+        ${(DATA.occasions || []).length ? `<div class="section-title">상황으로 고르기 <small>${occ ? `${esc(occ)} · ${catFoods.length}종` : "하이볼·혼술·해장 등"}</small></div>
+        <div class="chips p-occ">${DATA.occasions.map((o) => `<button class="chip${o === occ ? " active" : ""}" data-o="${esc(o)}" aria-pressed="${o === occ}">${esc(o)}</button>`).join("")}</div>` : ""}
+        <div class="p-foodgrid" role="list" aria-label="${esc(occ || cat)} 음식">${catFoods.map((f) =>
           `<button class="chip" role="listitem" data-pick="${esc(f.name_ko)}">${esc(f.name_ko)}</button>`).join("")}</div>`;
       $("#pcats").onclick = (e) => {
         const c = e.target.closest("[data-c]");
         if (c) return go(`#/pair?m=cat&c=${enc(c.dataset.c)}`);
+        const o = e.target.closest("[data-o]");
+        if (o) return go(o.dataset.o === occ ? `#/pair?m=cat&c=${enc(CUISINES[0])}` : `#/pair?m=cat&o=${enc(o.dataset.o)}`);
         const f = e.target.closest("[data-pick]");
         if (f) go(`#/pair?f=${enc(f.dataset.pick)}`);
       };
