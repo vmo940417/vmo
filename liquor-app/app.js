@@ -496,7 +496,7 @@ window.addEventListener("popstate", (e) => { if (!e.state?.srch && !e.state?.she
 function goFromSearch(h) { if (history.state?.srch) { history.replaceState(null, "", h); render(); } else go(h); }
 // 바텀시트(셀러에 추가 등)를 열면 기록을 하나 쌓아, 휴대폰 '뒤로'는 시트만 닫고 지금 탭에 머문다
 let sheetBack = null;
-const go = (h) => { onSheets(sheetObs.takeRecords()); if (sheetBack) { sheetBack.then(() => go(h)); return; } if (location.hash !== h) location.hash = h; else render(); };
+const go = (h) => { onSheets(sheetObs.takeRecords()); if (sheetBack) { sheetBack.then(() => go(h)); return; } if (location.hash !== h) { if (hdNow() >= HCAP) { history.replaceState(history.state, "", h); render(); } else location.hash = h; } else render(); };
 window.addEventListener("hashchange", render);
 function onSheets(ms) {
   for (const m of ms) {
@@ -507,25 +507,34 @@ function onSheets(ms) {
     }
   }
 }
+// ── 뒤로가기 최대 3번 안에 앱 종료: 기록(history)을 3칸(0~2)까지만 쌓고, 그 이상은 현재 칸을 덮어쓴다 ──
+const HCAP = 2;
+const _hpush = history.pushState.bind(history), _hrep = history.replaceState.bind(history);
+let _hd = 0;
+const hdNow = () => (history.state && history.state._d) || 0;
+history.pushState = (s, t, u) => {
+  const d = hdNow();
+  if (d >= HCAP && !(s && s.sheet)) { _hrep({ ...(s || {}), _d: d }, t, u); return; }
+  _hd = d + 1; _hpush({ ...(s || {}), _d: d + 1 }, t, u);
+};
+history.replaceState = (s, t, u) => _hrep({ ...(s || {}), _d: hdNow() }, t, u);
+function hdSync() {                                       // 링크·location.hash 로 새로 생긴 칸은 깊이를 이어 붙인다
+  if (history.state && history.state._d != null) { _hd = history.state._d; return; }
+  _hd = Math.min(_hd + 1, HCAP + 1); _hrep({ _d: _hd }, "", location.href);
+}
+hdSync(); _hd = 0;
+window.addEventListener("hashchange", hdSync);
+window.addEventListener("popstate", () => { if (history.state && history.state._d != null) _hd = history.state._d; });
+document.addEventListener("click", (e) => {               // 이미 3칸이면 새 화면은 쌓지 않고 현재 칸에 덮어쓴다
+  const a = e.target.closest?.('a[href^="#/"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey) return;
+  if (hdNow() >= HCAP && a.getAttribute("href") !== location.hash) { e.preventDefault(); history.replaceState(history.state, "", a.getAttribute("href")); render(); }
+}, true);
 const sheetObs = new MutationObserver(onSheets); sheetObs.observe(document.body, { childList: true });
 window.addEventListener("popstate", () => {
   if (sheetBack) return;                                  // 시트를 버튼으로 닫으며 스스로 되돌린 것
   const w = document.querySelectorAll(".sheet-wrap"); if (!w.length) return;
   w.forEach((x) => { x.__popped = true; x.remove(); });   // 뒤로 = 시트만 닫기
 });
-// 첫 화면에서 뒤로가기를 눌러도 바로 닫히지 않게: 세 번째에 종료 (실수로 닫히는 것 방지)
-try {
-  if (!history.state?.xg && history.state == null) {
-    history.replaceState({ xg: 0 }, "", location.href);
-    history.pushState({ xg: 1 }, "", location.href);
-    history.pushState({ xg: 2 }, "", location.href);
-  }
-  window.addEventListener("popstate", (e) => {
-    const n = e.state?.xg;
-    if (n === 1) toast("뒤로가기를 두 번 더 누르면 앱이 종료돼요");
-    else if (n === 0) toast("한 번 더 누르면 앱이 종료돼요");
-  });
-} catch {}
 $("#backBtn").onclick = () => (history.length > 1 ? history.back() : go("#/search"));
 $("#tabbar").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-tab]"); if (!b) return;
@@ -1625,7 +1634,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v185";
+const APP_VERSION = "2026.11-v186";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
