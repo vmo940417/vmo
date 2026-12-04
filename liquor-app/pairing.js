@@ -202,24 +202,30 @@
     if (catMode) {
       const subs = SUBS[cat] || [];
       const sub = subs.includes(queryParam("s")) ? queryParam("s") : "";
-      const catFoods = byIngredient(occ ? DATA.foods.filter((f) => (f.occ || []).includes(occ)) : occTab ? [] : DATA.foods.filter((f) => f.cuisine === cat && (!sub || f.sub === sub)));
+      const occFoods = occ ? DATA.foods.filter((f) => (f.occ || []).includes(occ)) : [];
+      const occCuis = CUISINES.filter((c) => occFoods.some((f) => f.cuisine === c));
+      const oc = occCuis.includes(queryParam("oc")) ? queryParam("oc") : "";
+      const catFoods = byIngredient(occ ? (oc ? occFoods.filter((f) => f.cuisine === oc) : []) : occTab ? [] : DATA.foods.filter((f) => f.cuisine === cat && (!sub || f.sub === sub)));
       const hasOcc = (DATA.occasions || []).length > 0;
       const btns = occTab
         ? DATA.occasions.map((o) => `<button class="${o === occ ? "active" : ""}" data-o="${esc(o)}" aria-pressed="${o === occ}"><b>${esc(o)}</b><small>${DATA.foods.filter((f) => (f.occ || []).includes(o)).length}</small></button>`).join("")
         : CUISINES.map((c) => `<button class="${c === cat ? "active" : ""}" data-c="${esc(c)}" aria-pressed="${c === cat}"><b>${esc(c)}</b><small>${DATA.foods.filter((f) => f.cuisine === c).length}</small></button>`).join("");
       $("#pcats").innerHTML = `
-        <div class="section-title">${occTab ? "상황으로 고르기" : "분류로 고르기"} <small>${occ ? `${catFoods.length}종` : `음식 ${DATA.foods.length}종`}</small></div>
+        <div class="section-title">${occTab ? "상황으로 고르기" : "분류로 고르기"} <small>${occ ? (oc ? `${catFoods.length}종` : `${occFoods.length}종`) : `음식 ${DATA.foods.length}종`}</small></div>
         <div class="p-catbox">
           ${hasOcc ? `<div class="p-tabs" role="tablist"><button role="tab" class="${occTab ? "" : "on"}" data-t="cat" aria-selected="${!occTab}">분류</button><button role="tab" class="${occTab ? "on" : ""}" data-t="occ" aria-selected="${occTab}">상황</button></div>` : ""}
           ${btns}
+          ${occ ? `<div class="p-sub" role="group" aria-label="분류">${occCuis.map((c) => `<button class="${c === oc ? "active" : ""}" data-oc="${esc(c)}" aria-pressed="${c === oc}">${esc(c)}<small>${occFoods.filter((f) => f.cuisine === c).length}</small></button>`).join("")}</div>` : ""}
           ${!occTab && subs.length ? `<div class="p-sub" role="group" aria-label="${esc(cat)} 세부 분류"><button class="${!sub ? "active" : ""}" data-s="" aria-pressed="${!sub}">전체<small>${DATA.foods.filter((f) => f.cuisine === cat).length}</small></button>${subs.map((s) => `<button class="${s === sub ? "active" : ""}" data-s="${esc(s)}" aria-pressed="${s === sub}">${esc(s)}<small>${DATA.foods.filter((f) => f.cuisine === cat && f.sub === s).length}</small></button>`).join("")}</div>` : ""}
         </div>
-        ${occTab && !occ ? `<p class="lede" style="text-align:center;margin:4px 0 12px">상황을 고르면 어울리는 음식이 나와요</p>` : ""}
+        ${occTab && !occ ? `<p class="lede" style="text-align:center;margin:4px 0 12px">상황을 고르면 분류(한식·중식 등)를 고를 수 있어요</p>` : ""}${occ && !oc ? `<p class="lede" style="text-align:center;margin:4px 0 12px">위에서 분류를 고르면 음식이 나와요</p>` : ""}
         <div class="p-foodgrid" role="list" aria-label="${esc(occ || cat)} 음식">${catFoods.map((f) =>
           `<button class="chip" role="listitem" data-pick="${esc(f.name_ko)}">${esc(f.name_ko)}</button>`).join("")}</div>`;
       $("#pcats").onclick = (e) => {
         const c = e.target.closest("[data-c]");
         if (c) return go(`#/pair?m=cat&c=${enc(c.dataset.c)}`);
+        const ob = e.target.closest("[data-oc]");
+        if (ob) return go(`#/pair?m=cat&o=${enc(occ)}&oc=${enc(ob.dataset.oc)}`);
         const sb = e.target.closest("[data-s]");
         if (sb) return go(`#/pair?m=cat&c=${enc(cat)}${sb.dataset.s ? `&s=${enc(sb.dataset.s)}` : ""}`);
         const tb = e.target.closest("[data-t]");

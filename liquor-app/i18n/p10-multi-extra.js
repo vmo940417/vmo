@@ -602,4 +602,6 @@
   A("렌틸콩 초리소 스튜", "Lentilles au chorizo", "Lenticchie con chorizo", "扁豆香肠炖");
   A("카요스", "Tripes à la madrilène", "Trippa alla madrilena", "马德里炖牛肚");
   A("소고기 스튜", "Ragoût de bœuf", "Stufato di manzo", "西班牙炖牛肉");
+  A("상황을 고르면 분류(한식·중식 등)를 고를 수 있어요", "Choisissez une occasion, puis une catégorie (coréen, chinois…)", "Scegli un'occasione, poi una categoria (coreano, cinese…)", "选择场景后可再选分类(韩餐、中餐等)");
+  A("위에서 분류를 고르면 음식이 나와요", "Choisissez une catégorie ci-dessus pour voir les plats", "Scegli una categoria qui sopra per vedere i piatti", "在上方选择分类即可看到菜品");
 })();
