@@ -160,7 +160,7 @@
           <img class="h2-thumb" src="bg/thumb-pair.webp" alt="" /></div>
         ${searchStack({ form: "pform", input: "pf", placeholder: t("음식 이름 검색"), value: food, acts: [
           { act: "voice", icon: ICO.mic, emo: "🎙️", label: t("음성 검색"), sub: t("음식 이름을 말해 보세요") },
-          { act: "cat", icon: ICO.grid, emo: "🍽️", label: t("분류 검색"), sub: t("한식·중식·일식 등 분류에서 음식을 골라요") },
+          { act: "cat", icon: ICO.grid, emo: "🍽️", label: t("분류/상황별 검색"), sub: t("한식·중식 등 분류나 하이볼·혼술 등 상황에서 골라요") },
         ] })}
       </section>
       <div id="pcats"></div>
