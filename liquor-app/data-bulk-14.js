@@ -384,4 +384,10 @@
   ]);
   { const ph = { "Otokoyama Junmai Daiginjo": "otokoyama-junmai-daiginjo", "Otokoyama Tokubetsu Junmai": "otokoyama-tokubetsu", "Otokoyama Sushi Booster": "otokoyama-sushi-booster", "Otokoyama Kita no Inaho Daiginjo": "otokoyama-kita-no-inaho" };
     window.LIQUORS.forEach((x) => { if (ph[x.en]) x.photo = "photos/" + ph[x.en] + ".jpg"; }); }
+  /* ═════ 알바 드 도머스 · 센킨 유키다루마 사진 추가 (사용자 요청) ═════ */
+  rows("wine", "redFull", [
+    ["알바 드 도머스", "Alba de Domus", "레드 · 블렌드", 14, "칠레", "센트럴 밸리", "Alba de Domus", 65000, "Cabernet Sauvignon/Merlot", "redFull"],
+  ]);
+  { const ph = { "Alba de Domus": "alba-de-domus", "Senkin Yukidaruma": "senkin-yukidaruma" };
+    window.LIQUORS.forEach((x) => { if (ph[x.en]) x.photo = "photos/" + ph[x.en] + ".jpg"; }); }
 })();
