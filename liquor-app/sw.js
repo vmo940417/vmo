@@ -1,5 +1,5 @@
 // 오늘술상(구 술사전) 서비스워커 — 앱 셸 오프라인 캐시 (API 호출은 캐시하지 않음)
-const CACHE = "sulsajeon-v135";
+const CACHE = "sulsajeon-v136";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "cellar.js", "i18n.js", "icons.js", "data.js", "data-extra.js", "data-bulk-1.js", "data-bulk-2.js", "data-bulk-3.js", "data-bulk-4.js", "data-bulk-5.js", "data-bulk-6.js", "data-bulk-7.js", "data-bulk-8.js", "data-bulk-9.js", "data-bulk-10.js", "data-bulk-11.js", "data-bulk-12.js", "data-bulk-13.js", "data-bulk-14.js", "data-scores.js", "data-price.js", "pairing-engine.js", "pairing-data.js", "i18n-dict.js", "pairing.js", "guide.js", "daily.js", "pairing.css", "label-ocr.js", "manifest.webmanifest", "manifest-ja.webmanifest", "manifest-en.webmanifest", "manifest-fr.webmanifest", "manifest-it.webmanifest", "manifest-zh.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "bg/pair.webp", "bg/search.webp", "bg/cellar.webp", "bg/ranking.webp", "bg/guide.webp", "bg/thumb-pair.webp", "bg/thumb-search.webp", "bg/thumb-cellar.webp", "bg/thumb-ranking.webp", "bg/thumb-guide.webp"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {

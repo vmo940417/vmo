@@ -758,6 +758,8 @@ function renderSearch(q) {
   view.querySelector('[data-act="photo"]').onclick = openCamera;
   view.querySelector('[data-act="voice"]').onclick = () => voiceInput((v) => { input.value = v; input.dispatchEvent(new Event("input")); requestAnimationFrame(draw); });
   wireClear(input, () => requestAnimationFrame(draw));
+  input.form?.addEventListener("submit", () => saveRecentQ(input.value));
+  view.addEventListener("click", (e) => { if (e.target.closest("#results [data-id], #results .gsearch, #qAc a")) saveRecentQ(input.value); }, true);
   let sugTimer = 0, lastQ = null;
   const draw = () => {
     const v = input.value.trim();
@@ -820,10 +822,16 @@ function renderSearch(q) {
   };
   draw();
 }
+const RQ_KEY = "rq";
+function saveRecentQ(v) {
+  v = String(v || "").trim(); if (!v) return;
+  const a = store.get(RQ_KEY, []).filter((x) => x !== v); a.unshift(v); store.set(RQ_KEY, a.slice(0, 10));
+}
 function drawHome(out) {
   const recent = store.get("recent", []).map(findById).filter(Boolean).slice(0, 6);
+  const rq = store.get(RQ_KEY, []);
   const due = CELLAR.dueSummary();
-  out.innerHTML = `${due.late || due.ready ? `<button class="cellar-cta" id="cellarCta"><b>🍷 ${t("내 셀러")} · ${due.total}${t("병")}</b><span>${t("지금 시음 적기")} ${due.late + due.ready}${t("병")}</span></button>` : ""}
+  out.innerHTML = `${rq.length ? `<div class="rq"><div class="section-title">🔎 ${t("최근 검색")} <button class="linkbtn" id="rqClear" type="button">${t("지우기")}</button></div><div class="chips">${rq.map((q) => `<button class="chip" type="button" data-rq="${esc(q)}">${esc(q)}</button>`).join("")}</div></div>` : ""}${due.late || due.ready ? `<button class="cellar-cta" id="cellarCta"><b>🍷 ${t("내 셀러")} · ${due.total}${t("병")}</b><span>${t("지금 시음 적기")} ${due.late + due.ready}${t("병")}</span></button>` : ""}
     ${segTabs("home", [{ k: "cats", label: `📚 ${t("총")} ${DB.length.toLocaleString()}${t("종 수록")}` }, ...(recent.length ? [{ k: "recent", label: "🕘 최근 본 술", n: recent.length }] : [])])}
     <div data-pane-of="home" data-pane="cats">${catGrid()}</div>
     ${recent.length ? `<div data-pane-of="home" data-pane="recent"><div class="list">${recent.map(itemRow).join("")}</div></div>` : ""}`;
@@ -831,6 +839,8 @@ function drawHome(out) {
   window.Daily?.mount(out, "search");
   out.querySelectorAll(".cat-tile").forEach((t) => (t.onclick = () => go("#/browse/" + t.dataset.cat)));
   $("#cellarCta")?.addEventListener("click", () => go("#/cellar"));
+  out.querySelector("#rqClear")?.addEventListener("click", () => { store.del(RQ_KEY); drawHome(out); });
+  out.querySelectorAll("[data-rq]").forEach((b) => (b.onclick = () => { const inp = $("#q"); if (!inp) return; inp.value = b.dataset.rq; inp.dispatchEvent(new Event("input")); inp.focus(); }));
   bindItems(out);
 }
 function catGrid() {
@@ -1596,7 +1606,7 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v135";
+const APP_VERSION = "2026.11-v136";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

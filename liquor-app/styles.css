@@ -831,3 +831,7 @@ body { background: transparent; }
 /* 긴 탭 이름(프랑스어·이탈리아어·영어 등)은 두 줄로 */
 .tabbar { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 :root:not([lang="ko"]):not([lang="ja"]):not([lang="zh"]) .tabbar button span { white-space: normal; display: block; line-height: 1.15; padding: 0 1px; font-size: min(calc(10px * var(--fs)), 2.75vw); }
+
+.rq { margin: 4px 0 10px; }
+.rq .section-title { display: flex; align-items: center; justify-content: space-between; }
+.rq .linkbtn { background: none; border: 0; color: var(--sub, #888); font-size: calc(12px * var(--fs)); padding: 4px 6px; cursor: pointer; }
