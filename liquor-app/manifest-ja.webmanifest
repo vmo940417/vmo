@@ -1,0 +1,33 @@
+{
+  "name": "今宵の酒肴",
+  "short_name": "今宵の酒肴",
+  "description": "料理に合うお酒探しとお酒の情報検索 — ワイン・日本酒・ウイスキー・コニャック・中国酒・韓国酒のペアリング、解説、相場、評価",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f2ea",
+  "theme_color": "#1f3f94",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "id": "./index.html"
+}
