@@ -909,3 +909,6 @@ body { background: transparent; }
 .topbar h1 { text-align: center; justify-self: stretch; flex: none; }
 .topbar h1 .seal { margin-right: 6px; }
 .topbar .gear { justify-self: end; }
+/* v196: 상단 제목 앞에 하단 메뉴와 같은 아이콘 */
+.topbar h1 .tico { display: inline-flex; align-items: center; margin-right: 8px; vertical-align: middle; }
+.topbar h1 .tico svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
