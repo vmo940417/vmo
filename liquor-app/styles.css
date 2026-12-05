@@ -1016,3 +1016,7 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 .tabbar { background: var(--g-hero, var(--accent)); border-color: transparent; color: #fbf3e6; box-shadow: 0 14px 30px -14px rgba(0,0,0,.55); }
 .tabbar button { color: rgba(251,243,230,.72); }
 .tabbar button.active { background: rgba(255,255,255,.16); color: #fff; }
+
+/* v233: 하단 메뉴 탭 그라데이션을 20% 옅게 (흰색 막을 배경 위에만) */
+:root:not(:is([data-style="portal"], [data-style="clean"])) .tabbar { isolation: isolate; }
+:root:not(:is([data-style="portal"], [data-style="clean"])) .tabbar::before { content: ""; position: absolute; inset: 0; background: #fff; opacity: .2; z-index: -1; border-radius: inherit; pointer-events: none; }
