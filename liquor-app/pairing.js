@@ -269,7 +269,7 @@ function renderPair() {
       ${hist}`;
     $("#pRecTile")?.addEventListener("click", () => { const box = $("#pRecBox"), tile = $("#pRecTile"); const open = box.classList.toggle("hidden") === false; tile.classList.toggle("active", open); tile.setAttribute("aria-expanded", open); });
     $("#pchips").onclick = (e) => { const b = e.target.closest("[data-f]"); if (b) submit(b.dataset.f); };
-    if (!food) { $("#presult").innerHTML = ""; return; }
+    if (!food) { $("#presult").innerHTML = ""; window.Daily?.mount($("#presult"), "pair"); return; }
 
     recent.add(food);
     const res = engine.pair(food);
