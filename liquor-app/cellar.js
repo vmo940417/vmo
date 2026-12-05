@@ -526,8 +526,8 @@ export function setupCellar(ctx) {
       ${n ? "" : `<button class="btn gold block" id="cAdd" style="margin-top:12px">＋ 셀러에 추가</button>`}
       ${n && cseOn() ? `<button class="btn ghost block" id="cWsAll" style="margin-top:8px">와인서쳐 시세 모두 불러오기</button>` : ""}
       ${n ? `<div class="alerts a3">
-        <button data-f="ready" class="al ready"><b>${cnt("ready")}</b><span>시음 적기</span></button>
         <button data-f="aging" class="al aging"><b>${cnt("aging")}</b><span>숙성 중</span></button>
+        <button data-f="ready" class="al ready"><b>${cnt("ready")}</b><span>시음 적기</span></button>
         <button data-f="past" class="al past"><b>${cnt("past")}</b><span>정점 지남</span></button></div>
       ${SA().segTabs("cellar", [{ k: "list", label: "보유 목록", n: qOf(A) }, { k: "pair", label: "페어링" }, ...(C.log.length ? [{ k: "log", label: "시음 기록", n: C.log.length }] : []), { k: "backup", label: "백업" }])}
       <div class="panel" data-pane-of="cellar" data-pane="pair"><h3>페어링 검색</h3><p class="hint" style="margin:0 0 10px">음식을 고르면 내 셀러에 있는 술 중에서만 어울리는 병을 점수 순으로 골라 드려요</p>
