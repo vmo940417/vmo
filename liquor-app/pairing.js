@@ -172,7 +172,7 @@
     const cat = occTab ? "" : CUISINES.includes(queryParam("c")) ? queryParam("c") : (catMode ? CUISINES[0] : "");
     view.innerHTML = `
       <section class="home-hero pair-hero hero2 ${food || catMode ? "compact" : ""}">
-        <div class="h2-top"><span class="h2-tag">Food First</span><span class="h2-idx">01 / FOOD</span></div>
+        <div class="h2-top"><span class="h2-tag">Food First</span><span class="h2-right"><span class="h2-idx">01 / FOOD</span><button type="button" class="h2-gear" aria-label="설정">${document.querySelector("#setBtn svg")?.outerHTML || ""}</button></span></div>
         <div class="h2-main"><div class="h2-txt"><h2>오늘 뭐 드세요?</h2><p>음식을 입력하면 어울리는 술을 점수 순으로 골라 드려요.</p></div>
           <img class="h2-thumb" src="bg/thumb-pair.webp" alt="" /></div>
         ${searchStack({ form: "pform", input: "pf", placeholder: t("음식 이름 검색"), value: food, acts: [

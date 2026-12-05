@@ -912,3 +912,8 @@ body { background: transparent; }
 /* v196: 상단 제목 앞에 하단 메뉴와 같은 아이콘 */
 .topbar h1 .tico { display: inline-flex; align-items: center; margin-right: 8px; vertical-align: middle; }
 .topbar h1 .tico svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+/* v197: 상단 메뉴명 제거, 음식 먼저 화면에서는 상단 바 숨김 + 설정 버튼을 01 / FOOD 오른쪽으로 */
+.hero2 .h2-right { display: flex; align-items: center; gap: 6px; }
+.hero2 .h2-gear { background: none; border: 0; color: inherit; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 10px; opacity: .9; }
+.hero2 .h2-gear svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+html[data-home="1"]:not(:has(.hero2.compact)) .topbar { display: none; }

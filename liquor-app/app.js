@@ -607,7 +607,8 @@ function setChrome(tab, title, back = false) {
   const h1 = $("#title");
   h1.innerHTML = title ?? `<span class="seal">${bottle("wine")}</span>오늘술상`;
   const tabIco = document.querySelector(`#tabbar button[data-tab="${tab}"] svg`);
-  if (!back && title != null && tabIco) h1.insertAdjacentHTML("afterbegin", `<span class="tico">${tabIco.outerHTML}</span>`);
+  if (!back && title != null && tabIco) h1.innerHTML = "";
+  document.documentElement.dataset.home = !back && tab === "pair" ? "1" : "0";
   $("#backBtn").classList.toggle("hidden", !back);
   window.scrollTo(0, 0);
 }
@@ -1637,7 +1638,8 @@ function renderSettings() {
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
-const APP_VERSION = "2026.11-v196";
+document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
+const APP_VERSION = "2026.11-v197";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
