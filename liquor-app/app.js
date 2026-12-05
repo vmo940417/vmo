@@ -870,7 +870,7 @@ function drawHome(out) {
   const recentAll = store.get("recent", []).map(findById).filter(Boolean);
   const rq = store.get(RQ_KEY, []);
   const due = CELLAR.dueSummary();
-  out.innerHTML = `${rq.length ? `<div class="rq"><div class="section-title">🔎 ${t("최근 검색")} <button class="linkbtn" id="rqClear" type="button">${t("지우기")}</button></div><div class="chips">${rq.map((q) => `<button class="chip" type="button" data-rq="${esc(q)}">${esc(q)}</button>`).join("")}</div></div>` : ""}<div class="home-tiles">${`<button class="cellar-cta" id="cellarCta"><b>🍷 ${t("내 셀러")} · ${due.total}${t("병")}</b></button>`}
+  out.innerHTML = `${rq.length ? `<div class="rq"><div class="section-title">🔎 ${t("최근 검색")} <button class="linkbtn" id="rqClear" type="button">${t("지우기")}</button></div><div class="chips">${rq.map((q) => `<button class="chip" type="button" data-rq="${esc(q)}">${esc(q)}</button>`).join("")}</div></div>` : ""}<div class="home-tiles">${`<button class="cellar-cta" id="cellarCta"><b>🍷 ${t("내 셀러")} (${t("현재")} ${due.total}${t("병")})</b></button>`}
     ${segTabs("home", [{ k: "cats", label: `<span class="glyph">${bottle("wine")}</span><b>📚 ${t("술사전에서 찾기")} <em class="cnt">(${t("총")} ${DB.length.toLocaleString()}${t("종")})</em></b>` }, ...[{ k: "recent", label: `<span class="glyph">${bottle("whisky")}</span><b>🕘 ${t("최근 본 술")}</b><span>${recentAll.length}</span>` }]])}</div>
     <div data-pane-of="home" data-pane="cats">${catGrid()}</div>
     <div data-pane-of="home" data-pane="recent">${recentAll.length ? `<div class="hist-scroll">${histGroups(recentAll, store.get("recentAt", {}), itemRow)}</div>` : `<p class="hint" style="text-align:center">${t("아직 본 술이 없어요")}</p>`}</div>`;
@@ -1612,7 +1612,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v241";
+const APP_VERSION = "2026.11-v242";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
