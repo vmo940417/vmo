@@ -942,13 +942,14 @@ html[data-home="1"] .hero2.compact .h2-top .h2-tag { display: none; }
 
 /* v210: 술사전 주종 선택 버튼 — 2/3 크기, 각 술병 실루엣에 가깝게 */
 .cat-grid { grid-template-columns: repeat(2, 128px); justify-content: center; gap: 14px 16px; }
-.cat-tile { width: 128px; height: 144px; min-height: 0; padding: 14px 18px 18px; display: flex; flex-direction: column; justify-content: flex-end; }
+.cat-tile { width: 128px; height: 144px; min-height: 0; padding: 52px 12px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .cat-tile.wide { grid-column: span 2; justify-self: center; width: 128px; min-height: 0; }
-.cat-tile .glyph { top: 14px; right: 14px; }
+.cat-tile .glyph { top: 12px; right: auto; left: 50%; transform: translateX(-50%); }
+.cat-tile:active .glyph { transform: translateX(-50%) rotate(-6deg); }
 .cat-tile .glyph .btl { width: 30px; height: 40px; }
 .cat-tile.wide .glyph .btl { width: 30px; height: 40px; }
-.cat-tile b { font-size: calc(14px * var(--fs)); line-height: 1.2; }
-.cat-tile small { font-size: calc(10px * var(--fs)); line-height: 1.25; }
+.cat-tile b { font-size: calc(14px * var(--fs)); line-height: 1.2; width: 100%; overflow-wrap: anywhere; }
+.cat-tile small { font-size: calc(10px * var(--fs)); line-height: 1.25; width: 100%; overflow-wrap: anywhere; }
 @supports (clip-path: shape(from 0 0, line to 1px 0, close)) {
   .cat-tile { border-radius: 0; }
   .cat-tile.cat-wine, .cat-tile.cat-soju { clip-path: shape(from 38% 0, line to 62% 0, line to 62% 20%, curve to 100% 46% with 100% 28%, line to 100% 96%, curve to 92% 100% with 100% 100%, line to 8% 100%, curve to 0 96% with 0 100%, line to 0 46%, curve to 38% 20% with 0 28%, close); }
