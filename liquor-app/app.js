@@ -889,7 +889,7 @@ function catGrid() {
   return `<div class="cat-grid">${keys.map((k, i) => {
     const c = CATS[k]; const n = DB.filter((x) => x.cat === k).length;
     return `<button class="cat-tile cat-${k} ${i === keys.length - 1 && keys.length % 2 ? "wide" : ""}" data-cat="${k}">
-      <span class="glyph">${bottle(k)}</span><b>${c.ko}</b><small>${c.en} · ${n}종</small></button>`;
+      <span class="glyph">${bottle(k)}</span><b>${c.ko}</b><small>${c.en} · <em class="n">${n}</em>종</small></button>`;
   }).join("")}</div>`;
 }
 
@@ -1612,7 +1612,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v225";
+const APP_VERSION = "2026.11-v226";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

@@ -1005,3 +1005,6 @@ html[data-home="1"] .hero2.compact .h2-top .h2-tag { display: none; }
 .cat-tile small { font-size: calc(8.05px * var(--fs)); opacity: .88; font-weight: 500; }
 .cat-tile .glyph .btl { width: 37px; height: 47px; }
 .cat-tile.wide .glyph .btl { width: 31px; height: 40px; }
+
+/* v226: 주종 버튼 안의 종류별 숫자 20% 확대 */
+.cat-tile small .n { font-size: 1.2em; font-style: normal; font-weight: 600; }
