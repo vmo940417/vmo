@@ -939,3 +939,23 @@ html[data-home="1"] .hero2.compact .h2-top .h2-tag { display: none; }
 .hist-scroll.hist-foods, [data-pane-of][data-pane], #pcats, #pfCats {
   background: color-mix(in srgb, var(--accent) 15%, var(--paper)) !important; }
 .hist-scroll.hist-foods .hist-day, [data-pane-of][data-pane] .hist-day { background: color-mix(in srgb, var(--accent) 15%, var(--paper)); }
+
+/* v210: 술사전 주종 선택 버튼 — 2/3 크기, 각 술병 실루엣에 가깝게 */
+.cat-grid { grid-template-columns: repeat(2, 128px); justify-content: center; gap: 14px 16px; }
+.cat-tile { width: 128px; height: 144px; min-height: 0; padding: 14px 18px 18px; display: flex; flex-direction: column; justify-content: flex-end; }
+.cat-tile.wide { grid-column: span 2; justify-self: center; width: 128px; min-height: 0; }
+.cat-tile .glyph { top: 14px; right: 14px; }
+.cat-tile .glyph .btl { width: 30px; height: 40px; }
+.cat-tile.wide .glyph .btl { width: 30px; height: 40px; }
+.cat-tile b { font-size: calc(14px * var(--fs)); line-height: 1.2; }
+.cat-tile small { font-size: calc(10px * var(--fs)); line-height: 1.25; }
+@supports (clip-path: shape(from 0 0, line to 1px 0, close)) {
+  .cat-tile { border-radius: 0; }
+  .cat-tile.cat-wine, .cat-tile.cat-soju { clip-path: shape(from 38% 0, line to 62% 0, line to 62% 20%, curve to 100% 46% with 100% 28%, line to 100% 96%, curve to 92% 100% with 100% 100%, line to 8% 100%, curve to 0 96% with 0 100%, line to 0 46%, curve to 38% 20% with 0 28%, close); }
+  .cat-tile.cat-whisky { clip-path: shape(from 28% 0, line to 72% 0, line to 72% 14%, line to 100% 24%, line to 100% 96%, curve to 94% 100% with 100% 100%, line to 6% 100%, curve to 0 96% with 0 100%, line to 0 24%, line to 28% 14%, close); }
+  .cat-tile.cat-cognac { clip-path: shape(from 40% 0, line to 60% 0, line to 60% 12%, line to 66% 16%, curve to 100% 58% with 100% 30%, curve to 50% 100% with 100% 100%, curve to 0 58% with 0 100%, curve to 34% 16% with 0 30%, line to 40% 12%, close); }
+  .cat-tile.cat-sake { clip-path: shape(from 40% 0, line to 60% 0, line to 60% 26%, curve to 100% 60% with 100% 36%, curve to 50% 100% with 100% 100%, curve to 0 60% with 0 100%, curve to 40% 26% with 0 36%, close); }
+  .cat-tile.cat-baijiu { clip-path: shape(from 36% 0, line to 64% 0, line to 64% 14%, line to 88% 24%, line to 88% 100%, line to 12% 100%, line to 12% 24%, line to 36% 14%, close); }
+  .cat-tile.cat-makgeolli { clip-path: shape(from 22% 0, line to 78% 0, line to 78% 8%, curve to 100% 46% with 100% 14%, line to 100% 96%, curve to 94% 100% with 100% 100%, line to 6% 100%, curve to 0 96% with 0 100%, line to 0 46%, curve to 22% 8% with 0 14%, close); }
+  .cat-tile.cat-beer { clip-path: shape(from 0 8%, line to 100% 8%, line to 100% 100%, line to 0 100%, close); }
+}
