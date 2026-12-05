@@ -165,23 +165,24 @@
 function catPickerHTML(st) {
   const { esc } = A();
   const { cat, occ, occTab } = st;
+  const pool = st.pool ? DATA.foods.filter((f) => st.pool.has(f.name_ko)) : DATA.foods;
   const subs = SUBS[cat] || [];
   const sub = subs.includes(st.sub) ? st.sub : "";
-  const occFoods = occ ? DATA.foods.filter((f) => (f.occ || []).includes(occ)) : [];
+  const occFoods = occ ? pool.filter((f) => (f.occ || []).includes(occ)) : [];
   const occCuis = CUISINES.filter((c) => occFoods.some((f) => f.cuisine === c));
   const oc = occCuis.includes(st.oc) ? st.oc : "";
-  const catFoods = byIngredient(occ ? (oc ? occFoods.filter((f) => f.cuisine === oc) : []) : occTab ? [] : DATA.foods.filter((f) => f.cuisine === cat && (!sub || f.sub === sub)));
+  const catFoods = byIngredient(occ ? (oc ? occFoods.filter((f) => f.cuisine === oc) : []) : occTab ? [] : pool.filter((f) => f.cuisine === cat && (!sub || f.sub === sub)));
   const hasOcc = (DATA.occasions || []).length > 0;
   const btns = occTab
-    ? DATA.occasions.map((o) => `<button class="${o === occ ? "active" : ""}" data-o="${esc(o)}" aria-pressed="${o === occ}"><b>${esc(o)}</b><small>${DATA.foods.filter((f) => (f.occ || []).includes(o)).length}</small></button>`).join("")
-    : CUISINES.map((c) => `<button class="${c === cat ? "active" : ""}" data-c="${esc(c)}" aria-pressed="${c === cat}"><b>${esc(c)}</b><small>${DATA.foods.filter((f) => f.cuisine === c).length}</small></button>`).join("");
+    ? DATA.occasions.map((o) => `<button class="${o === occ ? "active" : ""}" data-o="${esc(o)}" aria-pressed="${o === occ}"><b>${esc(o)}</b><small>${pool.filter((f) => (f.occ || []).includes(o)).length}</small></button>`).join("")
+    : CUISINES.map((c) => `<button class="${c === cat ? "active" : ""}" data-c="${esc(c)}" aria-pressed="${c === cat}"><b>${esc(c)}</b><small>${pool.filter((f) => f.cuisine === c).length}</small></button>`).join("");
   return `
-        <div class="section-title">${occTab ? "상황으로 고르기" : "분류로 고르기"} <small>${occ ? (oc ? `${catFoods.length}종` : `${occFoods.length}종`) : `음식 ${DATA.foods.length}종`}</small></div>
+        <div class="section-title">${occTab ? "상황으로 고르기" : "분류로 고르기"} <small>${occ ? (oc ? `${catFoods.length}종` : `${occFoods.length}종`) : `음식 ${pool.length}종`}</small></div>
         <div class="p-catbox">
           ${hasOcc ? `<div class="p-tabs" role="tablist"><button role="tab" class="${occTab ? "" : "on"}" data-t="cat" aria-selected="${!occTab}">분류</button><button role="tab" class="${occTab ? "on" : ""}" data-t="occ" aria-selected="${occTab}">상황</button></div>` : ""}
           ${btns}
           ${occ ? `<div class="p-sub" role="group" aria-label="분류">${occCuis.map((c) => `<button class="${c === oc ? "active" : ""}" data-oc="${esc(c)}" aria-pressed="${c === oc}">${esc(c)}<small>${occFoods.filter((f) => f.cuisine === c).length}</small></button>`).join("")}</div>` : ""}
-          ${!occTab && subs.length ? `<div class="p-sub" role="group" aria-label="${esc(cat)} 세부 분류"><button class="${!sub ? "active" : ""}" data-s="" aria-pressed="${!sub}">전체<small>${DATA.foods.filter((f) => f.cuisine === cat).length}</small></button>${subs.map((s) => `<button class="${s === sub ? "active" : ""}" data-s="${esc(s)}" aria-pressed="${s === sub}">${esc(s)}<small>${DATA.foods.filter((f) => f.cuisine === cat && f.sub === s).length}</small></button>`).join("")}</div>` : ""}
+          ${!occTab && subs.length ? `<div class="p-sub" role="group" aria-label="${esc(cat)} 세부 분류"><button class="${!sub ? "active" : ""}" data-s="" aria-pressed="${!sub}">전체<small>${pool.filter((f) => f.cuisine === cat).length}</small></button>${subs.map((s) => `<button class="${s === sub ? "active" : ""}" data-s="${esc(s)}" aria-pressed="${s === sub}">${esc(s)}<small>${pool.filter((f) => f.cuisine === cat && f.sub === s).length}</small></button>`).join("")}</div>` : ""}
         </div>
         ${occTab && !occ ? `<p class="lede" style="text-align:center;margin:4px 0 12px">상황을 고르면 분류(한식·중식 등)를 고를 수 있어요</p>` : ""}${occ && !oc ? `<p class="lede" style="text-align:center;margin:4px 0 12px">위에서 분류를 고르면 음식이 나와요</p>` : ""}
         <div class="p-foodgrid" role="list" aria-label="${esc(occ || cat)} 음식">${catFoods.map((f) =>
@@ -308,8 +309,8 @@ function renderPair() {
     box.innerHTML = `<div class="section-title">🍷 내 셀러에서 찾기 <small>보유 ${list.length}종 중</small></div>${cellarPicksHTML(food, list)}`;
   }
   // 음식 하나에 대해 보유 병을 점수 매겨 목록 HTML로 (페어링 탭·셀러 화면 공용)
-  function cellarPicksHTML(food, list) {
-    const { esc, enc } = A();
+  // 셀러 병별 페어링 점수 (음식 1개 기준)
+  function cellarRows(food, list) {
     const fn = food.name_ko;
     const same = (l) => { const t = `${l.food || ""} ${(l.foods || []).join(" ")}`; return t && (t.includes(fn) || (l.food && fn.includes(l.food))); };
     const rows = list.map((x) => {
@@ -323,6 +324,19 @@ function renderPair() {
       const why = bad ? "✗ 직접 마셔 보니 별로였던 조합" : good ? "✓ 내가 좋았던 조합" : pr.reasons[0] ? `${pr.reasons[0].impact >= 0 ? "✓" : "✗"} ${pr.reasons[0].text}` : "";
       return { x, st, score, why, good, plus: !bad && (good || (pr.reasons[0]?.impact ?? 0) >= 0) };
     }).filter(Boolean);
+    return rows;
+  }
+  // 셀러 병과 연결된 음식: 열 수 있는 병(시음 적기 등, 숙성 중 제외)이 점수 55점 이상으로 어울리는 음식
+  function cellarFoodPool() {
+    const list = A().cellar?.()?.pairingList() || [];
+    if (!list.length) return new Set();
+    return new Set(DATA.foods.filter((f) => cellarRows(f, list).some((r) => r.x.st.c !== "aging" && r.score >= 55)).map((f) => f.name_ko));
+  }
+  function cellarPicksHTML(food, list) {
+    const { esc, enc } = A();
+    const fn = food.name_ko;
+    const same = (l) => { const t = `${l.food || ""} ${(l.foods || []).join(" ")}`; return t && (t.includes(fn) || (l.food && fn.includes(l.food))); };
+    const rows = cellarRows(food, list);
     const urgency = { late: 0, ready: 1, past: 2, any: 3, aging: 9 };
     const open = rows.filter((r) => r.x.st.c !== "aging").sort((a, b) => b.score - a.score || urgency[a.x.st.c] - urgency[b.x.st.c]);
     // 1등 제한(검색 결과와 같은 규칙): 고슈는 언제나, 소흥주는 중국 음식이 아니면 최고 2등까지 — 내가 좋았다고 기록한 조합은 예외
@@ -431,5 +445,5 @@ function renderPair() {
     </div>`;
   }
 
-  window.Pairing = { renderPair, renderStyle, foodsPanel, styleOf, engine, cellarSearch, catPickerHTML, data: DATA, cuisines: CUISINES };
+  window.Pairing = { renderPair, renderStyle, foodsPanel, styleOf, engine, cellarSearch, catPickerHTML, cellarFoodPool, data: DATA, cuisines: CUISINES };
 })();

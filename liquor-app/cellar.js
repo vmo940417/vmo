@@ -535,7 +535,7 @@ export function setupCellar(ctx) {
           { act: "voice", icon: SA().ICO.mic, label: SA().t("음성으로 검색"), sub: SA().t("음식 이름을 말해 보세요") },
           { act: "cat", icon: SA().ICO.grid, label: SA().t("분류/상황별 검색"), sub: SA().t("한식·중식 등 분류나 하이볼·혼술 등 상황에서 골라요") },
         ] })}
-        <div id="pfCats"></div>
+        <div id="pcats"></div>
         <div id="pick"></div></div>
       <div data-pane-of="cellar" data-pane="list">
       <div class="section-title">보유 목록 <small>${fl.length}종 · ${qOf(fl)}병</small></div>
@@ -600,16 +600,18 @@ export function setupCellar(ctx) {
       const catBtn = pfv.querySelector('[data-act="cat"]');
       // 분류로 고르기: 음식 먼저 탭과 같은 화면(P.catPickerHTML), 고른 음식은 내 셀러에서 찾는다
       let cs = { cat: P?.cuisines?.[0] || "한식", sub: "", occ: "", oc: "", occTab: false };
+      let pool = null;   // 셀러 병과 연결된 음식만
       const drawCats = () => {
         if (!P) return;
-        $("#pfCats").innerHTML = P.catPickerHTML(cs);
-        $("#pfCats").onclick = (e) => {
+        pool = pool || P.cellarFoodPool();
+        $("#pcats").innerHTML = P.catPickerHTML({ ...cs, pool });
+        $("#pcats").onclick = (e) => {
           const hit = (sel) => e.target.closest(sel);
           let el;
           if ((el = hit("[data-pick]"))) {
             const name = el.dataset.pick;
             pfQ.value = name; pfQ.dispatchEvent(new Event("input")); sug.classList.add("hidden");
-            catBtn.classList.remove("on"); $("#pfCats").innerHTML = ""; run(name);
+            catBtn.classList.remove("on"); $("#pcats").innerHTML = ""; run(name);
             $("#pick").scrollIntoView({ block: "start", behavior: "smooth" }); return;
           }
           if ((el = hit("[data-c]"))) cs = { ...cs, cat: el.dataset.c, sub: "", occ: "", oc: "", occTab: false };
@@ -621,7 +623,7 @@ export function setupCellar(ctx) {
           drawCats();
         };
       };
-      catBtn.onclick = () => { const on = !catBtn.classList.contains("on"); catBtn.classList.toggle("on", on); if (on) { cs = { ...cs, occ: "", oc: "", occTab: false }; drawCats(); } else $("#pfCats").innerHTML = ""; };
+      catBtn.onclick = () => { const on = !catBtn.classList.contains("on"); catBtn.classList.toggle("on", on); if (on) { cs = { ...cs, occ: "", oc: "", occTab: false }; drawCats(); } else $("#pcats").innerHTML = ""; };
       if (pfQ.value) run(pfQ.value);
     }
     $("#cExp").onclick = exportJSON; $("#cCsv").onclick = exportCSV;
