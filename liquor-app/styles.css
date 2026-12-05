@@ -955,3 +955,7 @@ html[data-home="1"] .hero2.compact .h2-top .h2-tag { display: none; }
 .cat-grid { gap: 8px; }
 .cat-tile { width: 100%; }
 .cat-tile.wide { width: 100%; justify-self: stretch; }
+
+/* v213: 주종 버튼 글씨를 버튼 상자의 중앙에 배치 */
+.cat-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.cat-tile b, .cat-tile small { width: 100%; overflow-wrap: anywhere; }
