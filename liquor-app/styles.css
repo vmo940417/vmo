@@ -997,3 +997,11 @@ html[data-home="1"] .hero2.compact .h2-top .h2-tag { display: none; }
 .alerts.a3 .al { width: 85%; justify-self: center; padding: 40px 4px 11px; }
 .alerts.a3 .al b { font-size: min(calc(17.85px * var(--fs)), 5.95vw); }
 .alerts.a3 .al span { font-size: min(calc(9.8px * var(--fs)), 3.06vw); }
+
+/* v225: 주종 버튼 크기 15% 확대 (높이·글자·병 아이콘), 부제 글씨 10% 진하게 — 칸 너비는 격자에 맞춰 유지 */
+.cat-tile { min-height: 76px; }
+.cat-tile.wide { min-height: 58px; }
+.cat-tile b { font-size: calc(12.65px * var(--fs)); }
+.cat-tile small { font-size: calc(8.05px * var(--fs)); opacity: .88; font-weight: 500; }
+.cat-tile .glyph .btl { width: 37px; height: 47px; }
+.cat-tile.wide .glyph .btl { width: 31px; height: 40px; }
