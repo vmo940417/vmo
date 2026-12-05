@@ -934,3 +934,8 @@ html[data-home="1"] .hero2.compact .h2-top .h2-tag { display: none; }
 .alerts.a3 .al.aging { background: linear-gradient(170deg, #4a7fb8, #1f3f6b); color: #fff; box-shadow: 0 10px 22px -12px rgba(31,63,107,.7); }
 .alerts.a3 .al.past { background: linear-gradient(170deg, #c8483f, #8e2420); color: #fff; box-shadow: 0 10px 22px -12px rgba(142,36,32,.7); }
 .alerts.a3 .al.past::before { opacity: .3; }
+
+/* v208: 펼쳐진 목록 배경은 선택한 화면 스타일의 색을 옅은 파스텔 톤으로 */
+.hist-scroll.hist-foods, [data-pane-of][data-pane], #pcats, #pfCats {
+  background: color-mix(in srgb, var(--accent) 9%, var(--paper)) !important; }
+.hist-scroll.hist-foods .hist-day, [data-pane-of][data-pane] .hist-day { background: color-mix(in srgb, var(--accent) 9%, var(--paper)); }
