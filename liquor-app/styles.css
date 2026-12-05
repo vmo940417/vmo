@@ -917,3 +917,7 @@ body { background: transparent; }
 .hero2 .h2-gear { background: none; border: 0; color: inherit; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 10px; opacity: .9; }
 .hero2 .h2-gear svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 html[data-home="1"]:not(:has(.hero2.compact)) .topbar { display: none; }
+/* v198: 술 먼저·셀러·랭킹 탭도 동일하게 상단 제목 제거 + 설정 버튼 우측 배치 */
+.h2-row { display: flex; justify-content: flex-end; margin: 4px 0 6px; }
+.h2-row .h2-gear { background: none; border: 0; color: var(--ink); width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border-radius: 12px; }
+.h2-row .h2-gear svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }

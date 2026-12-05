@@ -516,7 +516,7 @@ export function setupCellar(ctx) {
     }
     view.innerHTML = `
       <section class="hero cat-wine cellar-hero hero2">
-        <div class="h2-top"><span class="h2-tag">My Cellar</span><span class="h2-idx">03 / CELLAR</span></div>
+        <div class="h2-top"><span class="h2-tag">My Cellar</span><span class="h2-right"><span class="h2-idx">03 / CELLAR</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></span></div>
         <div class="h2-main"><div class="h2-txt"><h2>${n ? `${n}병 <small>${A.length}종</small>` : "셀러가 비어 있어요"}</h2><p>${n ? "오늘 열기 좋은 병을 확인해 보세요." : "와인을 추가하면 시음 적기와 페어링을 관리해 드려요"}</p></div>
           <img class="h2-thumb" src="bg/thumb-cellar.webp" alt="" /></div>
         ${n ? `<div class="stats" style="grid-template-columns:1fr">

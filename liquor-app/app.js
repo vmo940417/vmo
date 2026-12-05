@@ -607,13 +607,20 @@ function setChrome(tab, title, back = false) {
   const h1 = $("#title");
   h1.innerHTML = title ?? `<span class="seal">${bottle("wine")}</span>오늘술상`;
   const tabIco = document.querySelector(`#tabbar button[data-tab="${tab}"] svg`);
-  if (!back && title != null && tabIco) h1.innerHTML = "";
-  document.documentElement.dataset.home = !back && tab === "pair" ? "1" : "0";
+  const home = !back && title != null && !!tabIco;
+  if (home) h1.innerHTML = "";
+  document.documentElement.dataset.home = home ? "1" : "0";
   $("#backBtn").classList.toggle("hidden", !back);
   window.scrollTo(0, 0);
 }
 let lastRoute = "";
 function render() {
+  renderRoute();
+  if (document.documentElement.dataset.home === "1" && !view.querySelector(".h2-gear")) {
+    view.insertAdjacentHTML("afterbegin", `<div class="h2-row"><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></div>`);
+  }
+}
+function renderRoute() {
   { const r = location.hash.split("?")[0]; if (r !== lastRoute) { for (const k in SEG) delete SEG[k]; lastRoute = r; } }
   const [, route = "pair", a, b] = location.hash.split(/[\/?]/).map(decodeURIComponent);
   const qs = location.hash.split("?")[1] || "";
@@ -771,7 +778,7 @@ function renderSearch(q) {
   setChrome("search", "술 먼저");
   view.innerHTML = `
     <section class="home-hero hero2">
-      <div class="h2-top"><span class="h2-tag">Drink Finder</span><span class="h2-idx">02 / DRINK</span></div>
+      <div class="h2-top"><span class="h2-tag">Drink Finder</span><span class="h2-right"><span class="h2-idx">02 / DRINK</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></span></div>
       <div class="h2-main"><div class="h2-txt"><h2>오늘의 한 잔</h2><p>마시고 싶은 술을 찾아보세요.</p></div>
         <img class="h2-thumb" src="bg/thumb-search.webp" alt="" /></div>
       ${searchStack({ form: "sform", input: "q", placeholder: t("술 이름 검색"), value: q, acts: [
@@ -1486,7 +1493,7 @@ function renderRanking(cat) {
   view.innerHTML = `
     <div class="chips" id="rChips">${Object.keys(RANK_INFO).map((k) => `<button class="chip ${k === cat ? "active" : ""}" data-c="${k}">${CATS[k].emoji} ${CATS[k].ko}</button>`).join("")}</div>
     <section class="hero cat-${cat} hero2" style="margin-bottom:12px">
-      <div class="h2-top"><span class="h2-tag">Ranking</span><span class="h2-idx">04 / RANKING</span></div>
+      <div class="h2-top"><span class="h2-tag">Ranking</span><span class="h2-right"><span class="h2-idx">04 / RANKING</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></span></div>
       <div class="h2-main"><div class="h2-txt"><h2>${esc(info.t)}</h2><p>${esc(info.d)}</p></div><img class="h2-thumb" src="bg/thumb-ranking.webp" alt="" /></div></section>
     <div class="panel"><h3>최신 순위 공식 사이트</h3><div class="linkbtns">${info.links.map(([n, u]) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div></div>
     ${segTabs("rank", [{ k: "list", label: `📋 ${t("수록된")} ${esc(CATS[cat].ko)} (${t("이름순")})`, n: `${DB.filter((x) => x.cat === cat).length}종` }])}
@@ -1639,7 +1646,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v197";
+const APP_VERSION = "2026.11-v198";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
