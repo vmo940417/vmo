@@ -1217,7 +1217,7 @@ async function wikidata(qid) {
 /* ───────── Google Custom Search (선택) ───────── */
 const cseCfg = () => store.get("gcse", { key: "", cx: "" });
 // 고급 기능 스위치: 꺼져 있거나 키가 없으면 앱 전체가 내장 DB·위키백과·링크 방식으로만 검색한다
-const cseOn = () => { const c = cseCfg(); return c.on !== false && !!(c.key && c.cx); };
+const cseOn = () => false;   // 고급 기능(Google 검색 연동) 제거 — 항상 꺼짐
 async function cse(q, image = false) {
   const { key, cx } = cseCfg();
   const d = await getJSON(`https://www.googleapis.com/customsearch/v1?key=${enc(key)}&cx=${enc(cx)}&hl=ko&num=${image ? 1 : 6}&q=${enc(q)}${image ? "&searchType=image&safe=active" : ""}`, 8000);
@@ -1550,8 +1550,8 @@ function loadFontPreviews() {
 }
 function applyTheme() {
   const de = document.documentElement;
-  de.style.setProperty("--fs", String(+(store.get("fs", 1.12) * FS_BOOST).toFixed(3)));   // 설정 배율 × 전체 1.5배
-  const st = store.get("style", "wine"), fo = store.get("font", "pretendard");
+  de.style.setProperty("--fs", String(+(store.get("fs", 0.8) * FS_BOOST).toFixed(3)));   // 설정 배율 × 전체 1.5배
+  const st = store.get("style", "forest"), fo = store.get("font", "pretendard");
   if (st === "wine") de.removeAttribute("data-style"); else de.setAttribute("data-style", st);
   const f = fontOf(fo);
   de.removeAttribute("data-font");
@@ -1573,13 +1573,13 @@ function renderSettings() {
     <div class="panel">
       <h3>화면 스타일</h3>
       <div class="setlab">색 테마</div>
-      <div class="stylegrid" id="stylePick">${STYLES_UI.map(([k, v, g]) => `<button class="stylepick ${store.get("style", "wine") === k ? "active" : ""}" data-st="${k}"><i style="background:${g}"></i>${v}</button>`).join("")}</div>
+      <div class="stylegrid" id="stylePick">${STYLES_UI.map(([k, v, g]) => `<button class="stylepick ${store.get("style", "forest") === k ? "active" : ""}" data-st="${k}"><i style="background:${g}"></i>${v}</button>`).join("")}</div>
       <div class="setlab">글꼴</div>
       ${["고딕", "명조", "개성"].map((g) => `<div class="fontgrp">${g === "개성" ? "개성 (제목·손글씨)" : g}</div><div class="fontpick" id="fontPick-${g}">${FONTS.filter((f) => f.g === g).map((f) => `<button class="${fontOf(store.get("font", "pretendard")).k === f.k ? "active" : ""}" data-fo="${f.k}"><b style="font-family:${esc(f.head || f.body)}">가나Aa</b>${esc(f.n)}<small>${esc(f.d)}</small></button>`).join("")}</div>`).join("")}
       <div class="setlab">밝기</div>
       <div class="chips" id="theme" style="margin:0;padding:0">${[["system", "시스템 따라"], ["light", "라이트"], ["dark", "다크"]].map(([k, v]) => `<button class="chip ${store.get("theme", "system") === k ? "active" : ""}" data-t="${k}">${v}</button>`).join("")}</div>
       <div class="setlab">글자 크기</div>
-      <div class="chips" id="fsize" style="margin:0;padding:0">${[[0.67, "아주 작게"], [0.8, "작게"], [1, "보통"], [1.12, "크게"], [1.25, "아주 크게"]].map(([k, v]) => `<button class="chip ${store.get("fs", 1.12) === k ? "active" : ""}" data-fs="${k}">${v}</button>`).join("")}</div>
+      <div class="chips" id="fsize" style="margin:0;padding:0">${[[0.67, "아주 작게"], [0.8, "작게"], [1, "보통"], [1.12, "크게"], [1.25, "아주 크게"]].map(([k, v]) => `<button class="chip ${store.get("fs", 0.8) === k ? "active" : ""}" data-fs="${k}">${v}</button>`).join("")}</div>
       <p class="hint" style="margin:12px 0 0">고르는 즉시 앱 전체에 적용돼요. 와인·사케 등 술 종류별 색은 구분을 위해 그대로 둡니다.</p>
     </div>
     <div class="panel">
@@ -1593,43 +1593,7 @@ function renderSettings() {
       <h3>검색 팁</h3>
       <p>· 초성만: <b>ㅊㅇㅅ</b> → 참이슬, <b>ㅂㅂㄴ</b> → 발베니<br>· 일부 글자: <b>발베</b>, <b>맥캘</b><br>· 섞어서: <b>발ㅂ</b>, <b>참ㅇ</b><br>· 영어·일본어·중국어: <b>macallan</b>, <b>獺祭</b>, <b>茅台</b><br>· 없는 술은 Enter 또는 구글 추천어를 누르면 웹에서 정보를 모아 같은 형식으로 보여줍니다</p>
     </div>
-    <details class="panel fold adv" id="advFold"><summary><h3>고급 기능 <small class="prov">Google 검색 연동 · ${cseOn() ? "사용 중" : "사용 안 함"}</small></h3></summary>
-      <div class="adv-warn">
-        <b>⚠️ 사용 전에 알아 두세요</b>
-        <ul>
-          <li><b>없어도 앱은 그대로 쓸 수 있어요.</b> 수록된 16,000여 종 검색, 페어링 점수, 셀러, 랭킹은 이 기능과 상관없이 작동합니다.</li>
-          <li><b>라벨 사진 검색과 구글 렌즈는 이 설정과 상관없이 쓸 수 있어요.</b> 사진 속 글자는 휴대폰 안에서 읽고, 구글 렌즈는 무료 앱이라 키가 필요 없어요.</li>
-          <li><b>켜면 더해지는 것:</b> 앱에 없는 술을 구글 검색 결과로 채우기 · 술 사진 찾기 · 평점·수상 이력 실시간 불러오기 · 셀러의 와인서쳐 시세 불러오기</li>
-          <li><b>끄면 달라지는 것:</b> 앱에 없는 술은 위키백과·위키데이터 정보만 보여요. 시세는 앱 내장 참고가(추정치)이고, 최신 값은 링크로 직접 확인합니다.</li>
-          <li><b>본인 키가 필요해요.</b> Google Cloud에서 직접 발급받아야 하며, 무료 사용량은 하루 100회예요. 넘으면 그날은 결과가 나오지 않고, 결제를 등록한 계정이면 요금이 나올 수 있어요.</li>
-          <li><b>키는 이 휴대폰에만 저장돼요.</b> 앱을 받은 다른 사람에게 넘어가지 않으며, 검색어는 Google로 전송됩니다.</li>
-          <li><b>구글 검색 요약에서 뽑은 정보</b>라 틀릴 수 있어요. 화면에 출처가 함께 표시됩니다.</li>
-        </ul>
-      </div>
-      <div class="setlab">사용 여부</div>
-      <div class="chips" id="gOn" style="margin:0 0 12px;padding:0">${[[true, "사용"], [false, "사용 안 함"]].map(([k, v]) => `<button class="chip ${(g.on !== false) === k ? "active" : ""}" data-on="${k}">${v}</button>`).join("")}</div>
-      <div id="gFields" class="${g.on === false ? "hidden" : ""}">
-      <div class="field"><label>API 키</label><input id="gkey" type="password" autocomplete="off" placeholder="AIza…" value="${esc(g.key)}" /></div>
-      <div class="field"><label>검색 엔진 ID (cx)</label><input id="gcx" autocomplete="off" placeholder="0123…:abc…" value="${esc(g.cx)}" /></div>
-      <button class="btn block" id="gsave">저장</button>
-      <button class="btn ghost block" id="gtest" style="margin-top:8px">연결 테스트</button>
-      <div class="notice">발급: Google Cloud 콘솔에서 ‘Custom Search API’ 사용 설정 → API 키 생성, programmablesearchengine.google.com 에서 ‘전체 웹 검색’ 엔진을 만들고 ID 복사.</div>
-      </div>
-    </details>`;
-  const gSave = (extra = {}) => store.set("gcse", { ...cseCfg(), key: $("#gkey").value.trim(), cx: $("#gcx").value.trim(), ...extra });
-  $("#gOn").onclick = (e) => { const b = e.target.closest("[data-on]"); if (!b) return; const on = b.dataset.on === "true";
-    gSave({ on }); $("#gOn").querySelectorAll(".chip").forEach((x) => x.classList.toggle("active", x === b)); $("#gFields").classList.toggle("hidden", !on);
-    $("#advFold .prov").textContent = `Google 검색 연동 · ${cseOn() ? "사용 중" : "사용 안 함"}`;
-    toast(on ? (cseOn() ? "Google 검색 연동을 켰어요" : "켰어요 — API 키와 검색 엔진 ID를 넣어 주세요") : "껐어요 — 앱 내장 정보와 위키백과로만 검색해요"); };
-  $("#gsave").onclick = () => { gSave(); $("#advFold .prov").textContent = `Google 검색 연동 · ${cseOn() ? "사용 중" : "사용 안 함"}`; toast("저장했어요"); };
-  $("#gtest").onclick = async (e) => {
-    gSave();
-    if (!cseOn()) return toast("API 키와 검색 엔진 ID를 모두 입력해 주세요");
-    e.target.disabled = true; e.target.textContent = "확인 중…";
-    try { const r = await cse("Château Talbot"); toast(r.length ? "연결 성공 ✓" : "연결은 됐지만 결과가 없어요"); }
-    catch (err) { toast("연결 실패 (" + err.message + ") — 키·ID·API 사용 설정을 확인하세요"); }
-    finally { e.target.disabled = false; e.target.textContent = "연결 테스트"; }
-  };
+    `;
   loadFontPreviews();
   $("#langPick").onchange = (e) => { const v = e.target.value; if (v && v !== LANG) { store.set("lang", v); location.reload(); } };
   $("#stylePick").onclick = (e) => { const b = e.target.closest("[data-st]"); if (b) { store.set("style", b.dataset.st); applyTheme(); renderSettings(); } };
@@ -1646,7 +1610,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v200";
+const APP_VERSION = "2026.11-v201";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
