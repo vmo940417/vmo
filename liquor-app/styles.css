@@ -1047,3 +1047,12 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 .home-tiles .cellar-cta { position: relative; overflow: hidden; padding-right: 46px; }
 .home-tiles .cellar-cta .glyph { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); opacity: .45; color: var(--accent); pointer-events: none; }
 .home-tiles .cellar-cta .glyph .btl { width: 26px; height: 34px; }
+
+/* v244: 홈 세 버튼 — 술병 색 각기 다르게, 글자는 왼쪽 정렬로 시작 위치 통일 */
+.home-tiles .segtabs button, .home-tiles .cellar-cta { text-align: left; padding-left: 20px; }
+.home-tiles .cellar-cta { align-items: flex-start; }
+.home-tiles .segtabs button[data-k="cats"] { align-items: flex-start; }
+.home-tiles .segtabs button[data-k="recent"] { justify-content: flex-start; }
+.home-tiles .segtabs button[data-k="recent"] .glyph { color: #e8c27a; opacity: .9; }
+.home-tiles .cellar-cta .glyph { color: #8fd6ad; opacity: .9; }
+.home-tiles .segtabs button[data-k="cats"] .glyph { color: #9cc8ff; opacity: .9; }
