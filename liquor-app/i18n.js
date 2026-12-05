@@ -128,11 +128,15 @@
     const all = (parts, j) => { const o = parts.map((x) => tr(x, data)); return o.some((x) => H.test(x)) ? s : pre + o.join(j) + suf; };
     if (k.includes(", ") && !isSentence(k)) return all(k.split(", "), lang === "ja" ? "、" : ", ");
     if (/[^\s]·[^\s]/.test(k) && !isSentence(k)) return all(k.split("·"), lang === "ja" ? "・" : " · ");
-    if (isSentence(k)) return s;
+    if (isSentence(k)) {   // 문장 여러 개: 문장마다 번역이 있으면 이어 붙인다
+      const ps = k.split(/(?<=\.)\s+/);
+      if (ps.length > 1) { const o = ps.map((x) => core(x) ?? (H.test(x) ? null : x)); if (o.every((x) => x != null)) return pre + o.join(" ") + suf; }
+      return s;
+    }
     // (괄호) 안쪽도 따로
     const pm = k.match(/^(.+?)\s*\((.+)\)$/); if (pm) { const a = tr(pm[1], data), b = tr(pm[2], data); if (a !== pm[1] || b !== pm[2]) return pre + a + (lang === "ja" ? "(" + b + ")" : ` (${b})`) + suf; }
     const words = k.split(/\s+/); let hit = 0;
-    const one = (w) => { if (!H.test(w)) return w; const t = W[w] ?? map[lang].get(w); if (t != null) return t; const m = w.match(/^(.+?)\((.+)\)$/); if (m) { const x = one(m[1]); if (x != null) return x + "(" + (H.test(m[2]) ? one(m[2]) ?? m[2] : m[2]) + ")"; } return null; };
+    const one = (w) => { if (!H.test(w)) return w; const t = W[w] ?? map[lang].get(w) ?? (() => { const q = w.match(/^(\(?)([\d,]+(?:종|병|건|점|개|회|곳|년))(\)?)$/); const c = q ? core(q[2]) : null; return c == null ? null : q[1] + c + q[3]; })(); if (t != null) return t; const m = w.match(/^(.+?)\((.+)\)$/); if (m) { const x = one(m[1]); if (x != null) return x + "(" + (H.test(m[2]) ? one(m[2]) ?? m[2] : m[2]) + ")"; } return null; };
     const out = words.map((w) => { const t = one(w); if (t != null && H.test(w)) hit++; return t; });
     if (out.some((x) => x == null) && !(lang === "ja" && data === "name")) return s;
     const res = words.map((w, i) => out[i] ?? translit(w));

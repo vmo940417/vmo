@@ -3106,3 +3106,40 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   A("이들리 (남인도 쌀떡 찜)", "Idli (gâteaux de riz vapeur)", "Idli (tortine di riso al vapore)", "蒸米糕(Idli)");
   A("도클라 (구자라트 찜 빵)", "Dhokla (gâteau salé vapeur)", "Dhokla (torta salata al vapore)", "蒸鹰嘴豆糕(Dhokla)");
 })();
+
+/* v252: 화면에 남아 있던 한국어 문구 보강 (일본어·영어·프랑스어·이탈리아어·중국어) */
+(() => {
+  const X = window.I18N_X;
+  X.ml = X.ml || {}; X.pml = X.pml || {};
+  for (const l of ["fr", "it", "zh"]) { X.ml[l] = X.ml[l] || {}; X.pml[l] = X.pml[l] || {}; }
+  // [한국어, 日本語, English] + 프랑스어·이탈리아어·중국어
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  // 숫자가 들어간 문구: 정규식 + 치환(\$1, \$2)
+  const P = (re, ja, en, fr, it, zh) => { X.pat.push([re, ja, en]); X.pml.fr[re.source] = fr; X.pml.it[re.source] = it; X.pml.zh[re.source] = zh; };
+
+  U("현재", "現在", "Now", "actuellement", "attualmente", "当前");
+  U("1위", "1位", "#1", "n°1", "n°1", "第1");
+  U("어울리는 술 TOP 5", "相性の良いお酒 TOP 5", "Best matches TOP 5", "Meilleurs accords TOP 5", "Migliori abbinamenti TOP 5", "最搭配的酒 TOP 5");
+  U("셀러에 술을 추가하면 대시보드가 채워져요", "お酒をセラーに追加すると、ダッシュボードが埋まります", "Add bottles to your cellar and the dashboard fills up",
+    "Ajoutez des bouteilles à votre cave pour remplir le tableau de bord", "Aggiungi bottiglie alla cantina per riempire la dashboard", "向酒窖添加酒款后，仪表盘就会显示内容");
+  U("셀러로 가기", "セラーへ", "Go to cellar", "Aller à la cave", "Vai alla cantina", "前往酒窖");
+  U("시세는 앱 내장 현지 참고가(추정치) 기준이에요.", "価格はアプリ内蔵の現地参考価格（推定値）が基準です。", "Prices are local reference prices built into the app (estimates).",
+    "Les prix sont des références locales intégrées à l'app (estimations).", "I prezzi sono riferimenti locali integrati nell'app (stime).", "价格以应用内置的当地参考价为准（估算值）。");
+  U("최신 시세는 각 병 화면의 와인서쳐 링크에서 확인하세요.", "最新の相場は、各ボトル画面のワインサーチャーのリンクで確認してください。", "For the latest prices, check the Wine-Searcher link on each bottle's page.",
+    "Pour les derniers prix, consultez le lien Wine-Searcher sur la fiche de chaque bouteille.", "Per i prezzi aggiornati, consulta il link Wine-Searcher nella scheda di ogni bottiglia.", "最新价格请在每瓶酒页面的 Wine-Searcher 链接中查看。");
+  U("막대·칸을 누르면 어떤 술인지 보여요.", "棒・区画をタップすると、どのお酒かを表示します。", "Tap a bar or segment to see which drink it is.",
+    "Touchez une barre ou un segment pour voir de quelle boisson il s'agit.", "Tocca una barra o un segmento per vedere di quale bevanda si tratta.", "点击条形或色块即可查看对应的酒。");
+  U("시세는 앱 내장 현지 참고가 기준이에요.", "価格はアプリ内蔵の現地参考価格が基準です。", "Prices are local reference prices built into the app.",
+    "Les prix sont des références locales intégrées à l'app.", "I prezzi sono riferimenti locali integrati nell'app.", "价格以应用内置的当地参考价为准。");
+  U("셀러 화면의 ‘와인서쳐 시세 모두 불러오기’를 쓰면 와인은 더 정확해져요.", "セラー画面の「ワインサーチャーの相場をすべて読み込む」を使うと、ワインはより正確になります。", "Use “Load all Wine-Searcher prices” on the cellar screen to make wine prices more accurate.",
+    "Utilisez « Charger tous les prix Wine-Searcher » sur l'écran de cave pour des prix de vin plus précis.", "Usa « Carica tutti i prezzi Wine-Searcher » nella schermata della cantina per prezzi del vino più precisi.", "在酒窖页面使用“加载全部 Wine-Searcher 价格”，葡萄酒价格会更准确。");
+
+  P(/^이름 없는 와인(.*)$/, "名称未設定のワイン$1", "Unnamed wine$1", "Vin sans nom$1", "Vino senza nome$1", "未命名葡萄酒$1");
+  P(/^가격 정보가 없는 (\d+)종은 제외했어요\.$/, "価格情報がない$1種は除外しました。", "Excluded $1 without price data.", "$1 sans prix exclus.", "Esclusi $1 senza prezzo.", "已排除 $1 款无价格信息的酒。");
+  P(/^시세는 와인서쳐 평균가\((\d+)종\)를 우선하고, 없는 병은 앱 내장 현지 참고가\((\d+)종\)를 씁니다\.$/,
+    "相場はワインサーチャーの平均価格（$1種）を優先し、ない場合はアプリ内蔵の現地参考価格（$2種）を使います。",
+    "Prices use the Wine-Searcher average ($1) first, and the built-in local reference price ($2) for the rest.",
+    "Les prix privilégient la moyenne Wine-Searcher ($1), puis le prix de référence local intégré ($2) pour les autres.",
+    "I prezzi usano prima la media Wine-Searcher ($1) e per gli altri il riferimento locale integrato ($2).",
+    "价格优先采用 Wine-Searcher 均价（$1 款），其余使用应用内置的当地参考价（$2 款）。");
+})();
