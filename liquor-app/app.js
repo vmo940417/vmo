@@ -1491,10 +1491,10 @@ function renderRanking(cat) {
   if (!RANK_INFO[cat]) cat = "wine";
   const info = RANK_INFO[cat];
   view.innerHTML = `
-    <div class="chips" id="rChips">${Object.keys(RANK_INFO).map((k) => `<button class="chip ${k === cat ? "active" : ""}" data-c="${k}">${CATS[k].emoji} ${CATS[k].ko}</button>`).join("")}</div>
     <section class="hero cat-${cat} hero2" style="margin-bottom:12px">
       <div class="h2-top"><span class="h2-tag">Ranking</span><span class="h2-right"><span class="h2-idx">04 / RANKING</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></span></div>
       <div class="h2-main"><div class="h2-txt"><h2>${esc(info.t)}</h2><p>${esc(info.d)}</p></div><img class="h2-thumb" src="bg/thumb-ranking.webp" alt="" /></div></section>
+    <div class="chips" id="rChips">${Object.keys(RANK_INFO).map((k) => `<button class="chip ${k === cat ? "active" : ""}" data-c="${k}">${CATS[k].emoji} ${CATS[k].ko}</button>`).join("")}</div>
     <div class="panel"><h3>최신 순위 공식 사이트</h3><div class="linkbtns">${info.links.map(([n, u]) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div></div>
     ${segTabs("rank", [{ k: "list", label: `📋 ${t("수록된")} ${esc(CATS[cat].ko)} (${t("이름순")})`, n: `${DB.filter((x) => x.cat === cat).length}종` }])}
     <div id="rlist" data-pane-of="rank" data-pane="list"></div>`;
@@ -1646,7 +1646,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v198";
+const APP_VERSION = "2026.11-v199";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
