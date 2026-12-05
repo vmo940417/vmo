@@ -966,3 +966,6 @@ html[data-home="1"] .hero2.compact .h2-top .h2-tag { display: none; }
 .home-tiles .segtabs button .glyph { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); opacity: .45; color: var(--accent); pointer-events: none; }
 .home-tiles .segtabs button .glyph .btl { width: 26px; height: 34px; }
 .home-tiles .segtabs button.active .glyph { color: var(--on-accent, #fff); opacity: .6; }
+
+/* v215: 큰 메뉴 상자의 제목·설명을 이미지를 뺀 빈 공간의 중앙에 배치 */
+.hero2 .h2-txt { text-align: center; }
