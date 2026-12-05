@@ -13,6 +13,17 @@
   A("국물 닭발", "Pattes de poulet en bouillon épicé", "Zampe di pollo in brodo piccante", "汤汁鸡爪");
   A("숯불 닭발 (직화)", "Pattes de poulet grillées au charbon", "Zampe di pollo alla brace", "炭烤鸡爪");
   A("곱창전골", "Fondue de tripes de bœuf", "Stufato di trippa di manzo", "牛肠火锅");
+  A("만두전골", "Hotpot aux raviolis", "Stufato di ravioli", "饺子火锅");
+  A("불고기전골", "Hotpot de bulgogi", "Stufato di bulgogi", "烤肉火锅");
+  A("소고기전골", "Hotpot de bœuf", "Stufato di manzo", "牛肉火锅");
+  A("갈비전골", "Hotpot de galbi", "Stufato di galbi", "排骨火锅");
+  A("버섯전골", "Hotpot aux champignons", "Stufato di funghi", "菌菇火锅");
+  A("두부전골", "Hotpot de tofu", "Stufato di tofu", "豆腐火锅");
+  A("김치전골", "Hotpot au kimchi", "Stufato al kimchi", "泡菜火锅");
+  A("해물전골", "Hotpot de fruits de mer", "Stufato di frutti di mare", "海鲜火锅");
+  A("낙지전골", "Hotpot de poulpe", "Stufato di polpo", "章鱼火锅");
+  A("주꾸미전골", "Hotpot de petite pieuvre épicé", "Stufato di polpetta piccante", "辣章鱼火锅");
+  A("어묵전골", "Hotpot de surimi", "Stufato di polpette di pesce", "鱼饼火锅");
   A("고등어구이 (양념)", "Maquereau grillé sauce épicée", "Sgombro alla griglia piccante", "辣酱烤鲭鱼");
   A("삼치구이 (소금)", "Thazard grillé au sel", "Sgombro reale al sale", "盐烤鲅鱼");
   A("삼치구이 (간장양념)", "Thazard laqué à la sauce soja", "Sgombro reale alla soia", "酱烤鲅鱼");

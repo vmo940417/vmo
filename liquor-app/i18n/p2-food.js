@@ -960,4 +960,16 @@ BLT 샌드위치|BLTサンド|BLT sandwich
 마늘 닭구이|鶏肉のガーリック焼き|Garlic chicken
 렌틸콩 초리소 스튜|レンズ豆とチョリソーの煮込み|Lentils with chorizo
 카요스|カージョス|Callos a la madrileña
-소고기 스튜|ビーフシチュー|Beef stew`.split("\n").map((l) => l.split("|")));
+소고기 스튜|ビーフシチュー|Beef stew
+만두전골|マンドゥチョンゴル(餃子鍋)|Dumpling hot pot
+불고기전골|プルコギチョンゴル(すき焼き風鍋)|Bulgogi hot pot
+소고기전골|牛肉チョンゴル(牛鍋)|Beef hot pot
+갈비전골|カルビチョンゴル|Galbi hot pot
+버섯전골|キノコチョンゴル|Mushroom hot pot
+두부전골|豆腐チョンゴル|Tofu hot pot
+김치전골|キムチチョンゴル(豚キムチ鍋)|Kimchi hot pot
+해물전골|海鮮チョンゴル|Seafood hot pot
+낙지전골|タコチョンゴル|Octopus hot pot
+주꾸미전골|テナガダコチョンゴル|Spicy baby octopus hot pot
+어묵전골|練り物チョンゴル|Fish cake hot pot
+`.split("\n").map((l) => l.split("|")));
