@@ -1065,3 +1065,11 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) :is(.home-tiles .cellar-cta, .home-tiles .segtabs button:not(.active), #pRecTile) { background: linear-gradient(rgba(255,255,255,.2), rgba(255,255,255,.2)), var(--g-hero, var(--accent)) !important; color: #fbf3e6; }
 }
+
+/* v257: 라이트 모드 배경 사진 — 크림색 막을 낮추고 흐림을 줄여 사진이 살아 보이게 (다크 모드는 그대로) */
+:root[data-theme="light"] #bgPhoto::before { filter: blur(1px) saturate(.9); }
+:root[data-theme="light"] #bgPhoto::after { background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 30%, transparent) 0%, color-mix(in srgb, var(--bg) 40%, transparent) 50%, color-mix(in srgb, var(--bg) 60%, transparent) 100%); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) #bgPhoto::before { filter: blur(1px) saturate(.9); }
+  :root:not([data-theme="dark"]) #bgPhoto::after { background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 30%, transparent) 0%, color-mix(in srgb, var(--bg) 40%, transparent) 50%, color-mix(in srgb, var(--bg) 60%, transparent) 100%); }
+}
