@@ -1026,3 +1026,7 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 
 /* v235: 음식 탭 예시 버튼 글자를 가운데 배치 */
 .segtabs[data-seg="pairEx"] button { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; }
+
+/* v236: 음식 탭 최근 검색한 음식·예시 버튼 배경을 20% 옅게 (흰색 막을 배경 위에만) */
+#pRecTile, .segtabs[data-seg="pairEx"] button { position: relative; isolation: isolate; overflow: hidden; }
+#pRecTile::before, .segtabs[data-seg="pairEx"] button::before { content: ""; position: absolute; inset: 0; background: #fff; opacity: .2; z-index: -1; border-radius: inherit; pointer-events: none; }
