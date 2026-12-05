@@ -1028,3 +1028,12 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 /* v236: 음식 탭 최근 검색한 음식 버튼 배경을 20% 옅게 (흰색 막을 배경 위에만) */
 #pRecTile { position: relative; isolation: isolate; overflow: hidden; }
 #pRecTile::before { content: ""; position: absolute; inset: 0; background: #fff; opacity: .2; z-index: -1; border-radius: inherit; pointer-events: none; }
+
+/* v240: 오늘의 페어링 추천 TOP 5 목록 */
+.d-pair .d-ranks { display: grid; gap: 6px; margin-top: 10px; }
+.d-pair .d-rank { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: rgba(0,0,0,.05); color: inherit; text-decoration: none; }
+.d-pair .d-rank i { font-style: normal; font-weight: 800; text-align: center; opacity: .7; }
+.d-pair .d-rank span { font-size: calc(14px * var(--fs)); overflow-wrap: anywhere; }
+.d-pair .d-rank b { font-size: calc(15px * var(--fs)); }
+.d-pair .d-rank b small { font-size: .7em; font-weight: 500; }
+.d-pair .d-rank.top { background: color-mix(in srgb, var(--accent) 16%, transparent); }

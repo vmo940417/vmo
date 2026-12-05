@@ -17,14 +17,14 @@
     const foods = P.data.foods.filter((f) => f.cuisine !== "안주·디저트" || dayNo() % 3 === 0);
     const f = pick(foods, 1); if (!f) return "";
     const r = P.engine.pair(f.name_ko).results;
-    const top = r[0], second = r[1];
+    const top = r[0];
     const why = top.reasons[0]?.text || "";
+    const rows = r.slice(0, 5).map((x, i) => `<a class="d-rank${i === 0 ? " top" : ""}" href="#/pair?f=${enc(f.name_ko)}"><i>${i + 1}</i><span>${esc(x.beverage.name_ko)}</span><b>${x.score}<small>점</small></b></a>`).join("");
     return card("d-pair", "🍽 오늘의 페어링 추천", `
-      <a class="d-main" href="#/pair?f=${enc(f.name_ko)}">
-        <div class="d-title">${esc(f.name_ko)} <span class="d-x">×</span> ${esc(top.beverage.name_ko)}</div>
-        <div class="d-score"><b>${top.score}</b>점</div></a>
-      ${why ? `<p class="d-why">✓ ${esc(why)}</p>` : ""}
-      <p class="d-sub">2위 ${esc(second.beverage.name_ko)} ${second.score}점 · <a href="#/pair?f=${enc(f.name_ko)}">전체 순위 보기 ›</a></p>`);
+      <div class="d-title">${esc(f.name_ko)} <span class="d-x">×</span> 어울리는 술 TOP 5</div>
+      ${why ? `<p class="d-why">✓ 1위 · ${esc(why)}</p>` : ""}
+      <div class="d-ranks">${rows}</div>
+      <p class="d-sub"><a href="#/pair?f=${enc(f.name_ko)}">전체 순위 보기 ›</a></p>`);
   }
 
   /* ── 술검색 탭: 오늘의 한 병 ── */
