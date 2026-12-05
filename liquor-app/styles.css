@@ -1056,3 +1056,6 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 .home-tiles .segtabs button[data-k="recent"] .glyph { color: #e8c27a; opacity: .9; }
 .home-tiles .cellar-cta .glyph { color: #8fd6ad; opacity: .9; }
 .home-tiles .segtabs button[data-k="cats"] .glyph { color: #9cc8ff; opacity: .9; }
+
+/* v247: 오늘의 추천 카드 너비를 탭별 큰 메뉴 상자 너비와 맞춤 (좌우 여백 제거) */
+.daily-wrap { margin-left: 0; margin-right: 0; }
