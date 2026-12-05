@@ -992,3 +992,8 @@ html[data-home="1"] .hero2.compact .h2-top .h2-tag { display: none; }
 
 /* v222: 내 셀러 버튼은 병 수만, 술사전에서 찾기는 한 줄로 (총 N종) 표시 */
 .home-tiles .segtabs button b .cnt { font-style: normal; font-weight: 600; font-size: .85em; opacity: .85; }
+
+/* v223: 셀러 시음 적기·숙성 중·정점 지남 병 버튼 크기 15% 축소 (너비·여백·글자 동일 비율) */
+.alerts.a3 .al { width: 85%; justify-self: center; padding: 40px 4px 11px; }
+.alerts.a3 .al b { font-size: min(calc(17.85px * var(--fs)), 5.95vw); }
+.alerts.a3 .al span { font-size: min(calc(9.8px * var(--fs)), 3.06vw); }
