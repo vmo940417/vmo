@@ -937,5 +937,5 @@ html[data-home="1"] .hero2.compact .h2-top .h2-tag { display: none; }
 
 /* v208: 펼쳐진 목록 배경은 선택한 화면 스타일의 색을 옅은 파스텔 톤으로 */
 .hist-scroll.hist-foods, [data-pane-of][data-pane], #pcats, #pfCats {
-  background: color-mix(in srgb, var(--accent) 9%, var(--paper)) !important; }
-.hist-scroll.hist-foods .hist-day, [data-pane-of][data-pane] .hist-day { background: color-mix(in srgb, var(--accent) 9%, var(--paper)); }
+  background: color-mix(in srgb, var(--accent) 15%, var(--paper)) !important; }
+.hist-scroll.hist-foods .hist-day, [data-pane-of][data-pane] .hist-day { background: color-mix(in srgb, var(--accent) 15%, var(--paper)); }
