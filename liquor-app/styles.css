@@ -901,3 +901,11 @@ body { background: transparent; }
 .home-tiles .segtabs button[data-k="cats"]{order:1}
 .home-tiles .cellar-cta{order:2}
 .home-tiles .segtabs button[data-k="recent"]{order:3}
+
+/* v195: 상단 제목을 가운데 정렬 (뒤로가기·설정은 양옆 고정) */
+.topbar { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 6px; }
+.topbar .back { justify-self: start; width: 44px; height: 40px; display: grid; place-items: center; padding: 0; }
+.topbar .back.hidden { display: grid !important; visibility: hidden; pointer-events: none; }
+.topbar h1 { text-align: center; justify-self: stretch; flex: none; }
+.topbar h1 .seal { margin-right: 6px; }
+.topbar .gear { justify-self: end; }
