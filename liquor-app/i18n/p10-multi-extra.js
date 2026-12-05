@@ -13,6 +13,16 @@
   A("국물 닭발", "Pattes de poulet en bouillon épicé", "Zampe di pollo in brodo piccante", "汤汁鸡爪");
   A("숯불 닭발 (직화)", "Pattes de poulet grillées au charbon", "Zampe di pollo alla brace", "炭烤鸡爪");
   A("곱창전골", "Fondue de tripes de bœuf", "Stufato di trippa di manzo", "牛肠火锅");
+  A("굴찜", "Huîtres vapeur", "Ostriche al vapore", "蒸牡蛎");
+  A("굴비찜", "Corvina séchée braisée", "Corvina essiccata brasata", "炖咸黄鱼");
+  A("돼지갈비찜", "Travers de porc braisés", "Costine di maiale brasate", "炖猪排骨");
+  A("닭찜", "Poulet braisé", "Pollo brasato", "炖鸡");
+  A("대구찜", "Morue braisée", "Merluzzo brasato", "炖鳕鱼");
+  A("도미찜", "Dorade vapeur", "Orata al vapore", "蒸鲷鱼");
+  A("전복찜", "Ormeau vapeur", "Abalone al vapore", "蒸鲍鱼");
+  A("낙지찜", "Poulpe braisé", "Polpo brasato", "炖章鱼");
+  A("생태찜", "Lieu braisé", "Merluzzo bianco brasato", "炖明太鱼");
+  A("가자미찜", "Plie braisée", "Passera brasata", "炖比目鱼");
   A("만두전골", "Hotpot aux raviolis", "Stufato di ravioli", "饺子火锅");
   A("불고기전골", "Hotpot de bulgogi", "Stufato di bulgogi", "烤肉火锅");
   A("소고기전골", "Hotpot de bœuf", "Stufato di manzo", "牛肉火锅");

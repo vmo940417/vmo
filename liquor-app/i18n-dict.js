@@ -1137,6 +1137,16 @@ BLT 샌드위치|BLTサンド|BLT sandwich
 낙지전골|タコチョンゴル|Octopus hot pot
 주꾸미전골|テナガダコチョンゴル|Spicy baby octopus hot pot
 어묵전골|練り物チョンゴル|Fish cake hot pot
+굴찜|牡蠣の蒸し物|Steamed oysters
+굴비찜|グルビ蒸し(干しグルクンの蒸し煮)|Braised dried yellow croaker
+돼지갈비찜|豚カルビの蒸し煮|Braised pork ribs
+닭찜|鶏の蒸し煮|Braised chicken
+대구찜|タラの蒸し煮|Braised cod
+도미찜|タイの蒸し物|Steamed sea bream
+전복찜|アワビの蒸し物|Steamed abalone
+낙지찜|タコの蒸し煮|Braised octopus
+생태찜|スケトウダラの蒸し煮|Braised pollock
+가자미찜|カレイの蒸し煮|Braised flounder
 `.split("\n").map((l) => l.split("|")));
 /* 술 스타일·페어링 이유·원칙 — 한국어|日本語|English */
 window.I18N_X.ui.push(...`카베르네 소비뇽|カベルネ・ソーヴィニヨン|Cabernet Sauvignon
@@ -2451,6 +2461,16 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   A("국물 닭발", "Pattes de poulet en bouillon épicé", "Zampe di pollo in brodo piccante", "汤汁鸡爪");
   A("숯불 닭발 (직화)", "Pattes de poulet grillées au charbon", "Zampe di pollo alla brace", "炭烤鸡爪");
   A("곱창전골", "Fondue de tripes de bœuf", "Stufato di trippa di manzo", "牛肠火锅");
+  A("굴찜", "Huîtres vapeur", "Ostriche al vapore", "蒸牡蛎");
+  A("굴비찜", "Corvina séchée braisée", "Corvina essiccata brasata", "炖咸黄鱼");
+  A("돼지갈비찜", "Travers de porc braisés", "Costine di maiale brasate", "炖猪排骨");
+  A("닭찜", "Poulet braisé", "Pollo brasato", "炖鸡");
+  A("대구찜", "Morue braisée", "Merluzzo brasato", "炖鳕鱼");
+  A("도미찜", "Dorade vapeur", "Orata al vapore", "蒸鲷鱼");
+  A("전복찜", "Ormeau vapeur", "Abalone al vapore", "蒸鲍鱼");
+  A("낙지찜", "Poulpe braisé", "Polpo brasato", "炖章鱼");
+  A("생태찜", "Lieu braisé", "Merluzzo bianco brasato", "炖明太鱼");
+  A("가자미찜", "Plie braisée", "Passera brasata", "炖比目鱼");
   A("만두전골", "Hotpot aux raviolis", "Stufato di ravioli", "饺子火锅");
   A("불고기전골", "Hotpot de bulgogi", "Stufato di bulgogi", "烤肉火锅");
   A("소고기전골", "Hotpot de bœuf", "Stufato di manzo", "牛肉火锅");

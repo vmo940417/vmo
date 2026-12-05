@@ -972,4 +972,14 @@ BLT 샌드위치|BLTサンド|BLT sandwich
 낙지전골|タコチョンゴル|Octopus hot pot
 주꾸미전골|テナガダコチョンゴル|Spicy baby octopus hot pot
 어묵전골|練り物チョンゴル|Fish cake hot pot
+굴찜|牡蠣の蒸し物|Steamed oysters
+굴비찜|グルビ蒸し(干しグルクンの蒸し煮)|Braised dried yellow croaker
+돼지갈비찜|豚カルビの蒸し煮|Braised pork ribs
+닭찜|鶏の蒸し煮|Braised chicken
+대구찜|タラの蒸し煮|Braised cod
+도미찜|タイの蒸し物|Steamed sea bream
+전복찜|アワビの蒸し物|Steamed abalone
+낙지찜|タコの蒸し煮|Braised octopus
+생태찜|スケトウダラの蒸し煮|Braised pollock
+가자미찜|カレイの蒸し煮|Braised flounder
 `.split("\n").map((l) => l.split("|")));
