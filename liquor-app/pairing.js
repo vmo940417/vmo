@@ -330,7 +330,7 @@ function renderPair() {
   function cellarFoodPool() {
     const list = A().cellar?.()?.pairingList() || [];
     if (!list.length) return new Set();
-    return new Set(DATA.foods.filter((f) => cellarRows(f, list).some((r) => r.x.st.c !== "aging" && r.score >= 55)).map((f) => f.name_ko));
+    return new Set(DATA.foods.filter((f) => cellarRows(f, list).some((r) => r.x.st.c !== "aging" && r.score >= 70)).map((f) => f.name_ko));
   }
   function cellarPicksHTML(food, list) {
     const { esc, enc } = A();
