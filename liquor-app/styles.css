@@ -1020,3 +1020,6 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 /* v233: 하단 메뉴 탭 그라데이션을 20% 옅게 (흰색 막을 배경 위에만) */
 :root:not(:is([data-style="portal"], [data-style="clean"])) .tabbar { isolation: isolate; }
 :root:not(:is([data-style="portal"], [data-style="clean"])) .tabbar::before { content: ""; position: absolute; inset: 0; background: #fff; opacity: .2; z-index: -1; border-radius: inherit; pointer-events: none; }
+
+/* v234: 하단 메뉴 탭을 아래로 내려 바닥 공백 제거 */
+.tabbar { bottom: calc(2px + env(safe-area-inset-bottom)); }
