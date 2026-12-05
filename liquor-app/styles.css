@@ -1008,3 +1008,6 @@ html[data-home="1"] .hero2.compact .h2-top .h2-tag { display: none; }
 
 /* v229: 주종 버튼 안의 종류별 숫자 20% 더 크게, 15% 더 진하게 */
 .cat-tile small .n { font-size: 1.56em; font-style: normal; font-weight: 700; opacity: 1; }
+
+/* v230: 셀러 분석에서 펼친 항목(details.panel.fold[open]) 배경을 화면 색 기반 파스텔 15%로 */
+details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var(--paper)) !important; }
