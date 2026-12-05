@@ -980,3 +980,9 @@ html[data-home="1"] .hero2.compact .h2-top .h2-tag { display: none; }
 
 /* v219: 최근 본 술 목록을 버튼 바로 아래 전체 너비로 배치 */
 .home-tiles > [data-pane-of="home"][data-pane="recent"] { grid-column: 1 / -1; order: 0; min-width: 0; }
+
+/* v220: 내 셀러·술사전에서 찾기 — 한 줄씩 전체 너비, 내 셀러 위·술사전 아래, 배경 10% 옅게 */
+.home-tiles { grid-template-columns: 1fr; }
+.home-tiles .cellar-cta { order: 1; position: relative; overflow: hidden; isolation: isolate; }
+.home-tiles .segtabs button[data-k="cats"] { order: 2; }
+.home-tiles .cellar-cta::before, .home-tiles .segtabs button[data-k="cats"]::before { content: ""; position: absolute; inset: 0; background: #fff; opacity: .1; z-index: -1; border-radius: inherit; pointer-events: none; }
