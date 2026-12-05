@@ -2332,8 +2332,8 @@ window.I18N_X.ui.push(...`미국 소매가에서 수입 마진 제외 추정|米
 스타일 소개|スタイル紹介|About this style
 주종으로 찾기|お酒の種類で探す|Find by drink type
 보유 술의 시세·시음 적기·구성을 한눈에 봐요.|保有するお酒の相場・飲み頃・構成をひと目で確認できます。|See your cellar's value, drinking windows and mix at a glance.
-오늘의 한 잔|今日の一杯|Tonight's Glass
-마시고 싶은 술을 찾아보세요.|飲みたいお酒を探しましょう。|Find the drink you're in the mood for.
+오늘의 한잔은?|今日の一杯は？|Tonight's Glass?
+마시고 싶은 술로 찰떡궁합 음식을 찾으세요!|飲みたいお酒で、ぴったりの料理を探しましょう！|Pick a drink and find the perfect food pairing!
 음식을 입력하면 어울리는 술을 점수 순으로 골라 드려요.|料理を入れると、合うお酒をスコア順に選びます。|Enter a dish and we'll rank the drinks that pair best.
 술 이름 검색|お酒の名前で検索|Search drinks
 음식 이름 검색|料理名で検索|Search dishes

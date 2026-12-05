@@ -779,7 +779,7 @@ function renderSearch(q) {
   view.innerHTML = `
     <section class="home-hero hero2">
       <div class="h2-top"><span class="h2-tag">Drink Finder</span><span class="h2-right"><span class="h2-idx">02 / DRINK</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></span></div>
-      <div class="h2-main"><div class="h2-txt"><h2>오늘의 한 잔</h2><p>마시고 싶은 술을 찾아보세요.</p></div>
+      <div class="h2-main"><div class="h2-txt"><h2>오늘의 한잔은?</h2><p>마시고 싶은 술로 찰떡궁합 음식을 찾으세요!</p></div>
         <img class="h2-thumb" src="bg/thumb-search.webp" alt="" /></div>
       ${searchStack({ form: "sform", input: "q", placeholder: t("술 이름 검색"), value: q, acts: [
         { act: "voice", icon: ICO.mic, emo: "🎙️", label: t("음성 검색"), sub: t("술 이름을 말해 보세요") },
@@ -1612,7 +1612,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v249";
+const APP_VERSION = "2026.11-v250";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
