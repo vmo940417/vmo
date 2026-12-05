@@ -969,3 +969,7 @@ html[data-home="1"] .hero2.compact .h2-top .h2-tag { display: none; }
 
 /* v215: 큰 메뉴 상자의 제목·설명을 이미지를 뺀 빈 공간의 중앙에 배치 */
 .hero2 .h2-txt { text-align: center; }
+
+/* v216: 주종 버튼 배경색을 50% 옅게 — 배경 위에만 흰색 막을 깔고 글씨·병 아이콘은 그대로 */
+.cat-tile { isolation: isolate; }
+.cat-tile::before { content: ""; position: absolute; inset: 0; background: #fff; opacity: .5; z-index: -1; border-radius: inherit; pointer-events: none; }
