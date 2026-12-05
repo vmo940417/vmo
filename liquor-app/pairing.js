@@ -269,7 +269,7 @@ function renderPair() {
       ${hist}`;
     $("#pRecTile")?.addEventListener("click", () => { const box = $("#pRecBox"), tile = $("#pRecTile"); const open = box.classList.toggle("hidden") === false; tile.classList.toggle("active", open); tile.setAttribute("aria-expanded", open); });
     $("#pchips").onclick = (e) => { const b = e.target.closest("[data-f]"); if (b) submit(b.dataset.f); };
-    if (!food) { drawExample(); return; }
+    if (!food) { $("#presult").innerHTML = ""; return; }
 
     recent.add(food);
     const res = engine.pair(food);
@@ -360,16 +360,6 @@ function renderPair() {
     const known = engine.findFood(q), food = known || engine.parseFood(q);
     const list = A().cellar?.()?.pairingList() || [];
     return { food, known: !!known, html: list.length ? cellarPicksHTML(food, list) : "" };
-  }
-  function drawExample() {
-    const { $ } = A();
-    const res = engine.pair("삼겹살");
-    const { segTabs, wireSeg } = A();
-    $("#presult").innerHTML = `
-      ${segTabs("pairEx", [{ k: "ex", label: "💡 예시 · 삼겹살 구이에 어울리는 술" }])}
-      <div class="list" data-pane-of="pairEx" data-pane="ex">${res.results.slice(0, 5).map((r, i) => styleRow(r, i + 1, res.food.name_ko)).join("")}</div>`;
-    wireSeg($("#presult"));
-    window.Daily?.mount($("#presult"), "pair");
   }
   function styleRow(r, rank, foodName) {
     const { esc, enc } = A();
