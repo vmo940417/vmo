@@ -637,4 +637,14 @@
   A("뒤로가기를 두 번 더 누르면 앱이 종료돼요", "Appuyez encore deux fois sur retour pour quitter", "Premi indietro altre due volte per uscire", "再按两次返回键退出应用"); A("한 번 더 누르면 앱이 종료돼요", "Appuyez encore une fois pour quitter", "Premi ancora una volta per uscire", "再按一次返回键退出应用");
   A("📚 주종으로 찾기", "📚 Chercher par type de boisson", "📚 Cerca per tipo di bevanda", "📚 按酒类查找");
   A("구글 지도 ↗", "Google Maps ↗", "Google Maps ↗", "谷歌地图 ↗");
+  A("태국식 라임 생선찜", "Poisson vapeur au citron vert à la thaïe", "Pesce al vapore al lime in stile thailandese", "泰式青柠蒸鱼");
+  A("인도네시아식 바나나잎 생선찜", "Poisson vapeur en feuille de bananier (Pepes Ikan)", "Pesce al vapore nelle foglie di banano (Pepes Ikan)", "香蕉叶蒸鱼(Pepes Ikan)");
+  A("도미 사카무시 (일본식 술찜)", "Daurade cuite au saké à la vapeur", "Orata cotta al vapore nel sakè", "清酒蒸鲷鱼");
+  A("무시도리 (일본식 닭 찜)", "Poulet vapeur à la japonaise", "Pollo al vapore alla giapponese", "日式蒸鸡");
+  A("생선 파피요트 (종이포일 찜)", "Poisson en papillote", "Pesce al cartoccio", "纸包蒸鱼");
+  A("스팀 랍스터", "Homard à la vapeur", "Aragosta al vapore", "蒸龙虾");
+  A("펀정러우 (쌀가루 찜 돼지고기)", "Porc vapeur à la farine de riz (Fen Zheng Rou)", "Maiale al vapore con farina di riso (Fen Zheng Rou)", "粉蒸肉");
+  A("롄예판 (연잎밥)", "Riz vapeur aux feuilles de lotus", "Riso al vapore nelle foglie di loto", "荷叶饭");
+  A("이들리 (남인도 쌀떡 찜)", "Idli (gâteaux de riz vapeur)", "Idli (tortine di riso al vapore)", "蒸米糕(Idli)");
+  A("도클라 (구자라트 찜 빵)", "Dhokla (gâteau salé vapeur)", "Dhokla (torta salata al vapore)", "蒸鹰嘴豆糕(Dhokla)");
 })();

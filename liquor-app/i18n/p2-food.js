@@ -982,4 +982,14 @@ BLT 샌드위치|BLTサンド|BLT sandwich
 낙지찜|タコの蒸し煮|Braised octopus
 생태찜|スケトウダラの蒸し煮|Braised pollock
 가자미찜|カレイの蒸し煮|Braised flounder
+태국식 라임 생선찜|タイ風ライム蒸し魚|Thai-style lime steamed fish
+인도네시아식 바나나잎 생선찜|バナナの葉蒸し魚(ペペス・イカン)|Banana-leaf steamed fish (Pepes Ikan)
+도미 사카무시 (일본식 술찜)|鯛の酒蒸し|Sea bream sake-steamed
+무시도리 (일본식 닭 찜)|蒸し鶏|Steamed chicken (mushi-dori)
+생선 파피요트 (종이포일 찜)|魚のパピヨット(紙包み蒸し)|Fish en papillote
+스팀 랍스터|ロブスターの蒸し物|Steamed lobster
+펀정러우 (쌀가루 찜 돼지고기)|蒸し豚のライス粉まぶし(フェンジョンロウ)|Steamed pork with rice flour (Fen Zheng Rou)
+롄예판 (연잎밥)|蓮の葉蒸しご飯|Lotus-leaf steamed rice
+이들리 (남인도 쌀떡 찜)|イドゥリ(蒸し米餅)|Idli (steamed rice cakes)
+도클라 (구자라트 찜 빵)|ドクラ(蒸しケーキ)|Dhokla (steamed savory cake)
 `.split("\n").map((l) => l.split("|")));
