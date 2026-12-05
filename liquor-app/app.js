@@ -875,6 +875,8 @@ function drawHome(out) {
     <div data-pane-of="home" data-pane="cats">${catGrid()}</div>
     <div data-pane-of="home" data-pane="recent">${recentAll.length ? `<div class="hist-scroll">${histGroups(recentAll, store.get("recentAt", {}), itemRow)}</div>` : `<p class="hint" style="text-align:center">${t("아직 본 술이 없어요")}</p>`}</div>`;
   wireSeg(out);
+  // 최근 본 술 목록을 최근 본 술 버튼 바로 아래(타일 격자 안)로 옮김
+  out.querySelector(".home-tiles")?.appendChild(out.querySelector('[data-pane-of="home"][data-pane="recent"]'));
   window.Daily?.mount(out, "search");
   out.querySelectorAll(".cat-tile").forEach((t) => (t.onclick = () => go("#/browse/" + t.dataset.cat)));
   $("#cellarCta")?.addEventListener("click", () => go("#/cellar"));
@@ -1610,7 +1612,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v218";
+const APP_VERSION = "2026.11-v219";
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

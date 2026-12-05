@@ -977,3 +977,6 @@ html[data-home="1"] .hero2.compact .h2-top .h2-tag { display: none; }
 /* v218: 최근 본 술 버튼 — 숫자를 글자 오른쪽에, 높이 10% 축소, 위치를 술사전·내 셀러 위로 이동 */
 .home-tiles .segtabs button[data-k="recent"] { order: 0; min-height: 52px; flex-direction: row; align-items: center; justify-content: center; gap: 8px; }
 .home-tiles .segtabs button[data-k="recent"] span { white-space: nowrap; }
+
+/* v219: 최근 본 술 목록을 버튼 바로 아래 전체 너비로 배치 */
+.home-tiles > [data-pane-of="home"][data-pane="recent"] { grid-column: 1 / -1; order: 0; min-width: 0; }
