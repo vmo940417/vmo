@@ -986,3 +986,6 @@ html[data-home="1"] .hero2.compact .h2-top .h2-tag { display: none; }
 .home-tiles .cellar-cta { order: 1; position: relative; overflow: hidden; isolation: isolate; }
 .home-tiles .segtabs button[data-k="cats"] { order: 2; }
 .home-tiles .cellar-cta::before, .home-tiles .segtabs button[data-k="cats"]::before { content: ""; position: absolute; inset: 0; background: #fff; opacity: .1; z-index: -1; border-radius: inherit; pointer-events: none; }
+
+/* v221: 내 셀러 버튼 글씨를 버튼 중앙에 배치 (술사전에서 찾기와 동일) */
+.home-tiles .cellar-cta { align-items: center; text-align: center; }
