@@ -949,3 +949,9 @@ html[data-home="1"] .hero2.compact .h2-top .h2-tag { display: none; }
 .cat-tile.wide .glyph .btl { width: 27px; height: 35px; }
 .cat-tile b { font-size: calc(11px * var(--fs)); line-height: 1.2; }
 .cat-tile small { font-size: calc(7px * var(--fs)); line-height: 1.25; }
+
+/* v212: 주종 버튼 너비 확대, 버튼 사이 배경 투명 */
+[data-pane-of="home"][data-pane="cats"] { background: transparent !important; }
+.cat-grid { gap: 8px; }
+.cat-tile { width: 100%; }
+.cat-tile.wide { width: 100%; justify-self: stretch; }
