@@ -1042,3 +1042,8 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 .home-tiles .cellar-cta::before, .home-tiles .segtabs button::before, #pRecTile::before { display: none; }
 .home-tiles .cellar-cta, .home-tiles .segtabs button:not(.active), #pRecTile { background: color-mix(in srgb, var(--accent) 5%, var(--paper)) !important; color: var(--ink); border-color: transparent; }
 .home-tiles .cellar-cta, .home-tiles .segtabs button:not(.active) { color: var(--ink); }
+
+/* v243: 내 셀러 버튼에 술병 그림 추가 (술사전·최근 본 술과 같은 위치) */
+.home-tiles .cellar-cta { position: relative; overflow: hidden; padding-right: 46px; }
+.home-tiles .cellar-cta .glyph { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); opacity: .45; color: var(--accent); pointer-events: none; }
+.home-tiles .cellar-cta .glyph .btl { width: 26px; height: 34px; }
