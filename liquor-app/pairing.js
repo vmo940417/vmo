@@ -278,7 +278,7 @@
     $("#presult").dataset.paneOf = "pair"; $("#presult").dataset.pane = "list";
     // 술 종류 필터를 누른 뒤에는 목록을 열어 둔다
     // 검색하면 결과를 바로 펼친다: 셀러에 맞는 병이 있으면 '내 셀러에서 찾기', 없으면 '주종으로 찾기'
-    $("#pseg").innerHTML = segTabs("pair", [{ k: "list", label: "📚 주종으로 찾기", n: rows.length }, { k: "cellar", label: "🍷 내 셀러에서 찾기" }], filter !== "all" || !hasCellar ? "list" : "cellar");
+    $("#pseg").innerHTML = segTabs("pair", [{ k: "list", label: "📚 주종으로 찾기", n: rows.length }, { k: "cellar", label: "🍷 내 셀러에서 찾기" }], "list");
     wireSeg(view, () => $("#pseg").scrollIntoView({ block: "start", behavior: "smooth" }));
     // 검색 결과가 화면 아래에 가려지지 않게: 결과 버튼 위치로 바로 내려 준다
     requestAnimationFrame(() => $("#pseg").scrollIntoView({ block: "start" }));
