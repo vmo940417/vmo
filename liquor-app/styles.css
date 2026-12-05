@@ -1023,3 +1023,6 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 
 /* v234: 하단 메뉴 탭을 아래로 내려 바닥 공백 제거 */
 .tabbar { bottom: calc(2px + env(safe-area-inset-bottom)); }
+
+/* v235: 음식 탭 예시 버튼 글자를 가운데 배치 */
+.segtabs[data-seg="pairEx"] button { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; }
