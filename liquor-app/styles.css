@@ -932,5 +932,5 @@ html[data-home="1"] .hero2.compact .h2-top .h2-tag { display: none; }
 .alerts.a3 .al span { color: inherit; opacity: .92; }
 .alerts.a3 .al.ready { background: linear-gradient(170deg, #3f9268, #1f5a3b); color: #fff; box-shadow: 0 10px 22px -12px rgba(31,90,59,.7); }
 .alerts.a3 .al.aging { background: linear-gradient(170deg, #4a7fb8, #1f3f6b); color: #fff; box-shadow: 0 10px 22px -12px rgba(31,63,107,.7); }
-.alerts.a3 .al.past { background: linear-gradient(170deg, #e7e1d7, #c9beae); color: #5a5148; box-shadow: none; }
-.alerts.a3 .al.past::before { opacity: .35; }
+.alerts.a3 .al.past { background: linear-gradient(170deg, #c8483f, #8e2420); color: #fff; box-shadow: 0 10px 22px -12px rgba(142,36,32,.7); }
+.alerts.a3 .al.past::before { opacity: .3; }

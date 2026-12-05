@@ -533,7 +533,7 @@ export function setupCellar(ctx) {
       <div class="panel" data-pane-of="cellar" data-pane="pair"><h3>페어링 검색</h3><p class="hint" style="margin:0 0 10px">음식을 고르면 내 셀러에 있는 술 중에서만 어울리는 병을 점수 순으로 골라 드려요</p>
         ${SA().searchStack({ form: "pfForm", input: "pfQ", placeholder: SA().t("단어로 검색 (광어회, 마라탕)"), value: store.get("cellar.pq", ""), acts: [
           { act: "voice", icon: SA().ICO.mic, label: SA().t("음성으로 검색"), sub: SA().t("음식 이름을 말해 보세요") },
-          { act: "cat", icon: SA().ICO.grid, label: SA().t("분류로 검색"), sub: SA().t("분류에서 음식을 고르면 내 셀러에서 찾아요") },
+          { act: "cat", icon: SA().ICO.grid, label: SA().t("분류/상황별 검색"), sub: SA().t("한식·중식 등 분류나 하이볼·혼술 등 상황에서 골라요") },
         ] })}
         <div id="pfCats"></div>
         <div id="pick"></div></div>
@@ -598,19 +598,30 @@ export function setupCellar(ctx) {
       pfv.querySelector('[data-act="voice"]').onclick = () => SA().voiceInput((v) => { pfQ.value = v; pfQ.dispatchEvent(new Event("input")); run(v); });
       // 분류로 검색: 페어링 탭과 같은 분류 → 음식, 결과는 내 셀러 술로만
       const catBtn = pfv.querySelector('[data-act="cat"]');
-      const drawCats = (cu) => {
-        const D = P?.data, CU = P?.cuisines || [];
-        if (!D) return;
-        cu = cu || CU[0];
-        $("#pfCats").innerHTML = `<div class="chips p-cats" style="margin-top:10px">${CU.map((c) => `<button class="chip ${c === cu ? "active" : ""}" data-cu="${esc(c)}">${esc(c)}</button>`).join("")}</div>
-          <div class="p-foodgrid">${D.foods.filter((f) => f.cuisine === cu).map((f) => `<button class="chip" data-pf="${esc(f.name_ko)}">${esc(f.name_ko)}</button>`).join("")}</div>`;
+      // 분류로 고르기: 음식 먼저 탭과 같은 화면(P.catPickerHTML), 고른 음식은 내 셀러에서 찾는다
+      let cs = { cat: P?.cuisines?.[0] || "한식", sub: "", occ: "", oc: "", occTab: false };
+      const drawCats = () => {
+        if (!P) return;
+        $("#pfCats").innerHTML = P.catPickerHTML(cs);
         $("#pfCats").onclick = (e) => {
-          const c = e.target.closest("[data-cu]"); if (c) return drawCats(c.dataset.cu);
-          const f = e.target.closest("[data-pf]");
-          if (f) { pfQ.value = f.dataset.pf; pfQ.dispatchEvent(new Event("input")); sug.classList.add("hidden"); catBtn.classList.remove("on"); $("#pfCats").innerHTML = ""; run(f.dataset.pf); $("#pick").scrollIntoView({ block: "start", behavior: "smooth" }); }
+          const hit = (sel) => e.target.closest(sel);
+          let el;
+          if ((el = hit("[data-pick]"))) {
+            const name = el.dataset.pick;
+            pfQ.value = name; pfQ.dispatchEvent(new Event("input")); sug.classList.add("hidden");
+            catBtn.classList.remove("on"); $("#pfCats").innerHTML = ""; run(name);
+            $("#pick").scrollIntoView({ block: "start", behavior: "smooth" }); return;
+          }
+          if ((el = hit("[data-c]"))) cs = { ...cs, cat: el.dataset.c, sub: "", occ: "", oc: "", occTab: false };
+          else if ((el = hit("[data-t]"))) cs = el.dataset.t === "occ" ? { ...cs, occTab: true, occ: "", oc: "" } : { ...cs, occTab: false, cat: P.cuisines[0], sub: "", occ: "", oc: "" };
+          else if ((el = hit("[data-o]"))) cs = { ...cs, occTab: true, occ: el.dataset.o === cs.occ ? "" : el.dataset.o, oc: "" };
+          else if ((el = hit("[data-oc]"))) cs = { ...cs, oc: el.dataset.oc };
+          else if ((el = hit("[data-s]"))) cs = { ...cs, sub: el.dataset.s };
+          else return;
+          drawCats();
         };
       };
-      catBtn.onclick = () => { const on = !catBtn.classList.contains("on"); catBtn.classList.toggle("on", on); if (on) drawCats(); else $("#pfCats").innerHTML = ""; };
+      catBtn.onclick = () => { const on = !catBtn.classList.contains("on"); catBtn.classList.toggle("on", on); if (on) { cs = { ...cs, occ: "", oc: "", occTab: false }; drawCats(); } else $("#pfCats").innerHTML = ""; };
       if (pfQ.value) run(pfQ.value);
     }
     $("#cExp").onclick = exportJSON; $("#cCsv").onclick = exportCSV;
