@@ -925,3 +925,12 @@ html[data-home="1"] .topbar { display: none; }
 html[data-home="1"] .hero2.compact .h2-main { display: none; }
 html[data-home="1"] .hero2.compact .h2-top { display: flex; margin-bottom: 0; }
 html[data-home="1"] .hero2.compact .h2-top .h2-tag { display: none; }
+
+/* v203: 셀러 상태 카드 3종을 색으로 구분 — 시음 적기(초록 채움) · 숙성 중(남색 채움) · 정점 지남(회색 톤다운) */
+.alerts.a3 .al { border: 0; }
+.alerts.a3 .al b { color: inherit; }
+.alerts.a3 .al span { color: inherit; opacity: .92; }
+.alerts.a3 .al.ready { background: linear-gradient(170deg, #3f9268, #1f5a3b); color: #fff; box-shadow: 0 10px 22px -12px rgba(31,90,59,.7); }
+.alerts.a3 .al.aging { background: linear-gradient(170deg, #4a7fb8, #1f3f6b); color: #fff; box-shadow: 0 10px 22px -12px rgba(31,63,107,.7); }
+.alerts.a3 .al.past { background: linear-gradient(170deg, #e7e1d7, #c9beae); color: #5a5148; box-shadow: none; }
+.alerts.a3 .al.past::before { opacity: .35; }
