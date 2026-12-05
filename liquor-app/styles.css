@@ -1012,5 +1012,7 @@ html[data-home="1"] .hero2.compact .h2-top .h2-tag { display: none; }
 /* v230: 셀러 분석에서 펼친 항목(details.panel.fold[open]) 배경을 화면 색 기반 파스텔 15%로 */
 details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var(--paper)) !important; }
 
-/* v231: 하단 메뉴 탭 배경을 화면 스타일 색 기반 파스텔 15%로 (포털·클린 스타일은 기존 배경 유지) */
-.tabbar { background: color-mix(in srgb, var(--accent) 15%, var(--paper)); }
+/* v232: 하단 메뉴 탭을 큰 메뉴 상자(히어로)와 같은 그라데이션·글자색으로 */
+.tabbar { background: var(--g-hero, var(--accent)); border-color: transparent; color: #fbf3e6; box-shadow: 0 14px 30px -14px rgba(0,0,0,.55); }
+.tabbar button { color: rgba(251,243,230,.72); }
+.tabbar button.active { background: rgba(255,255,255,.16); color: #fff; }
