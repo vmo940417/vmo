@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "다시 일어서기",
     "나만의 속도",
     "빛나는 하루",
     "자신감 충전",
@@ -59,15 +58,10 @@
     "하루의 주인공",
     "작은 성취",
     "긍정의 힘",
-    "오늘도 파이팅"
+    "오늘도 파이팅",
+    "속도보다 방향"
   ],
   "uploads": [
-    {
-      "title": "다시 일어서기",
-      "category": "아침 활력 명언",
-      "video_id": "5ohETMqzSXI",
-      "publish_at": null
-    },
     {
       "title": "나만의 속도",
       "category": "아침 활력 명언",
@@ -421,6 +415,12 @@
       "category": "아침 활력 명언",
       "video_id": "9uL8M563p9Y",
       "publish_at": "2026-12-06T18:00:00Z"
+    },
+    {
+      "title": "속도보다 방향",
+      "category": "아침 활력 명언",
+      "video_id": "M3iNOUQNBCE",
+      "publish_at": "2026-12-07T18:00:00Z"
     }
   ]
 }
