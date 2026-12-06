@@ -3143,3 +3143,37 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
     "I prezzi usano prima la media Wine-Searcher ($1) e per gli altri il riferimento locale integrato ($2).",
     "价格优先采用 Wine-Searcher 均价（$1 款），其余使用应用内置的当地参考价（$2 款）。");
 })();
+
+/* v259: 위스키 필터·특성 칩에 남아 있던 한국어 보강 */
+(() => {
+  const X = window.I18N_X;
+  X.ml = X.ml || {};
+  for (const l of ["fr", "it", "zh"]) X.ml[l] = X.ml[l] || {};
+  // [한국어, 日本語, English] + 프랑스어·이탈리아어·중국어
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("종류", "種類", "Type", "Type", "Tipo", "类型");
+  U("더블우드", "ダブルウッド", "DoubleWood", "DoubleWood", "DoubleWood", "双桶陈酿");
+  U("싱글 배럴", "シングルバレル", "Single Barrel", "Fût unique", "Fusto singolo", "单桶");
+  U("배럴 프루프", "バレルプルーフ", "Barrel Proof", "Barrel Proof", "Barrel Proof", "原桶强度");
+  U("배럴 프루프·BiB", "バレルプルーフ・BiB", "Barrel Proof · BiB", "Barrel Proof · BiB", "Barrel Proof · BiB", "原桶强度·BiB");
+  U("피니시·더블우드", "フィニッシュ・ダブルウッド", "Finish · DoubleWood", "Finition · DoubleWood", "Finish · DoubleWood", "后熟·双桶陈酿");
+  U("캐스크 스트렝스", "カスク・ストレングス", "Cask Strength", "Cask Strength", "Cask Strength", "原酒强度");
+})();
+
+/* v259: 위스키 산지·설명 문구 보강 */
+(() => {
+  const X = window.I18N_X;
+  X.ml = X.ml || {};
+  for (const l of ["fr", "it", "zh"]) X.ml[l] = X.ml[l] || {};
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("캐나다", "カナダ", "Canada", "Canada", "Canada", "加拿大");
+  U("오크니", "オークニー", "Orkney", "Orcades", "Orcadi", "奥克尼");
+  U("아일오브스카이", "アイル・オブ・スカイ", "Isle of Skye", "Île de Skye", "Isola di Skye", "斯凯岛");
+  U("스카이섬", "スカイ島", "Isle of Skye", "Île de Skye", "Isola di Skye", "斯凯岛");
+  U("더블린", "ダブリン", "Dublin", "Dublin", "Dublino", "都柏林");
+  U("이란", "イラン", "Iran", "Iran", "Iran", "伊朗");
+  U("코츠월드", "コッツウォルズ", "Cotswolds", "Cotswolds", "Cotswolds", "科茨沃尔德");
+  U("노퍽", "ノーフォーク", "Norfolk", "Norfolk", "Norfolk", "诺福克");
+  U("특징", "特徴", "Features", "Caractéristiques", "Caratteristiche", "特点");
+  U("국내 병입 블렌디드 위스키", "国内瓶詰めブレンデッドウイスキー", "Domestic-bottled blended whisky", "Whisky mélangé embouteillé en Corée", "Blended whisky imbottigliato in Corea", "国内灌装调和威士忌");
+})();
