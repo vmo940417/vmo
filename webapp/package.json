@@ -1,0 +1,7 @@
+{
+  "name": "wae-umjigyeo-webapp",
+  "private": true,
+  "version": "1.0.0",
+  "description": "왜 움직여 — 서버 없는 정적 웹앱판 (Vercel 서버리스 프록시로 CORS 우회)",
+  "engines": { "node": ">=18" }
+}

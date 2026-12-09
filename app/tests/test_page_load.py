@@ -51,6 +51,39 @@ class TestAndroidPageLoads:
         assert r["ok"], r.get("error")
 
 
+class TestWebappPageLoads:
+    """webapp/ 은 안드로이드판 index.html 을 거의 그대로 재사용한다(Bridge/fetch
+    기반으로 통신만 바뀜) — 같은 TDZ 류 배포 사고를 똑같이 잡아야 한다."""
+
+    def test_no_top_level_exception(self):
+        r = run("webapp/index.html", load_real_scripts=True)
+        assert r["ok"], r.get("error")
+
+
+class TestWebappWatchlistRoundTripOnRealPage:
+    WEBAPP = "webapp/index.html"
+
+    def test_default_samples_shown_when_watchlist_empty(self):
+        r = run(self.WEBAPP, load_real_scripts=True)
+        assert r["ok"], r.get("error")
+        chips = r["elements"]["chips"]["innerHTML"]
+        assert "삼성전자" in chips
+        assert "관심종목에 추가" in chips
+
+    def test_star_then_chip_shows_starred_item(self):
+        probe = """
+        WL.add('005930', '삼성전자');
+        renderChips();
+        globalThis.__PROBE__ = { chips: document.getElementById('chips').innerHTML };
+        """
+        r = run(self.WEBAPP, load_real_scripts=True, probe=probe)
+        assert r["ok"], r.get("error")
+        chips = r["probe"]["chips"]
+        assert "삼성전자" in chips
+        assert "관심종목에서 제거" in chips
+        assert "관심종목에 추가" not in chips
+
+
 class TestAndroidWatchlistRoundTripOnRealPage:
     """App 을 스텁으로 갈아끼우면 인라인 스크립트와 app.js/attribution.js 사이가
     실제로 어긋나 있어도 못 잡는다 — 실제 파일을 전부 로드해서 화면 흐름
