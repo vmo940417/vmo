@@ -640,7 +640,8 @@ function render() {
   }
 }
 function renderRoute() {
-  { const r = location.hash.split("?")[0]; if (r !== lastRoute) { for (const k in SEG) delete SEG[k]; lastRoute = r; } }
+  { const r = location.hash.split("?")[0]; if (r !== lastRoute) { for (const k in SEG) delete SEG[k]; for (const k in SEGP) delete SEGP[k]; lastRoute = r;
+      const hs = history.state; if (hs?.seg && hs.k) { SEG[hs.seg] = hs.k; SEGP[hs.seg] = 1; } } }   // v280: 상세에서 '뒤로' 오면 펼쳐 둔 칸을 다시 연다
   const [, route = "pair", a, b] = location.hash.split(/[\/?]/).map(decodeURIComponent);
   const qs = location.hash.split("?")[1] || "";
   applyTheme();
@@ -749,6 +750,14 @@ function voiceInput(onText) {
 // 처음에는 모두 닫혀 있고, 버튼을 누른 부분만 열린다 (같은 버튼을 다시 누르면 닫힘).
 // 열린 상태는 같은 화면 안에서만 기억한다 (다른 화면으로 가면 다시 닫힘).
 const SEG = {};
+const SEGP = {};   // v280: 펼칠 때 기록을 하나 쌓은 칸 → 휴대폰 '뒤로'는 그 칸만 접는다
+window.addEventListener("popstate", () => {
+  for (const id in SEGP) {
+    if (history.state?.seg === id) continue;
+    delete SEGP[id]; SEG[id] = "";
+    document.querySelectorAll(`.segtabs[data-seg="${CSS.escape(id)}"]`).forEach((n) => n.__show?.(""));
+  }
+});
 function segTabs(id, tabs, open = "") {
   const act = SEG[id] !== undefined ? SEG[id] : open;
   return `<nav class="segtabs" data-seg="${esc(id)}" data-act="${esc(act)}" role="tablist">${tabs.map((x) =>
@@ -765,9 +774,14 @@ function wireSeg(root, onChange) {
     };
     nav.onclick = (e) => {
       const b = e.target.closest("[data-k]"); if (!b) return;
-      const k = nav.dataset.act === b.dataset.k ? "" : b.dataset.k;   // 같은 버튼 → 닫기
+      const prev = nav.dataset.act || "";
+      const k = prev === b.dataset.k ? "" : b.dataset.k;   // 같은 버튼 → 닫기
+      if (k && !prev) { history.pushState({ seg: id, k }, "", location.href); SEGP[id] = 1; }          // 펼침 = 기록 한 칸
+      else if (k && history.state?.seg === id) history.replaceState({ ...history.state, k }, "", location.href);
+      else if (!k && SEGP[id] && history.state?.seg === id) { delete SEGP[id]; SEG[id] = ""; show(""); history.back(); return; }   // 버튼으로 접어도 쌓은 칸을 되돌림
       SEG[id] = k; show(k); if (k) onChange?.(k);
     };
+    nav.__show = show;
     show(nav.dataset.act);
     fitSeg(nav); requestAnimationFrame(() => fitSeg(nav)); setTimeout(() => fitSeg(nav), 120);   // 번역이 적용된 뒤 한 번 더
   });
@@ -1631,7 +1645,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v279";
+const APP_VERSION = "2026.11-v280";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
