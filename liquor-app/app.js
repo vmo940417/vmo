@@ -354,7 +354,7 @@ camInput.addEventListener("change", async () => {
   let shot;
   try { shot = await shrink(f); } catch { toast("사진을 열 수 없어요"); return; }
   shot.file = f;   // 라벨 글자 읽기는 더 큰 원본에서 (label-ocr.js)
-  showLensSheet(shot);
+  showLensSheet(shot, { ai: !!geminiKey() });
 });
 function shrink(file, max = 1600) {
   return new Promise((res, rej) => {
@@ -381,9 +381,96 @@ async function shareToLens(shot, auto) {   // auto: 찍자마자 자동으로 �
   try { await navigator.share({ files: [lensFile(shot)] }); return true; }
   catch (e) { if (e?.name === "AbortError") return false; if (auto) return false; openLensPage(); return true; }   // 사용자가 공유 창을 닫은 경우는 그대로 둔다
 }
+/* ───────── v293: 사진 → Gemini(구글 AI)가 라벨을 읽어 술 이름을 바로 알려 줌 ─────────
+ * 키는 사용자가 구글 AI Studio에서 받아 설정에 넣는다 (휴대폰 안 localStorage에만 저장, 이 앱 서버는 없음).
+ * 모델은 'gemini-flash-latest' 별칭(새 모델이 나오면 자동으로 따라감) → 안 되면 고정 이름으로 한 번 더 */
+const geminiKey = () => String(store.get("gemini", "") || "").trim();
+const GEMINI_MODELS = ["gemini-flash-latest", "gemini-3.8-flash"];
+const GEMINI_PROMPT = `You are a sommelier. Identify the alcoholic beverage in this photo (wine, sake, whisky, cognac, baijiu, soju, makgeolli, beer, etc.) by reading the label carefully, including script/cursive fonts.
+Return JSON only. If no beverage label is visible, set found=false.
+- name: the product name as printed (Latin script if the label is Latin; include appellation/cuvée, e.g. "Meursault Les Grands Charrons"), without producer or vintage
+- producer: winery/distillery/brewery as printed
+- vintage: 4-digit year if printed, else ""
+- name_ko: common Korean name if one exists, else ""
+- native: name in original non-Latin script for Japanese/Chinese/Korean labels, else ""
+- kind: one of wine, sake, whisky, cognac, baijiu, soju, makgeolli, beer, other
+- country, region: as best known
+- confidence: 0..1
+- alts: up to 3 other plausible full names (producer + name) if unsure`;
+const GEMINI_SCHEMA = { type: "OBJECT", properties: {
+  found: { type: "BOOLEAN" }, name: { type: "STRING" }, producer: { type: "STRING" }, vintage: { type: "STRING" }, name_ko: { type: "STRING" }, native: { type: "STRING" },
+  kind: { type: "STRING" }, country: { type: "STRING" }, region: { type: "STRING" }, confidence: { type: "NUMBER" }, alts: { type: "ARRAY", items: { type: "STRING" } } },
+  required: ["found", "name", "producer", "vintage", "kind", "confidence"] };
+const blobB64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(blob); });
+async function geminiCall(model, key, body) {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(body), signal: ctl.signal });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(d?.error?.message || `HTTP ${r.status}`); e.status = r.status; e.reason = d?.error?.status || ""; throw e; }
+    return d;
+  } finally { clearTimeout(timer); }
+}
+async function geminiIdentify(blob, key = geminiKey()) {
+  const body = { contents: [{ parts: [{ inline_data: { mime_type: "image/jpeg", data: await blobB64(blob) } }, { text: GEMINI_PROMPT }] }],
+    generationConfig: { responseMimeType: "application/json", responseSchema: GEMINI_SCHEMA, temperature: 0.1 } };
+  let last;
+  for (const m of GEMINI_MODELS) {
+    try {
+      const d = await geminiCall(m, key, body);
+      const txt = (d.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("");
+      return JSON.parse(txt.replace(/^```(json)?|```$/g, "").trim());
+    } catch (e) { last = e; if (e.status === 400 && /key/i.test(e.message) || e.status === 401 || e.status === 403 || e.status === 429 || e.name === "AbortError") break; }
+  }
+  throw last;
+}
+const geminiErr = (e) => e?.name === "AbortError" ? "응답이 늦어 멈췄어요 (25초)"
+  : e?.status === 429 ? "오늘 무료 사용량을 다 썼거나 너무 자주 눌렀어요. 잠시 뒤 다시 해 보세요"
+  : (e?.status === 400 && /key/i.test(e?.message || "")) || e?.status === 401 || e?.status === 403 ? "API 키가 맞지 않아요. 설정에서 키를 확인해 주세요"
+  : !navigator.onLine ? "인터넷에 연결되어 있지 않아요" : `AI가 읽지 못했어요 (${e?.message || e})`;
+// AI가 알려 준 이름 → 수록된 술 후보 (여러 이름으로 찾아 점수가 높은 순)
+function aiMatches(r) {
+  const qs = [[r.producer, r.name].filter(Boolean).join(" "), r.name, r.name_ko, r.native, ...(r.alts || [])].map((x) => String(x || "").trim()).filter((x) => x.length >= 2);
+  const best = new Map();
+  qs.forEach((q, i) => { for (const [sc, it] of searchScored(q, 12)) { if (sc < 1) continue; const v = sc - i * 0.05; if (!best.has(it.id) || best.get(it.id).v < v) best.set(it.id, { v, it }); } });
+  // 정확한 이름이 없으면 낱말 하나씩 (산지·생산자: Meursault, Bouzereau …) — 흔한 말은 뺀다
+  const STOP = /^(les|la|le|de|du|des|di|del|der|the|and|von|grand|grands|cru|premier|domaine|chateau|château|estate|winery|reserve|réserve|vieilles|vignes|old|year|years|aged|single|malt|blended|whisky|wine|vin|sake|beer)$/i;
+  const words = [...new Set(qs.slice(0, 2).join(" ").split(/[\s,·\-']+/).filter((w) => w.length >= 5 && !STOP.test(w) && !/^\d+$/.test(w)))];
+  // 낱말이 여러 개 맞을수록, 흔하지 않은 낱말일수록, 나라가 같을수록 위로
+  const CTRY = { france: "프랑스", italy: "이탈리아", spain: "스페인", germany: "독일", portugal: "포르투갈", usa: "미국", "united states": "미국", australia: "호주", "new zealand": "뉴질랜드", chile: "칠레", argentina: "아르헨티나", "south africa": "남아공", japan: "일본", china: "중국", korea: "한국", "south korea": "한국", scotland: "스코틀랜드", ireland: "아일랜드", austria: "오스트리아", belgium: "벨기에", mexico: "멕시코" };
+  const ctry = CTRY[String(r.country || "").toLowerCase().trim()] || "";
+  const acc = new Map();
+  for (const w of words) { const hits = searchScored(w, 40).filter((h) => h[0] >= 1), rar = 1 / (1 + Math.log2(Math.max(1, hits.length))); for (const [sc, it] of hits) { if (sc < 1) continue; const a = acc.get(it.id) || { v: 0, it }; a.v += Math.min(sc, 1.1) * 0.75 * (0.5 + rar); acc.set(it.id, a); } }
+  for (const a of acc.values()) { let v = Math.min(0.95, a.v) + (ctry && String(a.it.country || "").includes(ctry) ? 0.08 : 0); v = Math.min(0.97, v); if (!best.has(a.it.id) || best.get(a.it.id).v < v) best.set(a.it.id, { v, it: a.it }); }
+  // 그래도 없으면 라벨 글자 맞추기(생산자·산지 낱말)로 비슷한 술이라도
+  if (window.LabelOCR) if (best.size < 3) for (const c of window.LabelOCR.candidates(qs.slice(0, 2).join(" ")).slice(0, 8)) { const v = c.loose ? 0.62 : 0.8; if (!best.has(c.it.id) || best.get(c.it.id).v < v) best.set(c.it.id, { v, it: c.it }); }
+  return [...best.values()].sort((a, b) => b.v - a.v).filter((x) => x.v >= 0.6).slice(0, 6);
+}
+function drawAI(box, shot, onName) {
+  box.innerHTML = `<div class="ocr-status"><span class="ocr-spin"></span><span>AI가 라벨을 읽는 중…</span></div>`;
+  geminiIdentify(shot.blob).then((r) => {
+    if (!box.isConnected) return;
+    if (!r?.found || !r.name) { box.innerHTML = `<div class="ocr-h">술 라벨을 찾지 못했어요</div><p class="hint ocr-note" style="text-align:left">라벨이 화면에 크게 나오게 다시 찍어 보세요.</p>`; return; }
+    const full = [r.producer, r.name, r.vintage].filter(Boolean).join(" ");
+    onName?.([r.producer, r.name].filter(Boolean).join(" "));
+    const list = aiMatches(r), sub = [r.name_ko, [r.region, r.country].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
+    box.innerHTML = `<div class="ai-hit"><small>AI가 찾은 술${r.confidence < 0.5 ? " · 확실하지 않아요" : ""}</small><b>${esc(full)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}
+        <a class="btn gold" href="#/web/${enc([r.producer, r.name].filter(Boolean).join(" "))}/overview">이 술 정보 보기</a></div>
+      ${list.length ? `<div class="ocr-h">${list[0].v >= 1 ? "수록된 술 중 이 술인가요?" : "수록된 술 중 비슷한 술"} <small>${list.length}건</small></div><div class="list ocr-list">${list.map((x) => itemRow(x.it)).join("")}</div>`
+        : `<p class="hint ocr-note" style="text-align:left">수록된 ${DB.length.toLocaleString()}종 중에는 없어요. ‘이 술 정보 보기’로 웹에서 찾아 드려요.</p>`}`;
+    box.querySelectorAll(".item[data-id]").forEach((el) => (el.onclick = () => { box.closest(".sheet-wrap")?.remove(); go(`#/item/${enc(el.dataset.id)}/overview`); }));
+    box.querySelector(".ai-hit a").addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); const h = e.currentTarget.getAttribute("href"); box.closest(".sheet-wrap")?.remove(); go(h); });
+  }).catch((e) => {
+    if (!box.isConnected) return;
+    box.innerHTML = `<div class="ocr-h">${esc(geminiErr(e))}</div><p class="hint ocr-note" style="text-align:left">아래 구글 렌즈나 기기 안 글자 읽기로 찾을 수 있어요.</p>`;
+    box.closest(".sheet")?.querySelector(".lens-alt")?.classList.remove("hidden");
+  });
+}
+
 // v292: 사진 검색은 처음부터 구글 렌즈로 — 렌즈가 알아낸 이름을 복사해 돌아오면 바로 수록된 술에서 찾아 보여 준다
 //  (렌즈는 외부 사이트에 결과를 돌려주지 않아 '복사 → 돌아오기'만 사람이 한다. 기기 안 라벨 읽기는 보조로 남김)
-function showLensSheet(shot) {
+function showLensSheet(shot, { ai } = {}) {
   $("#lensSheet")?.remove();
   const el = document.createElement("div");
   el.id = "lensSheet"; el.className = "sheet-wrap";
@@ -391,8 +478,10 @@ function showLensSheet(shot) {
       <div class="grab"></div>
       <div class="ocr-top">
         <img class="shot-thumb" src="${shot.url}" alt="찍은 사진" />
-        <div><h3 class="sheet-h">구글 렌즈로 찾기</h3><p class="hint" style="margin:0">렌즈가 알아낸 술 이름을 복사해 돌아오면 바로 찾아 드려요</p></div>
+        <div><h3 class="sheet-h">${ai ? "사진 속 술 찾기" : "구글 렌즈로 찾기"}</h3><p class="hint" style="margin:0">${ai ? "구글 AI(Gemini)가 라벨을 읽어 바로 찾아 드려요" : "렌즈가 알아낸 술 이름을 복사해 돌아오면 바로 찾아 드려요"}</p></div>
       </div>
+      ${ai ? `<div class="ocr-box ai-box"></div>` : `<p class="hint ai-tip">설정에 <b>Gemini 키</b>를 넣으면 사진만 찍어도 이름을 바로 찾아요 · <a href="#/settings" data-a="toset">설정하기</a></p>`}
+      <div class="lens-alt ${ai ? "hidden" : ""}">
       <ol class="lens-steps">
         <li><b>구글 렌즈 열기</b> → 공유 화면에서 <b>Google 렌즈</b> 선택</li>
         <li>렌즈 결과에서 술 이름을 <b>길게 눌러 복사</b></li>
@@ -402,18 +491,20 @@ function showLensSheet(shot) {
         <button class="btn gold" type="button" data-a="lens">구글 렌즈 열기</button>
         <button class="btn" type="button" data-a="paste">붙여넣고 찾기</button>
       </div>
-      <div class="ocr-box"></div>
+      ${ai ? "" : `<div class="ocr-box"></div>`}
+      </div>
       <form class="lens-name" id="lensName" autocomplete="off">
         <label for="lensQ">이름으로 찾기</label>
         <div class="lens-name-row"><input id="lensQ" type="search" enterkeyhint="search" placeholder="예) Meursault Les Grands Charrons" /><button class="btn" type="submit">찾기</button></div>
       </form>
       <div class="linkbtns">
-        <button class="btn ghost" type="button" data-a="ocr">기기에서 라벨 글자 읽기</button>
+        ${ai ? `<button class="btn ghost" type="button" data-a="showlens">구글 렌즈로 찾기</button>` : `<button class="btn ghost" type="button" data-a="ocr">기기에서 라벨 글자 읽기</button>`}
         <button class="btn ghost" type="button" data-a="retake">다시 찍기</button>
       </div>
     </div>`;
   document.body.appendChild(el);
   const box = el.querySelector(".ocr-box"), q = el.querySelector("#lensQ");
+  el.querySelector("[data-a=toset]")?.addEventListener("click", () => el.remove());
   let sent = false, last = "";
   const close = () => { el.remove(); document.removeEventListener("visibilitychange", onBack); };
   const show = (text) => {
@@ -433,7 +524,8 @@ function showLensSheet(shot) {
   el.querySelector(".sheet-bg").onclick = close;
   el.querySelector("[data-a=lens]").onclick = () => lens(false);
   el.querySelector("[data-a=paste]").onclick = () => readClip(false);
-  el.querySelector("[data-a=ocr]").onclick = (e) => { e.currentTarget.remove(); window.LabelOCR?.attach(box, shot, { onText: (t) => { if (!q.value) q.value = t; } }); };
+  el.querySelector("[data-a=showlens]")?.addEventListener("click", (e) => { e.currentTarget.remove(); el.querySelector(".lens-alt").classList.remove("hidden"); lens(false); });
+  el.querySelector("[data-a=ocr]")?.addEventListener("click", (e) => { e.currentTarget.remove(); window.LabelOCR?.attach(box, shot, { onText: (t) => { if (!q.value) q.value = t; } }); });
   el.querySelector("[data-a=retake]").onclick = () => { close(); openCamera(); };
   el.querySelector("#lensName").onsubmit = (e) => {
     e.preventDefault();
@@ -441,7 +533,8 @@ function showLensSheet(shot) {
     close(); go(`#/search?q=${enc(v)}`);
   };
   new MutationObserver((_, o) => { if (!document.body.contains(el)) { document.removeEventListener("visibilitychange", onBack); o.disconnect(); } }).observe(document.body, { childList: true });
-  lens(true).catch(() => {});   // 찍자마자 렌즈로 (휴대폰이 막으면 '구글 렌즈 열기'를 누르면 됨)
+  if (ai) drawAI(box, shot, (v) => { if (!q.value) q.value = v; });
+  else lens(true).catch(() => {});   // 찍자마자 렌즈로 (휴대폰이 막으면 '구글 렌즈 열기'를 누르면 됨)
 }
 
 /* ───────── 외부 링크 ─────────
@@ -1827,6 +1920,19 @@ function renderSettings() {
       <div class="chips" id="d2Pick" style="margin:0;padding:0">${[[0, "기존 디자인"], [1, "새 시안"]].map(([k, v]) => `<button class="chip ${+store.get("d2", false) === k ? "active" : ""}" data-d2="${k}">${v}</button>`).join("")}</div>
       <p class="hint" style="margin:12px 0 0">고르는 즉시 앱 전체에 적용돼요. 와인·사케 등 술 종류별 색은 구분을 위해 그대로 둡니다.</p>
     </div>
+    <div class="panel" id="aiPanel">
+      <h3>사진 검색 AI (Gemini)</h3>
+      <p class="hint" style="margin-top:0">키를 넣어 두면 <b>사진만 찍어도</b> 구글 AI가 라벨(필기체 포함)을 읽어 술 이름을 바로 알려 줘요. 키는 이 휴대폰에만 저장돼요.</p>
+      <div class="gem-state ${geminiKey() ? "on" : ""}">${geminiKey() ? `✓ 키 등록됨 (…${esc(geminiKey().slice(-4))})` : "키가 없어요 — 지금은 구글 렌즈 방식으로 찾아요"}</div>
+      <div class="lens-name-row" style="margin-top:10px"><input id="gemKey" type="password" autocomplete="off" placeholder="AIza로 시작하는 키 붙여넣기" /><button class="btn" id="gemSave">저장</button></div>
+      ${geminiKey() ? `<div class="linkbtns"><button class="btn ghost" id="gemTest">키 확인하기</button><button class="btn ghost" id="gemDel">키 지우기</button></div>` : ""}
+      <ol class="lens-steps">
+        <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><b>구글 AI Studio 키 페이지</b></a> 열기 (구글 계정 로그인)</li>
+        <li><b>API 키 만들기</b>(Create API key) 누르기</li>
+        <li>만들어진 키를 복사해 위 칸에 붙여넣고 <b>저장</b></li>
+      </ol>
+      <p class="hint" style="margin:0">무료 사용량 안에서는 요금이 나오지 않아요 (결제 정보를 등록하지 않으면 유료로 넘어가지 않음). 사진은 인식에만 쓰여 구글로 전송돼요.</p>
+    </div>
     <div class="panel">
       <h3>데이터</h3>
       <p class="hint" style="margin-top:0">앱 버전 ${APP_VERSION} · 수록 ${DB.length.toLocaleString()}종 · 내가 수정한 술 ${nEdit}건 · 내가 저장한 술 ${nUser}건</p>
@@ -1844,6 +1950,14 @@ function renderSettings() {
   $("#stylePick").onclick = (e) => { const b = e.target.closest("[data-st]"); if (b) { store.set("style", b.dataset.st); applyTheme(); renderSettings(); } };
   view.querySelectorAll(".fontpick").forEach((el) => (el.onclick = (e) => { const b = e.target.closest("[data-fo]"); if (b) { store.set("font", b.dataset.fo); applyTheme(); renderSettings(); } }));
   $("#fsize").onclick = (e) => { const b = e.target.closest("[data-fs]"); if (b) { store.set("fs", +b.dataset.fs); applyTheme(); renderSettings(); fitTabbar(); } };
+  $("#gemSave").onclick = () => { const v = $("#gemKey").value.trim(); if (!v) return toast("키를 붙여넣어 주세요"); if (!/^[\w-]{20,}$/.test(v)) return toast("키 모양이 맞지 않아요 — 공백 없이 전체를 붙여넣어 주세요"); store.set("gemini", v); renderSettings(); toast("저장했어요 — 키 확인하기로 연결을 확인해 보세요"); };
+  $("#gemDel")?.addEventListener("click", () => { store.set("gemini", ""); renderSettings(); toast("키를 지웠어요"); });
+  $("#gemTest")?.addEventListener("click", async (e) => {
+    const b = e.currentTarget; b.disabled = true; b.textContent = "확인 중…";
+    try { await geminiCall(GEMINI_MODELS[0], geminiKey(), { contents: [{ parts: [{ text: "Reply with OK" }] }] }); toast("연결됐어요 — 이제 사진 검색이 AI로 바로 찾아요"); }
+    catch (err) { toast(geminiErr(err)); }
+    b.disabled = false; b.textContent = "키 확인하기";
+  });
   $("#d2Pick").onclick = (e) => { const b = e.target.closest("[data-d2]"); if (b) { store.set("d2", b.dataset.d2 === "1"); renderSettings(); toast(b.dataset.d2 === "1" ? "모든 화면이 새 시안으로 바뀌었어요" : "기존 디자인으로 돌아왔어요"); } };
   $("#theme").onclick = (e) => { const b = e.target.closest("[data-t]"); if (b) { store.set("theme", b.dataset.t); renderSettings(); applyTheme(); } };
   $("#clear").onclick = () => { store.del("recent"); store.del("recentAt"); toast("최근 본 기록을 지웠습니다"); };
@@ -1856,7 +1970,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v292";
+const APP_VERSION = "2026.11-v293";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;

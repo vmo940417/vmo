@@ -3289,6 +3289,14 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   U("구글 렌즈 열기", "Googleレンズを開く", "Open Google Lens", "Ouvrir Google Lens", "Apri Google Lens", "打开 Google 智能镜头");
   U("붙여넣고 찾기", "貼り付けて検索", "Paste & search", "Coller et chercher", "Incolla e cerca", "粘贴并搜索");
   U("이름으로 찾기", "名前で探す", "Search by name", "Chercher par nom", "Cerca per nome", "按名称搜索");
+  U("사진 검색 AI (Gemini)", "写真検索AI（Gemini）", "Photo search AI (Gemini)", "IA de recherche photo (Gemini)", "IA ricerca foto (Gemini)", "照片搜索 AI（Gemini）");
+  U("사진 속 술 찾기", "写真のお酒を探す", "Find the drink in the photo", "Trouver la boisson sur la photo", "Trova la bevanda nella foto", "查找照片中的酒");
+  U("AI가 라벨을 읽는 중…", "AIがラベルを読み取り中…", "AI is reading the label…", "L’IA lit l’étiquette…", "L’IA sta leggendo l’etichetta…", "AI 正在识别标签…");
+  U("AI가 찾은 술", "AIが見つけたお酒", "Drink found by AI", "Boisson trouvée par l’IA", "Bevanda trovata dall’IA", "AI 识别的酒");
+  U("이 술 정보 보기", "このお酒の情報を見る", "View this drink", "Voir cette boisson", "Vedi questa bevanda", "查看此酒信息");
+  U("키 확인하기", "キーを確認", "Check key", "Vérifier la clé", "Verifica chiave", "检查密钥");
+  U("키 지우기", "キーを削除", "Delete key", "Supprimer la clé", "Elimina chiave", "删除密钥");
+  U("저장", "保存", "Save", "Enregistrer", "Salva", "保存");
   U("기기에서 라벨 글자 읽기", "端末でラベルを読み取る", "Read label on device", "Lire l’étiquette sur l’appareil", "Leggi l’etichetta sul dispositivo", "在本机识别标签文字");
   U("렌즈가 알아낸 술 이름을 복사해 돌아오면 바로 찾아 드려요", "レンズで分かったお酒の名前をコピーして戻ると、すぐに探します", "Copy the name Lens finds, come back, and we’ll look it up", "Copiez le nom trouvé par Lens et revenez : on le cherche aussitôt", "Copia il nome trovato da Lens e torna: lo cerchiamo subito", "复制智能镜头识别出的酒名后返回，即可立即查找");
 })();
