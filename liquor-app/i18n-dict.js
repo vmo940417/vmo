@@ -3262,3 +3262,15 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
   U("전체 보기", "すべて見る", "View all", "Tout voir", "Vedi tutto", "查看全部");
 })();
+
+/* v283: 디자인 시안 */
+(() => {
+  const X = window.I18N_X;
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("술 종류", "お酒の種類", "Drink types", "Types de boissons", "Tipi di bevande", "酒类");
+  U("디자인 시안", "デザイン試案", "Design preview", "Aperçu du design", "Anteprima design", "设计预览");
+  U("기존 디자인", "従来のデザイン", "Current design", "Design actuel", "Design attuale", "现有设计");
+  U("새 시안 (술 먼저 화면)", "新デザイン（お酒から画面）", "New design (Drink tab)", "Nouveau design (onglet Boisson)", "Nuovo design (scheda Bevande)", "新设计（先选酒页面）");
+  U("‘술 먼저’ 탭에서 새 시안을 볼 수 있어요", "「お酒から」タブで新デザインを見られます", "See the new design in the Drink tab", "Voyez le nouveau design dans l'onglet Boisson", "Vedi il nuovo design nella scheda Bevande", "可在“先选酒”标签查看新设计");
+  U("기존 디자인으로 돌아왔어요", "従来のデザインに戻しました", "Back to the current design", "Retour au design actuel", "Tornato al design attuale", "已恢复现有设计");
+})();

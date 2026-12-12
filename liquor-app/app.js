@@ -620,6 +620,7 @@ function setChrome(tab, title, back = false) {
   const home = !back && title != null && !!tabIco;
   if (home) h1.innerHTML = "";
   document.documentElement.dataset.home = home ? "1" : "0";
+  document.documentElement.dataset.d2 = tab === "search" && store.get("d2", false) ? "1" : "0";   // v283: '술 먼저' 새 디자인 시안
   $("#backBtn").classList.toggle("hidden", !back);
   window.scrollTo(0, 0);
 }
@@ -673,7 +674,7 @@ function itemRow(it, opt = {}) {
   const c = CATS[it.cat] || CATS.other;
   const sub2 = [c.ko, it.country, it.style, it.abv].filter((x) => !EMPTY(x)).join(" · ");
   return `<button class="item" data-id="${esc(it.id)}">
-    <span class="dot cat-${esc(it.cat)}">${bottle(it.cat)}</span>
+    <span class="dot cat-${esc(it.cat)}">${bottle(it.cat)}${labelThumb(it)}</span>
     <span class="meta"><div class="name">${esc(nameOf(it))}${it.user || it.edited ? ' <small class="mine">내 정보</small>' : ""}</div>
       ${altNames(it) ? `<div class="sub">${esc(altNames(it))}</div>` : ""}
       <div class="sub">${esc(sub2)}</div></span>
@@ -817,7 +818,17 @@ function tipRoom(box, tip) {
 /* ───────── 검색(홈) ───────── */
 function renderSearch(q) {
   setChrome("search", "술 먼저");
-  view.innerHTML = `
+  const D2 = store.get("d2", false);
+  view.innerHTML = D2 ? `
+    <section class="home-hero d2-hero">
+      <div class="d2-top"><span class="d2-eyebrow">${t("술 먼저")}</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></div>
+      <h2 class="d2-title">오늘의 한잔은?</h2>
+      ${searchStack({ form: "sform", input: "q", placeholder: t("술 이름 검색"), value: q, acts: [
+        { act: "voice", icon: ICO.mic, label: t("음성 검색") },
+        { act: "photo", icon: ICO.cam, label: t("사진 검색") },
+      ] })}
+    </section>
+    <div id="results"></div>` : `
     <section class="home-hero hero2">
       <div class="h2-top"><span class="h2-tag">Drink Finder</span><span class="h2-right"><span class="h2-idx">02 / DRINK</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></span></div>
       <div class="h2-main"><div class="h2-txt"><h2>오늘의 한잔은?</h2><p>마시고 싶은 술로 찰떡궁합 음식을 찾으세요!</p></div>
@@ -907,7 +918,34 @@ function histGroups(items, at, row) {
   for (const it of items) { const g = histDay(at[it.id]); if (g !== last) { html += `<div class="hist-day">${esc(t(g))}</div>`; last = g; } html += row(it); }
   return html;
 }
+// v283 시안: 라벨형 썸네일 — 같은 병 아이콘 대신 술 종류 색 라벨 + 이름 첫 글자
+function labelThumb(it) {
+  const n = String(nameOf(it) || "").trim(), ini = [...n][0] || "·";
+  const v = (String(it.vintage || "").match(/\d{4}/) || [])[0] || "";   // 빈티지가 있을 때만 작게
+  return `<span class="lt lt-${esc(it.cat)}"><b>${esc(ini)}</b>${v ? `<small>${esc(v)}</small>` : ""}</span>`;
+}
+function drawHome2(out) {
+  const recentAll = store.get("recent", []).map(findById).filter(Boolean);
+  const rq = store.get(RQ_KEY, []);
+  const due = CELLAR.dueSummary();
+  const keys = Object.keys(CATS).filter((k) => DB.some((x) => x.cat === k));
+  out.innerHTML = `
+    ${rq.length ? `<section class="d2-sec"><div class="d2-h">${t("최근 검색")}<button class="linkbtn" id="rqClear" type="button">${t("지우기")}</button></div><div class="d2-chips">${rq.map((q) => `<button type="button" data-rq="${esc(q)}">${esc(q)}</button>`).join("")}</div></section>` : ""}
+    <section class="d2-sec"><button class="d2-row" id="cellarCta" type="button"><span class="d2-ic">${bottle("wine")}</span>
+      <span class="d2-rt"><b>${t("내 셀러")}</b><small>${due.total}${t("병")}${due.ready ? ` · ${t("시음 적기")} ${due.ready}` : ""}${due.late ? ` · ${t("정점 지남")} ${due.late}` : ""}</small></span><em>›</em></button></section>
+    ${recentAll.length ? `<section class="d2-sec"><div class="d2-h">${t("최근 본 술")}<span class="d2-n">${recentAll.length}</span></div>
+      <div class="d2-recent" data-noswipe>${recentAll.slice(0, 12).map((it) => `<button class="d2-rc" data-id="${esc(it.id)}">${labelThumb(it)}<span>${esc(nameOf(it))}</span></button>`).join("")}</div></section>` : ""}
+    <section class="d2-sec"><div class="d2-h">${t("술 종류")}<span class="d2-n">${t("총")} ${DB.length.toLocaleString()}${t("종")}</span></div>
+      <div class="d2-cats">${keys.map((k) => `<button class="d2-cat" data-cat="${k}"><span class="lt lt-${k}">${bottle(k)}</span><span class="d2-ct"><b>${CATS[k].ko}</b><small>${DB.filter((x) => x.cat === k).length.toLocaleString()}${t("종")}</small></span></button>`).join("")}</div></section>`;
+  window.Daily?.mount(out, "search");
+  out.querySelectorAll(".d2-cat").forEach((x) => (x.onclick = () => go("#/browse/" + x.dataset.cat)));
+  $("#cellarCta")?.addEventListener("click", () => go("#/cellar"));
+  out.querySelector("#rqClear")?.addEventListener("click", () => { store.del(RQ_KEY); drawHome2(out); });
+  out.querySelectorAll("[data-rq]").forEach((b) => (b.onclick = () => { const inp = $("#q"); if (!inp) return; inp.value = b.dataset.rq; inp.dispatchEvent(new Event("input")); inp.focus(); }));
+  bindItems(out);
+}
 function drawHome(out) {
+  if (store.get("d2", false)) return drawHome2(out);
   const recentAll = store.get("recent", []).map(findById).filter(Boolean);
   const rq = store.get(RQ_KEY, []);
   const due = CELLAR.dueSummary();
@@ -1623,6 +1661,8 @@ function renderSettings() {
       <div class="chips" id="theme" style="margin:0;padding:0">${[["system", "시스템 따라"], ["light", "라이트"], ["dark", "다크"]].map(([k, v]) => `<button class="chip ${store.get("theme", "system") === k ? "active" : ""}" data-t="${k}">${v}</button>`).join("")}</div>
       <div class="setlab">글자 크기</div>
       <div class="chips" id="fsize" style="margin:0;padding:0">${[[0.67, "아주 작게"], [0.8, "작게"], [1, "보통"], [1.12, "크게"], [1.25, "아주 크게"]].map(([k, v]) => `<button class="chip ${store.get("fs", 0.8) === k ? "active" : ""}" data-fs="${k}">${v}</button>`).join("")}</div>
+      <div class="setlab">디자인 시안</div>
+      <div class="chips" id="d2Pick" style="margin:0;padding:0">${[[0, "기존 디자인"], [1, "새 시안 (술 먼저 화면)"]].map(([k, v]) => `<button class="chip ${+store.get("d2", false) === k ? "active" : ""}" data-d2="${k}">${v}</button>`).join("")}</div>
       <p class="hint" style="margin:12px 0 0">고르는 즉시 앱 전체에 적용돼요. 와인·사케 등 술 종류별 색은 구분을 위해 그대로 둡니다.</p>
     </div>
     <div class="panel">
@@ -1642,6 +1682,7 @@ function renderSettings() {
   $("#stylePick").onclick = (e) => { const b = e.target.closest("[data-st]"); if (b) { store.set("style", b.dataset.st); applyTheme(); renderSettings(); } };
   view.querySelectorAll(".fontpick").forEach((el) => (el.onclick = (e) => { const b = e.target.closest("[data-fo]"); if (b) { store.set("font", b.dataset.fo); applyTheme(); renderSettings(); } }));
   $("#fsize").onclick = (e) => { const b = e.target.closest("[data-fs]"); if (b) { store.set("fs", +b.dataset.fs); applyTheme(); renderSettings(); fitTabbar(); } };
+  $("#d2Pick").onclick = (e) => { const b = e.target.closest("[data-d2]"); if (b) { store.set("d2", b.dataset.d2 === "1"); renderSettings(); toast(b.dataset.d2 === "1" ? "‘술 먼저’ 탭에서 새 시안을 볼 수 있어요" : "기존 디자인으로 돌아왔어요"); } };
   $("#theme").onclick = (e) => { const b = e.target.closest("[data-t]"); if (b) { store.set("theme", b.dataset.t); renderSettings(); applyTheme(); } };
   $("#clear").onclick = () => { store.del("recent"); store.del("recentAt"); toast("최근 본 기록을 지웠습니다"); };
   $("#clearCache").onclick = () => { Object.keys(localStorage).filter((k) => /^sulsajeon\.(web2?|img)\./.test(k)).forEach((k) => localStorage.removeItem(k)); toast("캐시를 지웠습니다"); };
@@ -1653,7 +1694,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v282";
+const APP_VERSION = "2026.11-v283";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
