@@ -3248,3 +3248,10 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   U("상황을 누르면 말풍선에서 음식을 고를 수 있어요", "シーンをタップすると吹き出しで料理を選べます", "Tap an occasion to pick a dish", "Touchez une occasion pour choisir un plat", "Tocca un'occasione per scegliere un piatto", "点击场景即可在气泡中选择菜品");
   U("음식이 없어요", "料理がありません", "No dishes", "Aucun plat", "Nessun piatto", "没有菜品");
 })();
+
+/* v279 */
+(() => {
+  const X = window.I18N_X;
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("묶음을 누르면 말풍선에 병 목록이 열려요", "グループをタップするとボトル一覧が開きます", "Tap a group to see its bottles", "Touchez un groupe pour voir ses bouteilles", "Tocca un gruppo per vedere le bottiglie", "点击分组查看酒瓶列表");
+})();

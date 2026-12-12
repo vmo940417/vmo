@@ -502,6 +502,8 @@ export function setupCellar(ctx) {
   const RACK_BY = { type: ["종류별", (b) => (catOf(b) === "wine" ? wineType(b) : CATS[catOf(b)]?.ko || "기타")], status: ["상태별", (b) => statusOf(b).t], country: ["국가별", countryOf] };
   let RACK_G = [];
   const rkQ = (L) => L.reduce((s, b) => s + (b.qty || 0), 0);
+  let LIST_G = [];
+  const domCol = (L) => { const c = new Map(); for (const b of L) { const k = rackColor(b).join(); c.set(k, (c.get(k) || 0) + (b.qty || 1)); } return [...c.entries()].sort((a, b) => b[1] - a[1])[0][0].split(","); };
   function rackHTML(A) {
     let by = store.get("cellar.rk", "type"); if (!RACK_BY[by]) by = "type";
     const [, keyOf] = RACK_BY[by], m = new Map();
@@ -594,7 +596,10 @@ export function setupCellar(ctx) {
       const m = new Map(); for (const b of fl) { const k = GFN[lg](b); (m.get(k) || m.set(k, []).get(k)).push(b); }
       const es = [...m.entries()].sort(lg === "vintage" ? (a, b) => (a[0] === "NV") - (b[0] === "NV") || String(b[0]).localeCompare(String(a[0]))
         : lg === "type" ? (a, b) => WINE_TYPES.indexOf(a[0]) - WINE_TYPES.indexOf(b[0]) : (a, b) => qOf(b[1]) - qOf(a[1]) || String(a[0]).localeCompare(String(b[0]), "ko"));
-      return es.map(([k, L]) => `<div class="lgh"><b>${esc(k)}</b><span>${L.length}종 · ${qOf(L)}병</span></div><div class="list">${L.map((b) => bottleRow(b)).join("")}</div>`).join("");
+      // v279: 묶음은 병 그림 타일로 보여 주고, 누르면 말풍선에 상세 카드 목록 (셀러 랙과 같은 방식)
+      LIST_G = es;
+      return `<div class="lg-tiles">${es.map(([k, L], i) => `<button class="lg-t" data-lgt="${i}" aria-haspopup="dialog">${rackBottle(null, null, domCol(L))}<span class="lg-n">${esc(k)}</span><small>${L.length}종 · ${qOf(L)}병</small></button>`).join("")}</div>
+        <p class="hint" style="text-align:center;margin:6px 0 0">묶음을 누르면 말풍선에 병 목록이 열려요</p>`;
     }
     view.innerHTML = `
       <section class="hero cat-wine cellar-hero hero2">
@@ -648,6 +653,16 @@ export function setupCellar(ctx) {
       }
       save(); toast(`${ok}종의 시세를 찾았어요${ok < todo.length ? ` (못 찾은 ${todo.length - ok}종은 와인서쳐 링크로 확인)` : ""}`); renderCellar();
     });
+    { const CL = $("#clist"); if (CL) CL.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-lgt]");
+      if (!t) { if (!e.target.closest(".rk-tip")) CL.querySelector(".rk-tip")?.remove(); return; }
+      e.stopPropagation();
+      if (t.classList.contains("open")) { t.classList.remove("open"); CL.querySelector(".rk-tip")?.remove(); return; }
+      CL.querySelectorAll(".lg-t.open").forEach((x) => x.classList.remove("open")); t.classList.add("open");
+      const [k, L] = LIST_G[+t.dataset.lgt] || []; if (!L) return;
+      const tip = rackTip(CL, t, `<div class="rk-tip-h"><b>${esc(k)}</b> <small>${L.length}종 · ${qOf(L)}병</small></div><div class="list lg-tip-list">${L.map((b) => bottleRow(b)).join("")}</div>`);
+      tip.classList.add("wide"); tip.style.left = "0px"; bindRows(tip);
+    }); }
     bindRows(view);
     view.querySelectorAll("[data-log]").forEach((el) => (el.onclick = () => openDrinkSheet(C.bottles.find((b) => b.id === el.dataset.bid), C.log.find((l) => l.id === el.dataset.log))));
     view.querySelectorAll(".alerts [data-f], #cf [data-f]").forEach((el) => (el.onclick = () => { SA().segOpen("cellar", "list"); store.set("cellar.f", el.dataset.f === filt && el.closest(".alerts") ? "all" : el.dataset.f); renderCellar(); }));
