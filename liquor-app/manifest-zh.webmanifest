@@ -1,0 +1,33 @@
+{
+  "name": "今宵酒桌",
+  "short_name": "今宵酒桌",
+  "description": "为菜肴找到合适的酒：葡萄酒、清酒、威士忌、干邑、白酒和韩国酒的搭配、介绍、价格与评分",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f2ea",
+  "theme_color": "#1f3f94",
+  "lang": "zh",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "id": "./index.html"
+}

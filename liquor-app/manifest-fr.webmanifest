@@ -1,0 +1,33 @@
+{
+  "name": "La Table à Boire",
+  "short_name": "La Table à Boire",
+  "description": "Trouvez la boisson idéale pour votre plat : vins, sakés, whiskies, cognacs, baijiu et alcools coréens — accords, notes, prix et avis",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f2ea",
+  "theme_color": "#1f3f94",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "id": "./index.html"
+}
