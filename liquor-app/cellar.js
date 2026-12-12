@@ -491,6 +491,7 @@ export function setupCellar(ctx) {
   function rackHTML(A) {
     let by = store.get("cellar.rk", "type"); if (!RACK_BY[by]) by = "type";
     const [, keyOf] = RACK_BY[by], m = new Map();
+    const qOf = (L) => L.reduce((s, b) => s + (b.qty || 0), 0);
     for (const b of A) { const k = keyOf(b) || "기타"; (m.get(k) || m.set(k, []).get(k)).push(b); }
     const ORDER = by === "type" ? [...WINE_TYPES, ...Object.values(CATS).map((c) => c.ko)] : by === "status" ? ["시음 적기", "숙성 중", "정점 지남"] : [];
     const es = [...m.entries()].sort((a, b) => { const i = ORDER.indexOf(a[0]), j = ORDER.indexOf(b[0]); return (i < 0) - (j < 0) || i - j || qOf(b[1]) - qOf(a[1]) || String(a[0]).localeCompare(String(b[0]), "ko"); });
