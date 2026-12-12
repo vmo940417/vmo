@@ -1373,3 +1373,47 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 .ai-hit.sm { margin: 8px 0 6px; padding: 10px 12px; }
 .ai-hit.sm b { font-size: calc(15px * var(--fs)); }
 #bRes .item.on { outline: 2px solid var(--accent, #2f6b48); outline-offset: -2px; }
+/* v299: 셀러 분석 — 입체 그래픽 */
+.dviz { margin: 14px 0 6px; padding: 16px 14px 14px; border-radius: 20px; background: var(--paper, var(--card)); border: 1px solid var(--line); box-shadow: 0 10px 24px -14px rgba(0,0,0,.35); }
+.dn-wrap { display: grid; grid-template-columns: 168px 1fr; gap: 14px; align-items: center; }
+.dn3d { position: relative; width: 168px; height: 178px; }
+.dn3d svg { position: absolute; left: 0; width: 168px; height: 168px; overflow: visible; }
+.dn3d svg circle { fill: none; stroke-width: 26; transform: rotate(-90deg); transform-origin: 70px 70px; }
+.dn-side { top: 9px; filter: brightness(.58) saturate(1.1) drop-shadow(0 8px 10px rgba(0,0,0,.35)); }
+.dn-top { top: 0; filter: drop-shadow(0 1px 0 rgba(255,255,255,.25)); }
+.dn-top .dn-seg { cursor: pointer; transition: filter .15s; }
+.dn-top .dn-seg.pointed { filter: brightness(1.15); }
+.dn-gloss { display: none; }
+.dn3d::after { content: ""; position: absolute; left: 0; top: 0; width: 168px; height: 168px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse 70% 55% at 34% 22%, rgba(255,255,255,.42), rgba(255,255,255,0) 60%), radial-gradient(circle at 60% 85%, rgba(0,0,0,.18), rgba(0,0,0,0) 55%);
+  -webkit-mask: radial-gradient(circle, transparent 47px, #000 48px, #000 77px, transparent 78px); mask: radial-gradient(circle, transparent 47px, #000 48px, #000 77px, transparent 78px); }
+.dn-c { position: absolute; left: 0; top: 0; width: 168px; height: 168px; display: grid; place-content: center; text-align: center; pointer-events: none; }
+.dn-c b { font-size: calc(26px * var(--fs)); line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); }
+.dn-c small { margin-top: 4px; font-size: calc(10.5px * var(--fs)); color: var(--muted); max-width: 78px; line-height: 1.3; }
+.dn-leg { display: grid; gap: 4px; min-width: 0; }
+.dn-li { display: grid; grid-template-columns: 14px 1fr auto auto; gap: 8px; align-items: center; border: 0; background: none; padding: 7px 4px; border-radius: 10px; color: var(--ink); font: inherit; text-align: left; }
+.dn-li i { width: 14px; height: 14px; border-radius: 4px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.22), inset 0 2px 0 rgba(255,255,255,.3); }
+.dn-li span { font-size: calc(13px * var(--fs)); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dn-li b { font-size: calc(15px * var(--fs)); font-variant-numeric: tabular-nums; }
+.dn-li small { font-size: calc(11px * var(--fs)); color: var(--muted); min-width: 30px; text-align: right; }
+.dn-li.pointed { background: var(--chip); }
+@media (max-width: 360px) { .dn-wrap { grid-template-columns: 1fr; justify-items: center; } .dn-leg { width: 100%; } }
+/* 종류별 병 진열대 */
+.shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.shelf-t { position: relative; display: grid; justify-items: center; gap: 3px; padding: 12px 6px 10px; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); font: inherit;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--paper, #fff) 92%, #fff), var(--paper, var(--card))); box-shadow: 0 6px 12px -8px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25); }
+.shelf-t .shelf-g { width: 40px; height: 40px; border-radius: 14px; box-shadow: 0 6px 10px -4px rgba(0,0,0,.45), inset 0 -4px 0 rgba(0,0,0,.18), inset 0 2px 0 rgba(255,255,255,.3); }
+.shelf-t .shelf-g svg { width: 30px; height: 30px; }
+.shelf-l { font-size: calc(12px * var(--fs)); color: var(--ink-2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shelf-t b { font-size: calc(19px * var(--fs)); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.shelf-t b small { font-size: calc(11px * var(--fs)); font-weight: 500; color: var(--muted); margin-left: 1px; }
+.shelf-bar { width: 100%; height: 8px; border-radius: 4px; background: var(--chip); box-shadow: inset 0 1px 2px rgba(0,0,0,.25); overflow: hidden; }
+.shelf-bar i { display: block; height: 100%; border-radius: 4px; box-shadow: inset 0 2px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.2); }
+.shelf-p { font-size: calc(11px * var(--fs)); color: var(--muted); }
+.shelf-t.pointed { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* 막대·기둥에도 입체감 (길이·높이는 그대로) */
+.dtrack { height: 14px; border-radius: 7px; background: var(--chip); box-shadow: inset 0 1px 3px rgba(0,0,0,.22); }
+.dtrack i { border-radius: 7px; background: linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,0) 50%, rgba(0,0,0,.2)), var(--accent); box-shadow: 0 3px 6px -2px rgba(0,0,0,.35); }
+.dcol .dbar i { position: relative; border-radius: 6px 6px 2px 2px; background: linear-gradient(90deg, rgba(0,0,0,.22), rgba(255,255,255,.3) 38%, rgba(255,255,255,.05) 60%, rgba(0,0,0,.28)), var(--accent); box-shadow: 0 4px 8px -4px rgba(0,0,0,.4); }
+.dcol.now .dbar i { background: linear-gradient(90deg, rgba(0,0,0,.22), rgba(255,255,255,.35) 38%, rgba(255,255,255,.05) 60%, rgba(0,0,0,.28)), var(--gold); }
+.dmx td button { box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 2px 4px -2px rgba(0,0,0,.3); }

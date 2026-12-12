@@ -1016,7 +1016,7 @@ function openTip(anchor, fill, cls = "") {
 document.addEventListener("click", (e) => {
   if (!TIP) return;
   if (!TIP.isConnected) { TIP = null; return; }
-  if (!TIP.contains(e.target) && !e.target.closest(".tip-open")) closeTip();
+  if (!TIP.contains(e.target) && !e.target.closest(".tip-open, .cbub")) closeTip();   // v299: 말풍선 안 막대의 작은 말풍선(.cbub)을 눌러도 큰 말풍선은 유지
 }, true);
 const BSEL = { catChips: "종류", sortChips: "정렬", rChips: "종류", dcChips: "종류", dtChips: "와인", rkBy: "보기", lcChips: "종류", ltChips: "와인", lgChips: "묶어 보기", cf: "상태", cs: "정렬", pfilter: "술 종류", sSort: "정렬" };
 function bselText(row) {
@@ -2041,7 +2041,7 @@ function renderSettings() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v298";
+const APP_VERSION = "2026.11-v299";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;

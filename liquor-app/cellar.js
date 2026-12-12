@@ -417,6 +417,29 @@ export function setupCellar(ctx) {
     // 국가별 산지: 국가 머리글 아래 그 나라의 산지 막대
     const nested = (L) => [...groupBy(countryOf, L).entries()].sort((a, b) => qtyOf(b[1]) - qtyOf(a[1])).map(([c, CL]) =>
       `<div class="dgrp"><div class="dgh"><b>${esc(c)}</b><span>${qtyOf(CL)}병 · ${pct(qtyOf(CL))}%</span></div>${bars(groupBy(regionOf, CL), { top: 6 })}</div>`).join("");
+    // v299: 입체 그래픽 요약 — 지금 상태(입체 도넛) + 종류별 병 진열대. 접지 않고 늘 보이게
+    const STC = { late: "var(--warn)", ready: "var(--good)", aging: "#3d6fa8", past: "#8a8178", any: "#b9b2a6" };
+    const donut = () => {
+      if (!stSeg.length) return "";
+      const R = 52, CIRC = 2 * Math.PI * R, gap = stSeg.length > 1 ? 2.2 : 0; let off = 0;
+      const arcs = stSeg.map((x) => { const len = (x.q / n) * CIRC, s = `<circle class="dn-seg" cx="70" cy="70" r="${R}" style="stroke:${STC[x.k]};background:${STC[x.k]}" stroke-dasharray="${Math.max(0.5, len - gap).toFixed(2)} ${CIRC.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" data-tip="${esc(STN[x.k] + " " + x.q + "병 — " + names(x.L))}"/>`; off += len; return s; });
+      const nowQ = qtyOf(stM.get("late") || []) + qtyOf(stM.get("ready") || []);
+      return `<div class="dn-wrap"><div class="dn3d">
+          <svg class="dn-side" viewBox="0 0 140 140" aria-hidden="true">${arcs.join("").replace(/data-tip="[^"]*"/g, "")}</svg>
+          <svg class="dn-top" viewBox="0 0 140 140" role="img" aria-label="지금 상태 분포">${arcs.join("")}<circle class="dn-gloss" cx="70" cy="70" r="${R}"/></svg>
+          <div class="dn-c"><b>${nowQ}</b><small>지금 마시기 좋은 병</small></div></div>
+        <div class="dn-leg">${stSeg.map((x) => `<button class="dn-li" data-tip="${esc(STN[x.k] + " " + x.q + "병 — " + names(x.L))}"><i style="background:${STC[x.k]}"></i><span>${STN[x.k]}</span><b>${x.q}</b><small>${pct(x.q)}%</small></button>`).join("")}</div></div>`;
+    };
+    const shelfData = dc === "all" ? [...groupBy(catOf)].sort((a, b) => qtyOf(b[1]) - qtyOf(a[1])).map(([k, L]) => ({ k, cls: k, label: CATS[k]?.ko || "기타", L }))
+      : dc === "wine" && dt === "all" ? WINE_TYPES.map((t) => ({ k: t, cls: "wine", label: t, L: A.filter((b) => wineType(b) === t) })).filter((x) => x.L.length) : [];
+    const shelf = () => {
+      if (shelfData.length < 2) return "";
+      const max = Math.max(...shelfData.map((x) => qtyOf(x.L)));
+      return `<div class="shelf">${shelfData.map((x) => { const q = qtyOf(x.L); return `<button class="shelf-t" data-tip="${esc(x.label + " " + q + "병 — " + names(x.L))}">
+          <span class="dot cat-${esc(x.cls)} shelf-g">${bottle(x.cls)}</span><span class="shelf-l">${esc(x.label)}</span><b>${q}<small>병</small></b>
+          <span class="shelf-bar"><i class="cat-${esc(x.cls)}" style="width:${Math.max(6, (q / max) * 100)}%"></i></span><small class="shelf-p">${pct(q)}%</small></button>`; }).join("")}</div>`;
+    };
+    const overview = `<section class="dviz">${donut()}${shelf()}</section>`;
     const heroCat = dc === "all" ? "wine" : dc;
     const many = (m) => m.size > 1;
     const regions = groupBy(regionOf), grapes = groupBy(grapeOf), grades = groupBy(gradeOf);
@@ -431,14 +454,13 @@ export function setupCellar(ctx) {
           <div class="stat"><small>시세 합계</small><b>${total ? fmtUSDv(total) : "—"}</b>${total ? `<small>≈ ${won(total * krw)}</small>` : ""}</div>
           <div class="stat"><small>병당 평균</small><b>${total ? fmtUSDv(total / n) : "—"}</b>${total ? `<small>≈ ${won((total / n) * krw)}</small>` : ""}</div></div></section>
       <p class="hint" style="margin:8px 2px 0">${wsN ? `시세는 와인서쳐 평균가(${wsN}종)를 우선하고, 없는 병은 앱 내장 현지 참고가(${known - wsN}종)를 씁니다.` : cseOn() ? "시세는 앱 내장 현지 참고가 기준이에요. 셀러 화면의 ‘와인서쳐 시세 모두 불러오기’를 쓰면 와인은 더 정확해져요." : "시세는 앱 내장 현지 참고가(추정치) 기준이에요. 최신 시세는 각 병 화면의 와인서쳐 링크에서 확인하세요."}${known < A.length ? ` 가격 정보가 없는 ${A.length - known}종은 제외했어요.` : ""} 막대·칸을 누르면 어떤 술인지 보여요.</p>
+      ${overview}
       ${tipsL.length ? panel("살펴볼 점", `<ul class="dtips">${tipsL.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`) : ""}
-      ${dc === "all" ? panel("술 종류", bars(groupBy((b) => CATS[catOf(b)]?.ko || "기타"))) : ""}
-      ${panel("지금 상태", `<div class="dstack" role="img" aria-label="상태 분포">${stSeg.map((x) => `<button class="seg ${x.k}" style="flex:${x.q}" data-tip="${esc(STN[x.k] + " " + x.q + "병 — " + names(x.L))}"></button>`).join("")}</div>
-        <div class="dleg">${stSeg.map((x) => `<span><i class="sw ${x.k}"></i>${STN[x.k]} <b>${x.q}</b></span>`).join("")}</div>`)}
+      ${dc === "all" && shelfData.length < 2 ? panel("술 종류", bars(groupBy((b) => CATS[catOf(b)]?.ko || "기타"))) : ""}
       ${windowed.length ? panel("연도별 마실 수 있는 병", `${cols(ladder, y)}
         <p class="hint" style="margin:6px 0 0">각 해에 시음 적기 안에 있는 병 수예요.${windowed.length < A.length ? ` 언제 마셔도 되는 술(증류주 등) ${qtyOf(A) - qtyOf(windowed)}병은 빠져 있어요.` : ""}</p>
         ${enter.length ? `<h3 style="margin-top:14px">곧 적기에 들어오는 병</h3><div class="list">${enter.slice(0, 5).map(({ b, from }) => `<button class="item" data-b="${esc(b.id)}"><span class="dot cat-${esc(catOf(b))}">${bottle(catOf(b))}</span><span class="meta"><div class="name">${esc(nameOf(b))}${b.vintage ? ` <b class="vin">${esc(b.vintage)}</b>` : ""}</div><div class="sub">${from}년부터 · ${from - y}년 뒤</div></span><div class="score"><b>${b.qty}</b>병</div></button>`).join("")}</div>` : ""}`, "시음 적기 사다리") : ""}
-      ${(dc === "all" || dc === "wine") && dt === "all" && W.length ? panel("와인 종류", bars(groupBy(wineType, A.filter((b) => catOf(b) === "wine")), { order: WINE_TYPES }), dc === "all" ? "와인만" : "") : ""}
+      ${dc === "all" && dt === "all" && W.length ? panel("와인 종류", bars(groupBy(wineType, A.filter((b) => catOf(b) === "wine")), { order: WINE_TYPES }), dc === "all" ? "와인만" : "") : ""}
       ${(dc === "wine" || dc === "all") && dt === "all" && many(groupBy(countryOf, A.filter((b) => catOf(b) === "wine"))) ? panel("국가 × 와인 종류", matrix(), "와인만") : ""}
       ${!(dc === "wine" && dt === "all") && (dc === "all" || many(ctry)) ? panel("국가", bars(ctry)) : ""}
       ${dc === "wine" ? panel("국가별 산지", nested(A)) : dc !== "all" && many(regions) ? panel(dc === "sake" ? "현(산지)" : "산지", bars(regions, { top: 12 })) : ""}
