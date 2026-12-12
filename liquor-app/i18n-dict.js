@@ -3239,3 +3239,12 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
   U("상세 목록", "詳細リスト", "Detailed list", "Liste détaillée", "Elenco dettagliato", "详细列表");
 })();
+
+/* v278: 음식 분류 말풍선 문구 */
+(() => {
+  const X = window.I18N_X;
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("분류를 누르면 말풍선에서 음식을 고를 수 있어요", "カテゴリをタップすると吹き出しで料理を選べます", "Tap a category to pick a dish", "Touchez une catégorie pour choisir un plat", "Tocca una categoria per scegliere un piatto", "点击分类即可在气泡中选择菜品");
+  U("상황을 누르면 말풍선에서 음식을 고를 수 있어요", "シーンをタップすると吹き出しで料理を選べます", "Tap an occasion to pick a dish", "Touchez une occasion pour choisir un plat", "Tocca un'occasione per scegliere un piatto", "点击场景即可在气泡中选择菜品");
+  U("음식이 없어요", "料理がありません", "No dishes", "Aucun plat", "Nessun piatto", "没有菜品");
+})();

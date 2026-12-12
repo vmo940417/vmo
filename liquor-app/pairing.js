@@ -166,30 +166,56 @@
 const P_EMO = {"한식": "🍲", "중식": "🥟", "일식": "🍣", "이탈리아식": "🍝", "프랑스식": "🥐", "스페인식": "🥘", "양식": "🥩", "아시아": "🍜", "안주·디저트": "🍰", "고기·직화구이": "🥓", "생선·해산물 구이": "🐟", "볶음·철판": "🍳", "찜·조림": "🍖", "국·탕·찌개": "🍲", "전·치킨·튀김": "🍗", "회·무침·김치": "🥬", "보쌈·족발·수육": "🐖", "면·밥·분식": "🍜", "마라·훠궈": "🌶️", "사천·두반장": "🫕", "튀김·탕수": "🍤", "딤섬·만두": "🥟", "면·밥·죽": "🍚", "수프·탕": "🥣", "해산물·생선": "🦐", "고기·오리·양고기": "🦆", "채소·두부": "🥦", "초밥·군함": "🍣", "사시미·타다키": "🐟", "면·라멘": "🍜", "덮밥·카레·밥": "🍛", "튀김·카츠": "🍤", "야키토리·꼬치": "🍢", "구이·철판": "🔥", "나베·조림·반찬": "🍲", "파스타·라자냐": "🍝", "피자·브루스케타": "🍕", "리조또·뇨끼": "🍚", "전채·치즈·샐러드": "🧀", "고기·생선 요리": "🍖", "푸아그라·전채·수프": "🥣", "고기·스튜": "🍖", "치즈·빵·간식": "🥖", "해산물·빠에야": "🥘", "하몽·타파스": "🥓", "고기·스튜·수프": "🍲", "케이크·빵·구움과자": "🍰", "초콜릿·아이스크림·빙수": "🍨", "전통·아시안 디저트": "🍡", "과일·견과": "🍇", "마른안주·건어물": "🦑", "스낵·치즈·튀김": "🍟", "미국식·퓨전": "🌭", "스테이크·그릴": "🥩", "샌드위치·버거": "🍔", "해산물 서양식": "🦞", "독일·중부유럽": "🥨", "멕시코·중남미": "🌮", "샐러드·치즈": "🥗", "태국": "🍛", "베트남": "🥢", "인도·남아시아": "🫓", "동남아 기타": "🥥", "중동·터키": "🥙", "하이볼 안주": "🧊", "위스키 안주": "🥃", "와인 안주": "🍷", "막걸리 안주": "🍶", "맥주 안주": "🍺", "혼술 안주": "🌙", "홈파티": "🎉", "캠핑·바비큐": "🏕️", "배달 안주": "🛵", "해장": "🍵", "겨울 (따뜻한)": "⛄", "여름 (시원한)": "🍉"};
 const pEmo = (k) => `<span class="p-emo" aria-hidden="true">${P_EMO[k] || "🍽️"}</span>`;
 function catPickerHTML(st) {
+  // v278: 셀러 랙처럼 — 분류(또는 상황) 타일을 누르면 말풍선에서 세부 분류와 음식을 고른다
   const { esc } = A();
-  const { cat, occ, occTab } = st;
+  const occTab = !!st.occTab;
   const pool = st.pool ? DATA.foods.filter((f) => st.pool.has(f.name_ko)) : DATA.foods;
-  const subs = SUBS[cat] || [];
-  const sub = subs.includes(st.sub) ? st.sub : "";
-  const occFoods = occ ? pool.filter((f) => (f.occ || []).includes(occ)) : [];
-  const occCuis = CUISINES.filter((c) => occFoods.some((f) => f.cuisine === c));
-  const oc = occCuis.includes(st.oc) ? st.oc : "";
-  const catFoods = byIngredient(occ ? (oc ? occFoods.filter((f) => f.cuisine === oc) : []) : occTab ? [] : pool.filter((f) => f.cuisine === cat && (!sub || f.sub === sub)));
   const hasOcc = (DATA.occasions || []).length > 0;
   const btns = occTab
-    ? DATA.occasions.map((o) => `<button class="${o === occ ? "active" : ""}" data-o="${esc(o)}" aria-pressed="${o === occ}">${pEmo(o)}<b>${esc(o)}</b><small>${pool.filter((f) => (f.occ || []).includes(o)).length}</small></button>`).join("")
-    : CUISINES.map((c) => `<button class="${c === cat ? "active" : ""}" data-c="${esc(c)}" aria-pressed="${c === cat}">${pEmo(c)}<b>${esc(c)}</b><small>${pool.filter((f) => f.cuisine === c).length}</small></button>`).join("");
+    ? DATA.occasions.map((o) => { const n = pool.filter((f) => (f.occ || []).includes(o)).length; return n ? `<button data-bo="${esc(o)}" aria-haspopup="dialog">${pEmo(o)}<b>${esc(o)}</b><small>${n}</small></button>` : ""; }).join("")
+    : CUISINES.map((c) => { const n = pool.filter((f) => f.cuisine === c).length; return n ? `<button data-bc="${esc(c)}" aria-haspopup="dialog">${pEmo(c)}<b>${esc(c)}</b><small>${n}</small></button>` : ""; }).join("");
   return `
-        <div class="section-title">${occTab ? "상황으로 고르기" : "분류로 고르기"} <small>${occ ? (oc ? `${catFoods.length}종` : `${occFoods.length}종`) : `음식 ${pool.length}종`}</small></div>
-        <div class="p-catbox">
+        <div class="section-title">${occTab ? "상황으로 고르기" : "분류로 고르기"} <small>음식 ${pool.length}종</small></div>
+        <div class="p-catbox" data-cb-pool="${st.pool ? "cellar" : "all"}">
           ${hasOcc ? `<div class="p-tabs" role="tablist"><button role="tab" class="${occTab ? "" : "on"}" data-t="cat" aria-selected="${!occTab}">분류</button><button role="tab" class="${occTab ? "on" : ""}" data-t="occ" aria-selected="${occTab}">상황</button></div>` : ""}
           ${btns}
-          ${occ ? `<div class="p-sub" role="group" aria-label="분류">${occCuis.map((c) => `<button class="${c === oc ? "active" : ""}" data-oc="${esc(c)}" aria-pressed="${c === oc}">${pEmo(c)}${esc(c)}<small>${occFoods.filter((f) => f.cuisine === c).length}</small></button>`).join("")}</div>` : ""}
-          ${!occTab && subs.length ? `<div class="p-sub" role="group" aria-label="${esc(cat)} 세부 분류"><button class="${!sub ? "active" : ""}" data-s="" aria-pressed="${!sub}">${pEmo("")}전체<small>${pool.filter((f) => f.cuisine === cat).length}</small></button>${subs.map((s) => `<button class="${s === sub ? "active" : ""}" data-s="${esc(s)}" aria-pressed="${s === sub}">${pEmo(s)}${esc(s)}<small>${pool.filter((f) => f.cuisine === cat && f.sub === s).length}</small></button>`).join("")}</div>` : ""}
         </div>
-        ${occTab && !occ ? `<p class="lede" style="text-align:center;margin:4px 0 12px">상황을 고르면 분류(한식·중식 등)를 고를 수 있어요</p>` : ""}${occ && !oc ? `<p class="lede" style="text-align:center;margin:4px 0 12px">위에서 분류를 고르면 음식이 나와요</p>` : ""}
-        <div class="p-foodgrid" role="list" aria-label="${esc(occ || cat)} 음식">${catFoods.map((f) =>
-          `<button class="chip" role="listitem" data-pick="${esc(f.name_ko)}">${esc(f.name_ko)}</button>`).join("")}</div>`;
+        <p class="lede p-cb-hint">${occTab ? "상황을" : "분류를"} 누르면 말풍선에서 음식을 고를 수 있어요</p>`;
+}
+// 말풍선 내용: 세부 분류(가로 줄) + 음식 목록. 음식은 data-pick 이라 부르는 쪽(음식 먼저·셀러 페어링)이 처리한다
+function catBubbleHTML(kind, key, sub, pool) {
+  const { esc } = A();
+  const base = kind === "o" ? pool.filter((f) => (f.occ || []).includes(key)) : pool.filter((f) => f.cuisine === key);
+  const subs = kind === "o" ? CUISINES.filter((c) => base.some((f) => f.cuisine === c)) : (SUBS[key] || []).filter((x) => base.some((f) => f.sub === x));
+  const inSub = (f) => !sub || (kind === "o" ? f.cuisine === sub : f.sub === sub);
+  const foods = byIngredient(base.filter(inSub));
+  return `<div class="p-tip-h">${pEmo(key)}<b>${esc(key)}</b> <small>${foods.length}종</small></div>
+    ${subs.length ? `<div class="p-tip-subs" data-noswipe><button class="${!sub ? "on" : ""}" data-bs="">전체 <small>${base.length}</small></button>${subs.map((x) => `<button class="${x === sub ? "on" : ""}" data-bs="${esc(x)}">${P_EMO[x] || ""} ${esc(x)} <small>${base.filter((f) => (kind === "o" ? f.cuisine === x : f.sub === x)).length}</small></button>`).join("")}</div>` : ""}
+    <div class="p-tip-foods">${foods.map((f) => `<button class="chip" data-pick="${esc(f.name_ko)}">${esc(f.name_ko)}</button>`).join("") || `<p class="hint">음식이 없어요</p>`}</div>`;
+}
+function wireCatBubbles(root, poolSet) {
+  root.__cbPool = poolSet ? DATA.foods.filter((f) => poolSet.has(f.name_ko)) : DATA.foods;
+  if (root.__cbWired) return; root.__cbWired = true;
+  const close = () => { root.querySelector(".p-tip")?.remove(); root.querySelectorAll(".p-catbox .open").forEach((b) => b.classList.remove("open")); };
+  const place = (t, btn) => {
+    const pr = root.getBoundingClientRect(), br = btn.getBoundingClientRect(), cx = br.left - pr.left + br.width / 2;
+    t.style.top = (br.bottom - pr.top + 4) + "px"; t.style.setProperty("--ax", Math.max(18, Math.min(pr.width - 18, cx)) + "px");
+    requestAnimationFrame(() => { const r = t.getBoundingClientRect(), lim = innerHeight - 96; if (r.bottom > lim) scrollBy({ top: Math.min(r.bottom - lim, br.top - 80), behavior: "smooth" }); });
+  };
+  root.addEventListener("click", (e) => {
+    const tile = e.target.closest("[data-bc],[data-bo]"), bs = e.target.closest("[data-bs]");
+    if (tile) {
+      e.stopPropagation();
+      if (tile.classList.contains("open")) return close();
+      close(); tile.classList.add("open");
+      const kind = tile.dataset.bo != null ? "o" : "c", key = tile.dataset.bo ?? tile.dataset.bc;
+      const t = document.createElement("div"); t.className = "p-tip"; t.dataset.kind = kind; t.dataset.key = key;
+      t.innerHTML = catBubbleHTML(kind, key, "", root.__cbPool); root.appendChild(t); place(t, tile); return;
+    }
+    if (bs) { e.stopPropagation(); const t = bs.closest(".p-tip"); t.innerHTML = catBubbleHTML(t.dataset.kind, t.dataset.key, bs.dataset.bs, root.__cbPool); return; }
+    if (e.target.closest("[data-pick],[data-t]")) { if (e.target.closest("[data-t]")) close(); return; }   // 부르는 쪽이 처리
+    if (!e.target.closest(".p-tip")) close();
+  }, true);
 }
 
 function renderPair() {
@@ -237,7 +263,8 @@ function renderPair() {
 
     // 분류로 검색: 분류 → 그 분류의 음식 → (누르면) 내 셀러에서 고르기 → 목록에서 고르기
     if (catMode) {
-      $("#pcats").innerHTML = catPickerHTML({ cat, sub: queryParam("s"), occ, oc: queryParam("oc"), occTab });
+      $("#pcats").innerHTML = catPickerHTML({ occTab });
+      wireCatBubbles($("#pcats"));
 
       $("#pcats").onclick = (e) => {
         const c = e.target.closest("[data-c]");
@@ -438,5 +465,5 @@ function renderPair() {
     </div>`;
   }
 
-  window.Pairing = { renderPair, renderStyle, foodsPanel, styleOf, engine, cellarSearch, catPickerHTML, cellarFoodPool, data: DATA, cuisines: CUISINES };
+  window.Pairing = { renderPair, renderStyle, foodsPanel, styleOf, engine, cellarSearch, catPickerHTML, wireCatBubbles, cellarFoodPool, data: DATA, cuisines: CUISINES };
 })();

@@ -689,6 +689,7 @@ export function setupCellar(ctx) {
         if (!P) return;
         pool = pool || P.cellarFoodPool();
         $("#pcats").innerHTML = P.catPickerHTML({ ...cs, pool });
+        P.wireCatBubbles?.($("#pcats"), pool);
         $("#pcats").onclick = (e) => {
           const hit = (sel) => e.target.closest(sel);
           let el;
