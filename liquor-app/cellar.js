@@ -600,7 +600,7 @@ export function setupCellar(ctx) {
         <button data-f="aging" class="al aging"><b>${cnt("aging")}</b><span>숙성 중</span></button>
         <button data-f="ready" class="al ready"><b>${cnt("ready")}</b><span>시음 적기</span></button>
         <button data-f="past" class="al past"><b>${cnt("past")}</b><span>정점 지남</span></button></div>
-      ${SA().segTabs("cellar", [{ k: "rack", label: "셀러 랙" }, { k: "list", label: "보유 목록", n: qOf(A) }, { k: "pair", label: "페어링" }, ...(C.log.length ? [{ k: "log", label: "시음 기록", n: C.log.length }] : []), { k: "backup", label: "백업" }], "rack")}
+      ${SA().segTabs("cellar", [{ k: "rack", label: "셀러 랙" }, { k: "list", label: "상세 목록", n: qOf(A) }, { k: "pair", label: "페어링" }, ...(C.log.length ? [{ k: "log", label: "시음 기록", n: C.log.length }] : []), { k: "backup", label: "백업" }], "rack")}
       <div data-pane-of="cellar" data-pane="rack" id="rkPane">${(() => { try { return rackHTML(A); } catch (e) { console.error(e); return `<p class="hint">셀러 랙을 그리지 못했어요 (${esc(e?.message || e)}). 보유 목록 탭은 그대로 쓸 수 있어요.</p>`; } })()}</div>
       <div class="panel" data-pane-of="cellar" data-pane="pair"><h3>페어링 검색</h3><p class="hint" style="margin:0 0 10px">음식을 고르면 내 셀러에 있는 술 중에서만 어울리는 병을 점수 순으로 골라 드려요</p>
         ${SA().searchStack({ form: "pfForm", input: "pfQ", placeholder: SA().t("단어로 검색 (광어회, 마라탕)"), value: store.get("cellar.pq", ""), acts: [
@@ -610,7 +610,7 @@ export function setupCellar(ctx) {
         <div id="pcats"></div>
         <div id="pick"></div></div>
       <div data-pane-of="cellar" data-pane="list">
-      <div class="section-title">보유 목록 <small>${fl.length}종 · ${qOf(fl)}병</small></div>
+      <div class="section-title">상세 목록 <small>${fl.length}종 · ${qOf(fl)}병</small></div>
       <div class="chips dchips" id="lcChips"><button class="chip ${lc === "all" ? "active" : ""}" data-lc="all">전체 <small>${n}</small></button>${[...catQ].map(([c, q]) => `<button class="chip ${lc === c ? "active" : ""}" data-lc="${c}">${CATS[c]?.emoji || ""} ${esc(CATS[c]?.ko || c)} <small>${q}</small></button>`).join("")}</div>
       ${lc === "wine" ? `<div class="chips dchips sub" id="ltChips"><button class="chip ${lt === "all" ? "active" : ""}" data-lt="all">와인 전체 <small>${qOf(WA)}</small></button>${[...typeQ].map(([t, q]) => `<button class="chip ${lt === t ? "active" : ""}" data-lt="${t}">${t} <small>${q}</small></button>`).join("")}</div>` : ""}
       <div class="chips dchips sub lgroup" id="lgChips">${GROUPS.map(([k, v]) => `<button class="chip ${lg === k ? "active" : ""}" data-lg="${k}">${v}</button>`).join("")}</div>
@@ -622,7 +622,7 @@ export function setupCellar(ctx) {
       <div class="panel" ${n ? 'data-pane-of="cellar" data-pane="backup"' : ""}><h3>백업</h3><p class="hint" style="margin-top:0">셀러 기록은 이 휴대폰에만 저장돼요. 폰을 바꾸거나 앱 데이터를 지우기 전에 백업 파일을 저장해 두세요.</p>
         <div class="linkbtns"><button class="btn ghost" id="cExp">백업 파일 저장</button><button class="btn ghost" id="cImp">백업 불러오기</button><button class="btn ghost" id="cCsv">엑셀(CSV) 저장</button></div>
         <input type="file" id="cImpFile" accept="application/json,.json" class="hidden" /></div>`;
-    // '보유 목록'을 열 때마다 술 종류·묶기·상태 필터를 모두 '전체'로 되돌린다
+    // '상세 목록'(v275, 옛 보유 목록)을 열 때마다 술 종류·묶기·상태 필터를 모두 '전체'로 되돌린다
     SA().wireSeg(view, (k) => { if (k !== "list") return; ["cellar.c", "cellar.t", "cellar.f"].forEach((x) => store.set(x, "all")); store.set("cellar.g.all", "none"); renderCellar(); });
     $("#cAdd").onclick = () => openBottleSheet();
     { const P = $("#rkPane"); if (P) wireRackPane(P, A); }

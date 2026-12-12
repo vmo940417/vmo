@@ -3232,3 +3232,10 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   U("상세 정보 ›", "詳細 ›", "Details ›", "Détails ›", "Dettagli ›", "详情 ›");
   P(/^(\d+)병 ›$/, "$1本 ›", "$1 btl ›", "$1 btl ›", "$1 bt ›", "$1瓶 ›");
 })();
+
+/* v275: 상세 목록 */
+(() => {
+  const X = window.I18N_X;
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("상세 목록", "詳細リスト", "Detailed list", "Liste détaillée", "Elenco dettagliato", "详细列表");
+})();
