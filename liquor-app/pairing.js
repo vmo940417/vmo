@@ -347,11 +347,12 @@ function renderPair() {
     const res = engine.pair(food);
     drawCellar(res.food);
     const rows = res.results.filter((r) => filter === "all" || r.beverage.type === filter);
+    const coTop = !!(rows[0]?.coTop && rows[1]?.coTop);   // 막걸리 공동 1등 (둘 다 보일 때만)
     $("#presult").innerHTML = `
       <div class="section-title">${D2 ? "" : "📚 "}주종으로 찾기 <small>${esc(res.food.name_ko)} · ${rows.length}종</small></div>
       ${res.source === "keyword" ? `<p class="hint">등록되지 않은 음식이라 이름으로 맛을 추정했어요. 결과가 대략적일 수 있습니다.</p>` : ""}
       <div class="chips" id="pfilter">${FILTERS.map(([k, v]) => `<button class="chip ${k === filter ? "active" : ""}" data-t="${k}">${v}</button>`).join("")}</div>
-      <div class="list">${rows.map((r, i) => styleRow(r, i + 1, res.food.name_ko)).join("")}</div>`;
+      <div class="list">${rows.map((r, i) => { const co = coTop && i < 2; return styleRow(r, co ? 1 : i + 1, res.food.name_ko, co); }).join("")}</div>`;
     // 결과는 버튼으로 나눠 보기: '내 셀러에서 고르기' / '목록에서 고르기' 중 누른 것만
     const { segTabs, wireSeg } = A();
     const hasCellar = !!$("#pcellar .p-row");
@@ -433,12 +434,12 @@ function renderPair() {
     const list = A().cellar?.()?.pairingList() || [];
     return { food, known: !!known, html: list.length ? cellarPicksHTML(food, list) : "" };
   }
-  function styleRow(r, rank, foodName) {
+  function styleRow(r, rank, foodName, co) {
     const { esc, enc } = A();
     const b = r.beverage, n = productsOf(b.id).length;
     return `<a class="item p-row" href="#/style/${enc(b.id)}?f=${enc(foodName)}">
       <span class="dot cat-${catOf(b)}">${window.bottle(catOf(b))}</span>
-      <span class="meta"><div class="name"><span class="p-rank">${rank}</span>${esc(b.name_ko)}</div>
+      <span class="meta"><div class="name"><span class="p-rank">${rank}</span>${esc(b.name_ko)}${co ? `<span class="p-co">${A().t ? A().t("공동 1등") : "공동 1등"}</span>` : ""}</div>
         <div class="sub">${esc(TYPE_LABEL[b.type])} · ${esc(b.category)} · ${b.abv}%${n ? ` · 수록 ${n}종` : ""}</div>
         ${r.reasons[0] ? `<div class="sub p-why ${r.reasons[0].impact >= 0 ? "plus" : "minus"}">${r.reasons[0].impact >= 0 ? "✓" : "✗"} ${esc(r.reasons[0].text)}</div>` : ""}</span>
       <span class="p-score ${scoreClass(r.score)}"><b>${r.score}</b>점</span></a>`;

@@ -116,3 +116,5 @@ a.item { text-decoration: none; }
 .p-pr i em { display: block; height: 100%; border-radius: 4px; background: var(--gold); }
 .p-pr.good i em { background: var(--good); } .p-pr.bad i em { background: var(--warn); }
 .p-pr small { color: var(--muted); font-size: calc(12px * var(--fs)); }
+/* v291: 막걸리 공동 1등 표시 */
+.p-co { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; font-size: calc(10.5px * var(--fs)); font-weight: 700; vertical-align: 2px; color: var(--accent, #2f6b48); background: color-mix(in srgb, var(--accent, #2f6b48) 12%, transparent); }

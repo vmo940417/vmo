@@ -3285,4 +3285,5 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   U("상태", "状態", "Status", "État", "Stato", "状态");
   U("술 종류", "お酒の種類", "Drink type", "Type de boisson", "Tipo di bevanda", "酒类");
   U("묶어 보기", "まとめて表示", "Group by", "Regrouper", "Raggruppa", "分组");
+  U("공동 1등", "同率1位", "Tied 1st", "1er ex æquo", "1° a pari merito", "并列第一");
 })();

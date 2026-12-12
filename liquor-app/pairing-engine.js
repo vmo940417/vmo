@@ -247,6 +247,15 @@
         results.unshift(top);
         for (const r of results.slice(1, lead + 1)) r.score = Math.min(r.score, top.score);
       }
+      // 막걸리가 1등이면 가급적 공동 1등: 바로 다음 술(1등 제한 대상 제외)이 5점 안이면 점수를 같게 맞추고 그 술을 위에 둔다
+      if (results[0] && results[0].beverage.id === 'makgeolli') {
+        const j = results.findIndex((r, i) => i > 0 && !capped(r.beverage));
+        if (j > 0 && results[0].score - results[j].score <= 5) {
+          const [mk] = results.splice(0, 1), [co] = results.splice(j - 1, 1);
+          co.score = mk.score; co.coTop = mk.coTop = true;
+          results.unshift(co, mk);
+        }
+      }
       return { food, source: known ? 'db' : 'keyword', results };
     }
 
