@@ -564,7 +564,7 @@ export function setupCellar(ctx) {
         <button data-f="ready" class="al ready"><b>${cnt("ready")}</b><span>시음 적기</span></button>
         <button data-f="past" class="al past"><b>${cnt("past")}</b><span>정점 지남</span></button></div>
       ${SA().segTabs("cellar", [{ k: "rack", label: "셀러 랙" }, { k: "list", label: "보유 목록", n: qOf(A) }, { k: "pair", label: "페어링" }, ...(C.log.length ? [{ k: "log", label: "시음 기록", n: C.log.length }] : []), { k: "backup", label: "백업" }], "rack")}
-      <div data-pane-of="cellar" data-pane="rack" id="rkPane">${rackHTML(A)}</div>
+      <div data-pane-of="cellar" data-pane="rack" id="rkPane">${(() => { try { return rackHTML(A); } catch (e) { console.error(e); return `<p class="hint">셀러 랙을 그리지 못했어요 (${esc(e?.message || e)}). 보유 목록 탭은 그대로 쓸 수 있어요.</p>`; } })()}</div>
       <div class="panel" data-pane-of="cellar" data-pane="pair"><h3>페어링 검색</h3><p class="hint" style="margin:0 0 10px">음식을 고르면 내 셀러에 있는 술 중에서만 어울리는 병을 점수 순으로 골라 드려요</p>
         ${SA().searchStack({ form: "pfForm", input: "pfQ", placeholder: SA().t("단어로 검색 (광어회, 마라탕)"), value: store.get("cellar.pq", ""), acts: [
           { act: "voice", icon: SA().ICO.mic, label: SA().t("음성으로 검색"), sub: SA().t("음식 이름을 말해 보세요") },

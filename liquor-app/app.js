@@ -615,7 +615,16 @@ function setChrome(tab, title, back = false) {
 }
 let lastRoute = "";
 function render() {
-  renderRoute();
+  // v269: 화면을 그리다 오류가 나도 멈춘 것처럼 보이지 않게 — 오류 내용을 화면에 보여 준다 (원인 확인용)
+  try { renderRoute(); }
+  catch (e) {
+    console.error(e);
+    view.innerHTML = `<div class="panel" style="margin-top:16px"><h3>화면을 여는 중 문제가 생겼어요</h3>
+      <p class="hint">아래 내용을 캡처해서 알려 주시면 고칠게요. [새로고침]을 누르면 최신 버전으로 다시 열어요.</p>
+      <pre style="white-space:pre-wrap;font-size:12px;background:var(--chip,#eee);padding:10px;border-radius:10px;max-height:40vh;overflow:auto">${esc(APP_VERSION + " · " + location.hash + "\n" + (e && (e.stack || e.message) || e))}</pre>
+      <button class="btn block" id="errReload">새로고침</button></div>`;
+    $("#errReload").onclick = () => location.reload();
+  }
   if (document.documentElement.dataset.home === "1" && !view.querySelector(".h2-gear")) {
     view.insertAdjacentHTML("afterbegin", `<div class="h2-row"><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></div>`);
   }
@@ -1612,7 +1621,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v268";
+const APP_VERSION = "2026.11-v269";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
