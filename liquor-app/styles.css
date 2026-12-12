@@ -1361,3 +1361,8 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 .set-row.tip-open { border-color: var(--accent, #2f6b48); }
 .set-row.tip-open em { transform: rotate(90deg); }
 .gtip.set-tip .set-pane { margin: 0; padding: 0; border: 0; box-shadow: none; background: none; max-height: 62vh; overflow-y: auto; }
+/* v297: Gemini 진단 */
+.gem-diag { display: grid; gap: 6px; margin: 10px 0; padding: 10px 12px; border-radius: 12px; background: var(--chip); font-size: calc(12.5px * var(--fs)); word-break: break-all; }
+.gem-diag b { font-weight: 700; }
+.gem-diag .ok { color: var(--accent, #2f6b48); }
+.gem-diag .bad { color: #c0392b; }

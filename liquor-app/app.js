@@ -386,6 +386,8 @@ async function shareToLens(shot, auto) {   // auto: 찍자마자 자동으로 �
  * 모델은 'gemini-flash-latest' 별칭(새 모델이 나오면 자동으로 따라감) → 안 되면 고정 이름으로 한 번 더 */
 const geminiKey = () => String(store.get("gemini", "") || "").trim();
 const GEMINI_MODELS = ["gemini-flash-latest", "gemini-3.8-flash"];
+// v297: 두 모델에 동시에 묻고 먼저 온 답을 쓴다 — 가벼운 모델(Flash-Lite)은 보통 몇 초 안에 답함
+const GEMINI_RACE = [{ m: "gemini-flash-lite-latest", think: "minimal" }, { m: "gemini-flash-latest", think: "low" }];
 const GEMINI_PROMPT = `You are a sommelier. Identify the alcoholic beverage in this photo (wine, sake, whisky, cognac, baijiu, soju, makgeolli, beer, etc.) by reading the label carefully, including script/cursive fonts.
 Return JSON only. If no beverage label is visible, set found=false.
 - name: the product name as printed (Latin script if the label is Latin; include appellation/cuvée, e.g. "Meursault Les Grands Charrons"), without producer or vintage
@@ -417,41 +419,49 @@ async function geminiCall(model, key, body, ms = 40000) {
 const jsonOf = (txt) => { const t = String(txt || "").replace(/```(json)?/g, ""); const i = t.indexOf("{"), j = t.lastIndexOf("}"); return JSON.parse(i >= 0 && j > i ? t.slice(i, j + 1) : t); };
 const textOf = (d) => (d.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || "").join("");
 const fatal = (e) => (e.status === 400 && /key/i.test(e.message)) || e.status === 401 || e.status === 403 || e.status === 429;
-// v295: 생각(thinking)을 'low'로 — 기본값(깊게 생각)이면 사진 한 장에 25초를 넘겨 멈췄음. 이 설정을 모르는 모델이면 빼고 다시
-async function geminiTry(key, body) {
-  let last;
-  for (const m of GEMINI_MODELS) {
-    const b = { ...body, generationConfig: { ...(body.generationConfig || {}), thinkingConfig: { thinkingLevel: "low" } } };
-    try { const d = await geminiCall(m, key, b); const r = jsonOf(textOf(d)); r.model = m; return r; }
-    catch (e) {
-      if (e.status === 400 && /think/i.test(e.message)) { try { const d = await geminiCall(m, key, body); const r = jsonOf(textOf(d)); r.model = m; return r; } catch (e2) { e = e2; } }
-      last = e; if (fatal(e) || e.name === "AbortError") break;
-    }
-  }
-  throw last;
+// v295~297: 생각(thinking)은 줄이고(Flash-Lite 'minimal', Flash 'low'), 두 모델 동시 요청 → 먼저 성공한 답. 이 설정을 모르는 모델이면 빼고 다시
+async function geminiOne(m, think, key, body, ms) {
+  const b = { ...body, generationConfig: { ...(body.generationConfig || {}), thinkingConfig: { thinkingLevel: think } } };
+  let d;
+  try { d = await geminiCall(m, key, b, ms); }
+  catch (e) { if (e.status === 400 && /think/i.test(e.message)) d = await geminiCall(m, key, body, ms); else throw e; }
+  const r = jsonOf(textOf(d)); r.model = m; return r;
+}
+function geminiTry(key, body, { ms = 35000, accept = () => true } = {}) {
+  return new Promise((res, rej) => {
+    const errs = []; let pending = GEMINI_RACE.length, best = null, done = false;
+    const finish = () => { if (done || pending) return; done = true; if (best) return res(best); rej(errs.find(fatal) || errs.find((e) => e.name !== "AbortError") || errs[0] || new Error("응답 없음")); };
+    for (const { m, think } of GEMINI_RACE) geminiOne(m, think, key, body, ms).then((r) => {
+      pending--; if (done) return;
+      if (accept(r)) { done = true; return res(r); }   // 쓸 만한 답이면 바로
+      best = best || r; finish();
+    }).catch((e) => { pending--; e.model = m; errs.push(e); finish(); });
+  });
 }
 async function geminiIdentify(blob, key = geminiKey()) {
   const img = { inline_data: { mime_type: "image/jpeg", data: await blobB64(blob) } };
   let r1 = null, err = null;
-  try { r1 = await geminiTry(key, { contents: [{ parts: [img, { text: GEMINI_PROMPT }] }], generationConfig: { responseMimeType: "application/json", responseSchema: GEMINI_SCHEMA, temperature: 0.1 } }); }
+  try { r1 = await geminiTry(key, { contents: [{ parts: [img, { text: GEMINI_PROMPT }] }], generationConfig: { responseMimeType: "application/json", responseSchema: GEMINI_SCHEMA, temperature: 0.1 } }, { accept: (r) => r?.found && r.name && (r.confidence ?? 1) >= 0.6 }); }
   catch (e) { if (fatal(e) || e.name === "AbortError") throw e; err = e; }
   if (r1?.found && r1.name && (r1.confidence ?? 1) >= 0.6) return r1;
   geminiIdentify.onSearch?.();
   try {
     const hint = r1?.name ? `\nA first look guessed: ${[r1.producer, r1.name, r1.vintage].filter(Boolean).join(" ")} (unsure). Verify it.` : "";
     const r2 = await geminiTry(key, { contents: [{ parts: [img, { text: GEMINI_PROMPT + hint + `\nUse Google Search with the label text, logo, and bottle shape to identify the exact product. Reply with ONE JSON object only (keys: found, name, producer, vintage, name_ko, native, kind, country, region, confidence, alts, note), no other text.` }] }],
-      tools: [{ google_search: {} }], generationConfig: { temperature: 0.1 } });
+      tools: [{ google_search: {} }], generationConfig: { temperature: 0.1 } }, { accept: (r) => r?.found && r.name });
     if (r2?.found && r2.name) { r2.searched = true; return r2; }
     return r1 || r2;
   } catch (e) { if (r1) return r1; throw err || e; }
 }
-const geminiErr = (e) => e?.name === "AbortError" ? "AI 응답이 40초 넘게 없어 멈췄어요 — 잠시 뒤 다시 찍어 보세요"
+const geminiErr = (e) => e?.name === "AbortError" ? "AI 응답이 35초 넘게 없어 멈췄어요 — 설정 › 사진 검색 AI › 키 확인하기로 상태를 확인해 보세요"
   : e?.status === 429 ? "오늘 무료 사용량을 다 썼거나 너무 자주 눌렀어요. 잠시 뒤 다시 해 보세요"
   : (e?.status === 400 && /key/i.test(e?.message || "")) || e?.status === 401 || e?.status === 403 ? "API 키가 맞지 않아요. 설정에서 키를 확인해 주세요"
   : !navigator.onLine ? "인터넷에 연결되어 있지 않아요" : `AI가 읽지 못했어요 (${e?.message || e})`;
+// 이름에 생산자가 이미 들어 있으면 두 번 붙이지 않음 (예: Grand Tokaj + "Grand Tokaj Tokaji Aszú")
+const pn = (r) => { const p = String(r.producer || "").trim(), n = String(r.name || "").trim(); return p && !n.toLowerCase().includes(p.toLowerCase()) ? `${p} ${n}` : n; };
 // AI가 알려 준 이름 → 수록된 술 후보 (여러 이름으로 찾아 점수가 높은 순)
 function aiMatches(r) {
-  const qs = [[r.producer, r.name].filter(Boolean).join(" "), r.name, r.name_ko, r.native, ...(r.alts || [])].map((x) => String(x || "").trim()).filter((x) => x.length >= 2);
+  const qs = [pn(r), r.name, r.name_ko, r.native, ...(r.alts || [])].map((x) => String(x || "").trim()).filter((x) => x.length >= 2);
   const best = new Map();
   qs.forEach((q, i) => { for (const [sc, it] of searchScored(q, 12)) { if (sc < 1) continue; const v = sc - i * 0.05; if (!best.has(it.id) || best.get(it.id).v < v) best.set(it.id, { v, it }); } });
   // 정확한 이름이 없으면 낱말 하나씩 (산지·생산자: Meursault, Bouzereau …) — 흔한 말은 뺀다
@@ -474,11 +484,11 @@ function drawAI(box, shot, onName) {
   shrink(shot.file || shot.blob, 1024).then((small) => geminiIdentify(small.blob)).finally(() => clearInterval(tick)).then((r) => {
     if (!box.isConnected) return;
     if (!r?.found || !r.name) { box.innerHTML = `<div class="ocr-h">구글 검색까지 해 봤지만 찾지 못했어요</div>${r?.note ? `<p class="hint ocr-note" style="text-align:left">AI가 본 것: ${esc(r.note)}</p>` : ""}<p class="hint ocr-note" style="text-align:left">라벨 정면이 화면에 크게, 반사 없이 나오게 다시 찍어 보세요.</p>`; return; }
-    const full = [r.producer, r.name, r.vintage].filter(Boolean).join(" ");
-    onName?.([r.producer, r.name].filter(Boolean).join(" "));
+    const full = [pn(r), r.vintage].filter(Boolean).join(" ");
+    onName?.(pn(r));
     const list = aiMatches(r), sub = [r.name_ko, [r.region, r.country].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
     box.innerHTML = `<div class="ai-hit"><small>AI가 찾은 술${r.searched ? " · 구글 검색으로 확인" : ""}${r.confidence < 0.5 ? " · 확실하지 않아요" : ""}</small><b>${esc(full)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}
-        <a class="btn gold" href="#/web/${enc([r.producer, r.name].filter(Boolean).join(" "))}/overview">이 술 정보 보기</a></div>
+        <a class="btn gold" href="#/web/${enc(pn(r))}/overview">이 술 정보 보기</a></div>
       ${list.length ? `<div class="ocr-h">${list[0].v >= 1 ? "수록된 술 중 이 술인가요?" : "수록된 술 중 비슷한 술"} <small>${list.length}건</small></div><div class="list ocr-list">${list.map((x) => itemRow(x.it)).join("")}</div>`
         : `<p class="hint ocr-note" style="text-align:left">수록된 ${DB.length.toLocaleString()}종 중에는 없어요. ‘이 술 정보 보기’로 웹에서 찾아 드려요.</p>`}`;
     box.querySelectorAll(".item[data-id]").forEach((el) => (el.onclick = () => { box.closest(".sheet-wrap")?.remove(); go(`#/item/${enc(el.dataset.id)}/overview`); }));
@@ -2000,8 +2010,18 @@ function renderSettings() {
   $("#gemDel")?.addEventListener("click", () => { store.set("gemini", ""); renderSettings(); toast("키를 지웠어요"); });
   $("#gemTest")?.addEventListener("click", async (e) => {
     const b = e.currentTarget; b.disabled = true; b.textContent = "확인 중…";
-    try { await geminiCall(GEMINI_MODELS[0], geminiKey(), { contents: [{ parts: [{ text: "Reply with OK" }] }] }); toast("연결됐어요 — 이제 사진 검색이 AI로 바로 찾아요"); }
-    catch (err) { toast(geminiErr(err)); }
+    // v297: 모델마다 사진 한 장(작은 시험 그림)으로 실제 응답 시간을 재서 보여 준다
+    const out = b.closest(".panel, .set-pane")?.querySelector(".gem-diag") || Object.assign(document.createElement("div"), { className: "gem-diag" });
+    b.closest(".linkbtns").after(out); out.innerHTML = GEMINI_RACE.map(({ m }) => `<div data-m="${m}"><b>${m}</b> <span>확인 중…</span></div>`).join("");
+    const cv = document.createElement("canvas"); cv.width = 240; cv.height = 120; const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, 240, 120); g.fillStyle = "#000"; g.font = "bold 28px serif"; g.fillText("Château Test", 20, 70);
+    const data = cv.toDataURL("image/jpeg", 0.8).split(",")[1];
+    const body = { contents: [{ parts: [{ inline_data: { mime_type: "image/jpeg", data } }, { text: "What text is on this label? Reply in 3 words." }] }] };
+    const rs = await Promise.all(GEMINI_RACE.map(async ({ m, think }) => {
+      const t0 = Date.now(), el = out.querySelector(`[data-m="${m}"] span`);
+      try { const d = await geminiCall(m, geminiKey(), { ...body, generationConfig: { thinkingConfig: { thinkingLevel: think } } }, 35000); const sec = ((Date.now() - t0) / 1000).toFixed(1); el.textContent = `✓ ${sec}초 · ${textOf(d).trim().slice(0, 30)}`; el.className = "ok"; return true; }
+      catch (err) { el.textContent = `✗ ${err.name === "AbortError" ? "35초 응답 없음" : (err.status ? err.status + " " : "") + (err.message || "").slice(0, 80)}`; el.className = "bad"; if (fatal(err)) toast(geminiErr(err)); return false; }
+    }));
+    toast(rs.some(Boolean) ? "연결됐어요 — 응답 시간은 아래에 표시돼요" : "두 모델 모두 응답하지 않았어요 — 아래 내용을 알려 주세요");
     b.disabled = false; b.textContent = "키 확인하기";
   });
   $("#d2Pick").onclick = (e) => { const b = e.target.closest("[data-d2]"); if (b) { store.set("d2", b.dataset.d2 === "1"); renderSettings(); toast(b.dataset.d2 === "1" ? "모든 화면이 새 시안으로 바뀌었어요" : "기존 디자인으로 돌아왔어요"); } };
@@ -2017,7 +2037,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v296";
+const APP_VERSION = "2026.11-v297";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
