@@ -1272,3 +1272,19 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 .bsel i { font-style: normal; font-size: 11px; color: var(--muted); }
 .bsel.tip-open { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
 .segtabs[data-tipnav] button.tip-open { box-shadow: inset 0 0 0 2px var(--accent); }
+
+/* v286: '셀러' 시안 — 큰 카드·사진 대신 머리글 + 평평한 요약, 상태 3칸은 흰 타일 */
+.d2-title small { font-size: .55em; font-weight: 600; color: var(--muted); margin-left: 4px; }
+.d2-sub { margin: -6px 0 6px; color: var(--muted); font-size: calc(14px * var(--fs)); }
+.d2-cellar .d2-sum { border: 1px solid var(--line); background: var(--paper); border-radius: 16px; padding: 12px 14px; }
+.d2-cellar .d2-sum b { font-size: calc(22px * var(--fs)); font-weight: 800; letter-spacing: -.01em; }
+.d2-cellar .d2-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+:root[data-d2="1"] .alerts.a3 { margin: 14px 16px 0; gap: 8px; }
+:root[data-d2="1"] .alerts.a3 .al { clip-path: none !important; border-radius: 14px !important; padding: 12px 4px !important; background: var(--paper) !important; border: 1px solid var(--line); box-shadow: none !important; color: var(--ink) !important; }
+:root[data-d2="1"] .alerts.a3 .al::before { content: ""; position: static; display: block; width: 8px; height: 8px; border-radius: 50%; opacity: 1; margin-bottom: 4px; background: var(--muted); }
+:root[data-d2="1"] .alerts.a3 .al.aging::before { background: #3a68a8; } :root[data-d2="1"] .alerts.a3 .al.ready::before { background: #2f7a52; } :root[data-d2="1"] .alerts.a3 .al.past::before { background: #c0443b; }
+:root[data-d2="1"] .alerts.a3 .al b { font-family: var(--sans); font-weight: 800; color: var(--ink) !important; }
+:root[data-d2="1"] .alerts.a3 .al span { color: var(--muted) !important; }
+:root[data-d2="1"] [data-tab="cellar"] .segtabs, :root[data-d2="1"][data-tab="cellar"] .segtabs { margin-left: 16px; margin-right: 16px; }
+:root[data-d2="1"] #rkPane, :root[data-d2="1"] [data-pane-of="cellar"]:not(.panel) { background: none !important; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+:root[data-d2="1"] .alerts.a3 .al { width: 100%; max-width: none; }

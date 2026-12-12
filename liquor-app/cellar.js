@@ -601,7 +601,16 @@ export function setupCellar(ctx) {
       return `<div class="lg-tiles">${es.map(([k, L], i) => `<button class="lg-t" data-lgt="${i}" aria-haspopup="dialog">${rackBottle(null, null, domCol(L))}<span class="lg-n">${esc(k)}</span><small>${L.length}종 · ${qOf(L)}병</small></button>`).join("")}</div>
         <p class="hint" style="text-align:center;margin:6px 0 0">묶음을 누르면 말풍선에 병 목록이 열려요</p>`;
     }
-    view.innerHTML = `
+    const D2 = store.get("d2", false);   // v286: 새 디자인 시안
+    const heroD2 = `
+      <section class="home-hero d2-hero d2-cellar">
+        <div class="d2-top"><span class="d2-eyebrow">${SA().t("셀러")}</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></div>
+        <h2 class="d2-title">${n ? `${n}병 <small>${A.length}종</small>` : "셀러가 비어 있어요"}</h2>
+        ${n ? `<div class="d2-sum"><div class="d2-rt"><small>현지 참고가 합계</small><b>${val ? fmtUSDv(val) : "—"}</b>${val ? `<small>${krwOf(val)}</small>` : ""}</div></div>
+          <div class="d2-acts"><button class="sbtn" id="cAdd" type="button"><b>＋ 셀러에 추가</b></button><button class="sbtn" id="cDash" type="button"><b>셀러 분석</b></button></div>` : `<p class="d2-sub">와인을 추가하면 시음 적기와 페어링을 관리해 드려요</p>`}
+      </section>`;
+    view.innerHTML = D2 ? `${heroD2}
+      ${n ? "" : `<button class="btn gold block" id="cAdd" style="margin:12px 16px 0;width:calc(100% - 32px)">＋ 셀러에 추가</button>`}` + REST() : `
       <section class="hero cat-wine cellar-hero hero2">
         <div class="h2-top"><span class="h2-tag">My Cellar</span><span class="h2-right"><span class="h2-idx">03 / CELLAR</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></span></div>
         <div class="h2-main"><div class="h2-txt"><h2>${n ? `${n}병 <small>${A.length}종</small>` : "셀러가 비어 있어요"}</h2><p>${n ? "오늘 열기 좋은 병을 확인해 보세요." : "와인을 추가하면 시음 적기와 페어링을 관리해 드려요"}</p></div>
@@ -610,7 +619,8 @@ export function setupCellar(ctx) {
           <div class="stat c-sum"><div><small>현지 참고가 합계</small><b>${val ? fmtUSDv(val) : "—"}</b>${val ? `<small>${krwOf(val)}</small>` : ""}</div>
             <div class="c-mini"><button class="mini" id="cAdd">＋ 셀러에 추가</button><button class="mini" id="cDash">📊 셀러 분석</button></div></div></div>` : ""}
       </section>
-      ${n ? "" : `<button class="btn gold block" id="cAdd" style="margin-top:12px">＋ 셀러에 추가</button>`}
+      ${n ? "" : `<button class="btn gold block" id="cAdd" style="margin-top:12px">＋ 셀러에 추가</button>`}` + REST();
+    function REST() { return `
       ${n && cseOn() ? `<button class="btn ghost block" id="cWsAll" style="margin-top:8px">와인서쳐 시세 모두 불러오기</button>` : ""}
       ${n ? `<div class="alerts a3">
         <button data-f="aging" class="al aging"><b>${cnt("aging")}</b><span>숙성 중</span></button>
@@ -638,7 +648,7 @@ export function setupCellar(ctx) {
       <div class="list">${C.log.slice().sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 15).map(logRow).join("")}</div></div>` : ""}
       <div class="panel" ${n ? 'data-pane-of="cellar" data-pane="backup"' : ""}><h3>백업</h3><p class="hint" style="margin-top:0">셀러 기록은 이 휴대폰에만 저장돼요. 폰을 바꾸거나 앱 데이터를 지우기 전에 백업 파일을 저장해 두세요.</p>
         <div class="linkbtns"><button class="btn ghost" id="cExp">백업 파일 저장</button><button class="btn ghost" id="cImp">백업 불러오기</button><button class="btn ghost" id="cCsv">엑셀(CSV) 저장</button></div>
-        <input type="file" id="cImpFile" accept="application/json,.json" class="hidden" /></div>`;
+        <input type="file" id="cImpFile" accept="application/json,.json" class="hidden" /></div>`; }
     // '상세 목록'(v275, 옛 보유 목록)을 열 때마다 술 종류·묶기·상태 필터를 모두 '전체'로 되돌린다
     SA().wireSeg(view, (k) => { if (k !== "list") return; ["cellar.c", "cellar.t", "cellar.f"].forEach((x) => store.set(x, "all")); store.set("cellar.g.all", "none"); renderCellar(); });
     $("#cAdd").onclick = () => openBottleSheet();

@@ -620,7 +620,7 @@ function setChrome(tab, title, back = false) {
   const home = !back && title != null && !!tabIco;
   if (home) h1.innerHTML = "";
   document.documentElement.dataset.home = home ? "1" : "0";
-  document.documentElement.dataset.d2 = (tab === "search" || tab === "pair") && store.get("d2", false) ? "1" : "0";   // v283: '술 먼저' 새 디자인 시안
+  document.documentElement.dataset.d2 = ["search", "pair", "cellar"].includes(tab) && store.get("d2", false) ? "1" : "0";   // v283: '술 먼저' 새 디자인 시안
   $("#backBtn").classList.toggle("hidden", !back);
   window.scrollTo(0, 0);
 }
@@ -1790,7 +1790,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v285";
+const APP_VERSION = "2026.11-v286";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
