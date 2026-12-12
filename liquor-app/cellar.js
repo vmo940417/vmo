@@ -11,7 +11,12 @@ export function setupCellar(ctx) {
   const YEAR = () => new Date().getFullYear();
   const today = () => new Date().toISOString().slice(0, 10);
   const itemOf = (b) => (b.itemId && findById(b.itemId)) || null;
-  const nameOf = (b) => b.name || (itemOf(b) && window.SulApp?.nameOf ? window.SulApp.nameOf(itemOf(b)) : itemOf(b)?.ko || itemOf(b)?.en) || "이름 없는 와인";
+  // v276: 외국어 화면에서는 직접 붙인 한글 이름 대신 그 언어의 술 이름을 보여 준다 (수록된 술일 때)
+  const nameOf = (b) => {
+    const it = itemOf(b), L = window.SulApp?.LANG;
+    if (b.name && !(it && L && L !== "ko" && /[가-힣]/.test(b.name))) return b.name;
+    return (it && window.SulApp?.nameOf ? window.SulApp.nameOf(it) : it?.ko || it?.en) || b.name || "이름 없는 와인";
+  };
   const catOf = (b) => itemOf(b)?.cat || b.cat || "wine";
   const active = () => C.bottles.filter((b) => b.qty > 0);
   const won = (n) => "₩" + Math.round(n).toLocaleString("ko-KR");
@@ -231,12 +236,18 @@ export function setupCellar(ctx) {
     return `<div class="winbar"><i class="seg" style="left:${pct(w.from)}%;width:${Math.max(2, pct(w.to + 1) - pct(w.from))}%"></i><i class="now" style="left:${pct(y + 0.5)}%"></i></div>
       <div class="winlab"><span>${lo + 1}</span><span>올해 ${y}</span><span>${hi}</span></div>`;
   }
+  // v276: 산지 — 외국어 화면에서 번역이 없는 한글 산지면 나라 이름으로 대신
+  const placeOf = (b) => {
+    const it = itemOf(b), r = it?.region || "", L = window.SulApp?.LANG;
+    if (r && L && L !== "ko" && /[가-힣]/.test(r) && window.I18N?.t && window.I18N.t(r) === r) return it.country || "";
+    return r || it?.country || "";
+  };
   function bottleRow(b, extra = "") {
     const st = statusOf(b), w = windowOf(b), cat = catOf(b);
     return `<button class="item cbtl" data-b="${esc(b.id)}">
       ${b.photo ? `<img class="cthumb" src="${esc(b.photo)}" alt="" />` : `<span class="dot cat-${esc(cat)}">${bottle(cat)}</span>`}
       <span class="meta"><div class="name">${esc(nameOf(b))}${b.vintage ? ` <b class="vin">${esc(b.vintage)}</b>` : ""}</div>
-        <div class="sub">${esc([b.size && b.size !== 750 ? (b.size >= 1000 ? b.size / 1000 + "L" : b.size + "ml") : "", b.loc].filter(Boolean).join(" · ") || (itemOf(b)?.region || itemOf(b)?.country || ""))}</div>
+        <div class="sub">${esc([b.size && b.size !== 750 ? (b.size >= 1000 ? b.size / 1000 + "L" : b.size + "ml") : "", b.loc].filter(Boolean).join(" · ") || placeOf(b))}</div>
         <div class="sub">${badge(st)} ${w.from || w.to ? `<span>${esc(winText(w))}</span>` : ""}${wsVal(b) && !extra ? ` · <span class="wsv">WS ${fmtUSDv(wsVal(b))}</span>` : ""}${extra ? ` · ${extra}` : ""}</div></span>
       <div class="score"><b>${b.qty}</b>병</div></button>`;
   }
@@ -537,7 +548,7 @@ export function setupCellar(ctx) {
           <small>${badge(st)} ${w.from || w.to ? esc(winText(w)) : ""} · ${b.qty}병</small><em>상세 정보 ›</em></button>`);
       } else {
         const [k, L] = RACK_G[+g.dataset.g] || []; if (!L) return;
-        const S = L.slice().sort((a, b) => nameOf(a).localeCompare(nameOf(b), "ko"));
+        const S = L.slice().sort((a, b) => nameOf(a).localeCompare(nameOf(b), window.SulApp?.LANG || "ko"));
         rackTip(P, g, `<div class="rk-tip-h"><b>${esc(k)}</b> <small>${L.length}종 · ${rkQ(L)}병</small></div>
           <div class="rk-tip-list">${S.map((b) => `<button data-go="${esc(b.id)}"><span>${esc(nameOf(b))}${b.vintage ? ` <span class="vin">${esc(b.vintage)}</span>` : ""}</span><small>${b.qty}병 ›</small></button>`).join("")}</div>`);
       }
