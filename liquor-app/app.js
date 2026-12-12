@@ -838,6 +838,7 @@ function renderRoute() {
   if (route === "ranking") return renderRanking(a || "wine");
   if (route === "guide") return window.Guide?.render();
   if (route === "settings") return renderSettings();
+  if (route === "howto") return renderHowto();
   if (route === "cellar") return CELLAR.renderCellar(a, b, qs);
   if (route === "pair") return window.Pairing.renderPair();
   if (route === "style") return window.Pairing.renderStyle(a);
@@ -1935,13 +1936,13 @@ function applyTheme() {
 }
 // v296: 설정도 메뉴만 보여 주고, 누르면 말풍선으로 펼침
 let SET_OPEN = null;
-const SET_IC = { "화면 언어": "🌐", "화면 스타일": "🎨", "사진 검색 AI (Gemini)": "📷", "데이터": "🗂️", "검색 팁": "💡" };
+const SET_IC = { "앱 사용법": "📖", "화면 언어": "🌐", "화면 스타일": "🎨", "사진 검색 AI (Gemini)": "📷", "데이터": "🗂️", "검색 팁": "💡" };
 function settingsTips(reopen) {
   const panels = [...view.querySelectorAll(":scope > .panel")]; if (!panels.length) return;
   const sum = (title, p) => title === "화면 언어" ? (p.querySelector("#langPick option:checked")?.textContent || "")
     : title === "화면 스타일" ? [p.querySelector(".stylepick.active")?.textContent, p.querySelector("#theme .chip.active")?.textContent, p.querySelector("#d2Pick .chip.active")?.textContent].filter(Boolean).map((x) => x.trim()).join(" · ")
     : title.startsWith("사진 검색 AI") ? (geminiKey() ? "키 등록됨" : "키 없음 — 구글 렌즈 방식")
-    : title === "데이터" ? `앱 버전 ${APP_VERSION}` : title === "검색 팁" ? "초성 · 일부 글자 · 섞어서" : "";
+    : title === "앱 사용법" ? "화면 사진으로 보는 기능 안내" : title === "데이터" ? `앱 버전 ${APP_VERSION}` : title === "검색 팁" ? "초성 · 일부 글자 · 섞어서" : "";
   const list = document.createElement("div"); list.className = "set-list";
   panels.forEach((p, i) => {
     const h = p.querySelector(":scope > h3"), title = h?.textContent.trim() || "";
@@ -1949,7 +1950,7 @@ function settingsTips(reopen) {
     row.innerHTML = `<span class="set-ic">${SET_IC[title] || "⚙️"}</span><span class="set-t"><b>${esc(t(title))}</b><small>${esc(sum(title, p))}</small></span><em>›</em>`;
     h?.remove(); p.remove(); p.classList.add("set-pane");
     const open = () => { SET_OPEN = title; openTip(row, (x) => { x.innerHTML = `<div class="gtip-h">${esc(t(title))}</div>`; x.appendChild(p); }, "wide set-tip"); loadFontPreviews?.(); };
-    row.onclick = () => (row.classList.contains("tip-open") ? (closeTip(), SET_OPEN = null) : open());
+    row.onclick = p.dataset.go ? () => go(p.dataset.go) : () => (row.classList.contains("tip-open") ? (closeTip(), SET_OPEN = null) : open());   // v300: 사용법은 말풍선 대신 사진 페이지로
     list.appendChild(row);
     if (reopen === title) row.__open = open;
   });
@@ -1962,6 +1963,7 @@ function renderSettings() {
   const g = cseCfg();
   const nEdit = Object.keys(store.get("edits", {})).length, nUser = Object.keys(store.get("useritems", {})).length;
   view.innerHTML = `
+    <div class="panel" data-go="#/howto"><h3>앱 사용법</h3></div>
     <div class="panel">
       <h3>화면 언어</h3>
       <select id="langPick" class="lang-select" aria-label="Language">${(window.I18N?.langs || [["ko", "한국어"]]).map(([k, v]) => `<option value="${k}" ${LANG === k ? "selected" : ""}>${v}</option>`).join("")}</select>
@@ -2036,12 +2038,50 @@ function renderSettings() {
   settingsTips(reopen);
 }
 
+/* ───────── v300: 앱 사용법 (화면 사진 위주) ───────── */
+const HOWTO = [
+  ["pair", "음식 먼저 — 음식에 맞는 술 찾기", [["01-pair", "① 먹을 음식을 검색하거나 ② 추천 음식을 눌러요"], ["02-pair-result", "어울리는 술이 점수순으로 나와요. 이유도 한 줄로"]],
+    "음성 검색, 분류·상황별(한식·회식·데이트 등) 검색도 돼요. 결과는 주종별·내 셀러에서도 골라 볼 수 있어요."],
+  ["search", "술 먼저 — 술 이름으로 찾기", [["03-search", "① 이름 검색 ② 사진 검색 · 아래는 술 종류별 목록"], ["04-search-chosung", "초성만 쳐도 찾아요 (ㅂㅂㄴ → 발베니)"]],
+    "영어·일본어·중국어 이름도 돼요. 없는 술은 Enter를 누르면 웹에서 정보를 모아 같은 형식으로 보여 줘요."],
+  ["photo", "사진으로 찾기 — 라벨만 찍으면 끝", [["05-photo-ai", "AI가 라벨을 읽어 술 이름을 알려 주고, 바로 정보로 이동"]],
+    "설정 › 사진 검색 AI에 구글 AI 키(무료)를 한 번 넣어 두면 돼요. 키가 없으면 구글 렌즈로 찾아요.", "#/settings"],
+  ["item", "술 정보 보기", [["06-item", "도수·산지·현지가와 개요·가격·품종·평가·페어링 탭"], ["07-item-more", "테이스팅 노트, 내 셀러에 추가, 살 수 있는 곳"]],
+    "정보가 틀리면 ‘정보 수정’으로 직접 고칠 수 있어요 (이 휴대폰에만 저장)."],
+  ["cellar", "내 셀러 — 가진 술 관리", [["08-cellar", "① 셀러에 추가 · 시음 적기 요약과 셀러 랙"], ["09-cellar-add", "① 사진 버튼으로 라벨을 찍으면 술과 빈티지가 자동으로"]],
+    "병을 누르면 말풍선으로 정보가 열려요. 백업 탭에서 파일로 저장·복원할 수 있어요."],
+  ["dash", "셀러 분석", [["10-cellar-dash", "지금 마시기 좋은 병, 종류별 비중, 연도별 시음 적기를 그래픽으로"]],
+    "도넛·막대를 누르면 해당하는 술 목록이 말풍선으로 나와요.", "#/cellar/dash"],
+  ["rank", "랭킹 · 페어링 원칙", [["11-ranking", "와인·위스키 등 공식 랭킹과 오늘의 추천"], ["12-guide", "점수를 매기는 7가지 페어링 원칙"]], ""],
+  ["set", "설정", [["13-settings", "언어·화면 스타일·글꼴·글자 크기·사진 AI·데이터"]], ""],
+];
+function renderHowto() {
+  setChrome("settings", "앱 사용법", true);
+  const fig = ([f, cap], i) => `<figure class="ht-fig"><button type="button" class="ht-img" data-img="howto/${f}.webp" aria-label="크게 보기"><img src="howto/${f}.webp" alt="${esc(cap)}" loading="${i < 2 ? "eager" : "lazy"}" width="540" height="1169" /></button><figcaption>${esc(t(cap))}</figcaption></figure>`;
+  view.innerHTML = `<p class="hint ht-lead">화면 사진의 <b class="ht-n">①</b> 표시를 따라 해 보세요. 사진을 누르면 크게 볼 수 있어요.</p>
+    <nav class="ht-nav">${HOWTO.map(([k, h]) => `<button type="button" data-j="${k}">${esc(t(h.split(" — ")[0]))}</button>`).join("")}</nav>
+    ${HOWTO.map(([k, h, figs, tip, link], si) => `<section class="ht-step" id="ht-${k}"><h3><span>${si + 1}</span>${esc(t(h))}</h3>
+      <div class="ht-figs ${figs.length > 1 ? "two" : "one"}">${figs.map((x, i) => fig(x, si * 2 + i)).join("")}</div>
+      ${tip ? `<p class="ht-tip">${esc(t(tip))}</p>` : ""}${link ? `<a class="btn ghost ht-go" href="${link}">${link === "#/settings" ? "설정에서 키 넣기" : "바로 가 보기"} ›</a>` : ""}</section>`).join("")}
+    <section class="ht-step"><h3><span>✓</span>${t("알아 두면 좋은 것")}</h3><ul class="ht-list">
+      <li>화면을 <b>좌우로 밀면</b> 아래 탭이 옆으로 바뀌어요.</li>
+      <li><b>뒤로가기를 세 번</b> 누르면 앱이 닫혀요.</li>
+      <li>브라우저 메뉴의 <b>홈 화면에 추가</b>로 앱처럼 설치해 쓰세요. 인터넷이 없어도 저장된 정보는 볼 수 있어요.</li>
+      <li>내 셀러·수정한 정보·키는 모두 <b>이 휴대폰에만</b> 저장돼요.</li></ul></section>`;
+  view.querySelector(".ht-nav").onclick = (e) => { const b = e.target.closest("[data-j]"); if (b) $("#ht-" + b.dataset.j)?.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  view.addEventListener("click", (e) => {
+    const b = e.target.closest(".ht-img"); if (!b) return;
+    const ov = document.createElement("div"); ov.className = "ht-zoom"; ov.innerHTML = `<img src="${b.dataset.img}" alt="" />`;
+    const close = () => ov.remove(); ov.onclick = close; addEventListener("hashchange", close, { once: true }); document.body.appendChild(ov);
+  });
+}
+
 /* ───────── 시작 ───────── */
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v299";
+const APP_VERSION = "2026.11-v300";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
