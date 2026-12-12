@@ -1350,3 +1350,14 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 .gem-state { font-size: calc(13px * var(--fs)); color: var(--muted); }
 .gem-state.on { color: var(--accent, #2f6b48); font-weight: 700; }
 #aiPanel .lens-steps a { color: inherit; }
+/* v296: 설정 메뉴 → 말풍선 */
+.set-list { display: grid; gap: 8px; margin: 14px 0 20px; }
+.set-row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--paper, var(--card)); color: var(--ink); cursor: pointer; }
+.set-row .set-ic { font-size: 20px; width: 28px; text-align: center; }
+.set-row .set-t { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.set-row .set-t b { font-size: calc(15px * var(--fs)); }
+.set-row .set-t small { color: var(--muted); font-size: calc(12.5px * var(--fs)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.set-row em { font-style: normal; color: var(--muted); font-size: 20px; transition: transform .2s; }
+.set-row.tip-open { border-color: var(--accent, #2f6b48); }
+.set-row.tip-open em { transform: rotate(90deg); }
+.gtip.set-tip .set-pane { margin: 0; padding: 0; border: 0; box-shadow: none; background: none; max-height: 62vh; overflow-y: auto; }

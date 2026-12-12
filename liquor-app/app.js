@@ -1919,7 +1919,31 @@ function applyTheme() {
   if (t === "system") document.documentElement.removeAttribute("data-theme");
   else document.documentElement.setAttribute("data-theme", t);
 }
+// v296: 설정도 메뉴만 보여 주고, 누르면 말풍선으로 펼침
+let SET_OPEN = null;
+const SET_IC = { "화면 언어": "🌐", "화면 스타일": "🎨", "사진 검색 AI (Gemini)": "📷", "데이터": "🗂️", "검색 팁": "💡" };
+function settingsTips(reopen) {
+  const panels = [...view.querySelectorAll(":scope > .panel")]; if (!panels.length) return;
+  const sum = (title, p) => title === "화면 언어" ? (p.querySelector("#langPick option:checked")?.textContent || "")
+    : title === "화면 스타일" ? [p.querySelector(".stylepick.active")?.textContent, p.querySelector("#theme .chip.active")?.textContent, p.querySelector("#d2Pick .chip.active")?.textContent].filter(Boolean).map((x) => x.trim()).join(" · ")
+    : title.startsWith("사진 검색 AI") ? (geminiKey() ? "키 등록됨" : "키 없음 — 구글 렌즈 방식")
+    : title === "데이터" ? `앱 버전 ${APP_VERSION}` : title === "검색 팁" ? "초성 · 일부 글자 · 섞어서" : "";
+  const list = document.createElement("div"); list.className = "set-list";
+  panels.forEach((p, i) => {
+    const h = p.querySelector(":scope > h3"), title = h?.textContent.trim() || "";
+    const row = document.createElement("button"); row.type = "button"; row.className = "set-row"; row.dataset.sp = title;
+    row.innerHTML = `<span class="set-ic">${SET_IC[title] || "⚙️"}</span><span class="set-t"><b>${esc(t(title))}</b><small>${esc(sum(title, p))}</small></span><em>›</em>`;
+    h?.remove(); p.remove(); p.classList.add("set-pane");
+    const open = () => { SET_OPEN = title; openTip(row, (x) => { x.innerHTML = `<div class="gtip-h">${esc(t(title))}</div>`; x.appendChild(p); }, "wide set-tip"); loadFontPreviews?.(); };
+    row.onclick = () => (row.classList.contains("tip-open") ? (closeTip(), SET_OPEN = null) : open());
+    list.appendChild(row);
+    if (reopen === title) row.__open = open;
+  });
+  view.prepend(list);
+  [...list.children].find((r) => r.__open)?.__open();   // 같은 흐름에서 바로 다시 열어야 '뒤로' 기록이 흔들리지 않음
+}
 function renderSettings() {
+  const reopen = TIP?.isConnected ? SET_OPEN : null;   // v296: 말풍선 안에서 고르면 화면을 다시 그리므로, 같은 말풍선을 다시 연다
   setChrome("settings", "설정");
   const g = cseCfg();
   const nEdit = Object.keys(store.get("edits", {})).length, nUser = Object.keys(store.get("useritems", {})).length;
@@ -1985,6 +2009,7 @@ function renderSettings() {
   $("#clear").onclick = () => { store.del("recent"); store.del("recentAt"); toast("최근 본 기록을 지웠습니다"); };
   $("#clearCache").onclick = () => { Object.keys(localStorage).filter((k) => /^sulsajeon\.(web2?|img)\./.test(k)).forEach((k) => localStorage.removeItem(k)); toast("캐시를 지웠습니다"); };
   $("#clearMine").onclick = () => { if (!confirm("직접 수정·저장한 정보를 모두 지울까요?")) return; store.del("edits"); store.del("useritems"); location.reload(); };
+  settingsTips(reopen);
 }
 
 /* ───────── 시작 ───────── */
@@ -1992,7 +2017,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v295";
+const APP_VERSION = "2026.11-v296";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
