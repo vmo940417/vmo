@@ -487,7 +487,7 @@ export function setupCellar(ctx) {
       <circle cx="22" cy="22" r="8.2" fill="${cap}"/><circle cx="22" cy="22" r="8.2" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.2"/><ellipse cx="19.5" cy="19" rx="3" ry="2" fill="#fff" opacity=".35"/>
       ${st?.c === "ready" ? `<circle cx="22" cy="22" r="21" fill="none" stroke="var(--good)" stroke-width="2"/>` : st?.c === "past" ? `<circle cx="36" cy="8" r="4.5" fill="var(--warn)" stroke="#fff" stroke-width="1.2"/>` : ""}</svg>`;
   }
-  // v271: 종류별은 종류마다 병 하나(색으로 구별), 상태별·국가별은 보유 병 수만큼. 병을 누르면 말풍선 → 말풍선을 누르면 상세 정보
+  // v271: 종류별·국가별(v272)은 묶음마다 병 하나(색으로 구별), 상태별은 보유 병 수만큼. 병을 누르면 말풍선 → 말풍선을 누르면 상세 정보
   const RACK_BY = { type: ["종류별", (b) => (catOf(b) === "wine" ? wineType(b) : CATS[catOf(b)]?.ko || "기타")], status: ["상태별", (b) => statusOf(b).t], country: ["국가별", countryOf] };
   let RACK_G = [];
   const rkQ = (L) => L.reduce((s, b) => s + (b.qty || 0), 0);
@@ -500,8 +500,11 @@ export function setupCellar(ctx) {
     RACK_G = es;
     const chips = `<div class="chips dchips sub" id="rkBy">${Object.entries(RACK_BY).map(([k, [v]]) => `<button class="chip ${k === by ? "active" : ""}" data-rk="${k}">${v}</button>`).join("")}</div>`;
     let body;
-    if (by === "type") {
-      body = `<div class="rk-rows big">${es.map(([k, L], i) => `<button class="rk-b" data-g="${i}" aria-label="${esc(k)}">${rackBottle(L[0], null)}<span class="rk-lab"><b>${esc(k)}</b> ${rkQ(L)}</span></button>`).join("")}</div>`;
+    // 국가별 병 색: 그 나라에서 가장 많이 가진 종류의 색
+    const lead = (L) => { if (by === "type") return L[0]; const c = new Map(); for (const b of L) { const k = rackColor(b).join(); c.set(k, (c.get(k) || 0) + (b.qty || 1)); }
+      const top = [...c.entries()].sort((a, b) => b[1] - a[1])[0][0]; return L.find((b) => rackColor(b).join() === top); };
+    if (by === "type" || by === "country") {
+      body = `<div class="rk-rows big">${es.map(([k, L], i) => `<button class="rk-b" data-g="${i}" aria-label="${esc(k)}">${rackBottle(lead(L), null)}<span class="rk-lab"><b>${esc(k)}</b> ${rkQ(L)}</span></button>`).join("")}</div>`;
     } else {
       const CAP = 48;
       body = es.map(([k, L]) => {
@@ -513,7 +516,7 @@ export function setupCellar(ctx) {
       }).join("");
     }
     return `${chips}<div class="rack">${body}</div>
-      <div class="rk-leg">${by === "type" ? "" : `<span><i class="rk-ring"></i>시음 적기</span><span><i class="rk-dot"></i>정점 지남</span>`}<span>병을 누르면 말풍선이 열려요</span></div>`;
+      <div class="rk-leg">${by !== "status" ? "" : `<span><i class="rk-ring"></i>시음 적기</span><span><i class="rk-dot"></i>정점 지남</span>`}<span>병을 누르면 말풍선이 열려요</span></div>`;
   }
   // 말풍선: 병 바로 아래에 띄운다. 바깥을 누르면 닫힘
   function rackTip(P, btn, html) {
