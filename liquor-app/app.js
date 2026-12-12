@@ -1612,7 +1612,9 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v265";
+const APP_VERSION = "2026.11-v266";
+// v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
+if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });

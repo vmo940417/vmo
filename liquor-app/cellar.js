@@ -841,7 +841,7 @@ export function setupCellar(ctx) {
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
   function exportJSON() {
-    const data = { app: "술이 먼저야", kind: "backup", v: 1, at: new Date().toISOString(), cellar: load(), edits: store.get("edits", {}), useritems: store.get("useritems", {}) };
+    const data = { app: "술이 먼저야", kind: "backup", v: 1, at: new Date().toISOString(), cellar: load(), edits: store.get("edits", {}), useritems: store.get("useritems", {}), firstRun: store.get("firstRun", null) };
     download(`suli-backup-${today()}.json`, JSON.stringify(data), "application/json");
     toast("백업 파일을 저장했어요 — 다운로드 폴더를 확인하세요");
   }
@@ -858,6 +858,9 @@ export function setupCellar(ctx) {
       save();
       if (d.edits) store.set("edits", { ...store.get("edits", {}), ...d.edits });
       if (d.useritems) store.set("useritems", { ...store.get("useritems", {}), ...d.useritems });
+      // v266: 첫 실행 날짜는 더 이른 쪽을 유지 (폰을 바꿔도 초기 사용자 자격 유지)
+      const fr = store.get("firstRun", null);
+      if (d.firstRun?.at && !isNaN(Date.parse(d.firstRun.at)) && (!fr?.at || Date.parse(d.firstRun.at) < Date.parse(fr.at))) store.set("firstRun", d.firstRun);
       toast("백업을 불러왔어요"); setTimeout(() => location.reload(), 600);
     } catch { toast("백업 파일을 읽을 수 없어요"); }
   }
