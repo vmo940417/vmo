@@ -3203,3 +3203,19 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   U("데이터를 옮겼어요. 이 주소를 홈 화면에 추가해 주세요", "データを移しました。このアドレスをホーム画面に追加してください", "Data moved. Please add this address to your home screen", "Données transférées. Ajoutez cette adresse à l'écran d'accueil", "Dati trasferiti. Aggiungi questo indirizzo alla schermata Home", "数据已搬移。请把此网址添加到主屏幕");
   U("저장 공간이 부족해 옮기지 못했어요. 이전 주소에서 백업 파일을 저장해 셀러 › 백업에서 불러와 주세요", "容量不足で移せませんでした。前のアドレスでバックアップを保存し、セラー › バックアップから読み込んでください", "Not enough storage to move. Save a backup at the old address and load it in Cellar › Backup", "Espace insuffisant. Enregistrez une sauvegarde à l'ancienne adresse et importez-la dans Cave › Sauvegarde", "Spazio insufficiente. Salva un backup al vecchio indirizzo e caricalo in Cantina › Backup", "存储空间不足，无法搬移。请在旧网址保存备份，再在 酒窖 › 备份 中导入");
 })();
+
+/* v268: 셀러 랙 문구 */
+(() => {
+  const X = window.I18N_X;
+  X.ml = X.ml || {}; X.pml = X.pml || {};
+  for (const l of ["fr", "it", "zh"]) { X.ml[l] = X.ml[l] || {}; X.pml[l] = X.pml[l] || {}; }
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  const P = (re, ja, en, fr, it, zh) => { X.pat.push([re, ja, en]); X.pml.fr[re.source] = fr; X.pml.it[re.source] = it; X.pml.zh[re.source] = zh; };
+  U("셀러 랙", "セラーラック", "Cellar rack", "Casier", "Rastrelliera", "酒架");
+  U("종류별 층", "種類別の段", "By type", "Par type", "Per tipo", "按种类分层");
+  U("상태별 층", "状態別の段", "By status", "Par état", "Per stato", "按状态分层");
+  U("국가별 층", "国別の段", "By country", "Par pays", "Per paese", "按国家分层");
+  U("병을 누르면 상세 정보", "ボトルをタップで詳細", "Tap a bottle for details", "Touchez une bouteille pour les détails", "Tocca una bottiglia per i dettagli", "点击酒瓶查看详情");
+  P(/^(\d+)층$/, "$1段", "Shelf $1", "Étagère $1", "Ripiano $1", "第$1层");
+  P(/^\+(\d+)병$/, "+$1本", "+$1 more", "+$1", "+$1", "+$1瓶");
+})();

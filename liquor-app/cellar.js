@@ -473,6 +473,40 @@ export function setupCellar(ctx) {
     if (!save()) return;
     toast(`${list.length}종을 셀러에 추가했어요 🍷`); renderCellar();
   }
+  /* ───────── v268: 셀러 랙(층별 보기) ─────────
+   * 병을 마개 쪽에서 본 모습으로 선반에 눕혀 보여 준다. 한 층 = 한 묶음(종류·상태·국가). */
+  const RACK_COL = {   // [병 몸통(유리·액체), 마개(캡슐)]
+    "레드": ["#7a1f2b", "#2a1416"], "화이트": ["#e9d68a", "#3c5a3a"], "로제": ["#e79aa6", "#c9c3b8"], "스파클링": ["#3f6b45", "#d4af37"], "기타": ["#b0743a", "#4a2c18"],
+    whisky: ["#c27a2c", "#3b2414"], cognac: ["#9c4f1f", "#2d1a10"], sake: ["#dfe6e8", "#5b7f95"], baijiu: ["#f1ede4", "#b5262c"], makgeolli: ["#e8e0cc", "#6b4f2a"], soju: ["#cfe6d4", "#2f6b48"], beer: ["#d99b2b", "#7a5a1e"], brandy: ["#9c4f1f", "#2d1a10"], spirits: ["#d7dde0", "#3a3f44"],
+  };
+  const rackColor = (b) => { const c = catOf(b); return c === "wine" ? RACK_COL[wineType(b)] : RACK_COL[c] || RACK_COL["기타"]; };
+  function rackBottle(b, st) {
+    const [body, cap] = rackColor(b), id = "rg" + Math.random().toString(36).slice(2, 7);
+    return `<svg viewBox="0 0 44 44" aria-hidden="true"><defs><radialGradient id="${id}" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="${body}"/><stop offset="1" stop-color="${body}" stop-opacity=".78"/></radialGradient></defs>
+      <circle cx="22" cy="22" r="19.5" fill="${body}"/><circle cx="22" cy="22" r="19.5" fill="url(#${id})"/><circle cx="22" cy="22" r="19.5" fill="none" stroke="rgba(0,0,0,.25)"/>
+      <circle cx="22" cy="22" r="8.2" fill="${cap}"/><circle cx="22" cy="22" r="8.2" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.2"/><ellipse cx="19.5" cy="19" rx="3" ry="2" fill="#fff" opacity=".35"/>
+      ${st.c === "ready" ? `<circle cx="22" cy="22" r="21" fill="none" stroke="var(--good)" stroke-width="2"/>` : st.c === "past" ? `<circle cx="36" cy="8" r="4.5" fill="var(--warn)" stroke="#fff" stroke-width="1.2"/>` : ""}</svg>`;
+  }
+  const RACK_BY = { type: ["종류", (b) => (catOf(b) === "wine" ? wineType(b) : CATS[catOf(b)]?.ko || "기타")], status: ["상태", (b) => statusOf(b).t], country: ["국가", countryOf] };
+  function rackHTML(A) {
+    let by = store.get("cellar.rk", "type"); if (!RACK_BY[by]) by = "type";
+    const [, keyOf] = RACK_BY[by], m = new Map();
+    for (const b of A) { const k = keyOf(b) || "기타"; (m.get(k) || m.set(k, []).get(k)).push(b); }
+    const ORDER = by === "type" ? [...WINE_TYPES, ...Object.values(CATS).map((c) => c.ko)] : by === "status" ? ["시음 적기", "숙성 중", "정점 지남"] : [];
+    const es = [...m.entries()].sort((a, b) => { const i = ORDER.indexOf(a[0]), j = ORDER.indexOf(b[0]); return (i < 0) - (j < 0) || i - j || qOf(b[1]) - qOf(a[1]) || String(a[0]).localeCompare(String(b[0]), "ko"); });
+    const CAP = 48;
+    const shelf = ([k, L], i) => {
+      const units = []; for (const b of L) { const st = statusOf(b); for (let q = 0; q < Math.max(1, b.qty || 1); q++) units.push([b, st]); }
+      const more = units.length - CAP;
+      return `<div class="rk-shelf"><div class="rk-h"><b><span>${i + 1}층</span> · ${esc(k)}</b><small>${L.length}종 · ${units.length}병</small></div>
+        <div class="rk-rows">${units.slice(0, CAP).map(([b, st]) => `<button class="rk-b" data-b="${esc(b.id)}" title="${esc(nameOf(b) + (b.vintage ? " " + b.vintage : ""))}" aria-label="${esc(nameOf(b))}">${rackBottle(b, st)}</button>`).join("")}
+        ${more > 0 ? `<span class="rk-more">+${more}병</span>` : ""}</div></div>`;
+    };
+    return `<div class="chips dchips sub" id="rkBy">${Object.entries(RACK_BY).map(([k, [v]]) => `<button class="chip ${k === by ? "active" : ""}" data-rk="${k}">${v}별 층</button>`).join("")}</div>
+      <div class="rack">${es.map(shelf).join("")}</div>
+      <div class="rk-leg"><span><i class="rk-ring"></i>시음 적기</span><span><i class="rk-dot"></i>정점 지남</span><span>병을 누르면 상세 정보</span></div>`;
+  }
+
   function renderCellar(bid, arg, qs) {
     if (bid === "dash") return renderDash();
     if (bid === "addmany") return addMany(qs);
@@ -529,7 +563,8 @@ export function setupCellar(ctx) {
         <button data-f="aging" class="al aging"><b>${cnt("aging")}</b><span>숙성 중</span></button>
         <button data-f="ready" class="al ready"><b>${cnt("ready")}</b><span>시음 적기</span></button>
         <button data-f="past" class="al past"><b>${cnt("past")}</b><span>정점 지남</span></button></div>
-      ${SA().segTabs("cellar", [{ k: "list", label: "보유 목록", n: qOf(A) }, { k: "pair", label: "페어링" }, ...(C.log.length ? [{ k: "log", label: "시음 기록", n: C.log.length }] : []), { k: "backup", label: "백업" }])}
+      ${SA().segTabs("cellar", [{ k: "rack", label: "셀러 랙" }, { k: "list", label: "보유 목록", n: qOf(A) }, { k: "pair", label: "페어링" }, ...(C.log.length ? [{ k: "log", label: "시음 기록", n: C.log.length }] : []), { k: "backup", label: "백업" }], "rack")}
+      <div data-pane-of="cellar" data-pane="rack" id="rkPane">${rackHTML(A)}</div>
       <div class="panel" data-pane-of="cellar" data-pane="pair"><h3>페어링 검색</h3><p class="hint" style="margin:0 0 10px">음식을 고르면 내 셀러에 있는 술 중에서만 어울리는 병을 점수 순으로 골라 드려요</p>
         ${SA().searchStack({ form: "pfForm", input: "pfQ", placeholder: SA().t("단어로 검색 (광어회, 마라탕)"), value: store.get("cellar.pq", ""), acts: [
           { act: "voice", icon: SA().ICO.mic, label: SA().t("음성으로 검색"), sub: SA().t("음식 이름을 말해 보세요") },
@@ -553,6 +588,9 @@ export function setupCellar(ctx) {
     // '보유 목록'을 열 때마다 술 종류·묶기·상태 필터를 모두 '전체'로 되돌린다
     SA().wireSeg(view, (k) => { if (k !== "list") return; ["cellar.c", "cellar.t", "cellar.f"].forEach((x) => store.set(x, "all")); store.set("cellar.g.all", "none"); renderCellar(); });
     $("#cAdd").onclick = () => openBottleSheet();
+    const wireRack = () => { const P = $("#rkPane"); if (!P) return; bindRows(P);
+      P.querySelectorAll("[data-rk]").forEach((el) => (el.onclick = () => { store.set("cellar.rk", el.dataset.rk); P.innerHTML = rackHTML(A); wireRack(); })); };
+    wireRack();
     $("#cDash")?.addEventListener("click", () => go("#/cellar/dash"));
     $("#cWsAll")?.addEventListener("click", async (e) => {
       const btn = e.target, todo = A.filter((b) => (itemOf(b)?.cat || b.cat) === "wine" && b.ws?.at !== today());

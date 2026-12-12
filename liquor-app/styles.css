@@ -1073,3 +1073,25 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
   :root:not([data-theme="dark"]) #bgPhoto::before { filter: blur(1px) saturate(.9); }
   :root:not([data-theme="dark"]) #bgPhoto::after { background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 30%, transparent) 0%, color-mix(in srgb, var(--bg) 40%, transparent) 50%, color-mix(in srgb, var(--bg) 60%, transparent) 100%); }
 }
+
+/* v268: 셀러 랙 — 층별 선반에 병을 마개 쪽에서 본 모습으로 */
+.rack { --rk-cell: 46px; --rk-plank: 9px; --rk-wood: #c89a62; --rk-wood-2: #a87a46; --rk-back: color-mix(in srgb, var(--ink) 6%, var(--paper, #fff));
+  margin: 10px 0 6px; padding: 12px 10px 4px; border-radius: 16px; background: var(--rk-back);
+  border: 6px solid var(--rk-wood-2); border-top-width: 8px; box-shadow: inset 0 6px 14px -8px rgba(0,0,0,.35), 0 10px 24px -16px rgba(0,0,0,.45); }
+.rk-shelf + .rk-shelf { margin-top: 12px; }
+.rk-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 0 4px 6px; font-size: calc(14px * var(--fs)); }
+.rk-h b span { color: var(--accent); }
+.rk-h small { color: var(--muted); font-size: calc(12px * var(--fs)); white-space: nowrap; }
+/* 병 한 줄(46px)마다 아래에 나무 선반(9px)을 그린다 — 줄이 넘쳐도 선반이 따라감 */
+.rk-rows { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 2px; padding: 0 2px;
+  background: linear-gradient(180deg, transparent calc(var(--rk-cell) - 1px), var(--rk-wood) calc(var(--rk-cell) - 1px), var(--rk-wood) calc(var(--rk-cell) + 3px), var(--rk-wood-2) calc(var(--rk-cell) + 3px), var(--rk-wood-2) calc(var(--rk-cell) + var(--rk-plank)), transparent calc(var(--rk-cell) + var(--rk-plank))) 0 0 / 100% calc(var(--rk-cell) + var(--rk-plank)) repeat-y; }
+.rk-b { width: 44px; height: calc(var(--rk-cell) + var(--rk-plank)); padding: 0 0 var(--rk-plank); border: 0; background: none; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; }
+.rk-b svg { width: 42px; height: 42px; filter: drop-shadow(0 3px 2px rgba(0,0,0,.35)); transition: transform .15s; }
+.rk-b:active svg { transform: scale(.9); }
+.rk-more { align-self: center; height: calc(var(--rk-cell) - 6px); display: flex; align-items: center; padding: 0 8px; font-size: calc(13px * var(--fs)); font-weight: 700; color: var(--muted); }
+.rk-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: calc(12px * var(--fs)); color: var(--muted); margin: 4px 2px 10px; }
+.rk-leg span { display: inline-flex; align-items: center; gap: 5px; }
+.rk-ring { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--good); }
+.rk-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--warn); }
+:root[data-theme="dark"] .rack { --rk-wood: #8a6440; --rk-wood-2: #6b4a2c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rack { --rk-wood: #8a6440; --rk-wood-2: #6b4a2c; } }
