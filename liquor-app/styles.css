@@ -1288,3 +1288,31 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 :root[data-d2="1"] [data-tab="cellar"] .segtabs, :root[data-d2="1"][data-tab="cellar"] .segtabs { margin-left: 16px; margin-right: 16px; }
 :root[data-d2="1"] #rkPane, :root[data-d2="1"] [data-pane-of="cellar"]:not(.panel) { background: none !important; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
 :root[data-d2="1"] .alerts.a3 .al { width: 100%; max-width: none; }
+
+/* v287: 새 시안을 모든 화면에 — 남은 큰 카드(.hero.hero2: 랭킹·페어링 원칙·술 상세·병 상세·셀러 분석·주종 상세)를 평평한 머리글로 */
+:root[data-d2="1"] .hero.hero2 { background: none !important; color: var(--ink) !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+  padding: 6px 0 0 !important; margin: 6px 16px 10px !important; isolation: auto; overflow: visible; }
+:root[data-d2="1"] .hero.hero2::before, :root[data-d2="1"] .hero.hero2::after { display: none !important; }
+:root[data-d2="1"] .hero2 .h2-top { margin-bottom: 4px; }
+:root[data-d2="1"] .hero2 .h2-tag { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; color: var(--accent) !important;
+  text-transform: none; letter-spacing: 0; font-size: calc(13px * var(--fs)); font-weight: 700; }
+:root[data-d2="1"] .hero2 .h2-idx { display: none; }
+:root[data-d2="1"] .hero2 .h2-gear { color: var(--muted); background: none; border: 0; }
+:root[data-d2="1"] .hero2 img.h2-thumb { display: none; }
+:root[data-d2="1"] .hero2 h2 { color: var(--ink) !important; font-size: calc(26px * var(--fs)); font-weight: 800; letter-spacing: -.02em; }
+:root[data-d2="1"] .hero2 .h2-txt p { color: var(--muted) !important; opacity: 1; }
+:root[data-d2="1"] .hero2 .h2-main { margin-bottom: 12px; }
+:root[data-d2="1"] .hero2 .h2-glyph { width: 52px !important; max-width: none; aspect-ratio: auto; height: 64px; border-radius: 7px 7px 11px 11px; background: var(--lt-other) !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), inset 0 -12px 0 rgba(0,0,0,.12) !important; }
+:root[data-d2="1"] .hero2 .h2-glyph .btl { width: 24px; height: 32px; color: #fff; }
+:root[data-d2="1"] .hero2.cat-wine .h2-glyph { background: var(--lt-wine) !important; } :root[data-d2="1"] .hero2.cat-sake .h2-glyph { background: var(--lt-sake) !important; }
+:root[data-d2="1"] .hero2.cat-whisky .h2-glyph { background: var(--lt-whisky) !important; } :root[data-d2="1"] .hero2.cat-cognac .h2-glyph { background: var(--lt-cognac) !important; }
+:root[data-d2="1"] .hero2.cat-baijiu .h2-glyph { background: var(--lt-baijiu) !important; } :root[data-d2="1"] .hero2.cat-soju .h2-glyph { background: var(--lt-soju) !important; }
+:root[data-d2="1"] .hero2.cat-makgeolli .h2-glyph { background: var(--lt-makgeolli) !important; } :root[data-d2="1"] .hero2.cat-beer .h2-glyph { background: var(--lt-beer) !important; }
+:root[data-d2="1"] .hero2 .stat, :root[data-d2="1"] .hero2 .stats > * { background: var(--paper) !important; color: var(--ink) !important; border: 1px solid var(--line) !important; box-shadow: none !important; backdrop-filter: none; }
+:root[data-d2="1"] .hero2 .stat small { color: var(--muted) !important; opacity: 1; }
+:root[data-d2="1"] .hero2 .stat b { color: var(--ink) !important; font-family: var(--sans); font-weight: 800; }
+:root[data-d2="1"] .hero2 .c-mini .mini, :root[data-d2="1"] .hero2 .btn, :root[data-d2="1"] .hero2 a.btn { background: color-mix(in srgb, var(--ink) 8%, var(--paper)) !important; color: var(--ink) !important; border: 0 !important; }
+:root[data-d2="1"] .hero2 .chip { background: var(--paper); color: var(--ink); border-color: var(--line); }
+:root[data-d2="1"] .hero2 .h2-txt, :root[data-d2="1"] .hero2 .h2-main { text-align: left !important; justify-content: flex-start; }
+:root[data-d2="1"] .hero2 .h2-txt h2, :root[data-d2="1"] .hero2 .h2-txt p { text-align: left !important; margin-left: 0; }

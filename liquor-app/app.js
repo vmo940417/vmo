@@ -620,7 +620,7 @@ function setChrome(tab, title, back = false) {
   const home = !back && title != null && !!tabIco;
   if (home) h1.innerHTML = "";
   document.documentElement.dataset.home = home ? "1" : "0";
-  document.documentElement.dataset.d2 = ["search", "pair", "cellar"].includes(tab) && store.get("d2", false) ? "1" : "0";   // v283: '술 먼저' 새 디자인 시안
+  document.documentElement.dataset.d2 = store.get("d2", false) ? "1" : "0";   // v283: '술 먼저' 새 디자인 시안
   $("#backBtn").classList.toggle("hidden", !back);
   window.scrollTo(0, 0);
 }
@@ -636,6 +636,11 @@ function render() {
       <button class="btn block" id="errReload">새로고침</button></div>`;
     $("#errReload").onclick = () => location.reload();
   }
+  if (store.get("d2", false)) view.querySelectorAll(".hero2 .h2-tag").forEach((g) => {   // v287 시안: 영어 머리말 → 우리말
+    const MAP = { "Ranking": "랭킹", "Pairing Guide": "페어링 원칙", "My Cellar": "셀러" }, s = g.textContent.trim();
+    const m = s.match(/^[A-Za-z][A-Za-z &]* · (.+)$/);
+    g.textContent = MAP[s] ? t(MAP[s]) : m ? m[1] : s;
+  });
   if (document.documentElement.dataset.home === "1" && !view.querySelector(".h2-gear")) {
     view.insertAdjacentHTML("afterbegin", `<div class="h2-row"><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></div>`);
   }
@@ -1758,7 +1763,7 @@ function renderSettings() {
       <div class="setlab">글자 크기</div>
       <div class="chips" id="fsize" style="margin:0;padding:0">${[[0.67, "아주 작게"], [0.8, "작게"], [1, "보통"], [1.12, "크게"], [1.25, "아주 크게"]].map(([k, v]) => `<button class="chip ${store.get("fs", 0.8) === k ? "active" : ""}" data-fs="${k}">${v}</button>`).join("")}</div>
       <div class="setlab">디자인 시안</div>
-      <div class="chips" id="d2Pick" style="margin:0;padding:0">${[[0, "기존 디자인"], [1, "새 시안 (술 먼저 화면)"]].map(([k, v]) => `<button class="chip ${+store.get("d2", false) === k ? "active" : ""}" data-d2="${k}">${v}</button>`).join("")}</div>
+      <div class="chips" id="d2Pick" style="margin:0;padding:0">${[[0, "기존 디자인"], [1, "새 시안"]].map(([k, v]) => `<button class="chip ${+store.get("d2", false) === k ? "active" : ""}" data-d2="${k}">${v}</button>`).join("")}</div>
       <p class="hint" style="margin:12px 0 0">고르는 즉시 앱 전체에 적용돼요. 와인·사케 등 술 종류별 색은 구분을 위해 그대로 둡니다.</p>
     </div>
     <div class="panel">
@@ -1778,7 +1783,7 @@ function renderSettings() {
   $("#stylePick").onclick = (e) => { const b = e.target.closest("[data-st]"); if (b) { store.set("style", b.dataset.st); applyTheme(); renderSettings(); } };
   view.querySelectorAll(".fontpick").forEach((el) => (el.onclick = (e) => { const b = e.target.closest("[data-fo]"); if (b) { store.set("font", b.dataset.fo); applyTheme(); renderSettings(); } }));
   $("#fsize").onclick = (e) => { const b = e.target.closest("[data-fs]"); if (b) { store.set("fs", +b.dataset.fs); applyTheme(); renderSettings(); fitTabbar(); } };
-  $("#d2Pick").onclick = (e) => { const b = e.target.closest("[data-d2]"); if (b) { store.set("d2", b.dataset.d2 === "1"); renderSettings(); toast(b.dataset.d2 === "1" ? "‘술 먼저’ 탭에서 새 시안을 볼 수 있어요" : "기존 디자인으로 돌아왔어요"); } };
+  $("#d2Pick").onclick = (e) => { const b = e.target.closest("[data-d2]"); if (b) { store.set("d2", b.dataset.d2 === "1"); renderSettings(); toast(b.dataset.d2 === "1" ? "모든 화면이 새 시안으로 바뀌었어요" : "기존 디자인으로 돌아왔어요"); } };
   $("#theme").onclick = (e) => { const b = e.target.closest("[data-t]"); if (b) { store.set("theme", b.dataset.t); renderSettings(); applyTheme(); } };
   $("#clear").onclick = () => { store.del("recent"); store.del("recentAt"); toast("최근 본 기록을 지웠습니다"); };
   $("#clearCache").onclick = () => { Object.keys(localStorage).filter((k) => /^sulsajeon\.(web2?|img)\./.test(k)).forEach((k) => localStorage.removeItem(k)); toast("캐시를 지웠습니다"); };
@@ -1790,7 +1795,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v286";
+const APP_VERSION = "2026.11-v287";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
