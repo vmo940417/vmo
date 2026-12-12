@@ -494,9 +494,10 @@ function searchGuard() { if (!history.state?.srch) history.pushState({ srch: 1 }
 // '뒤로'로 검색 전 기록에 돌아왔는데 주소가 같아 화면이 그대로면(음식 먼저 입력 중) 다시 그려 입력을 비운다
 window.addEventListener("popstate", (e) => { if (!e.state?.srch && !e.state?.sheet && document.querySelector("#pf")?.value && !/[?&]f=/.test(location.hash)) render(); });
 function goFromSearch(h) { if (history.state?.srch) { history.replaceState(null, "", h); render(); } else go(h); }
+const noTip = () => { const s = { ...(history.state || {}) }; delete s.tip; return s; };   // 다른 화면으로 바꿔 끼울 때 말풍선 표시는 떼어 냄
 // 바텀시트(셀러에 추가 등)를 열면 기록을 하나 쌓아, 휴대폰 '뒤로'는 시트만 닫고 지금 탭에 머문다
 let sheetBack = null;
-const go = (h) => { onSheets(sheetObs.takeRecords()); if (sheetBack) { sheetBack.then(() => go(h)); return; } if (isTabRoot(h)) return goTab(h); if (location.hash !== h) { if (hdNow() >= HCAP) { history.replaceState(history.state, "", h); render(); } else location.hash = h; } else render(); };
+const go = (h) => { onSheets(sheetObs.takeRecords()); if (sheetBack) { sheetBack.then(() => go(h)); return; } if (isTabRoot(h)) return goTab(h); if (location.hash !== h) { if (hdNow() >= HCAP) { history.replaceState(noTip(), "", h); render(); } else location.hash = h; } else render(); };
 // v274·v277: 뒤로가기 = 직전 화면. 탭 이동이든 상세 화면이든 들어간 순서대로 기록을 쌓는다
 const TAB_ROOT = /^#?\/?(pair|search|cellar|ranking|guide)?$/;
 function isTabRoot(h) { h = String(h || ""); return !h.includes("?") && TAB_ROOT.test(h); }   // 검색어가 붙은 결과 화면은 상세 화면처럼 쌓음
@@ -518,13 +519,13 @@ function onSheets(ms) {
   }
 }
 // ── 기록 깊이 관리 (v186의 3칸 제한은 v274에서 풀었음 — 탭 이동만 1칸에서 바꿔 끼우고, 상세 화면은 직전 화면으로 정확히 돌아가게) ──
-const HCAP = 40;
+const HCAP = 1000;   // v289: 40칸 제한 때문에 오래 쓰면 새 화면이 기록을 덮어써 뒤로 원칙·말풍선 선택이 깨졌음 → 사실상 제한 없음
 const _hpush = history.pushState.bind(history), _hrep = history.replaceState.bind(history);
 let _hd = 0;
 const hdNow = () => (history.state && history.state._d) || 0;
 history.pushState = (s, t, u) => {
   const d = hdNow();
-  if (d >= HCAP && !(s && s.sheet)) { _hrep({ ...(s || {}), _d: d }, t, u); return; }
+  if (d >= HCAP && !(s && (s.sheet || s.tip))) { _hrep({ ...(s || {}), _d: d }, t, u); return; }
   _hd = d + 1; _hpush({ ...(s || {}), _d: d + 1 }, t, u);
 };
 history.replaceState = (s, t, u) => _hrep({ ...(s || {}), _d: hdNow() }, t, u);
@@ -539,7 +540,7 @@ document.addEventListener("click", (e) => {               // 이미 3칸이면 �
   const a = e.target.closest?.('a[href^="#/"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey) return;
   const href = a.getAttribute("href");
   if (isTabRoot(href) && href !== location.hash) { e.preventDefault(); goTab(href); return; }
-  if (hdNow() >= HCAP && href !== location.hash) { e.preventDefault(); history.replaceState(history.state, "", href); render(); }
+  if (hdNow() >= HCAP && href !== location.hash) { e.preventDefault(); history.replaceState(noTip(), "", href); render(); }
 }, true);
 const sheetObs = new MutationObserver(onSheets); sheetObs.observe(document.body, { childList: true });
 window.addEventListener("popstate", () => {
@@ -1807,7 +1808,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v288";
+const APP_VERSION = "2026.11-v289";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
