@@ -2066,7 +2066,7 @@ function renderHowto() {
     <section class="ht-step"><h3><span>✓</span>${t("알아 두면 좋은 것")}</h3><ul class="ht-list">
       <li>화면을 <b>좌우로 밀면</b> 아래 탭이 옆으로 바뀌어요.</li>
       <li><b>뒤로가기를 세 번</b> 누르면 앱이 닫혀요.</li>
-      <li>브라우저 메뉴의 <b>홈 화면에 추가</b>로 앱처럼 설치해 쓰세요. 인터넷이 없어도 저장된 정보는 볼 수 있어요.</li>
+      <li>인터넷이 없어도 저장된 정보는 볼 수 있어요.</li>
       <li>내 셀러·수정한 정보·키는 모두 <b>이 휴대폰에만</b> 저장돼요.</li></ul></section>`;
   view.querySelector(".ht-nav").onclick = (e) => { const b = e.target.closest("[data-j]"); if (b) $("#ht-" + b.dataset.j)?.scrollIntoView({ behavior: "smooth", block: "start" }); };
   view.addEventListener("click", (e) => {
@@ -2081,7 +2081,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v300";
+const APP_VERSION = "2026.11-v301";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
