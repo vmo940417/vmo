@@ -533,7 +533,7 @@ export function setupCellar(ctx) {
     const left = Math.max(4, Math.min(pr.width - w - 4, cx - w / 2));
     t.style.left = left + "px"; t.style.top = (br.bottom - pr.top - 6) + "px"; t.style.setProperty("--ax", (cx - left) + "px");
     // 아래 탭바에 가리지 않게 필요하면 화면을 살짝 올린다
-    requestAnimationFrame(() => { const r = t.getBoundingClientRect(), lim = innerHeight - 96; if (r.bottom > lim) scrollBy({ top: Math.min(r.bottom - lim, r.top - 70), behavior: "smooth" }); });
+    requestAnimationFrame(() => window.SulApp.tipRoom(P, t));   // 넓은 말풍선은 부르는 쪽에서 내용을 바꾼 뒤라 한 프레임 늦게 잰다
     return t;
   }
   function wireRackPane(P, A) {

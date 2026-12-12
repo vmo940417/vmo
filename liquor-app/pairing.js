@@ -207,7 +207,7 @@ function wireCatBubbles(root, poolSet) {
     const pr = root.getBoundingClientRect(), br = btn.getBoundingClientRect(), cx = br.left - pr.left + br.width / 2;
     const w = Math.min(290, pr.width - 8), left = Math.max(4, Math.min(pr.width - w - 4, cx - w / 2));
     t.style.width = w + "px"; t.style.left = left + "px"; t.style.top = (br.bottom - pr.top + 4) + "px"; t.style.setProperty("--ax", Math.max(18, Math.min(w - 18, cx - left)) + "px");
-    requestAnimationFrame(() => { const r = t.getBoundingClientRect(), lim = innerHeight - 96; if (r.bottom > lim) scrollBy({ top: Math.min(r.bottom - lim, br.top - 80), behavior: "smooth" }); });
+    A().tipRoom(root, t);
   };
   root.addEventListener("click", (e) => {
     const tile = e.target.closest("[data-bc],[data-bo]"), bs = e.target.closest("[data-bs]"), bk = e.target.closest("[data-bk]");
@@ -219,7 +219,7 @@ function wireCatBubbles(root, poolSet) {
       const t = document.createElement("div"); t.className = "p-tip"; t.dataset.kind = kind; t.dataset.key = key;
       t.innerHTML = catBubbleHTML(kind, key, null, root.__cbPool); root.appendChild(t); place(t, tile); return;
     }
-    if (bs || bk) { e.stopPropagation(); const t = (bs || bk).closest(".p-tip"); t.innerHTML = catBubbleHTML(t.dataset.kind, t.dataset.key, bk ? null : bs.dataset.bs, root.__cbPool); return; }
+    if (bs || bk) { e.stopPropagation(); const t = (bs || bk).closest(".p-tip"); t.innerHTML = catBubbleHTML(t.dataset.kind, t.dataset.key, bk ? null : bs.dataset.bs, root.__cbPool); A().tipRoom(root, t); return; }
     if (e.target.closest("[data-pick],[data-t]")) { if (e.target.closest("[data-t]")) close(); return; }   // 부르는 쪽이 처리
     if (!e.target.closest(".p-tip")) close();
   }, true);

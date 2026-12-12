@@ -805,6 +805,14 @@ function fitSeg(nav) {
   for (let i = 0; i < 14 && over() && px > 11; i++) { px -= 1; bs.forEach((b) => (b.style.fontSize = px + "px")); }
 }
 const segOpen = (id, k) => { SEG[id] = k; };
+// v282: 말풍선이 화면 맨 아래 칸에서 열리면 페이지가 더 내려가지 않아 탭바에 가려졌다 → 말풍선 길이만큼 아래 여백을 붙여 위로 밀 수 있게
+function tipRoom(box, tip) {
+  if (!box || !tip) return;
+  const need = tip.offsetTop + tip.offsetHeight - box.clientHeight + 24;
+  box.style.marginBottom = need > 0 ? need + "px" : "";
+  if (!box.__tro) { box.__tro = new MutationObserver(() => { if (!box.querySelector(":scope > .rk-tip, :scope > .p-tip")) box.style.marginBottom = ""; }); box.__tro.observe(box, { childList: true }); }
+  requestAnimationFrame(() => { const r = tip.getBoundingClientRect(), lim = innerHeight - 96; if (r.bottom > lim) scrollBy({ top: Math.min(r.bottom - lim, r.top - 70), behavior: "smooth" }); });
+}
 
 /* ───────── 검색(홈) ───────── */
 function renderSearch(q) {
@@ -1642,10 +1650,10 @@ function renderSettings() {
 
 /* ───────── 시작 ───────── */
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
-window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, searchStack, wireClear, voiceInput, ICO, t, toast };
+window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v281";
+const APP_VERSION = "2026.11-v282";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
