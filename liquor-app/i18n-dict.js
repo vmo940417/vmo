@@ -3219,3 +3219,16 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   P(/^(\d+)층$/, "$1段", "Shelf $1", "Étagère $1", "Ripiano $1", "第$1层");
   P(/^\+(\d+)병$/, "+$1本", "+$1 more", "+$1", "+$1", "+$1瓶");
 })();
+
+/* v271: 셀러 랙 말풍선 문구 */
+(() => {
+  const X = window.I18N_X;
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  const P = (re, ja, en, fr, it, zh) => { X.pat.push([re, ja, en]); X.pml.fr[re.source] = fr; X.pml.it[re.source] = it; X.pml.zh[re.source] = zh; };
+  U("종류별", "種類別", "By type", "Par type", "Per tipo", "按种类");
+  U("상태별", "状態別", "By status", "Par état", "Per stato", "按状态");
+  U("국가별", "国別", "By country", "Par pays", "Per paese", "按国家");
+  U("병을 누르면 말풍선이 열려요", "ボトルをタップすると吹き出しが開きます", "Tap a bottle to see details", "Touchez une bouteille pour voir le détail", "Tocca una bottiglia per i dettagli", "点击酒瓶查看信息");
+  U("상세 정보 ›", "詳細 ›", "Details ›", "Détails ›", "Dettagli ›", "详情 ›");
+  P(/^(\d+)병 ›$/, "$1本 ›", "$1 btl ›", "$1 btl ›", "$1 bt ›", "$1瓶 ›");
+})();

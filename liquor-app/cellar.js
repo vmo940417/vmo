@@ -480,32 +480,72 @@ export function setupCellar(ctx) {
     whisky: ["#c27a2c", "#3b2414"], cognac: ["#9c4f1f", "#2d1a10"], sake: ["#dfe6e8", "#5b7f95"], baijiu: ["#f1ede4", "#b5262c"], makgeolli: ["#e8e0cc", "#6b4f2a"], soju: ["#cfe6d4", "#2f6b48"], beer: ["#d99b2b", "#7a5a1e"], brandy: ["#9c4f1f", "#2d1a10"], spirits: ["#d7dde0", "#3a3f44"],
   };
   const rackColor = (b) => { const c = catOf(b); return c === "wine" ? RACK_COL[wineType(b)] : RACK_COL[c] || RACK_COL["기타"]; };
-  function rackBottle(b, st) {
-    const [body, cap] = rackColor(b), id = "rg" + Math.random().toString(36).slice(2, 7);
+  function rackBottle(b, st, col) {
+    const [body, cap] = col || rackColor(b), id = "rg" + Math.random().toString(36).slice(2, 7);
     return `<svg viewBox="0 0 44 44" aria-hidden="true"><defs><radialGradient id="${id}" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="${body}"/><stop offset="1" stop-color="${body}" stop-opacity=".78"/></radialGradient></defs>
       <circle cx="22" cy="22" r="19.5" fill="${body}"/><circle cx="22" cy="22" r="19.5" fill="url(#${id})"/><circle cx="22" cy="22" r="19.5" fill="none" stroke="rgba(0,0,0,.25)"/>
       <circle cx="22" cy="22" r="8.2" fill="${cap}"/><circle cx="22" cy="22" r="8.2" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.2"/><ellipse cx="19.5" cy="19" rx="3" ry="2" fill="#fff" opacity=".35"/>
-      ${st.c === "ready" ? `<circle cx="22" cy="22" r="21" fill="none" stroke="var(--good)" stroke-width="2"/>` : st.c === "past" ? `<circle cx="36" cy="8" r="4.5" fill="var(--warn)" stroke="#fff" stroke-width="1.2"/>` : ""}</svg>`;
+      ${st?.c === "ready" ? `<circle cx="22" cy="22" r="21" fill="none" stroke="var(--good)" stroke-width="2"/>` : st?.c === "past" ? `<circle cx="36" cy="8" r="4.5" fill="var(--warn)" stroke="#fff" stroke-width="1.2"/>` : ""}</svg>`;
   }
-  const RACK_BY = { type: ["종류", (b) => (catOf(b) === "wine" ? wineType(b) : CATS[catOf(b)]?.ko || "기타")], status: ["상태", (b) => statusOf(b).t], country: ["국가", countryOf] };
+  // v271: 종류별은 종류마다 병 하나(색으로 구별), 상태별·국가별은 보유 병 수만큼. 병을 누르면 말풍선 → 말풍선을 누르면 상세 정보
+  const RACK_BY = { type: ["종류별", (b) => (catOf(b) === "wine" ? wineType(b) : CATS[catOf(b)]?.ko || "기타")], status: ["상태별", (b) => statusOf(b).t], country: ["국가별", countryOf] };
+  let RACK_G = [];
+  const rkQ = (L) => L.reduce((s, b) => s + (b.qty || 0), 0);
   function rackHTML(A) {
     let by = store.get("cellar.rk", "type"); if (!RACK_BY[by]) by = "type";
     const [, keyOf] = RACK_BY[by], m = new Map();
-    const qOf = (L) => L.reduce((s, b) => s + (b.qty || 0), 0);
     for (const b of A) { const k = keyOf(b) || "기타"; (m.get(k) || m.set(k, []).get(k)).push(b); }
     const ORDER = by === "type" ? [...WINE_TYPES, ...Object.values(CATS).map((c) => c.ko)] : by === "status" ? ["시음 적기", "숙성 중", "정점 지남"] : [];
-    const es = [...m.entries()].sort((a, b) => { const i = ORDER.indexOf(a[0]), j = ORDER.indexOf(b[0]); return (i < 0) - (j < 0) || i - j || qOf(b[1]) - qOf(a[1]) || String(a[0]).localeCompare(String(b[0]), "ko"); });
-    const CAP = 48;
-    const shelf = ([k, L], i) => {
-      const units = []; for (const b of L) { const st = statusOf(b); for (let q = 0; q < Math.max(1, b.qty || 1); q++) units.push([b, st]); }
-      const more = units.length - CAP;
-      return `<div class="rk-shelf"><div class="rk-h"><b><span>${i + 1}층</span> · ${esc(k)}</b><small>${L.length}종 · ${units.length}병</small></div>
-        <div class="rk-rows">${units.slice(0, CAP).map(([b, st]) => `<button class="rk-b" data-b="${esc(b.id)}" title="${esc(nameOf(b) + (b.vintage ? " " + b.vintage : ""))}" aria-label="${esc(nameOf(b))}">${rackBottle(b, st)}</button>`).join("")}
-        ${more > 0 ? `<span class="rk-more">+${more}병</span>` : ""}</div></div>`;
+    const es = [...m.entries()].sort((a, b) => { const i = ORDER.indexOf(a[0]), j = ORDER.indexOf(b[0]); return (i < 0) - (j < 0) || i - j || rkQ(b[1]) - rkQ(a[1]) || String(a[0]).localeCompare(String(b[0]), "ko"); });
+    RACK_G = es;
+    const chips = `<div class="chips dchips sub" id="rkBy">${Object.entries(RACK_BY).map(([k, [v]]) => `<button class="chip ${k === by ? "active" : ""}" data-rk="${k}">${v}</button>`).join("")}</div>`;
+    let body;
+    if (by === "type") {
+      body = `<div class="rk-rows big">${es.map(([k, L], i) => `<button class="rk-b" data-g="${i}" aria-label="${esc(k)}">${rackBottle(L[0], null)}<span class="rk-lab"><b>${esc(k)}</b> ${rkQ(L)}</span></button>`).join("")}</div>`;
+    } else {
+      const CAP = 48;
+      body = es.map(([k, L]) => {
+        const units = []; for (const b of L) { const st = statusOf(b); for (let q = 0; q < Math.max(1, b.qty || 1); q++) units.push([b, st]); }
+        const more = units.length - CAP;
+        return `<div class="rk-shelf"><div class="rk-h"><b>${esc(k)}</b><small>${L.length}종 · ${units.length}병</small></div>
+          <div class="rk-rows">${units.slice(0, CAP).map(([b, st]) => `<button class="rk-b" data-u="${esc(b.id)}" aria-label="${esc(nameOf(b))}">${rackBottle(b, st)}</button>`).join("")}
+          ${more > 0 ? `<span class="rk-more">+${more}병</span>` : ""}</div></div>`;
+      }).join("");
+    }
+    return `${chips}<div class="rack">${body}</div>
+      <div class="rk-leg">${by === "type" ? "" : `<span><i class="rk-ring"></i>시음 적기</span><span><i class="rk-dot"></i>정점 지남</span>`}<span>병을 누르면 말풍선이 열려요</span></div>`;
+  }
+  // 말풍선: 병 바로 아래에 띄운다. 바깥을 누르면 닫힘
+  function rackTip(P, btn, html) {
+    P.querySelector(".rk-tip")?.remove();
+    const t = document.createElement("div"); t.className = "rk-tip"; t.innerHTML = html; P.appendChild(t);
+    const pr = P.getBoundingClientRect(), br = btn.getBoundingClientRect();
+    const w = t.offsetWidth, cx = br.left - pr.left + br.width / 2;
+    const left = Math.max(4, Math.min(pr.width - w - 4, cx - w / 2));
+    t.style.left = left + "px"; t.style.top = (br.bottom - pr.top - 6) + "px"; t.style.setProperty("--ax", (cx - left) + "px");
+    // 아래 탭바에 가리지 않게 필요하면 화면을 살짝 올린다
+    requestAnimationFrame(() => { const r = t.getBoundingClientRect(), lim = innerHeight - 96; if (r.bottom > lim) scrollBy({ top: Math.min(r.bottom - lim, r.top - 70), behavior: "smooth" }); });
+    return t;
+  }
+  function wireRackPane(P, A) {
+
+    P.querySelectorAll("[data-rk]").forEach((el) => (el.onclick = () => { store.set("cellar.rk", el.dataset.rk); P.innerHTML = rackHTML(A); wireRackPane(P, A); }));
+    P.onclick = (e) => {
+      const go1 = e.target.closest("[data-go]"); if (go1) return go("#/cellar/" + enc(go1.dataset.go));
+      const u = e.target.closest("[data-u]"), g = e.target.closest("[data-g]");
+      if (!u && !g) { if (!e.target.closest(".rk-tip")) P.querySelector(".rk-tip")?.remove(); return; }
+      if (u) {
+        const b = A.find((x) => x.id === u.dataset.u); if (!b) return;
+        const st = statusOf(b), w = windowOf(b);
+        rackTip(P, u, `<button class="rk-tip-one" data-go="${esc(b.id)}"><b>${esc(nameOf(b))}${b.vintage ? ` <span class="vin">${esc(b.vintage)}</span>` : ""}</b>
+          <small>${badge(st)} ${w.from || w.to ? esc(winText(w)) : ""} · ${b.qty}병</small><em>상세 정보 ›</em></button>`);
+      } else {
+        const [k, L] = RACK_G[+g.dataset.g] || []; if (!L) return;
+        const S = L.slice().sort((a, b) => nameOf(a).localeCompare(nameOf(b), "ko"));
+        rackTip(P, g, `<div class="rk-tip-h"><b>${esc(k)}</b> <small>${L.length}종 · ${rkQ(L)}병</small></div>
+          <div class="rk-tip-list">${S.map((b) => `<button data-go="${esc(b.id)}"><span>${esc(nameOf(b))}${b.vintage ? ` <span class="vin">${esc(b.vintage)}</span>` : ""}</span><small>${b.qty}병 ›</small></button>`).join("")}</div>`);
+      }
     };
-    return `<div class="chips dchips sub" id="rkBy">${Object.entries(RACK_BY).map(([k, [v]]) => `<button class="chip ${k === by ? "active" : ""}" data-rk="${k}">${v}별 층</button>`).join("")}</div>
-      <div class="rack">${es.map(shelf).join("")}</div>
-      <div class="rk-leg"><span><i class="rk-ring"></i>시음 적기</span><span><i class="rk-dot"></i>정점 지남</span><span>병을 누르면 상세 정보</span></div>`;
   }
 
   function renderCellar(bid, arg, qs) {
@@ -589,9 +629,7 @@ export function setupCellar(ctx) {
     // '보유 목록'을 열 때마다 술 종류·묶기·상태 필터를 모두 '전체'로 되돌린다
     SA().wireSeg(view, (k) => { if (k !== "list") return; ["cellar.c", "cellar.t", "cellar.f"].forEach((x) => store.set(x, "all")); store.set("cellar.g.all", "none"); renderCellar(); });
     $("#cAdd").onclick = () => openBottleSheet();
-    const wireRack = () => { const P = $("#rkPane"); if (!P) return; bindRows(P);
-      P.querySelectorAll("[data-rk]").forEach((el) => (el.onclick = () => { store.set("cellar.rk", el.dataset.rk); P.innerHTML = rackHTML(A); wireRack(); })); };
-    wireRack();
+    { const P = $("#rkPane"); if (P) wireRackPane(P, A); }
     $("#cDash")?.addEventListener("click", () => go("#/cellar/dash"));
     $("#cWsAll")?.addEventListener("click", async (e) => {
       const btn = e.target, todo = A.filter((b) => (itemOf(b)?.cat || b.cat) === "wine" && b.ws?.at !== today());
