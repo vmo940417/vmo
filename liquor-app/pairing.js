@@ -225,6 +225,7 @@ function wireCatBubbles(root, poolSet) {
   }, true);
 }
 
+const D2_CLOCK = `<svg viewBox="0 0 24 24" class="d2-svg"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`;
 function renderPair() {
     const { setChrome, view, esc, enc, go, $, searchStack, wireClear, voiceInput, ICO, t } = A();
     setChrome("pair", "음식 먼저");
@@ -281,7 +282,12 @@ function renderPair() {
     view.querySelector('[data-act="voice"]').onclick = () => voiceInput(submit);
     const catBtn = view.querySelector('[data-act="cat"]');
     catBtn.classList.toggle("on", catMode);
-    catBtn.onclick = () => go(catMode ? "#/pair" : "#/pair?m=cat");
+    // v288: 뒤로 원칙 — 분류 고르기를 닫으면 연 그 칸으로 되돌아간다(새 칸을 쌓지 않음). 분류↔상황 바꾸기도 같은 칸에서 바꿔 끼움
+    catBtn.onclick = () => {
+      if (!catMode) { history.pushState({ catOpen: 1 }, "", "#/pair?m=cat"); A().render(); return; }
+      if (history.state?.catOpen) history.back(); else go("#/pair");
+    };
+    const swap = (h) => { history.replaceState(history.state, "", h); A().render(); };
 
     // 분류로 검색: 분류 → 그 분류의 음식 → (누르면) 내 셀러에서 고르기 → 목록에서 고르기
     if (catMode) {
@@ -290,15 +296,15 @@ function renderPair() {
 
       $("#pcats").onclick = (e) => {
         const c = e.target.closest("[data-c]");
-        if (c) return go(`#/pair?m=cat&c=${enc(c.dataset.c)}`);
+        if (c) return swap(`#/pair?m=cat&c=${enc(c.dataset.c)}`);
         const ob = e.target.closest("[data-oc]");
-        if (ob) return go(`#/pair?m=cat&o=${enc(occ)}&oc=${enc(ob.dataset.oc)}`);
+        if (ob) return swap(`#/pair?m=cat&o=${enc(occ)}&oc=${enc(ob.dataset.oc)}`);
         const sb = e.target.closest("[data-s]");
-        if (sb) return go(`#/pair?m=cat&c=${enc(cat)}${sb.dataset.s ? `&s=${enc(sb.dataset.s)}` : ""}`);
+        if (sb) return swap(`#/pair?m=cat&c=${enc(cat)}${sb.dataset.s ? `&s=${enc(sb.dataset.s)}` : ""}`);
         const tb = e.target.closest("[data-t]");
-        if (tb) return go(tb.dataset.t === "occ" ? "#/pair?m=cat&t=occ" : `#/pair?m=cat&c=${enc(CUISINES[0])}`);
+        if (tb) return swap(tb.dataset.t === "occ" ? "#/pair?m=cat&t=occ" : `#/pair?m=cat&c=${enc(CUISINES[0])}`);
         const o = e.target.closest("[data-o]");
-        if (o) return go(o.dataset.o === occ ? "#/pair?m=cat&t=occ" : `#/pair?m=cat&o=${enc(o.dataset.o)}`);
+        if (o) return swap(o.dataset.o === occ ? "#/pair?m=cat&t=occ" : `#/pair?m=cat&o=${enc(o.dataset.o)}`);
         const f = e.target.closest("[data-pick]");
         if (f) go(`#/pair?f=${enc(f.dataset.pick)}`);
       };
@@ -314,13 +320,20 @@ function renderPair() {
     let hist = "";
     if (rec.length) { let last = ""; const cu = (n) => (DATA.foods.find((x) => x.name_ko === n) || {}).cuisine || ""; for (const f of chipFoods) { const g = day(at[f]); if (g !== last) { hist += `<div class="hist-day">${esc(t(g))}</div>`; last = g; } hist += `<button type="button" class="hist-row" data-f="${esc(f)}"><span>${esc(f)}</span><small>${esc(cu(f))}</small></button>`; } }
     else hist = `<div class="chips" style="flex-wrap:wrap;overflow:visible">${chipFoods.map((f) => `<button class="chip" data-f="${esc(f)}">${esc(f)}</button>`).join("")}</div>`;
-    $("#pchips").innerHTML = !chipFoods.length || food ? "" : D2 ? `
-      <section class="d2-sec"><div class="d2-h">${rec.length ? t("최근 검색한 음식") : t("이런 음식은 어때요?")}${rec.length ? `<span class="d2-n">${rec.length}</span>` : ""}</div>
-        <div class="d2-chips">${chipFoods.slice(0, 16).map((f) => `<button type="button" data-f="${esc(f)}">${esc(f)}</button>`).join("")}</div></section>` : rec.length ? `
+    $("#pchips").innerHTML = !chipFoods.length || food ? "" : D2 ? (rec.length ? `
+      <section class="d2-sec"><button class="d2-row" id="pRecRow" type="button"><span class="d2-ic">${D2_CLOCK}</span>
+        <span class="d2-rt"><b>${t("최근 검색한 음식")}</b><small>${esc(chipFoods.slice(0, 3).join(" · "))}</small></span><span class="d2-n">${rec.length}</span><em>›</em></button></section>` : `
+      <section class="d2-sec"><div class="d2-h">${t("이런 음식은 어때요?")}</div>
+        <div class="d2-chips">${chipFoods.slice(0, 16).map((f) => `<button type="button" data-f="${esc(f)}">${esc(f)}</button>`).join("")}</div></section>`) : rec.length ? `
       <div class="home-tiles solo"><nav class="segtabs"><button type="button" role="tab" id="pRecTile" data-k="recent" aria-expanded="false"><b>🕘 ${t("최근 검색한 음식")}</b><span>${rec.length}</span></button></nav></div>
       <div class="hist-scroll hist-foods hidden" id="pRecBox">${hist}</div>` : `
       <div class="section-title">이런 음식은 어때요?</div>
       ${hist}`;
+    $("#pRecRow")?.addEventListener("click", (e) => {   // v288: 새 시안도 최근 검색한 음식은 말풍선
+      const row = e.currentTarget; if (row.classList.contains("tip-open")) return A().closeTip();
+      const tp = A().openTip(row, (x) => { x.innerHTML = `<div class="gtip-h">${esc(t("최근 검색한 음식"))}</div><div class="hist-scroll hist-foods">${hist}</div>`; }, "wide");
+      tp.onclick = (ev) => { const b = ev.target.closest("[data-f]"); if (b) submit(b.dataset.f); };
+    });
     const recBox = $("#pRecBox"); if (recBox) { recBox.remove(); recBox.classList.remove("hidden"); }
     $("#pRecTile")?.addEventListener("click", (e) => {   // v285: 펼치기 대신 말풍선
       const tile = e.currentTarget; if (tile.classList.contains("tip-open")) return A().closeTip();

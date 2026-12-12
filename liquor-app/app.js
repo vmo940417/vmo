@@ -500,8 +500,10 @@ const go = (h) => { onSheets(sheetObs.takeRecords()); if (sheetBack) { sheetBack
 // v274·v277: 뒤로가기 = 직전 화면. 탭 이동이든 상세 화면이든 들어간 순서대로 기록을 쌓는다
 const TAB_ROOT = /^#?\/?(pair|search|cellar|ranking|guide)?$/;
 function isTabRoot(h) { h = String(h || ""); return !h.includes("?") && TAB_ROOT.test(h); }   // 검색어가 붙은 결과 화면은 상세 화면처럼 쌓음
+const tabOf = (h) => (String(h || "").match(TAB_ROOT) || [])[1] || "pair";   // 주소가 비어 있으면 첫 탭(음식 먼저)
 function goTab(h) {   // v277: 탭 이동도 일반 화면처럼 기록을 쌓는다 → '뒤로'는 항상 직전 화면(직전 탭 포함)
   if (location.hash === h) return render();
+  if (isTabRoot(location.hash) && tabOf(location.hash) === tabOf(h)) { history.replaceState(history.state, "", h); return render(); }   // v288: 같은 화면(빈 주소 ↔ #/pair)을 두 칸 쌓지 않음
   location.hash = h;
 }
 window.addEventListener("hashchange", () => hdSync());   // v274: 새 칸의 깊이를 먼저 매긴 뒤 화면을 그림 (그리는 중 replaceState가 깊이를 0으로 덮지 않게)
@@ -1019,12 +1021,17 @@ function drawHome2(out) {
     ${rq.length ? `<section class="d2-sec"><div class="d2-h">${t("최근 검색")}<button class="linkbtn" id="rqClear" type="button">${t("지우기")}</button></div><div class="d2-chips">${rq.map((q) => `<button type="button" data-rq="${esc(q)}">${esc(q)}</button>`).join("")}</div></section>` : ""}
     <section class="d2-sec"><button class="d2-row" id="cellarCta" type="button"><span class="d2-ic">${bottle("wine")}</span>
       <span class="d2-rt"><b>${t("내 셀러")}</b><small>${due.total}${t("병")}${due.ready ? ` · ${t("시음 적기")} ${due.ready}` : ""}${due.late ? ` · ${t("정점 지남")} ${due.late}` : ""}</small></span><em>›</em></button></section>
-    ${recentAll.length ? `<section class="d2-sec"><div class="d2-h">${t("최근 본 술")}<span class="d2-n">${recentAll.length}</span></div>
-      <div class="d2-recent" data-noswipe>${recentAll.slice(0, 12).map((it) => `<button class="d2-rc" data-id="${esc(it.id)}">${labelThumb(it)}<span>${esc(nameOf(it))}</span></button>`).join("")}</div></section>` : ""}
+    ${recentAll.length ? `<section class="d2-sec"><button class="d2-row" id="recRow" type="button"><span class="d2-ic"><svg viewBox="0 0 24 24" class="d2-svg"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+      <span class="d2-rt"><b>${t("최근 본 술")}</b><small>${esc(recentAll.slice(0, 2).map(nameOf).join(" · "))}</small></span><span class="d2-n">${recentAll.length}</span><em>›</em></button></section>` : ""}
     <section class="d2-sec"><div class="d2-h">${t("술 종류")}<span class="d2-n">${t("총")} ${DB.length.toLocaleString()}${t("종")}</span></div>
       <div class="d2-cats">${keys.map((k) => `<button class="d2-cat" data-cat="${k}"><span class="lt lt-${k}">${bottle(k)}</span><span class="d2-ct"><b>${CATS[k].ko}</b><small>${DB.filter((x) => x.cat === k).length.toLocaleString()}${t("종")}</small></span></button>`).join("")}</div></section>`;
   window.Daily?.mount(out, "search");
   out.querySelectorAll(".d2-cat").forEach((x) => (x.onclick = () => go("#/browse/" + x.dataset.cat)));
+  $("#recRow")?.addEventListener("click", (e) => {   // v288: 최근 본 술은 말풍선
+    const row = e.currentTarget; if (row.classList.contains("tip-open")) return closeTip();
+    const tp = openTip(row, (x) => { x.innerHTML = `<div class="gtip-h">${t("최근 본 술")}</div><div class="hist-scroll">${histGroups(recentAll, store.get("recentAt", {}), itemRow)}</div>`; }, "wide");
+    bindItems(tp);
+  });
   $("#cellarCta")?.addEventListener("click", () => go("#/cellar"));
   out.querySelector("#rqClear")?.addEventListener("click", () => { store.del(RQ_KEY); drawHome2(out); });
   out.querySelectorAll("[data-rq]").forEach((b) => (b.onclick = () => { const inp = $("#q"); if (!inp) return; inp.value = b.dataset.rq; inp.dispatchEvent(new Event("input")); inp.focus(); }));
@@ -1792,10 +1799,10 @@ function renderSettings() {
 
 /* ───────── 시작 ───────── */
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
-window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, searchStack, wireClear, voiceInput, ICO, t, toast };
+window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v287";
+const APP_VERSION = "2026.11-v288";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
