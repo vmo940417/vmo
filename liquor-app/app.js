@@ -876,6 +876,11 @@ new MutationObserver(() => bselify()).observe(view, { childList: true, subtree: 
 // 말풍선 기록: 열면 한 칸 쌓고, '뒤로'는 말풍선만 닫는다
 let tipBack = false;
 const tipSel = ".gtip, .rk-tip, .p-tip";
+// v288: 말풍선 칸을 먼저 되돌린 뒤 다른 일을 한다 (말풍선이 열린 채 같은 화면에서 주소만 바꿔 끼울 때)
+function popTip(then) {
+  if (!history.state?.tip) return then();
+  tipBack = true; addEventListener("popstate", () => setTimeout(then, 0), { once: true }); history.back();
+}
 let tipT = 0;
 new MutationObserver(() => {   // 한 번의 누름에서 닫기→화면 이동이 이어질 수 있어, 그 누름이 끝난 뒤에 판단한다
   clearTimeout(tipT);
@@ -1799,7 +1804,7 @@ function renderSettings() {
 
 /* ───────── 시작 ───────── */
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
-window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
+window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
 const APP_VERSION = "2026.11-v288";

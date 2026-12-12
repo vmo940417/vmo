@@ -287,7 +287,7 @@ function renderPair() {
       if (!catMode) { history.pushState({ catOpen: 1 }, "", "#/pair?m=cat"); A().render(); return; }
       if (history.state?.catOpen) history.back(); else go("#/pair");
     };
-    const swap = (h) => { history.replaceState(history.state, "", h); A().render(); };
+    const swap = (h) => A().popTip(() => { history.replaceState(history.state, "", h); A().render(); });
 
     // 분류로 검색: 분류 → 그 분류의 음식 → (누르면) 내 셀러에서 고르기 → 목록에서 고르기
     if (catMode) {
