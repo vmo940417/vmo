@@ -1366,3 +1366,10 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 .gem-diag b { font-weight: 700; }
 .gem-diag .ok { color: var(--accent, #2f6b48); }
 .gem-diag .bad { color: #c0392b; }
+/* v298: 셀러에 추가 — 사진으로 찾기 */
+.bq-row { display: flex; gap: 8px; align-items: stretch; }
+.bq-row input { flex: 1; min-width: 0; }
+.bq-row .bq-cam { flex: none; padding: 0 12px; white-space: nowrap; font-size: calc(13px * var(--fs)); }
+.ai-hit.sm { margin: 8px 0 6px; padding: 10px 12px; }
+.ai-hit.sm b { font-size: calc(15px * var(--fs)); }
+#bRes .item.on { outline: 2px solid var(--accent, #2f6b48); outline-offset: -2px; }

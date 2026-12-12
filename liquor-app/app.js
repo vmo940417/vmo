@@ -458,7 +458,7 @@ const geminiErr = (e) => e?.name === "AbortError" ? "AI 응답이 35초 넘게 �
   : (e?.status === 400 && /key/i.test(e?.message || "")) || e?.status === 401 || e?.status === 403 ? "API 키가 맞지 않아요. 설정에서 키를 확인해 주세요"
   : !navigator.onLine ? "인터넷에 연결되어 있지 않아요" : `AI가 읽지 못했어요 (${e?.message || e})`;
 // 이름에 생산자가 이미 들어 있으면 두 번 붙이지 않음 (예: Grand Tokaj + "Grand Tokaj Tokaji Aszú")
-const pn = (r) => { const p = String(r.producer || "").trim(), n = String(r.name || "").trim(); return p && !n.toLowerCase().includes(p.toLowerCase()) ? `${p} ${n}` : n; };
+const pn = (r) => { const p = String(r.producer || "").trim(), n = String(r.name || "").trim(), pl = p.toLowerCase(), nl = n.toLowerCase(); return p && !nl.includes(pl) && !pl.includes(nl) ? `${p} ${n}` : n; };
 // AI가 알려 준 이름 → 수록된 술 후보 (여러 이름으로 찾아 점수가 높은 순)
 function aiMatches(r) {
   const qs = [pn(r), r.name, r.name_ko, r.native, ...(r.alts || [])].map((x) => String(x || "").trim()).filter((x) => x.length >= 2);
@@ -475,7 +475,11 @@ function aiMatches(r) {
   for (const a of acc.values()) { let v = Math.min(0.95, a.v) + (ctry && String(a.it.country || "").includes(ctry) ? 0.08 : 0); v = Math.min(0.97, v); if (!best.has(a.it.id) || best.get(a.it.id).v < v) best.set(a.it.id, { v, it: a.it }); }
   // 그래도 없으면 라벨 글자 맞추기(생산자·산지 낱말)로 비슷한 술이라도
   if (window.LabelOCR) if (best.size < 3) for (const c of window.LabelOCR.candidates(qs.slice(0, 2).join(" ")).slice(0, 8)) { const v = c.loose ? 0.62 : 0.8; if (!best.has(c.it.id) || best.get(c.it.id).v < v) best.set(c.it.id, { v, it: c.it }); }
-  return [...best.values()].sort((a, b) => b.v - a.v).filter((x) => x.v >= 0.6).slice(0, 6);
+  let out = [...best.values()].sort((a, b) => b.v - a.v).filter((x) => x.v >= 0.6);
+  const KIND = { wine: "wine", sake: "sake", whisky: "whisky", cognac: "cognac", baijiu: "baijiu", soju: "soju", makgeolli: "makgeolli", beer: "beer" }[String(r.kind || "").toLowerCase()];
+  if (KIND && out.some((x) => x.it.cat === KIND)) out = out.filter((x) => x.it.cat === KIND || x.v >= 1);   // AI가 알려 준 종류(와인·사케…)와 다른 술은 뺌
+  if (out[0]?.v >= 1) out = out.filter((x) => x.v >= 0.75);                                               // 딱 맞는 술이 있으면 약한 후보는 덜어 냄
+  return out.slice(0, 6);
 }
 function drawAI(box, shot, onName) {
   box.innerHTML = `<div class="ocr-status"><span class="ocr-spin"></span><span>AI가 라벨을 읽는 중…</span></div>`;
@@ -2034,10 +2038,10 @@ function renderSettings() {
 
 /* ───────── 시작 ───────── */
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
-window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
+window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v297";
+const APP_VERSION = "2026.11-v298";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
