@@ -1924,7 +1924,7 @@ function renderSettings() {
       <h3>사진 검색 AI (Gemini)</h3>
       <p class="hint" style="margin-top:0">키를 넣어 두면 <b>사진만 찍어도</b> 구글 AI가 라벨(필기체 포함)을 읽어 술 이름을 바로 알려 줘요. 키는 이 휴대폰에만 저장돼요.</p>
       <div class="gem-state ${geminiKey() ? "on" : ""}">${geminiKey() ? `✓ 키 등록됨 (…${esc(geminiKey().slice(-4))})` : "키가 없어요 — 지금은 구글 렌즈 방식으로 찾아요"}</div>
-      <div class="lens-name-row" style="margin-top:10px"><input id="gemKey" type="password" autocomplete="off" placeholder="AIza로 시작하는 키 붙여넣기" /><button class="btn" id="gemSave">저장</button></div>
+      <div class="lens-name-row" style="margin-top:10px"><input id="gemKey" type="password" autocomplete="off" placeholder="AI Studio에서 복사한 키 붙여넣기" /><button class="btn" id="gemSave">저장</button></div>
       ${geminiKey() ? `<div class="linkbtns"><button class="btn ghost" id="gemTest">키 확인하기</button><button class="btn ghost" id="gemDel">키 지우기</button></div>` : ""}
       <ol class="lens-steps">
         <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><b>구글 AI Studio 키 페이지</b></a> 열기 (구글 계정 로그인)</li>
@@ -1950,7 +1950,7 @@ function renderSettings() {
   $("#stylePick").onclick = (e) => { const b = e.target.closest("[data-st]"); if (b) { store.set("style", b.dataset.st); applyTheme(); renderSettings(); } };
   view.querySelectorAll(".fontpick").forEach((el) => (el.onclick = (e) => { const b = e.target.closest("[data-fo]"); if (b) { store.set("font", b.dataset.fo); applyTheme(); renderSettings(); } }));
   $("#fsize").onclick = (e) => { const b = e.target.closest("[data-fs]"); if (b) { store.set("fs", +b.dataset.fs); applyTheme(); renderSettings(); fitTabbar(); } };
-  $("#gemSave").onclick = () => { const v = $("#gemKey").value.trim(); if (!v) return toast("키를 붙여넣어 주세요"); if (!/^[\w-]{20,}$/.test(v)) return toast("키 모양이 맞지 않아요 — 공백 없이 전체를 붙여넣어 주세요"); store.set("gemini", v); renderSettings(); toast("저장했어요 — 키 확인하기로 연결을 확인해 보세요"); };
+  $("#gemSave").onclick = () => { const v = $("#gemKey").value.replace(/\s+/g, "").replace(/^["'`]+|["'`]+$/g, ""); if (!v) return toast("키를 붙여넣어 주세요"); if (v.length < 20) return toast("키가 너무 짧아요 — 키 전체를 복사해 붙여넣어 주세요"); store.set("gemini", v); renderSettings(); $("#gemTest")?.click(); };   // v294: 키 모양(AIza…·AQ.… 등)은 바뀔 수 있어 길이만 보고, 저장하면 바로 연결 확인
   $("#gemDel")?.addEventListener("click", () => { store.set("gemini", ""); renderSettings(); toast("키를 지웠어요"); });
   $("#gemTest")?.addEventListener("click", async (e) => {
     const b = e.currentTarget; b.disabled = true; b.textContent = "확인 중…";
@@ -1970,7 +1970,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v293";
+const APP_VERSION = "2026.11-v294";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
