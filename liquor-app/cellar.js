@@ -487,7 +487,7 @@ export function setupCellar(ctx) {
       <circle cx="22" cy="22" r="8.2" fill="${cap}"/><circle cx="22" cy="22" r="8.2" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.2"/><ellipse cx="19.5" cy="19" rx="3" ry="2" fill="#fff" opacity=".35"/>
       ${st?.c === "ready" ? `<circle cx="22" cy="22" r="21" fill="none" stroke="var(--good)" stroke-width="2"/>` : st?.c === "past" ? `<circle cx="36" cy="8" r="4.5" fill="var(--warn)" stroke="#fff" stroke-width="1.2"/>` : ""}</svg>`;
   }
-  // v271: 종류별·국가별(v272)은 묶음마다 병 하나(색으로 구별), 상태별은 보유 병 수만큼. 병을 누르면 말풍선 → 말풍선을 누르면 상세 정보
+  // v271~273: 종류별·국가별·상태별 모두 묶음마다 병 하나(색으로 구별). 병을 누르면 말풍선 → 말풍선을 누르면 상세 정보
   const RACK_BY = { type: ["종류별", (b) => (catOf(b) === "wine" ? wineType(b) : CATS[catOf(b)]?.ko || "기타")], status: ["상태별", (b) => statusOf(b).t], country: ["국가별", countryOf] };
   let RACK_G = [];
   const rkQ = (L) => L.reduce((s, b) => s + (b.qty || 0), 0);
@@ -495,28 +495,21 @@ export function setupCellar(ctx) {
     let by = store.get("cellar.rk", "type"); if (!RACK_BY[by]) by = "type";
     const [, keyOf] = RACK_BY[by], m = new Map();
     for (const b of A) { const k = keyOf(b) || "기타"; (m.get(k) || m.set(k, []).get(k)).push(b); }
-    const ORDER = by === "type" ? [...WINE_TYPES, ...Object.values(CATS).map((c) => c.ko)] : by === "status" ? ["시음 적기", "숙성 중", "정점 지남"] : [];
+    const ORDER = by === "type" ? [...WINE_TYPES, ...Object.values(CATS).map((c) => c.ko)] : by === "status" ? ["숙성 중", "시음 적기", "정점 지남"] : [];
     const es = [...m.entries()].sort((a, b) => { const i = ORDER.indexOf(a[0]), j = ORDER.indexOf(b[0]); return (i < 0) - (j < 0) || i - j || rkQ(b[1]) - rkQ(a[1]) || String(a[0]).localeCompare(String(b[0]), "ko"); });
     RACK_G = es;
     const chips = `<div class="chips dchips sub" id="rkBy">${Object.entries(RACK_BY).map(([k, [v]]) => `<button class="chip ${k === by ? "active" : ""}" data-rk="${k}">${v}</button>`).join("")}</div>`;
-    let body;
-    // 국가별 병 색: 그 나라에서 가장 많이 가진 종류의 색
-    const lead = (L) => { if (by === "type") return L[0]; const c = new Map(); for (const b of L) { const k = rackColor(b).join(); c.set(k, (c.get(k) || 0) + (b.qty || 1)); }
-      const top = [...c.entries()].sort((a, b) => b[1] - a[1])[0][0]; return L.find((b) => rackColor(b).join() === top); };
-    if (by === "type" || by === "country") {
-      body = `<div class="rk-rows big">${es.map(([k, L], i) => `<button class="rk-b" data-g="${i}" aria-label="${esc(k)}">${rackBottle(lead(L), null)}<span class="rk-lab"><b>${esc(k)}</b> ${rkQ(L)}</span></button>`).join("")}</div>`;
-    } else {
-      const CAP = 48;
-      body = es.map(([k, L]) => {
-        const units = []; for (const b of L) { const st = statusOf(b); for (let q = 0; q < Math.max(1, b.qty || 1); q++) units.push([b, st]); }
-        const more = units.length - CAP;
-        return `<div class="rk-shelf"><div class="rk-h"><b>${esc(k)}</b><small>${L.length}종 · ${units.length}병</small></div>
-          <div class="rk-rows">${units.slice(0, CAP).map(([b, st]) => `<button class="rk-b" data-u="${esc(b.id)}" aria-label="${esc(nameOf(b))}">${rackBottle(b, st)}</button>`).join("")}
-          ${more > 0 ? `<span class="rk-more">+${more}병</span>` : ""}</div></div>`;
-      }).join("");
-    }
+    // 병 색 — 종류별: 그 종류 색 / 국가별: 그 나라에서 가장 많은 종류의 색 / 상태별(v273): 위쪽 상태 버튼과 같은 색
+    const ST_COL = { aging: ["#3a68a8", "#1c2f4f"], ready: ["#2f7a52", "#173d29"], past: ["#c0443b", "#5a1a17"] };
+    const colOf = (L) => {
+      if (by === "status") return ST_COL[statusOf(L[0]).c] || ["#8b7f77", "#3d3632"];
+      if (by === "type") return rackColor(L[0]);
+      const c = new Map(); for (const b of L) { const k = rackColor(b).join(); c.set(k, (c.get(k) || 0) + (b.qty || 1)); }
+      return [...c.entries()].sort((a, b) => b[1] - a[1])[0][0].split(",");
+    };
+    const body = `<div class="rk-rows big">${es.map(([k, L], i) => `<button class="rk-b" data-g="${i}" aria-label="${esc(k)}">${rackBottle(null, null, colOf(L))}<span class="rk-lab"><b>${esc(k)}</b> ${rkQ(L)}</span></button>`).join("")}</div>`;
     return `${chips}<div class="rack">${body}</div>
-      <div class="rk-leg">${by !== "status" ? "" : `<span><i class="rk-ring"></i>시음 적기</span><span><i class="rk-dot"></i>정점 지남</span>`}<span>병을 누르면 말풍선이 열려요</span></div>`;
+      <div class="rk-leg"><span>병을 누르면 말풍선이 열려요</span></div>`;
   }
   // 말풍선: 병 바로 아래에 띄운다. 바깥을 누르면 닫힘
   function rackTip(P, btn, html) {
