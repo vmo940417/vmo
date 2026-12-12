@@ -3177,3 +3177,29 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   U("특징", "特徴", "Features", "Caractéristiques", "Caratteristiche", "特点");
   U("국내 병입 블렌디드 위스키", "国内瓶詰めブレンデッドウイスキー", "Domestic-bottled blended whisky", "Whisky mélangé embouteillé en Corée", "Blended whisky imbottigliato in Corea", "国内灌装调和威士忌");
 })();
+
+/* v267: 주소 이사 안내 문구 */
+(() => {
+  const X = window.I18N_X;
+  X.ml = X.ml || {};
+  for (const l of ["fr", "it", "zh"]) X.ml[l] = X.ml[l] || {};
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("오늘술상이 새 주소로 이사해요", "オヌルスルサンは新しいアドレスへ引っ越します", "We're moving to a new address", "Nous déménageons à une nouvelle adresse", "Ci trasferiamo a un nuovo indirizzo", "我们搬到新网址啦");
+  U("앞으로는 아래 주소에서 만나요.", "これからは下のアドレスでお会いしましょう。", "From now on, find us at the address below.", "Retrouvez-nous désormais à l'adresse ci-dessous.", "D'ora in poi ci trovi all'indirizzo qui sotto.", "今后请访问下面的网址。");
+  U("셀러 기록과 설정은 주소마다 따로 저장돼요. 아래 버튼으로 지금 데이터를 새 주소로 옮겨 주세요.", "セラーの記録と設定はアドレスごとに保存されます。下のボタンで今のデータを新しいアドレスへ移してください。", "Your cellar and settings are saved per address. Use the button below to move your data to the new address.", "Votre cave et vos réglages sont enregistrés par adresse. Utilisez le bouton ci-dessous pour transférer vos données.", "La cantina e le impostazioni sono salvate per indirizzo. Usa il pulsante qui sotto per trasferire i tuoi dati.", "酒窖记录和设置按网址分别保存。请用下面的按钮把数据搬到新网址。");
+  U("[데이터 옮기고 새 주소 열기]를 눌러요", "[データを移して新しいアドレスを開く]をタップ", "Tap [Move data & open new address]", "Touchez [Transférer et ouvrir la nouvelle adresse]", "Tocca [Trasferisci e apri il nuovo indirizzo]", "点击[搬移数据并打开新网址]");
+  U("새 창에서 [옮기기]를 눌러요", "新しい画面で[移す]をタップ", "In the new window, tap [Move]", "Dans la nouvelle fenêtre, touchez [Transférer]", "Nella nuova finestra, tocca [Trasferisci]", "在新窗口中点击[搬移]");
+  U("새 주소를 홈 화면에 추가해요", "新しいアドレスをホーム画面に追加", "Add the new address to your home screen", "Ajoutez la nouvelle adresse à l'écran d'accueil", "Aggiungi il nuovo indirizzo alla schermata Home", "把新网址添加到主屏幕");
+  U("데이터 옮기고 새 주소 열기", "データを移して新しいアドレスを開く", "Move data & open new address", "Transférer et ouvrir la nouvelle adresse", "Trasferisci e apri il nuovo indirizzo", "搬移数据并打开新网址");
+  U("백업 파일만 저장", "バックアップファイルだけ保存", "Save backup file only", "Enregistrer seulement la sauvegarde", "Salva solo il file di backup", "仅保存备份文件");
+  U("나중에", "あとで", "Later", "Plus tard", "Più tardi", "以后再说");
+  U("오늘술상이 새 주소로 이사해요 — 눌러서 데이터 옮기기", "新しいアドレスへ引っ越します — タップしてデータを移す", "We're moving — tap to move your data", "Nous déménageons — touchez pour transférer vos données", "Ci trasferiamo — tocca per trasferire i dati", "我们搬家啦 — 点击搬移数据");
+  U("새 주소로 데이터를 옮겼어요. 이제 새 주소의 앱을 써 주세요", "新しいアドレスへデータを移しました。これからは新しいアドレスのアプリをお使いください", "Data moved. Please use the app at the new address from now on", "Données transférées. Utilisez désormais l'app à la nouvelle adresse", "Dati trasferiti. D'ora in poi usa l'app al nuovo indirizzo", "数据已搬移。今后请使用新网址的应用");
+  U("자동으로 옮기지 못했어요. 저장된 백업 파일을 새 주소의 셀러 › 백업에서 불러와 주세요", "自動で移せませんでした。保存したバックアップを新しいアドレスのセラー › バックアップから読み込んでください", "Couldn't move automatically. Load the saved backup file in Cellar › Backup at the new address", "Transfert automatique impossible. Importez la sauvegarde dans Cave › Sauvegarde à la nouvelle adresse", "Trasferimento automatico non riuscito. Carica il backup in Cantina › Backup al nuovo indirizzo", "无法自动搬移。请在新网址的 酒窖 › 备份 中导入已保存的备份文件");
+  U("백업 파일을 저장했어요. 새 주소의 셀러 › 백업에서 불러와 주세요", "バックアップを保存しました。新しいアドレスのセラー › バックアップから読み込んでください", "Backup saved. Load it in Cellar › Backup at the new address", "Sauvegarde enregistrée. Importez-la dans Cave › Sauvegarde à la nouvelle adresse", "Backup salvato. Caricalo in Cantina › Backup al nuovo indirizzo", "备份已保存。请在新网址的 酒窖 › 备份 中导入");
+  U("이전 주소의 데이터를 옮길까요?", "前のアドレスのデータを移しますか？", "Move data from the old address?", "Transférer les données de l'ancienne adresse ?", "Trasferire i dati dal vecchio indirizzo?", "要搬移旧网址的数据吗？");
+  U("옮기기", "移す", "Move", "Transférer", "Trasferisci", "搬移");
+  U("그만두기", "やめる", "Cancel", "Annuler", "Annulla", "取消");
+  U("데이터를 옮겼어요. 이 주소를 홈 화면에 추가해 주세요", "データを移しました。このアドレスをホーム画面に追加してください", "Data moved. Please add this address to your home screen", "Données transférées. Ajoutez cette adresse à l'écran d'accueil", "Dati trasferiti. Aggiungi questo indirizzo alla schermata Home", "数据已搬移。请把此网址添加到主屏幕");
+  U("저장 공간이 부족해 옮기지 못했어요. 이전 주소에서 백업 파일을 저장해 셀러 › 백업에서 불러와 주세요", "容量不足で移せませんでした。前のアドレスでバックアップを保存し、セラー › バックアップから読み込んでください", "Not enough storage to move. Save a backup at the old address and load it in Cellar › Backup", "Espace insuffisant. Enregistrez une sauvegarde à l'ancienne adresse et importez-la dans Cave › Sauvegarde", "Spazio insufficiente. Salva un backup al vecchio indirizzo e caricalo in Cantina › Backup", "存储空间不足，无法搬移。请在旧网址保存备份，再在 酒窖 › 备份 中导入");
+})();
