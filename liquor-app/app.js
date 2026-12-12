@@ -497,15 +497,35 @@ function goFromSearch(h) { if (history.state?.srch) { history.replaceState(null,
 const noTip = () => { const s = { ...(history.state || {}) }; delete s.tip; return s; };   // 다른 화면으로 바꿔 끼울 때 말풍선 표시는 떼어 냄
 // 바텀시트(셀러에 추가 등)를 열면 기록을 하나 쌓아, 휴대폰 '뒤로'는 시트만 닫고 지금 탭에 머문다
 let sheetBack = null;
-const go = (h) => { onSheets(sheetObs.takeRecords()); if (sheetBack) { sheetBack.then(() => go(h)); return; } if (isTabRoot(h)) return goTab(h); if (location.hash !== h) { if (hdNow() >= HCAP) { history.replaceState(noTip(), "", h); render(); } else location.hash = h; } else render(); };
+const go = (h) => { onSheets(sheetObs.takeRecords()); if (sheetBack) { sheetBack.then(() => go(h)); return; }
+  const st = history.state || {};
+  if (st.tip) return popTip(() => go(h));                                                      // 말풍선 칸을 먼저 되돌린 뒤 이동 (말풍선 칸 위에 화면을 쌓거나 덮지 않게)
+  if ((st.seg || st.catOpen) && hdNow() > HCAP) { addEventListener("popstate", () => setTimeout(() => go(h), 0), { once: true }); history.back(); return; }   // 펼친 칸도 마찬가지
+  if (isTabRoot(h)) return goTab(h);
+  if (location.hash !== h) { if (hdNow() >= HCAP) { history.replaceState(noTip(), "", h); render(); } else location.hash = h; } else render(); };
 // v274·v277: 뒤로가기 = 직전 화면. 탭 이동이든 상세 화면이든 들어간 순서대로 기록을 쌓는다
 const TAB_ROOT = /^#?\/?(pair|search|cellar|ranking|guide)?$/;
 function isTabRoot(h) { h = String(h || ""); return !h.includes("?") && TAB_ROOT.test(h); }   // 검색어가 붙은 결과 화면은 상세 화면처럼 쌓음
 const tabOf = (h) => (String(h || "").match(TAB_ROOT) || [])[1] || "pair";   // 주소가 비어 있으면 첫 탭(음식 먼저)
-function goTab(h) {   // v277: 탭 이동도 일반 화면처럼 기록을 쌓는다 → '뒤로'는 항상 직전 화면(직전 탭 포함)
-  if (location.hash === h) return render();
-  if (isTabRoot(location.hash) && tabOf(location.hash) === tabOf(h)) { history.replaceState(history.state, "", h); return render(); }   // v288: 같은 화면(빈 주소 ↔ #/pair)을 두 칸 쌓지 않음
-  location.hash = h;
+// v290: 기록은 3단만 — [첫 화면(음식 먼저)] → [탭 첫 화면] → [상세 화면] → 그래서 '뒤로'는 최대 3번이면 앱이 닫힌다
+//  · 탭끼리 옮겨 다니는 것은 2단 칸을 바꿔 끼움 (탭을 여러 번 옮겨도 뒤로 한 번이면 첫 화면)
+//  · 음식 먼저 탭을 누르면 첫 화면으로 되돌아감 (칸을 새로 쌓지 않음)
+//  · 상세에서 또 상세로 가면 3단 칸을 바꿔 끼움 — '뒤로'는 그 탭 첫 화면
+function backTo(n, then) {
+  const d = hdNow(); if (d <= n) return then();
+  addEventListener("popstate", () => setTimeout(then, 0), { once: true }); history.go(n - d);
+}
+function goTab(h) {
+  const d = hdNow(), cur = location.hash;
+  const settle = () => { if (location.hash !== h && !(isTabRoot(location.hash) && tabOf(location.hash) === tabOf(h))) history.replaceState({}, "", h); render(); };
+  if (cur === h && !history.state?.srch) return render();
+  if (tabOf(h) === "pair" && d > 0) return backTo(0, settle);                   // 첫 화면으로
+  if (d === 0) {
+    if (isTabRoot(cur) && tabOf(cur) === tabOf(h)) { history.replaceState({}, "", h); return render(); }
+    history.pushState({}, "", h); return render();
+  }
+  if (d === 1) { history.replaceState({}, "", h); return render(); }            // 탭 칸 바꿔 끼우기
+  backTo(1, () => { history.replaceState({}, "", h); render(); });
 }
 window.addEventListener("hashchange", () => hdSync());   // v274: 새 칸의 깊이를 먼저 매긴 뒤 화면을 그림 (그리는 중 replaceState가 깊이를 0으로 덮지 않게)
 window.addEventListener("hashchange", render);
@@ -519,13 +539,13 @@ function onSheets(ms) {
   }
 }
 // ── 기록 깊이 관리 (v186의 3칸 제한은 v274에서 풀었음 — 탭 이동만 1칸에서 바꿔 끼우고, 상세 화면은 직전 화면으로 정확히 돌아가게) ──
-const HCAP = 1000;   // v289: 40칸 제한 때문에 오래 쓰면 새 화면이 기록을 덮어써 뒤로 원칙·말풍선 선택이 깨졌음 → 사실상 제한 없음
+const HCAP = 2;   // v290: 화면 칸은 0~2 (3단). 말풍선·펼친 칸·검색 중·시트는 그 위에 잠깐 얹는 칸이라 제한에서 뺀다
 const _hpush = history.pushState.bind(history), _hrep = history.replaceState.bind(history);
 let _hd = 0;
 const hdNow = () => (history.state && history.state._d) || 0;
 history.pushState = (s, t, u) => {
   const d = hdNow();
-  if (d >= HCAP && !(s && (s.sheet || s.tip))) { _hrep({ ...(s || {}), _d: d }, t, u); return; }
+  if (d >= HCAP && !(s && (s.sheet || s.tip || s.seg || s.srch || s.catOpen))) { _hrep({ ...(s || {}), _d: d }, t, u); return; }
   _hd = d + 1; _hpush({ ...(s || {}), _d: d + 1 }, t, u);
 };
 history.replaceState = (s, t, u) => _hrep({ ...(s || {}), _d: hdNow() }, t, u);
@@ -540,7 +560,7 @@ document.addEventListener("click", (e) => {               // 이미 3칸이면 �
   const a = e.target.closest?.('a[href^="#/"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey) return;
   const href = a.getAttribute("href");
   if (isTabRoot(href) && href !== location.hash) { e.preventDefault(); goTab(href); return; }
-  if (hdNow() >= HCAP && href !== location.hash) { e.preventDefault(); history.replaceState(noTip(), "", href); render(); }
+  if (href !== location.hash && (hdNow() >= HCAP || history.state?.tip)) { e.preventDefault(); go(href); }
 }, true);
 const sheetObs = new MutationObserver(onSheets); sheetObs.observe(document.body, { childList: true });
 window.addEventListener("popstate", () => {
@@ -602,7 +622,7 @@ const TABS = ["pair", "search", "cellar", "ranking", "guide"];
     Object.assign(ghost.style, { position: "fixed", left: r.left + "px", top: r.top + "px", width: r.width + "px", height: (innerHeight - r.top) + "px",
       overflow: "hidden", margin: "0", animation: "none", zIndex: "5", pointerEvents: "none", transition: "none", transform: `translateX(${dx}px)`, background: "var(--bg)" });
     document.body.appendChild(ghost);
-    history.pushState(null, "", "#/" + TABS[j]); try { render(); } catch (err) { console.error(err); }   // v277: 밀어서 탭 이동도 기록을 쌓음                     // 새 화면은 바로 그림 (hashchange 이중 렌더 없음)
+    try { goTab("#/" + TABS[j]); } catch (err) { console.error(err); }   // v290: 밀어서 탭 이동도 탭바와 같은 규칙 (탭 칸 바꿔 끼우기)
     view.style.transition = "none"; view.style.transform = `translateX(${-dir * w + dx}px)`;
     void view.offsetWidth;
     requestAnimationFrame(() => {
@@ -1808,7 +1828,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v289";
+const APP_VERSION = "2026.11-v290";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
