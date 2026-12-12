@@ -1170,3 +1170,12 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 .rk-tip.wide { width: 100%; padding: 10px; }
 .lg-tip-list { max-height: 56vh; overflow-y: auto; margin-top: 4px; }
 .lg-tip-list .item { margin-bottom: 8px; }
+
+/* v281: 음식 분류 말풍선 — 셀러 랙처럼 작게, 세부 분류 → 음식 이름 두 단계 */
+.p-tip { right: auto; padding: 10px 12px; }
+.p-tip-rows, .p-tip-names { max-height: 42vh; overflow-y: auto; }
+.p-tip-rows button, .p-tip-names button { all: unset; box-sizing: border-box; display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 8px 2px; border-bottom: 1px dashed var(--line); font-size: calc(14px * var(--fs)); cursor: pointer; color: var(--ink); }
+.p-tip-rows button:last-child, .p-tip-names button:last-child { border-bottom: 0; }
+.p-tip-rows small { color: var(--accent); font-weight: 700; white-space: nowrap; }
+.p-tip-back { all: unset; cursor: pointer; font-size: calc(13px * var(--fs)); color: var(--accent); font-weight: 700; margin-bottom: 4px; display: inline-block; }

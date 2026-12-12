@@ -183,15 +183,21 @@ function catPickerHTML(st) {
         <p class="lede p-cb-hint">${occTab ? "상황을" : "분류를"} 누르면 말풍선에서 음식을 고를 수 있어요</p>`;
 }
 // 말풍선 내용: 세부 분류(가로 줄) + 음식 목록. 음식은 data-pick 이라 부르는 쪽(음식 먼저·셀러 페어링)이 처리한다
-function catBubbleHTML(kind, key, sub, pool) {
+function catBubbleHTML(kind, key, sub, pool) {   // v281: 1단계 = 세부 분류만, 2단계 = 그 분류의 음식 이름만
   const { esc } = A();
   const base = kind === "o" ? pool.filter((f) => (f.occ || []).includes(key)) : pool.filter((f) => f.cuisine === key);
+  const subOf = (f) => (kind === "o" ? f.cuisine : f.sub);
   const subs = kind === "o" ? CUISINES.filter((c) => base.some((f) => f.cuisine === c)) : (SUBS[key] || []).filter((x) => base.some((f) => f.sub === x));
-  const inSub = (f) => !sub || (kind === "o" ? f.cuisine === sub : f.sub === sub);
-  const foods = byIngredient(base.filter(inSub));
-  return `<div class="p-tip-h">${pEmo(key)}<b>${esc(key)}</b> <small>${foods.length}종</small></div>
-    ${subs.length ? `<div class="p-tip-subs" data-noswipe><button class="${!sub ? "on" : ""}" data-bs="">전체 <small>${base.length}</small></button>${subs.map((x) => `<button class="${x === sub ? "on" : ""}" data-bs="${esc(x)}">${P_EMO[x] || ""} ${esc(x)} <small>${base.filter((f) => (kind === "o" ? f.cuisine === x : f.sub === x)).length}</small></button>`).join("")}</div>` : ""}
-    <div class="p-tip-foods">${foods.map((f) => `<button class="chip" data-pick="${esc(f.name_ko)}">${esc(f.name_ko)}</button>`).join("") || `<p class="hint">음식이 없어요</p>`}</div>`;
+  if (sub == null && subs.length > 1) {
+    return `<div class="p-tip-h">${pEmo(key)}<b>${esc(key)}</b> <small>${base.length}종</small></div>
+      <div class="p-tip-rows">${subs.map((x) => `<button data-bs="${esc(x)}"><span>${P_EMO[x] || "•"} ${esc(x)}</span><small>${base.filter((f) => subOf(f) === x).length} ›</small></button>`).join("")}
+      <button data-bs=""><span>📋 <span>전체 보기</span></span><small>${base.length} ›</small></button></div>`;
+  }
+  const foods = byIngredient(base.filter((f) => !sub || subOf(f) === sub));
+  const head = sub != null && subs.length > 1
+    ? `<button class="p-tip-back" data-bk>‹ ${esc(key)}</button><div class="p-tip-h"><b>${sub ? `${P_EMO[sub] || ""} ${esc(sub)}` : "전체"}</b> <small>${foods.length}종</small></div>`
+    : `<div class="p-tip-h">${pEmo(key)}<b>${esc(key)}</b> <small>${foods.length}종</small></div>`;
+  return `${head}<div class="p-tip-names">${foods.map((f) => `<button data-pick="${esc(f.name_ko)}">${esc(f.name_ko)}</button>`).join("") || `<p class="hint">음식이 없어요</p>`}</div>`;
 }
 function wireCatBubbles(root, poolSet) {
   root.__cbPool = poolSet ? DATA.foods.filter((f) => poolSet.has(f.name_ko)) : DATA.foods;
@@ -199,20 +205,21 @@ function wireCatBubbles(root, poolSet) {
   const close = () => { root.querySelector(".p-tip")?.remove(); root.querySelectorAll(".p-catbox .open").forEach((b) => b.classList.remove("open")); };
   const place = (t, btn) => {
     const pr = root.getBoundingClientRect(), br = btn.getBoundingClientRect(), cx = br.left - pr.left + br.width / 2;
-    t.style.top = (br.bottom - pr.top + 4) + "px"; t.style.setProperty("--ax", Math.max(18, Math.min(pr.width - 18, cx)) + "px");
+    const w = Math.min(290, pr.width - 8), left = Math.max(4, Math.min(pr.width - w - 4, cx - w / 2));
+    t.style.width = w + "px"; t.style.left = left + "px"; t.style.top = (br.bottom - pr.top + 4) + "px"; t.style.setProperty("--ax", Math.max(18, Math.min(w - 18, cx - left)) + "px");
     requestAnimationFrame(() => { const r = t.getBoundingClientRect(), lim = innerHeight - 96; if (r.bottom > lim) scrollBy({ top: Math.min(r.bottom - lim, br.top - 80), behavior: "smooth" }); });
   };
   root.addEventListener("click", (e) => {
-    const tile = e.target.closest("[data-bc],[data-bo]"), bs = e.target.closest("[data-bs]");
+    const tile = e.target.closest("[data-bc],[data-bo]"), bs = e.target.closest("[data-bs]"), bk = e.target.closest("[data-bk]");
     if (tile) {
       e.stopPropagation();
       if (tile.classList.contains("open")) return close();
       close(); tile.classList.add("open");
       const kind = tile.dataset.bo != null ? "o" : "c", key = tile.dataset.bo ?? tile.dataset.bc;
       const t = document.createElement("div"); t.className = "p-tip"; t.dataset.kind = kind; t.dataset.key = key;
-      t.innerHTML = catBubbleHTML(kind, key, "", root.__cbPool); root.appendChild(t); place(t, tile); return;
+      t.innerHTML = catBubbleHTML(kind, key, null, root.__cbPool); root.appendChild(t); place(t, tile); return;
     }
-    if (bs) { e.stopPropagation(); const t = bs.closest(".p-tip"); t.innerHTML = catBubbleHTML(t.dataset.kind, t.dataset.key, bs.dataset.bs, root.__cbPool); return; }
+    if (bs || bk) { e.stopPropagation(); const t = (bs || bk).closest(".p-tip"); t.innerHTML = catBubbleHTML(t.dataset.kind, t.dataset.key, bk ? null : bs.dataset.bs, root.__cbPool); return; }
     if (e.target.closest("[data-pick],[data-t]")) { if (e.target.closest("[data-t]")) close(); return; }   // 부르는 쪽이 처리
     if (!e.target.closest(".p-tip")) close();
   }, true);

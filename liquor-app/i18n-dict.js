@@ -3255,3 +3255,10 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
   U("묶음을 누르면 말풍선에 병 목록이 열려요", "グループをタップするとボトル一覧が開きます", "Tap a group to see its bottles", "Touchez un groupe pour voir ses bouteilles", "Tocca un gruppo per vedere le bottiglie", "点击分组查看酒瓶列表");
 })();
+
+/* v281: 음식 분류 말풍선 두 단계 */
+(() => {
+  const X = window.I18N_X;
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("전체 보기", "すべて見る", "View all", "Tout voir", "Vedi tutto", "查看全部");
+})();
