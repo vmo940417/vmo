@@ -376,11 +376,13 @@ function openLensPage() {
   window.open("https://lens.google.com/", "_blank", "noopener");
   toast("렌즈 화면에서 방금 찍은 사진을 선택해 주세요");
 }
-async function shareToLens(shot) {
-  if (!canShareShot(shot)) return openLensPage();
-  try { await navigator.share({ files: [lensFile(shot)] }); }
-  catch (e) { if (e?.name !== "AbortError") openLensPage(); }   // 사용자가 공유 창을 닫은 경우는 그대로 둔다
+async function shareToLens(shot, auto) {   // auto: 찍자마자 자동으로 — 휴대폰이 막으면 조용히 그만두고 버튼을 기다림 (true = 보냄)
+  if (!canShareShot(shot)) { if (auto) return false; openLensPage(); return true; }
+  try { await navigator.share({ files: [lensFile(shot)] }); return true; }
+  catch (e) { if (e?.name === "AbortError") return false; if (auto) return false; openLensPage(); return true; }   // 사용자가 공유 창을 닫은 경우는 그대로 둔다
 }
+// v292: 사진 검색은 처음부터 구글 렌즈로 — 렌즈가 알아낸 이름을 복사해 돌아오면 바로 수록된 술에서 찾아 보여 준다
+//  (렌즈는 외부 사이트에 결과를 돌려주지 않아 '복사 → 돌아오기'만 사람이 한다. 기기 안 라벨 읽기는 보조로 남김)
 function showLensSheet(shot) {
   $("#lensSheet")?.remove();
   const el = document.createElement("div");
@@ -389,31 +391,57 @@ function showLensSheet(shot) {
       <div class="grab"></div>
       <div class="ocr-top">
         <img class="shot-thumb" src="${shot.url}" alt="찍은 사진" />
-        <div><h3 class="sheet-h">사진 속 술 찾기</h3><p class="hint" style="margin:0">라벨 글자를 읽어 비슷한 술을 골라 드려요</p></div>
+        <div><h3 class="sheet-h">구글 렌즈로 찾기</h3><p class="hint" style="margin:0">렌즈가 알아낸 술 이름을 복사해 돌아오면 바로 찾아 드려요</p></div>
+      </div>
+      <ol class="lens-steps">
+        <li><b>구글 렌즈 열기</b> → 공유 화면에서 <b>Google 렌즈</b> 선택</li>
+        <li>렌즈 결과에서 술 이름을 <b>길게 눌러 복사</b></li>
+        <li>이 앱으로 돌아와 <b>붙여넣고 찾기</b></li>
+      </ol>
+      <div class="lens-main">
+        <button class="btn gold" type="button" data-a="lens">구글 렌즈 열기</button>
+        <button class="btn" type="button" data-a="paste">붙여넣고 찾기</button>
       </div>
       <div class="ocr-box"></div>
       <form class="lens-name" id="lensName" autocomplete="off">
-        <label for="lensQ">후보에 없으면 이름으로 찾기</label>
-        <div class="lens-name-row"><input id="lensQ" type="search" enterkeyhint="search" placeholder="예) Aubert Chardonnay" /><button class="btn" type="submit">찾기</button></div>
+        <label for="lensQ">이름으로 찾기</label>
+        <div class="lens-name-row"><input id="lensQ" type="search" enterkeyhint="search" placeholder="예) Meursault Les Grands Charrons" /><button class="btn" type="submit">찾기</button></div>
       </form>
       <div class="linkbtns">
-        <button class="btn ghost" type="button" data-a="lens">구글 렌즈로 찾기</button>
+        <button class="btn ghost" type="button" data-a="ocr">기기에서 라벨 글자 읽기</button>
         <button class="btn ghost" type="button" data-a="retake">다시 찍기</button>
       </div>
-      <p class="hint" style="margin-top:8px">구글 렌즈는 필기체 라벨도 잘 찾아요. 공유 화면에서 <b>Google 렌즈</b>를 고르고, 알아낸 이름을 위 칸에 넣으세요.</p>
     </div>`;
   document.body.appendChild(el);
-  const close = () => el.remove();
-  const q = el.querySelector("#lensQ");
-  window.LabelOCR?.attach(el.querySelector(".ocr-box"), shot, { onText: (t) => { if (!q.value) q.value = t; } });
+  const box = el.querySelector(".ocr-box"), q = el.querySelector("#lensQ");
+  let sent = false, last = "";
+  const close = () => { el.remove(); document.removeEventListener("visibilitychange", onBack); };
+  const show = (text) => {
+    text = String(text || "").trim(); if (!text || text === last) return false;
+    last = text; q.value = "";
+    window.LabelOCR?.render(box, text, { lens: true, onText: (v) => (q.value = v) });
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return true;
+  };
+  const readClip = async (quiet) => {
+    try { const t = await navigator.clipboard.readText(); if (!show(t) && !quiet && !t.trim()) toast("복사한 이름이 없어요 — 렌즈에서 이름을 길게 눌러 복사해 주세요"); }
+    catch { if (!quiet) { toast("붙여넣기가 막혀 있어요 — 아래 칸을 길게 눌러 붙여넣어 주세요"); q.focus(); } }
+  };
+  const lens = async (auto) => { sent = true; const ok = await shareToLens(shot, auto); if (ok) el.querySelector(".lens-main").classList.add("sent"); };
+  function onBack() { if (!document.hidden && sent && document.body.contains(el)) readClip(true); }   // 렌즈에서 돌아오면 복사한 이름을 바로 찾아 봄
+  document.addEventListener("visibilitychange", onBack);
   el.querySelector(".sheet-bg").onclick = close;
-  el.querySelector("[data-a=lens]").onclick = () => shareToLens(shot);
+  el.querySelector("[data-a=lens]").onclick = () => lens(false);
+  el.querySelector("[data-a=paste]").onclick = () => readClip(false);
+  el.querySelector("[data-a=ocr]").onclick = (e) => { e.currentTarget.remove(); window.LabelOCR?.attach(box, shot, { onText: (t) => { if (!q.value) q.value = t; } }); };
   el.querySelector("[data-a=retake]").onclick = () => { close(); openCamera(); };
   el.querySelector("#lensName").onsubmit = (e) => {
     e.preventDefault();
     const v = q.value.trim(); if (!v) return;
     close(); go(`#/search?q=${enc(v)}`);
   };
+  new MutationObserver((_, o) => { if (!document.body.contains(el)) { document.removeEventListener("visibilitychange", onBack); o.disconnect(); } }).observe(document.body, { childList: true });
+  lens(true).catch(() => {});   // 찍자마자 렌즈로 (휴대폰이 막으면 '구글 렌즈 열기'를 누르면 됨)
 }
 
 /* ───────── 외부 링크 ─────────
@@ -1828,7 +1856,7 @@ function renderSettings() {
 window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v291";
+const APP_VERSION = "2026.11-v292";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
@@ -1850,7 +1878,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
     else window.addEventListener("hashchange", swap, { once: true });
   });
   navigator.serviceWorker.register("sw.js").then((reg) => {
-    const check = () => reg.update().catch(() => {});
+    const check = () => reg?.update?.().catch(() => {});
     document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
     setInterval(check, 30 * 60e3);
   }).catch(() => {});

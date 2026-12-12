@@ -229,25 +229,32 @@
         }
         show(text);
       } catch (e) {
-        box.innerHTML = `<p class="hint ocr-note">라벨을 읽지 못했어요 (${esc(e.message || e)}). 이름을 직접 넣거나 구글 렌즈로 찾아보세요.</p>`;
+        box.innerHTML = `<p class="hint ocr-note">라벨을 읽지 못했어요 (${esc(e.message || e)}). 이름을 직접 넣어 찾아보세요.</p>`;
       }
     }
-    function show(text) {
-      const list = candidates(text);
-      const sure = list.filter((r) => !r.loose).length;
-      if (readable(text)) onText?.(queryFrom(text));
-      const { itemRow, go } = window.SulApp;
-      box.innerHTML = list.length
-        ? `<div class="ocr-h">${sure ? "이 술인가요?" : "비슷한 이름의 술"} <small>${list.length}건 · 눌러서 고르세요</small></div>
-           ${sure ? "" : `<p class="hint ocr-note" style="text-align:left">라벨 글자가 흐릿해 정확하지 않을 수 있어요.</p>`}
-           <div class="list ocr-list">${list.map((r) => itemRow(r.it)).join("")}</div>`
-        : `<div class="ocr-h">${readable(text) ? "수록된 술에서 찾지 못했어요" : "라벨 글자를 읽지 못했어요"}</div>
-           <p class="hint ocr-note" style="text-align:left">${readable(text) ? "읽은 글자를 아래 칸에서 고쳐 검색하거나, 구글 렌즈로 찾아보세요."
-             : "필기체·장식 글씨는 읽기 어려워요. 라벨이 화면에 가득 차게, 밝은 곳에서 다시 찍거나 구글 렌즈를 써 보세요."}</p>`;
-      box.querySelectorAll(".item[data-id]").forEach((el) => (el.onclick = () => { close(); go(`#/item/${encodeURIComponent(el.dataset.id)}/overview`); }));
-    }
+    const show = (text) => render(box, text, { onText });
     run();
   }
 
-  window.LabelOCR = { attach, match, loose, candidates, queryFrom };
+  /** 글자(라벨 읽기·구글 렌즈에서 복사한 이름) → 수록된 술 후보를 상자에 그린다 */
+  function render(box, text, { onText, lens } = {}) {
+    const close = () => box.closest(".sheet-wrap")?.remove();
+    const list = candidates(text);
+    const sure = list.filter((r) => !r.loose).length;
+    if (lens) onText?.(String(text).replace(/\s+/g, " ").trim().slice(0, 80));
+    else if (readable(text)) onText?.(queryFrom(text));
+    const { itemRow, go } = window.SulApp;
+    box.innerHTML = list.length
+      ? `<div class="ocr-h">${sure ? "이 술인가요?" : "비슷한 이름의 술"} <small>${list.length}건 · 눌러서 고르세요</small></div>
+         ${sure || lens ? "" : `<p class="hint ocr-note" style="text-align:left">라벨 글자가 흐릿해 정확하지 않을 수 있어요.</p>`}
+         <div class="list ocr-list">${list.map((r) => itemRow(r.it)).join("")}</div>`
+      : lens ? `<div class="ocr-h">수록된 술에서 찾지 못했어요</div>
+         <p class="hint ocr-note" style="text-align:left">아래 칸의 이름으로 <b>찾기</b>를 누르면 웹 정보까지 찾아봐요.</p>`
+      : `<div class="ocr-h">${readable(text) ? "수록된 술에서 찾지 못했어요" : "라벨 글자를 읽지 못했어요"}</div>
+         <p class="hint ocr-note" style="text-align:left">${readable(text) ? "읽은 글자를 아래 칸에서 고쳐 검색하거나, 구글 렌즈로 찾아보세요."
+           : "필기체·장식 글씨는 읽기 어려워요. 라벨이 화면에 가득 차게, 밝은 곳에서 다시 찍거나 구글 렌즈를 써 보세요."}</p>`;
+    box.querySelectorAll(".item[data-id]").forEach((el) => (el.onclick = () => { close(); go(`#/item/${encodeURIComponent(el.dataset.id)}/overview`); }));
+  }
+
+  window.LabelOCR = { attach, render, match, loose, candidates, queryFrom };
 })();

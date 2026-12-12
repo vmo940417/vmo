@@ -3286,4 +3286,9 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   U("술 종류", "お酒の種類", "Drink type", "Type de boisson", "Tipo di bevanda", "酒类");
   U("묶어 보기", "まとめて表示", "Group by", "Regrouper", "Raggruppa", "分组");
   U("공동 1등", "同率1位", "Tied 1st", "1er ex æquo", "1° a pari merito", "并列第一");
+  U("구글 렌즈 열기", "Googleレンズを開く", "Open Google Lens", "Ouvrir Google Lens", "Apri Google Lens", "打开 Google 智能镜头");
+  U("붙여넣고 찾기", "貼り付けて検索", "Paste & search", "Coller et chercher", "Incolla e cerca", "粘贴并搜索");
+  U("이름으로 찾기", "名前で探す", "Search by name", "Chercher par nom", "Cerca per nome", "按名称搜索");
+  U("기기에서 라벨 글자 읽기", "端末でラベルを読み取る", "Read label on device", "Lire l’étiquette sur l’appareil", "Leggi l’etichetta sul dispositivo", "在本机识别标签文字");
+  U("렌즈가 알아낸 술 이름을 복사해 돌아오면 바로 찾아 드려요", "レンズで分かったお酒の名前をコピーして戻ると、すぐに探します", "Copy the name Lens finds, come back, and we’ll look it up", "Copiez le nom trouvé par Lens et revenez : on le cherche aussitôt", "Copia il nome trovato da Lens e torna: lo cerchiamo subito", "复制智能镜头识别出的酒名后返回，即可立即查找");
 })();

@@ -1330,3 +1330,11 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 :root[data-d2="1"] .tabbar::before { display: none !important; }
 :root[data-d2="1"] .tabbar button { color: var(--muted) !important; }
 :root[data-d2="1"] .tabbar button.active { background: color-mix(in srgb, var(--accent) 12%, transparent) !important; color: var(--accent) !important; }
+/* v292: 사진 검색 = 구글 렌즈 먼저 */
+.lens-steps { margin: 12px 0 10px; padding-left: 20px; color: var(--muted); font-size: calc(13px * var(--fs)); line-height: 1.7; }
+.lens-steps b { color: var(--ink); font-weight: 700; }
+.lens-main { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+.lens-main .btn { padding: 13px 8px; font-size: calc(14.5px * var(--fs)); font-weight: 700; }
+.lens-main.sent [data-a="lens"] { background: var(--chip); color: var(--ink); }
+.lens-main.sent [data-a="paste"] { background: var(--gold, #c9a227); color: #1b140a; box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold, #c9a227) 30%, transparent); }
+.sheet .lens-name { margin-top: 12px; }
