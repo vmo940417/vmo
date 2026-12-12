@@ -766,6 +766,7 @@ function segTabs(id, tabs, open = "") {
 }
 function wireSeg(root, onChange) {
   root.querySelectorAll(".segtabs").forEach((nav) => {
+    if (nav.hasAttribute("data-tipnav")) return;   // v285: 말풍선으로 여는 버튼
     const id = nav.dataset.seg;
     const panes = () => [...root.querySelectorAll(`[data-pane-of="${id}"]`)];
     const show = (k) => {
@@ -806,6 +807,86 @@ function fitSeg(nav) {
   for (let i = 0; i < 14 && over() && px > 11; i++) { px -= 1; bs.forEach((b) => (b.style.fontSize = px + "px")); }
 }
 const segOpen = (id, k) => { SEG[id] = k; };
+/* ───────── v285: 이용 방식 통일 — '고르기'는 모두 말풍선 ─────────
+   · 칩 필터·정렬·묶어 보기 줄 → [이름 ▾] 버튼 하나, 누르면 말풍선에서 고름
+   · 펼치는 칸(술사전에서 찾기·최근 본 술·수록 목록) → 말풍선
+   · 휴대폰 '뒤로'는 열린 말풍선만 닫음 (셀러 랙·음식 분류 말풍선 포함) */
+let TIP = null;
+function closeTip() {
+  const x = TIP; TIP = null; if (!x) return;
+  x.__restore?.(); x.remove();
+  document.querySelectorAll(".tip-open").forEach((b) => b.classList.remove("tip-open"));
+}
+function openTip(anchor, fill, cls = "") {
+  closeTip();
+  const box = view, x = document.createElement("div");
+  x.className = "gtip " + cls; fill(x); box.appendChild(x); TIP = x;
+  const pr = box.getBoundingClientRect(), br = anchor.getBoundingClientRect(), w = x.offsetWidth, cx = br.left - pr.left + br.width / 2;
+  const left = Math.max(4, Math.min(pr.width - w - 4, cx - w / 2));
+  x.style.left = left + "px"; x.style.top = (br.bottom - pr.top + 8) + "px"; x.style.setProperty("--ax", Math.max(16, Math.min(w - 16, cx - left)) + "px");
+  anchor.classList.add("tip-open");
+  tipRoom(box, x);
+  return x;
+}
+document.addEventListener("click", (e) => {
+  if (!TIP) return;
+  if (!TIP.isConnected) { TIP = null; return; }
+  if (!TIP.contains(e.target) && !e.target.closest(".tip-open")) closeTip();
+}, true);
+const BSEL = { catChips: "종류", sortChips: "정렬", rChips: "종류", dcChips: "종류", dtChips: "와인", rkBy: "보기", lcChips: "종류", ltChips: "와인", lgChips: "묶어 보기", cf: "상태", cs: "정렬", pfilter: "술 종류", sSort: "정렬" };
+function bselText(row) {
+  const a = row.querySelector(".chip.active"); if (!a) return t("전체");
+  const c = a.cloneNode(true); c.querySelectorAll("small").forEach((x) => x.remove());
+  return c.textContent.replace(/\s+/g, " ").trim();
+}
+function bselify(root = view) {
+  root.querySelectorAll(".chips[id]").forEach((row) => {
+    if (row.__bs) return;
+    const id = row.id, pre = BSEL[id] ?? (id.startsWith("f_") ? row.querySelector(".chip-lab")?.textContent?.trim() : null);
+    if (pre == null) return;
+    row.__bs = 1; row.classList.add("bs-src");
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "bsel"; btn.dataset.bsel = id;
+    const upd = () => { btn.innerHTML = `<small>${esc(t(pre))}</small><b>${esc(bselText(row))}</b><i>▾</i>`; };
+    upd(); row.before(btn);
+    row.addEventListener("click", (e) => { if (e.target.closest(".chip")) setTimeout(() => { if (row.isConnected && TIP?.contains(row)) { upd(); closeTip(); } }, 0); });
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      if (btn.classList.contains("tip-open")) return closeTip();
+      openTip(btn, (x) => {
+        x.innerHTML = `<div class="gtip-h">${esc(t(pre))}</div>`; x.appendChild(row);
+        x.__restore = () => { if (btn.isConnected) btn.after(row); };
+      });
+    };
+  });
+  // 여러 개가 이어지면 한 줄에 나란히
+  root.querySelectorAll(".bsel").forEach((b) => {
+    if (b.parentElement.classList.contains("bsel-bar")) return;
+    const bar = document.createElement("div"); bar.className = "bsel-bar"; b.before(bar);
+    let n = b; while (n && (n.classList?.contains("bsel") || n.classList?.contains("bs-src"))) { const nx = n.nextElementSibling; bar.appendChild(n); n = nx; }
+  });
+}
+new MutationObserver(() => bselify()).observe(view, { childList: true, subtree: true });
+// 말풍선 기록: 열면 한 칸 쌓고, '뒤로'는 말풍선만 닫는다
+let tipBack = false;
+const tipSel = ".gtip, .rk-tip, .p-tip";
+let tipT = 0;
+new MutationObserver(() => {   // 한 번의 누름에서 닫기→화면 이동이 이어질 수 있어, 그 누름이 끝난 뒤에 판단한다
+  clearTimeout(tipT);
+  tipT = setTimeout(() => {
+    const open = !!view.querySelector(tipSel);
+    if (open && !history.state?.tip) history.pushState({ ...(history.state || {}), tip: 1 }, "", location.href);
+    else if (!open && history.state?.tip && !tipBack) { tipBack = true; history.back(); }
+  }, 0);
+}).observe(view, { childList: true, subtree: true });
+window.addEventListener("popstate", () => {
+  if (tipBack) { tipBack = false; return; }                    // 버튼·바깥 누름으로 닫으며 스스로 되돌린 것
+  const open = view.querySelector(tipSel);
+  if (open && !history.state?.tip) {                          // 뒤로 = 말풍선만 닫기
+    tipBack = true; closeTip(); view.querySelectorAll(tipSel).forEach((x) => x.remove());
+    view.querySelectorAll(".p-catbox .open").forEach((b) => b.classList.remove("open"));
+    setTimeout(() => (tipBack = false), 0);
+  } else if (!open && history.state?.tip) { tipBack = true; setTimeout(() => history.back(), 0); }   // 말풍선에서 다른 화면으로 갔다 돌아온 빈 칸은 건너뜀
+});
 // v282: 말풍선이 화면 맨 아래 칸에서 열리면 페이지가 더 내려가지 않아 탭바에 가려졌다 → 말풍선 길이만큼 아래 여백을 붙여 위로 밀 수 있게
 function tipRoom(box, tip) {
   if (!box || !tip) return;
@@ -953,11 +1034,18 @@ function drawHome(out) {
     ${segTabs("home", [{ k: "cats", label: `<span class="glyph">${bottle("wine")}</span><b>📚 ${t("술사전에서 찾기")} <em class="cnt">(${t("총")} ${DB.length.toLocaleString()}${t("종")})</em></b>` }, ...[{ k: "recent", label: `<span class="glyph">${bottle("whisky")}</span><b>🕘 ${t("최근 본 술")}</b><span>${recentAll.length}</span>` }]])}</div>
     <div data-pane-of="home" data-pane="cats">${catGrid()}</div>
     <div data-pane-of="home" data-pane="recent">${recentAll.length ? `<div class="hist-scroll">${histGroups(recentAll, store.get("recentAt", {}), itemRow)}</div>` : `<p class="hint" style="text-align:center">${t("아직 본 술이 없어요")}</p>`}</div>`;
+  // v285: 펼치는 칸 대신 말풍선 — 패널 내용을 떼어 두었다가 버튼을 누르면 말풍선에 담는다
+  const hnav = out.querySelector('.segtabs[data-seg="home"]'); hnav?.setAttribute("data-tipnav", "");
+  const hp = {}; out.querySelectorAll('[data-pane-of="home"]').forEach((p) => { hp[p.dataset.pane] = p; p.remove(); p.classList.remove("hidden"); });
+  hnav?.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-k]"); if (!b) return;
+    if (b.classList.contains("tip-open")) return closeTip();
+    openTip(b, (x) => { x.appendChild(hp[b.dataset.k]); }, "wide");
+    TIP.querySelectorAll(".cat-tile").forEach((t) => (t.onclick = () => go("#/browse/" + t.dataset.cat)));
+    bindItems(TIP);
+  });
   wireSeg(out);
-  // 최근 본 술 목록을 최근 본 술 버튼 바로 아래(타일 격자 안)로 옮김
-  out.querySelector(".home-tiles")?.appendChild(out.querySelector('[data-pane-of="home"][data-pane="recent"]'));
   window.Daily?.mount(out, "search");
-  out.querySelectorAll(".cat-tile").forEach((t) => (t.onclick = () => go("#/browse/" + t.dataset.cat)));
   $("#cellarCta")?.addEventListener("click", () => go("#/cellar"));
   out.querySelector("#rqClear")?.addEventListener("click", () => { store.del(RQ_KEY); drawHome(out); });
   out.querySelectorAll("[data-rq]").forEach((b) => (b.onclick = () => { const inp = $("#q"); if (!inp) return; inp.value = b.dataset.rq; inp.dispatchEvent(new Event("input")); inp.focus(); }));
@@ -1579,7 +1667,15 @@ function renderRanking(cat) {
     <div class="panel"><h3>최신 순위 공식 사이트</h3><div class="linkbtns">${info.links.map(([n, u]) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div></div>
     ${segTabs("rank", [{ k: "list", label: `📋 ${t("수록된")} ${esc(CATS[cat].ko)} (${t("이름순")})`, n: `${DB.filter((x) => x.cat === cat).length}종` }])}
     <div id="rlist" data-pane-of="rank" data-pane="list"></div>`;
-  pagedList($("#rlist"), DB.filter((x) => x.cat === cat).sort((a, b) => (a.ko || "").localeCompare(b.ko || "", "ko")));
+  const rl = $("#rlist"); rl.remove(); rl.classList.remove("hidden");
+  const rnav = view.querySelector('.segtabs[data-seg="rank"]'); rnav.setAttribute("data-tipnav", "");
+  rnav.onclick = (e) => {   // v285: 수록 목록도 말풍선으로
+    const b = e.target.closest("[data-k]"); if (!b) return;
+    if (b.classList.contains("tip-open")) return closeTip();
+    openTip(b, (x) => { x.appendChild(rl); rl.classList.add("gtip-scroll"); }, "wide");
+    if (!rl.__done) { rl.__done = 1; pagedList(rl, DB.filter((x) => x.cat === cat).sort((a, b) => (a.ko || "").localeCompare(b.ko || "", "ko"))); }
+    tipRoom(view, TIP);
+  };
   wireSeg(view);
   window.Daily?.mount(view, "ranking");
   $("#rChips").onclick = (e) => { const b = e.target.closest("[data-c]"); if (b) go("#/ranking/" + b.dataset.c); };
@@ -1691,10 +1787,10 @@ function renderSettings() {
 
 /* ───────── 시작 ───────── */
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
-window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, searchStack, wireClear, voiceInput, ICO, t, toast };
+window.SulApp = { usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v284";
+const APP_VERSION = "2026.11-v285";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;

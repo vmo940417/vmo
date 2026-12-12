@@ -3274,3 +3274,15 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   U("‘술 먼저’ 탭에서 새 시안을 볼 수 있어요", "「お酒から」タブで新デザインを見られます", "See the new design in the Drink tab", "Voyez le nouveau design dans l'onglet Boisson", "Vedi il nuovo design nella scheda Bevande", "可在“先选酒”标签查看新设计");
   U("기존 디자인으로 돌아왔어요", "従来のデザインに戻しました", "Back to the current design", "Retour au design actuel", "Tornato al design attuale", "已恢复现有设计");
 })();
+
+/* v285: 고르기 버튼 머리말 */
+(() => {
+  const X = window.I18N_X;
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("종류", "種類", "Type", "Type", "Tipo", "种类");
+  U("정렬", "並べ替え", "Sort", "Tri", "Ordina", "排序");
+  U("보기", "表示", "View", "Vue", "Vista", "查看");
+  U("상태", "状態", "Status", "État", "Stato", "状态");
+  U("술 종류", "お酒の種類", "Drink type", "Type de boisson", "Tipo di bevanda", "酒类");
+  U("묶어 보기", "まとめて表示", "Group by", "Regrouper", "Raggruppa", "分组");
+})();

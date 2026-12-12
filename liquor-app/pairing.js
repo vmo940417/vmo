@@ -321,7 +321,12 @@ function renderPair() {
       <div class="hist-scroll hist-foods hidden" id="pRecBox">${hist}</div>` : `
       <div class="section-title">이런 음식은 어때요?</div>
       ${hist}`;
-    $("#pRecTile")?.addEventListener("click", () => { const box = $("#pRecBox"), tile = $("#pRecTile"); const open = box.classList.toggle("hidden") === false; tile.classList.toggle("active", open); tile.setAttribute("aria-expanded", open); });
+    const recBox = $("#pRecBox"); if (recBox) { recBox.remove(); recBox.classList.remove("hidden"); }
+    $("#pRecTile")?.addEventListener("click", (e) => {   // v285: 펼치기 대신 말풍선
+      const tile = e.currentTarget; if (tile.classList.contains("tip-open")) return A().closeTip();
+      const tp = A().openTip(tile, (x) => x.appendChild(recBox), "wide");
+      tp.onclick = (ev) => { const b = ev.target.closest("[data-f]"); if (b) submit(b.dataset.f); };
+    });
     $("#pchips").onclick = (e) => { const b = e.target.closest("[data-f]"); if (b) submit(b.dataset.f); };
     if (!food) { $("#presult").innerHTML = ""; window.Daily?.mount($("#presult"), "pair"); return; }
 

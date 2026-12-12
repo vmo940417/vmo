@@ -631,7 +631,8 @@ export function setupCellar(ctx) {
       ${lc === "wine" ? `<div class="chips dchips sub" id="ltChips"><button class="chip ${lt === "all" ? "active" : ""}" data-lt="all">와인 전체 <small>${qOf(WA)}</small></button>${[...typeQ].map(([t, q]) => `<button class="chip ${lt === t ? "active" : ""}" data-lt="${t}">${t} <small>${q}</small></button>`).join("")}</div>` : ""}
       <div class="chips dchips sub lgroup" id="lgChips">${GROUPS.map(([k, v]) => `<button class="chip ${lg === k ? "active" : ""}" data-lg="${k}">${v}</button>`).join("")}</div>
       <div class="chips" id="cf">${[["all", "전체"], ["ready", "시음 적기"], ["aging", "숙성 중"], ["past", "지남"], ["any", "언제든"]].map(([k, v]) => `<button class="chip ${k === filt ? "active" : ""}" data-f="${k}">${v}</button>`).join("")}
-        <span style="flex:none;width:8px"></span>${[["window", "적기순"], ["buy", "최근 구매"], ["price", "시세"], ["name", "이름"]].map(([k, v]) => `<button class="chip ${k === sort ? "active" : ""}" data-s="${k}">${v}</button>`).join("")}</div>
+</div>
+      <div class="chips" id="cs">${[["window", "적기순"], ["buy", "최근 구매"], ["price", "시세"], ["name", "이름"]].map(([k, v]) => `<button class="chip ${k === sort ? "active" : ""}" data-s="${k}">${v}</button>`).join("")}</div>
       <div id="clist">${listHTML()}</div></div>` : ""}
       ${C.log.length ? `<div data-pane-of="cellar" data-pane="log"><div class="section-title">시음 기록 <small>${C.log.length}회</small></div>
       <div class="list">${C.log.slice().sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 15).map(logRow).join("")}</div></div>` : ""}
@@ -666,8 +667,9 @@ export function setupCellar(ctx) {
     bindRows(view);
     view.querySelectorAll("[data-log]").forEach((el) => (el.onclick = () => openDrinkSheet(C.bottles.find((b) => b.id === el.dataset.bid), C.log.find((l) => l.id === el.dataset.log))));
     view.querySelectorAll(".alerts [data-f], #cf [data-f]").forEach((el) => (el.onclick = () => { SA().segOpen("cellar", "list"); store.set("cellar.f", el.dataset.f === filt && el.closest(".alerts") ? "all" : el.dataset.f); renderCellar(); }));
-    view.querySelectorAll("#cf [data-s]").forEach((el) => (el.onclick = () => { store.set("cellar.s", el.dataset.s); renderCellar(); }));
-    const keepY = (fn) => { const y0 = $("#lcChips").getBoundingClientRect().top; fn(); renderCellar(); const y1 = $("#lcChips")?.getBoundingClientRect().top; if (y1 != null) window.scrollBy(0, y1 - y0); };
+    view.querySelectorAll("#cs [data-s]").forEach((el) => (el.onclick = () => { store.set("cellar.s", el.dataset.s); renderCellar(); }));
+    const anc = () => $('[data-pane="list"] .section-title');   // v285: 칩 줄은 말풍선 안에 있으므로 제목 위치로 화면을 고정
+    const keepY = (fn) => { const y0 = anc().getBoundingClientRect().top; fn(); renderCellar(); const y1 = anc()?.getBoundingClientRect().top; if (y1 != null) window.scrollBy(0, y1 - y0); };
     view.querySelectorAll("[data-lc]").forEach((el) => (el.onclick = () => keepY(() => { store.set("cellar.c", el.dataset.lc); store.set("cellar.t", "all"); })));
     view.querySelectorAll("[data-lt]").forEach((el) => (el.onclick = () => keepY(() => store.set("cellar.t", el.dataset.lt))));
     view.querySelectorAll("[data-lg]").forEach((el) => (el.onclick = () => keepY(() => store.set("cellar.g." + lc, el.dataset.lg))));
