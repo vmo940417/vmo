@@ -234,7 +234,22 @@ function renderPair() {
     const occ = (DATA.occasions || []).includes(queryParam("o")) ? queryParam("o") : "";
     const occTab = !!occ || queryParam("t") === "occ";
     const cat = occTab ? "" : CUISINES.includes(queryParam("c")) ? queryParam("c") : (catMode ? CUISINES[0] : "");
-    view.innerHTML = `
+    const D2 = A().store.get("d2", false);   // v284: 새 디자인 시안
+    const hero = D2 ? `
+      <section class="home-hero d2-hero ${food || catMode ? "compact" : ""}">
+        <div class="d2-top"><span class="d2-eyebrow">${t("음식 먼저")}</span><button type="button" class="h2-gear" aria-label="설정">${document.querySelector("#setBtn svg")?.outerHTML || ""}</button></div>
+        <h2 class="d2-title">오늘 뭐 드세요?</h2>
+        ${searchStack({ form: "pform", input: "pf", placeholder: t("음식 이름 검색"), value: food, acts: [
+          { act: "voice", icon: ICO.mic, label: t("음성 검색") },
+          { act: "cat", icon: ICO.grid, label: t("분류/상황별 검색") },
+        ] })}
+      </section>` : "";
+    view.innerHTML = D2 ? `${hero}
+      <div id="pcats"></div>
+      <div id="pseg"></div>
+      <div id="pcellar"></div>
+      <div id="pchips"></div>
+      <div id="presult"></div>` : `
       <section class="home-hero pair-hero hero2 ${food || catMode ? "compact" : ""}">
         <div class="h2-top"><span class="h2-tag">Food First</span><span class="h2-right"><span class="h2-idx">01 / FOOD</span><button type="button" class="h2-gear" aria-label="설정">${document.querySelector("#setBtn svg")?.outerHTML || ""}</button></span></div>
         <div class="h2-main"><div class="h2-txt"><h2>오늘 뭐 드세요?</h2><p>음식을 입력하면 어울리는 술을 점수 순으로 골라 드려요.</p></div>
@@ -299,7 +314,9 @@ function renderPair() {
     let hist = "";
     if (rec.length) { let last = ""; const cu = (n) => (DATA.foods.find((x) => x.name_ko === n) || {}).cuisine || ""; for (const f of chipFoods) { const g = day(at[f]); if (g !== last) { hist += `<div class="hist-day">${esc(t(g))}</div>`; last = g; } hist += `<button type="button" class="hist-row" data-f="${esc(f)}"><span>${esc(f)}</span><small>${esc(cu(f))}</small></button>`; } }
     else hist = `<div class="chips" style="flex-wrap:wrap;overflow:visible">${chipFoods.map((f) => `<button class="chip" data-f="${esc(f)}">${esc(f)}</button>`).join("")}</div>`;
-    $("#pchips").innerHTML = !chipFoods.length || food ? "" : rec.length ? `
+    $("#pchips").innerHTML = !chipFoods.length || food ? "" : D2 ? `
+      <section class="d2-sec"><div class="d2-h">${rec.length ? t("최근 검색한 음식") : t("이런 음식은 어때요?")}${rec.length ? `<span class="d2-n">${rec.length}</span>` : ""}</div>
+        <div class="d2-chips">${chipFoods.slice(0, 16).map((f) => `<button type="button" data-f="${esc(f)}">${esc(f)}</button>`).join("")}</div></section>` : rec.length ? `
       <div class="home-tiles solo"><nav class="segtabs"><button type="button" role="tab" id="pRecTile" data-k="recent" aria-expanded="false"><b>🕘 ${t("최근 검색한 음식")}</b><span>${rec.length}</span></button></nav></div>
       <div class="hist-scroll hist-foods hidden" id="pRecBox">${hist}</div>` : `
       <div class="section-title">이런 음식은 어때요?</div>
@@ -313,7 +330,7 @@ function renderPair() {
     drawCellar(res.food);
     const rows = res.results.filter((r) => filter === "all" || r.beverage.type === filter);
     $("#presult").innerHTML = `
-      <div class="section-title">📚 주종으로 찾기 <small>${esc(res.food.name_ko)} · ${rows.length}종</small></div>
+      <div class="section-title">${D2 ? "" : "📚 "}주종으로 찾기 <small>${esc(res.food.name_ko)} · ${rows.length}종</small></div>
       ${res.source === "keyword" ? `<p class="hint">등록되지 않은 음식이라 이름으로 맛을 추정했어요. 결과가 대략적일 수 있습니다.</p>` : ""}
       <div class="chips" id="pfilter">${FILTERS.map(([k, v]) => `<button class="chip ${k === filter ? "active" : ""}" data-t="${k}">${v}</button>`).join("")}</div>
       <div class="list">${rows.map((r, i) => styleRow(r, i + 1, res.food.name_ko)).join("")}</div>`;
@@ -324,7 +341,7 @@ function renderPair() {
     $("#presult").dataset.paneOf = "pair"; $("#presult").dataset.pane = "list";
     // 술 종류 필터를 누른 뒤에는 목록을 열어 둔다
     // 검색하면 결과를 바로 펼친다: 셀러에 맞는 병이 있으면 '내 셀러에서 찾기', 없으면 '주종으로 찾기'
-    $("#pseg").innerHTML = segTabs("pair", [{ k: "list", label: "📚 주종으로 찾기", n: rows.length }, { k: "cellar", label: "🍷 내 셀러에서 찾기" }], "list");
+    $("#pseg").innerHTML = segTabs("pair", [{ k: "list", label: `${D2 ? "" : "📚 "}주종으로 찾기`, n: rows.length }, { k: "cellar", label: `${D2 ? "" : "🍷 "}내 셀러에서 찾기` }], "list");
     wireSeg(view, () => $("#pseg").scrollIntoView({ block: "start", behavior: "smooth" }));
     // 검색 결과가 화면 아래에 가려지지 않게: 결과 버튼 위치로 바로 내려 준다
     requestAnimationFrame(() => $("#pseg").scrollIntoView({ block: "start" }));

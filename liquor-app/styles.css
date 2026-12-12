@@ -1246,3 +1246,7 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 :root[data-d2="1"] .daily-wrap { margin: 26px 16px 8px; }
 :root[data-d2="1"] .daily-head::before, :root[data-d2="1"] .daily-head::after { display: none; }
 :root[data-d2="1"] .daily-head { letter-spacing: 0; font-size: calc(15px * var(--fs)); color: var(--ink); }
+/* v284: '음식 먼저' 시안 — 분류 고르기 상자도 평평하게 */
+:root[data-d2="1"] #pcats:not(:empty) { background: var(--paper) !important; margin: 18px 16px 14px; box-shadow: none; border: 1px solid var(--line); backdrop-filter: none; -webkit-backdrop-filter: none; }
+:root[data-d2="1"] #pcats .p-catbox { background: none; border: 0; padding: 0; }
+:root[data-d2="1"] #pchips .d2-sec:first-child { margin-top: 18px; }
