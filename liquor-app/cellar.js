@@ -648,7 +648,7 @@ export function setupCellar(ctx) {
         <button data-f="aging" class="al aging"><b>${cnt("aging")}</b><span>숙성 중</span></button>
         <button data-f="ready" class="al ready"><b>${cnt("ready")}</b><span>시음 적기</span></button>
         <button data-f="past" class="al past"><b>${cnt("past")}</b><span>정점 지남</span></button></div>
-      ${SA().segTabs("cellar", [{ k: "rack", label: "셀러 랙" }, { k: "list", label: "상세 목록", n: qOf(A) }, { k: "pair", label: "페어링" }, ...(C.log.length ? [{ k: "log", label: "시음 기록", n: C.log.length }] : []), { k: "backup", label: "백업" }], "rack")}
+      ${SA().segTabs("cellar", [{ k: "rack", label: "셀러 랙" }, { k: "list", label: "상세 목록", n: qOf(A) }, { k: "pair", label: "페어링" }, ...(C.log.length ? [{ k: "log", label: "시음 기록", n: C.log.length }] : [])], "rack")}
       <div data-pane-of="cellar" data-pane="rack" id="rkPane">${(() => { try { return rackHTML(A); } catch (e) { console.error(e); return `<p class="hint">셀러 랙을 그리지 못했어요 (${esc(e?.message || e)}). 보유 목록 탭은 그대로 쓸 수 있어요.</p>`; } })()}</div>
       <div class="panel" data-pane-of="cellar" data-pane="pair"><h3>페어링 검색</h3><p class="hint" style="margin:0 0 10px">음식을 고르면 내 셀러에 있는 술 중에서만 어울리는 병을 점수 순으로 골라 드려요</p>
         ${SA().searchStack({ form: "pfForm", input: "pfQ", placeholder: SA().t("단어로 검색 (광어회, 마라탕)"), value: store.get("cellar.pq", ""), acts: [
@@ -668,9 +668,7 @@ export function setupCellar(ctx) {
       <div id="clist">${listHTML()}</div></div>` : ""}
       ${C.log.length ? `<div data-pane-of="cellar" data-pane="log"><div class="section-title">시음 기록 <small>${C.log.length}회</small></div>
       <div class="list">${C.log.slice().sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 15).map(logRow).join("")}</div></div>` : ""}
-      <div class="panel" ${n ? 'data-pane-of="cellar" data-pane="backup"' : ""}><h3>백업</h3><p class="hint" style="margin-top:0">셀러 기록은 이 휴대폰에만 저장돼요. 폰을 바꾸거나 앱 데이터를 지우기 전에 백업 파일을 저장해 두세요.</p>
-        <div class="linkbtns"><button class="btn ghost" id="cExp">백업 파일 저장</button><button class="btn ghost" id="cImp">백업 불러오기</button><button class="btn ghost" id="cCsv">엑셀(CSV) 저장</button></div>
-        <input type="file" id="cImpFile" accept="application/json,.json" class="hidden" /></div>`; }
+      ${n ? "" : `<p class="hint" style="margin:14px 2px 0">예전에 저장한 백업 파일이 있으면 <a href="#/settings?open=%EB%8D%B0%EC%9D%B4%ED%84%B0">설정 › 데이터</a>에서 불러올 수 있어요.</p>`}`; }
     // '상세 목록'(v275, 옛 보유 목록)을 열 때마다 술 종류·묶기·상태 필터를 모두 '전체'로 되돌린다
     SA().wireSeg(view, (k) => { if (k !== "list") return; ["cellar.c", "cellar.t", "cellar.f"].forEach((x) => store.set(x, "all")); store.set("cellar.g.all", "none"); renderCellar(); });
     $("#cAdd").onclick = () => openBottleSheet();
@@ -760,9 +758,6 @@ export function setupCellar(ctx) {
       catBtn.onclick = () => { const on = !catBtn.classList.contains("on"); catBtn.classList.toggle("on", on); if (on) { cs = { ...cs, occ: "", oc: "", occTab: false }; drawCats(); } else $("#pcats").innerHTML = ""; };
       if (pfQ.value) run(pfQ.value);
     }
-    $("#cExp").onclick = exportJSON; $("#cCsv").onclick = exportCSV;
-    $("#cImp").onclick = () => $("#cImpFile").click();
-    $("#cImpFile").onchange = importJSON;
     window.Daily?.mount(view, "cellar");
   }
   function logRow(l) {
@@ -1004,29 +999,35 @@ export function setupCellar(ctx) {
     a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
-  function exportJSON() {
-    const data = { app: "술이 먼저야", kind: "backup", v: 1, at: new Date().toISOString(), cellar: load(), edits: store.get("edits", {}), useritems: store.get("useritems", {}), firstRun: store.get("firstRun", null) };
-    download(`suli-backup-${today()}.json`, JSON.stringify(data), "application/json");
-    toast("백업 파일을 저장했어요 — 다운로드 폴더를 확인하세요");
+  // v306: 전체 백업 — 셀러·내가 고친/저장한 술·최근 기록·화면 설정을 한 파일로 (캐시와 Gemini 키는 제외)
+  const SKIP = /^sulsajeon\.(web2?|img)\.|^sulsajeon\.gemini$/;
+  function backupStats(o) { const c = o.cellar || {}; return { bottles: (c.bottles || []).length, log: (c.log || []).length, edits: Object.keys(o.edits || {}).length, user: Object.keys(o.useritems || {}).length }; }
+  function exportAll() {
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!k?.startsWith("sulsajeon.") || SKIP.test(k)) continue; try { data[k.slice(10)] = JSON.parse(localStorage.getItem(k)); } catch {} }
+    const out = { app: "오늘술상", kind: "full-backup", v: 2, at: new Date().toISOString(), data };
+    download(`oneulsulsang-backup-${today()}.json`, JSON.stringify(out), "application/json");
+    const st = backupStats(data);
+    toast(`백업 파일을 저장했어요 (셀러 ${st.bottles}종 · 시음 기록 ${st.log}회 · 내 수정 ${st.edits}건) — 다운로드 폴더를 확인하세요`);
   }
-  async function importJSON(e) {
-    const f = e.target.files?.[0]; if (!f) return;
-    try {
-      const d = JSON.parse(await f.text());
-      if (!d?.cellar?.bottles) throw new Error("형식");
-      const cur = load();
-      const mode = cur.bottles.length || cur.log.length ? (confirm(`백업(${d.cellar.bottles.length}종 · 기록 ${d.cellar.log?.length || 0}회)을 불러옵니다.\n\n확인: 지금 셀러와 합치기\n취소: 그만두기`) ? "merge" : null) : "merge";
-      if (!mode) return;
-      const byId = (arr, add) => { const m = new Map(arr.map((x) => [x.id, x])); for (const x of add || []) m.set(x.id, x); return [...m.values()]; };
-      C = { bottles: byId(cur.bottles, d.cellar.bottles), log: byId(cur.log, d.cellar.log) };
-      save();
-      if (d.edits) store.set("edits", { ...store.get("edits", {}), ...d.edits });
-      if (d.useritems) store.set("useritems", { ...store.get("useritems", {}), ...d.useritems });
-      // v266: 첫 실행 날짜는 더 이른 쪽을 유지 (폰을 바꿔도 초기 사용자 자격 유지)
-      const fr = store.get("firstRun", null);
-      if (d.firstRun?.at && !isNaN(Date.parse(d.firstRun.at)) && (!fr?.at || Date.parse(d.firstRun.at) < Date.parse(fr.at))) store.set("firstRun", d.firstRun);
-      toast("백업을 불러왔어요"); setTimeout(() => location.reload(), 600);
-    } catch { toast("백업 파일을 읽을 수 없어요"); }
+  async function importAll(file) {
+    let d; try { d = JSON.parse(await file.text()); } catch { toast("백업 파일을 읽을 수 없어요"); return false; }
+    // 옛 셀러 백업(v1: cellar·edits·useritems·firstRun)도 그대로 받는다
+    const src = d?.kind === "full-backup" && d.data ? d.data : d?.cellar?.bottles ? { cellar: d.cellar, edits: d.edits, useritems: d.useritems, firstRun: d.firstRun } : null;
+    if (!src) { toast("오늘술상 백업 파일이 아니에요"); return false; }
+    const st = backupStats(src);
+    if (!confirm(`백업(${d.at ? d.at.slice(0, 10) + " · " : ""}셀러 ${st.bottles}종 · 시음 기록 ${st.log}회 · 내 수정 ${st.edits}건 · 저장한 술 ${st.user}건)을 불러올까요?\n\n셀러와 기록은 지금 것과 합치고, 화면 설정은 백업 값으로 바꿔요.`)) return false;
+    const byId = (arr, add) => { const m = new Map((arr || []).map((x) => [x.id, x])); for (const x of add || []) m.set(x.id, x); return [...m.values()]; };
+    const uniq = (a, b) => [...new Set([...(a || []), ...(b || [])])];
+    for (const [k, v] of Object.entries(src)) {
+      if (v == null || SKIP.test("sulsajeon." + k)) continue;
+      if (k === KEY) { const cur = load(); C = { bottles: byId(cur.bottles, v.bottles), log: byId(cur.log, v.log) }; save(); }
+      else if (k === "edits" || k === "useritems" || k === "recentAt" || k === "pairRecentAt") store.set(k, { ...store.get(k, {}), ...v });
+      else if (k === "recent" || k === "pairRecent") store.set(k, uniq(v, store.get(k, [])).slice(0, 60));
+      else if (k === "firstRun") { const fr = store.get("firstRun", null); if (v?.at && !isNaN(Date.parse(v.at)) && (!fr?.at || Date.parse(v.at) < Date.parse(fr.at))) store.set("firstRun", v); }   // v266: 더 이른 첫 실행일 유지
+      else store.set(k, v);
+    }
+    toast("백업을 불러왔어요"); setTimeout(() => location.reload(), 700); return true;
   }
   function exportCSV() {
     const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
@@ -1036,7 +1037,7 @@ export function setupCellar(ctx) {
     const lhead = ["날짜", "와인", "빈티지", "병수", "함께", "자리", "음식", "페어링", "내점수", "노트"];
     const lrows = B.log.map((l) => [l.date, l.name, l.vintage, l.n || 1, l.with, l.occasion, [l.food, ...(l.foods || [])].filter(Boolean).join(" / "), { good: "좋음", ok: "보통", bad: "별로" }[l.pair] || "", l.score, l.note]);
     const csv = "﻿" + [head, ...rows].map((r) => r.map(q).join(",")).join("\r\n") + "\r\n\r\n" + [lhead, ...lrows].map((r) => r.map(q).join(",")).join("\r\n");
-    download(`suli-cellar-${today()}.csv`, csv, "text/csv");
+    download(`oneulsulsang-cellar-${today()}.csv`, csv, "text/csv");
     toast("CSV를 저장했어요 — 엑셀에서 열 수 있어요");
   }
 
@@ -1066,5 +1067,5 @@ export function setupCellar(ctx) {
       logs: C.log.filter((l) => l.bottleId === b.id || (b.itemId && l.itemId === b.itemId)),
     }));
   }
-  return { renderCellar, itemCellarHTML, wireItemCellar, dueSummary, estimateWindow, statusOf, pairingList };
+  return { renderCellar, itemCellarHTML, wireItemCellar, dueSummary, estimateWindow, statusOf, pairingList, exportAll, importAll, exportCSV, backupStats: () => backupStats({ cellar: load(), edits: store.get("edits", {}), useritems: store.get("useritems", {}) }) };
 }

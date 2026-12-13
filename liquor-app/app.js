@@ -1017,6 +1017,7 @@ function openTip(anchor, fill, cls = "") {
 document.addEventListener("click", (e) => {
   if (!TIP) return;
   if (!TIP.isConnected) { TIP = null; return; }
+  if (e.target.closest?.("a[download]")) return;   // v306: 파일 저장용 숨은 링크 클릭은 바깥 누름이 아님
   if (!TIP.contains(e.target) && !e.target.closest(".tip-open, .cbub")) closeTip();   // v299: 말풍선 안 막대의 작은 말풍선(.cbub)을 눌러도 큰 말풍선은 유지
 }, true);
 const BSEL = { catChips: "종류", sortChips: "정렬", rChips: "종류", dcChips: "종류", dtChips: "와인", rkBy: "보기", lcChips: "종류", ltChips: "와인", lgChips: "묶어 보기", cf: "상태", cs: "정렬", pfilter: "술 종류", sSort: "정렬" };
@@ -1936,13 +1937,13 @@ function applyTheme() {
 }
 // v296: 설정도 메뉴만 보여 주고, 누르면 말풍선으로 펼침
 let SET_OPEN = null;
-const SET_IC = { "앱 사용법": "📖", "화면 언어": "🌐", "화면 스타일": "🎨", "사진 검색 AI (Gemini)": "📷", "데이터": "🗂️", "검색 팁": "💡" };
+const SET_IC = { "앱 사용법": "📖", "화면 언어": "🌐", "화면 스타일": "🎨", "사진 검색 AI (Gemini)": "📷", "데이터": "💾", "검색 팁": "💡" };
 function settingsTips(reopen) {
   const panels = [...view.querySelectorAll(":scope > .panel")]; if (!panels.length) return;
   const sum = (title, p) => title === "화면 언어" ? (p.querySelector("#langPick option:checked")?.textContent || "")
     : title === "화면 스타일" ? [p.querySelector(".stylepick.active")?.textContent, p.querySelector("#theme .chip.active")?.textContent, p.querySelector("#d2Pick .chip.active")?.textContent].filter(Boolean).map((x) => x.trim()).join(" · ")
     : title.startsWith("사진 검색 AI") ? (geminiKey() ? "키 등록됨" : "키 없음 — 구글 렌즈 방식")
-    : title === "앱 사용법" ? "화면 사진으로 보는 기능 안내" : title === "데이터" ? `앱 버전 ${APP_VERSION}` : title === "검색 팁" ? "초성 · 일부 글자 · 섞어서" : "";
+    : title === "앱 사용법" ? "화면 사진으로 보는 기능 안내" : title === "데이터" ? `백업·복원 · 앱 버전 ${APP_VERSION}` : title === "검색 팁" ? "초성 · 일부 글자 · 섞어서" : "";
   const list = document.createElement("div"); list.className = "set-list";
   panels.forEach((p, i) => {
     const h = p.querySelector(":scope > h3"), title = h?.textContent.trim() || "";
@@ -1958,7 +1959,7 @@ function settingsTips(reopen) {
   [...list.children].find((r) => r.__open)?.__open();   // 같은 흐름에서 바로 다시 열어야 '뒤로' 기록이 흔들리지 않음
 }
 function renderSettings() {
-  const reopen = TIP?.isConnected ? SET_OPEN : null;   // v296: 말풍선 안에서 고르면 화면을 다시 그리므로, 같은 말풍선을 다시 연다
+  const reopen = TIP?.isConnected ? SET_OPEN : new URLSearchParams(location.hash.split("?")[1] || "").get("open");   // v306: 셀러에서 설정 › 데이터로 바로   // v296: 말풍선 안에서 고르면 화면을 다시 그리므로, 같은 말풍선을 다시 연다
   setChrome("settings", "설정");
   const g = cseCfg();
   const nEdit = Object.keys(store.get("edits", {})).length, nUser = Object.keys(store.get("useritems", {})).length;
@@ -1998,6 +1999,14 @@ function renderSettings() {
     <div class="panel">
       <h3>데이터</h3>
       <p class="hint" style="margin-top:0">앱 버전 ${APP_VERSION} · 수록 ${DB.length.toLocaleString()}종 · 내가 수정한 술 ${nEdit}건 · 내가 저장한 술 ${nUser}건</p>
+      <div class="setlab" style="margin-top:4px">백업 · 복원</div>
+      <p class="hint" style="margin-top:0">셀러·시음 기록·내가 고친 술·저장한 술·최근 기록·화면 설정이 모두 <b>이 휴대폰에만</b> 저장돼요. 폰을 바꾸거나 앱을 다시 설치하기 전에 백업 파일을 저장해 두세요.${(() => { const b = CELLAR.backupStats?.(); return b ? ` <br>지금: 셀러 ${b.bottles}종 · 시음 기록 ${b.log}회` : ""; })()}</p>
+      <button class="btn block" id="bkSave">전체 백업 파일 저장</button>
+      <button class="btn ghost block" id="bkLoad" style="margin-top:8px">백업 파일 불러오기</button>
+      <button class="btn ghost block" id="bkCsv" style="margin-top:8px">셀러 목록 엑셀(CSV)로 저장</button>
+      <input type="file" id="bkFile" accept="application/json,.json" class="hidden" />
+      <p class="hint" style="margin:8px 0 14px">Gemini 키는 백업에 넣지 않아요 (파일이 공유돼도 키가 새지 않도록). 새 폰에서는 키를 다시 넣어 주세요.</p>
+      <div class="setlab">정리</div>
       <button class="btn ghost block" id="clear">최근 본 기록 지우기</button>
       <button class="btn ghost block" id="clearCache" style="margin-top:8px">웹 검색·사진 캐시 지우기</button>
       <button class="btn ghost block" id="clearMine" style="margin-top:8px">내 수정·저장 정보 모두 지우기</button>
@@ -2032,6 +2041,10 @@ function renderSettings() {
   });
   $("#d2Pick").onclick = (e) => { const b = e.target.closest("[data-d2]"); if (b) { store.set("d2", b.dataset.d2 === "1"); renderSettings(); toast(b.dataset.d2 === "1" ? "모든 화면이 새 시안으로 바뀌었어요" : "기존 디자인으로 돌아왔어요"); } };
   $("#theme").onclick = (e) => { const b = e.target.closest("[data-t]"); if (b) { store.set("theme", b.dataset.t); renderSettings(); applyTheme(); } };
+  $("#bkSave").onclick = () => CELLAR.exportAll();
+  $("#bkCsv").onclick = () => CELLAR.exportCSV();
+  $("#bkLoad").onclick = () => $("#bkFile").click();
+  $("#bkFile").onchange = (e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) CELLAR.importAll(f); };
   $("#clear").onclick = () => { store.del("recent"); store.del("recentAt"); toast("최근 본 기록을 지웠습니다"); };
   $("#clearCache").onclick = () => { Object.keys(localStorage).filter((k) => /^sulsajeon\.(web2?|img)\./.test(k)).forEach((k) => localStorage.removeItem(k)); toast("캐시를 지웠습니다"); };
   $("#clearMine").onclick = () => { if (!confirm("직접 수정·저장한 정보를 모두 지울까요?")) return; store.del("edits"); store.del("useritems"); location.reload(); };
@@ -2049,7 +2062,7 @@ const HOWTO = [
   ["item", "술 정보 보기", [["06-item", "도수·산지·현지가와 개요·가격·품종·평가·페어링 탭"], ["07-item-more", "테이스팅 노트, 내 셀러에 추가, 살 수 있는 곳"]],
     "정보가 틀리면 ‘정보 수정’으로 직접 고칠 수 있어요 (이 휴대폰에만 저장)."],
   ["cellar", "내 셀러 — 가진 술 관리", [["08-cellar", "① 셀러에 추가 · 시음 적기 요약과 셀러 랙"], ["09-cellar-add", "① 사진 버튼으로 라벨을 찍으면 술과 빈티지가 자동으로"]],
-    "병을 누르면 말풍선으로 정보가 열려요. 백업 탭에서 파일로 저장·복원할 수 있어요."],
+    "병을 누르면 말풍선으로 정보가 열려요. 백업·복원은 설정 › 데이터에서 앱 전체를 한 번에 할 수 있어요."],
   ["dash", "셀러 분석", [["10-cellar-dash", "지금 마시기 좋은 병, 종류별 비중, 연도별 시음 적기를 그래픽으로"]],
     "도넛·막대를 누르면 해당하는 술 목록이 말풍선으로 나와요.", "#/cellar/dash"],
   ["rank", "랭킹 · 페어링 원칙", [["11-ranking", "와인·위스키 등 공식 랭킹과 오늘의 추천"], ["12-guide", "점수를 매기는 7가지 페어링 원칙"]], ""],
@@ -2081,7 +2094,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v305";
+const APP_VERSION = "2026.11-v306";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
