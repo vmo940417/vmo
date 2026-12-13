@@ -3478,4 +3478,9 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   addP("it", [[/^✓ 키 등록됨 \((.+)\)$/, "✓ Chiave salvata ($1)"], [/^지금 ([\d,]+)병 — (.+)$/, "Ora: $1 bottiglie — $2"], [/^외 ([\d,]+)$/, "+ altri $1"]]);
   addP("ja", [[/^✓ 키 등록됨 \((.+)\)$/, "✓ キー登録済み ($1)"], [/^지금 ([\d,]+)병 — (.+)$/, "現在 $1本 — $2"], [/^외 ([\d,]+)$/, "ほか $1"]]);
   addP("zh", [[/^✓ 키 등록됨 \((.+)\)$/, "✓ 已保存密钥 ($1)"], [/^지금 ([\d,]+)병 — (.+)$/, "当前 $1瓶 — $2"], [/^외 ([\d,]+)$/, "等 $1 个"]]);
+  // v316: 입력칸 placeholder (Gemini 키)
+  const PH = [
+    ["AI Studio에서 복사한 키 붙여넣기", "Paste the key copied from AI Studio", "Incolla la chiave copiata da AI Studio", "AI Studio でコピーしたキーを貼り付け", "粘贴从 AI Studio 复制的密钥", "Collez la clé copiée depuis AI Studio"],
+  ];
+  PH.forEach(([ko, en, it, ja, zh, fr]) => { X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; X.ui.push([ko, ja, en]); });
 })();
