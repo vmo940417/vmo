@@ -1102,7 +1102,7 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 .rk-rows.big .rk-b { width: 76px; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; }
 .rk-lab { font-size: calc(11.5px * var(--fs)); line-height: 1.15; color: var(--ink-2); white-space: nowrap; max-width: 76px; overflow: hidden; text-overflow: ellipsis; padding-bottom: 2px; letter-spacing: -.02em; }
 .rk-lab b { font-weight: 700; color: var(--ink); }
-.rk-tip { position: absolute; z-index: 20; width: min(300px, calc(100% - 8px)); background: var(--paper, #fff); color: var(--ink); border: 1px solid var(--line); border-radius: 14px;
+.rk-tip { position: absolute; z-index: 20; width: min(300px, calc(100% - 8px)); background: var(--accent-soft, var(--paper, #fff)); color: var(--ink); border: 1px solid var(--line); border-radius: 14px;
   box-shadow: 0 14px 30px -12px rgba(0,0,0,.45); padding: 10px 12px; margin-top: 10px; animation: rkIn .14s ease-out; }
 .rk-tip::before { content: ""; position: absolute; top: -7px; left: calc(var(--ax, 50%) - 7px); width: 12px; height: 12px; background: inherit; border-left: 1px solid var(--line); border-top: 1px solid var(--line); transform: rotate(45deg); }
 @keyframes rkIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
@@ -1253,7 +1253,7 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 
 /* v285: 공통 말풍선 · [이름 ▾] 고르기 버튼 */
 #view { position: relative; }
-.gtip { position: absolute; z-index: 30; width: min(320px, calc(100% - 8px)); background: var(--paper, #fff); color: var(--ink); border: 1px solid var(--line); border-radius: 14px;
+.gtip { position: absolute; z-index: 30; width: min(320px, calc(100% - 8px)); background: var(--accent-soft, var(--paper, #fff)); color: var(--ink); border: 1px solid var(--line); border-radius: 14px;
   box-shadow: 0 14px 30px -12px rgba(0,0,0,.45); padding: 10px 12px; animation: rkIn .14s ease-out; }
 .gtip::before { content: ""; position: absolute; top: -7px; left: calc(var(--ax, 50%) - 7px); width: 12px; height: 12px; background: inherit; border-left: 1px solid var(--line); border-top: 1px solid var(--line); transform: rotate(45deg); }
 .gtip.wide { width: calc(100% - 8px); }
