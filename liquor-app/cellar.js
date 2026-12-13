@@ -260,10 +260,12 @@ export function setupCellar(ctx) {
   document.addEventListener("click", (e) => { if (!e.target.closest(".cbub, [data-tip]")) closeBubble(); }, true);
   function markOf(el) { return el.querySelector(".dtrack i, .dbar i") || el; }
   function bubbleColor(el) {
-    const m = markOf(el);
-    let c = getComputedStyle(m).backgroundColor;
-    // 반투명(표의 칸)이면 그 칸의 바탕색인 강조색을 쓴다
-    if (el.closest(".dmx") || /rgba\(.*,\s*0?\.\d+\)$|\/\s*0?\.\d+\)$/.test(c) || c === "transparent") c = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+    const m = el.querySelector(".dtrack i, .dbar i, .dn-li > i, .shelf-bar i") || el;   // v307: 도넛 범례·종류 진열대도 그 색을 입는다
+    const cs = getComputedStyle(m); let c = cs.backgroundColor;
+    const alpha = (x) => { const a = x.match(/rgba?\([^)]*,\s*([\d.]+)\)$/) || x.match(/\/\s*([\d.]+)\)$/); return a ? +a[1] : x === "transparent" ? 0 : 1; };
+    if (alpha(c) < 0.5) { const g = cs.backgroundImage.match(/rgba?\([^)]*\)|#[0-9a-f]{3,8}/i); if (g && alpha(g[0]) >= 0.5) c = g[0]; }   // 그라데이션이면 첫 색
+    // 반투명(표의 칸)이거나 색을 못 찾으면 강조색
+    if (el.closest(".dmx") || alpha(c) < 0.5) c = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
     const probe = document.createElement("i"); probe.style.color = c; document.body.appendChild(probe);
     const [r, g, b] = (getComputedStyle(probe).color.match(/\d+(\.\d+)?/g) || [0, 0, 0]).map(Number); probe.remove();
     const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
