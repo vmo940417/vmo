@@ -114,6 +114,7 @@
         fr: { 종: ["sorte", "sortes"], 병: ["bouteille", "bouteilles"], 점: ["pt", "pts"], 곳: ["lieu", "lieux"], 년: ["an", "ans"] },
         it: { 종: ["tipo", "tipi"], 병: ["bottiglia", "bottiglie"], 점: ["pt", "pt"], 곳: ["luogo", "luoghi"], 년: ["anno", "anni"] } }[lang];
       if (w === "회") return n + "×"; const pair = U?.[w]; return pair ? n + " " + pair[one ? 0 : 1] : n; }
+    const PL = window.I18N_X?.patl?.[lang]; if (PL) for (const [re, f] of PL) { const r = k.match(re); if (r) return f.replace(/\$(\d)/g, (_, i) => r[+i] || ""); }   // v314: 언어별 숫자 문장 패턴
     for (const [re, ja, en] of PAT) { const r = k.match(re); const f = lang === "ja" ? ja : en; if (r && f) return f.replace(/\$(\d)/g, (_, i) => tr(r[+i] || "", false)); }
     return null;
   }
