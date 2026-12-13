@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f3f94">
+<meta name="theme-color" content="#193e2c">
 <title>오늘술상 설치</title>
 <meta name="description" content="오늘술상을 휴대폰 홈 화면에 설치하는 방법">
 <meta property="og:title" content="오늘술상 설치하기">
@@ -32,7 +32,7 @@
   /* 레이아웃: 한 화면 안내. 청금색 머리 카드 + 기기별 설치 카드 하나 + 다른 기기 안내 */
   :root {
     --bg: #F4F1EC; --surface: #FFFDF9; --ink: #1C2033; --muted: #5E6478; --line: #E3E0DA;
-    --lapis: #1F3F94; --lapis-deep: #0E1E52; --gold: #B8913A; --on-lapis: #F7EBDD; --good: #2F7A52;
+    --lapis: #1F5A3F; --lapis-deep: #0F2A1D; --gold: #B8913A; --on-lapis: #F7EBDD; --good: #2F7A52;
     --font-display: "Noto Serif KR", "Apple SD Gothic Neo", serif;
     --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   }
@@ -48,11 +48,11 @@
     padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
     display: flex; flex-direction: column; gap: 14px; }
   .hero { border-radius: 24px; padding: 26px 20px 22px; text-align: center; color: var(--on-lapis);
-    background: radial-gradient(120% 90% at 30% 0%, #3A63C4 0%, var(--lapis) 55%, var(--lapis-deep) 100%);
+    background: radial-gradient(120% 90% at 30% 0%, #2F7352 0%, var(--lapis) 55%, var(--lapis-deep) 100%);
     display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .hero img { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 0 0 2px rgba(247,235,221,.28); }
   h1 { font-family: var(--font-display); font-size: 28px; line-height: 1.25; margin: 6px 0 0; }
-  .hero p { margin: 0; color: #DCE3F5; }
+  .hero p { margin: 0; color: #DCEBE2; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
   .card h2 { font-family: var(--font-display); font-size: 18px; margin: 0; }
   .tag { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--gold); }
@@ -65,8 +65,8 @@
   ol li { counter-increment: step; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
   ol li::before { content: counter(step); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
     background: color-mix(in srgb, var(--lapis) 14%, var(--surface)); color: var(--lapis); font-weight: 700; font-size: 13px; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) ol li::before { color: #9DB6F0; } }
-  :root[data-theme="dark"] ol li::before { color: #9DB6F0; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) ol li::before { color: #8FD1AD; } }
+  :root[data-theme="dark"] ol li::before { color: #8FD1AD; }
   .ico { display: inline-block; vertical-align: -4px; width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .note { color: var(--muted); font-size: 13px; margin: 0; }
   .done { color: var(--good); font-weight: 700; text-align: center; margin: 0; }
@@ -135,7 +135,7 @@
     <a class="btn ghost" href="./">컴퓨터에서 바로 써 보기</a>
   </section>
 
-  <p class="note" style="text-align:center">무료 · 가입 없음 · 개인정보를 수집하지 않아요</p>
+  <p class="note" style="text-align:center">가입 없음 · 개인정보를 수집하지 않아요</p>
 </main>
 
 <script>

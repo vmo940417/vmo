@@ -2074,7 +2074,9 @@ const HOWTO = [
   ["dash", "셀러 분석", [["10-cellar-dash", "지금 마시기 좋은 병, 종류별 비중, 연도별 시음 적기를 그래픽으로"]],
     "도넛·막대를 누르면 해당하는 술 목록이 말풍선으로 나와요.", "#/cellar/dash"],
   ["rank", "랭킹 · 페어링 원칙", [["11-ranking", "와인·위스키 등 공식 랭킹과 오늘의 추천"], ["12-guide", "점수를 매기는 7가지 페어링 원칙"]], ""],
-  ["set", "설정", [["13-settings", "언어·화면 스타일·글꼴·글자 크기·사진 AI·데이터"]], ""],
+  ["icon", "아이콘 — 꾹 누르기 · 배지", [["14-shortcut", "① 아이콘을 꾹 누르면 바로가기 4개 ② 서둘러 마실 와인·사케가 있으면 아이콘에 점"], ["15-badge", "설정 › 아이콘 배지에서 ① 켜기 — 지금 해당하는 병도 보여 줘요"]],
+    "안드로이드는 아이콘에 점, 아이폰(홈 화면에 추가한 앱)·PC는 숫자로 보여요. 꾹 누르기 메뉴는 앱을 설치하면 생겨요.", "#/settings?open=%EC%95%84%EC%9D%B4%EC%BD%98%20%EB%B0%B0%EC%A7%80"],
+  ["set", "설정", [["13-settings", "언어·화면 스타일·사진 AI·아이콘 배지·데이터(백업·복원)"]], ""],
 ];
 function renderHowto() {
   setChrome("settings", "앱 사용법", true);
@@ -2104,7 +2106,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v311";
+const APP_VERSION = "2026.11-v312";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
