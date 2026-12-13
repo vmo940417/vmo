@@ -2104,7 +2104,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v310";
+const APP_VERSION = "2026.11-v311";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
@@ -2121,7 +2121,7 @@ function badgePanelHTML() {
   const names = d.soonNames.slice(0, 3).map(esc).join(", ") + (d.soonNames.length > 3 ? ` ${t("외")} ${d.soonNames.length - 3}` : "");
   return `<div class="panel" id="badgePanel">
       <h3>아이콘 배지</h3>
-      <p class="hint" style="margin-top:0">셀러에 <b>서둘러 마실 술</b>(시음 적기가 곧 끝나거나 정점이 지난 병)이 있으면 앱 아이콘에 표시해요.</p>
+      <p class="hint" style="margin-top:0">셀러에 <b>서둘러 마실 와인·사케</b>(시음 적기가 곧 끝나거나 정점이 지난 병)가 있으면 앱 아이콘에 표시해요.</p>
       <div class="gem-state ${d.soon ? "on" : ""}">${d.soon ? `지금 ${d.soon}병 — ${names}` : "지금은 서둘러 마실 술이 없어요"}</div>
       <div class="chips" id="badgePick" style="margin:10px 0 0;padding:0">${[[1, "켜기"], [0, "끄기"]].map(([k, v]) => `<button class="chip ${+on === k ? "active" : ""}" data-b="${k}">${v}</button>`).join("")}</div>
       ${on && perm === "denied" ? `<p class="hint" style="margin:10px 0 0;color:var(--warn)">알림이 꺼져 있어 안드로이드에서는 아이콘 점이 안 보여요. 크롬 › 설정 › 사이트 설정 › 알림에서 이 앱을 허용해 주세요.</p>` : ""}

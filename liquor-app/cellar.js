@@ -1060,9 +1060,12 @@ export function setupCellar(ctx) {
     const A = load().bottles.filter((b) => b.qty > 0), q = (L) => L.reduce((s, b) => s + b.qty, 0);
     const S = A.map((b) => [b, statusOf(b)]), of = (f) => S.filter(([, s]) => f(s)).map(([b]) => b);
     const hurry = of((s) => s === ST.late), past = of((s) => s === ST.past);
-    return { hurry: q(hurry), past: q(past), late: q(past), ready: q(of((s) => s.c === "ready")), total: q(A), soon: q(hurry) + q(past),
-      soonNames: [...hurry, ...past].map(nameOf),
-      windows: A.map((b) => { const w = windowOf(b); return w.from || w.to ? { f: w.from || 0, t: w.to || 0, q: b.qty, n: nameOf(b) } : null; }).filter(Boolean) };
+    // v311: 아이콘 배지는 와인·사케만 센다 (맥주처럼 신선할 때 마시는 술은 늘 '곧 끝남'이라 배지가 의미 없어짐)
+    const BADGE_CATS = new Set(["wine", "sake"]), forBadge = (b) => BADGE_CATS.has(itemOf(b)?.cat || b.cat || "wine");
+    const soonL = [...hurry, ...past].filter(forBadge);
+    return { hurry: q(hurry), past: q(past), late: q(past), ready: q(of((s) => s.c === "ready")), total: q(A), soon: q(soonL),
+      soonNames: soonL.map(nameOf),
+      windows: A.filter(forBadge).map((b) => { const w = windowOf(b); return w.from || w.to ? { f: w.from || 0, t: w.to || 0, q: b.qty, n: nameOf(b) } : null; }).filter(Boolean) };
   }
   // 페어링 탭용: 보유 중인 병 + 그 병(같은 와인)의 내 시음 기록
   function pairingList() {
