@@ -816,6 +816,7 @@ function render() {
       <button class="btn block" id="errReload">새로고침</button></div>`;
     $("#errReload").onclick = () => location.reload();
   }
+  if (typeof updateBadge === "function" && CELLAR) updateBadge(false);   // v310: 병을 넣고 빼면 숫자 배지도 바로
   if (store.get("d2", true)) view.querySelectorAll(".hero2 .h2-tag").forEach((g) => {   // v287 시안: 영어 머리말 → 우리말
     const MAP = { "Ranking": "랭킹", "Pairing Guide": "페어링 원칙", "My Cellar": "셀러" }, s = g.textContent.trim();
     const m = s.match(/^[A-Za-z][A-Za-z &]* · (.+)$/);
@@ -1114,6 +1115,11 @@ function renderSearch(q) {
     <div id="results"></div>`;
   const input = $("#q");
   view.querySelector('[data-act="photo"]').onclick = openCamera;
+  if (new URLSearchParams(location.hash.split("?")[1] || "").get("cam") === "1") {   // v310: 아이콘 꾹 누르기 › 사진으로 찾기 — 카메라는 터치가 있어야 열려서 버튼을 짚어 준다
+    history.replaceState(history.state, "", "#/search");
+    const pb = view.querySelector('[data-act="photo"]'); pb.classList.add("sc-pulse"); setTimeout(() => pb.classList.remove("sc-pulse"), 4200);
+    toast(t("📷 사진 검색을 눌러 라벨을 찍어 주세요"));
+  }
   view.querySelector('[data-act="voice"]').onclick = () => voiceInput((v) => { input.value = v; input.dispatchEvent(new Event("input")); requestAnimationFrame(draw); });
   wireClear(input, () => requestAnimationFrame(draw));
   input.form?.addEventListener("submit", () => saveRecentQ(input.value));
@@ -1205,7 +1211,7 @@ function drawHome2(out) {
   out.innerHTML = `
     ${rq.length ? `<section class="d2-sec"><div class="d2-h">${t("최근 검색")}<button class="linkbtn" id="rqClear" type="button">${t("지우기")}</button></div><div class="d2-chips">${rq.map((q) => `<button type="button" data-rq="${esc(q)}">${esc(q)}</button>`).join("")}</div></section>` : ""}
     <section class="d2-sec"><button class="d2-row" id="cellarCta" type="button"><span class="d2-ic">${bottle("wine")}</span>
-      <span class="d2-rt"><b>${t("내 셀러")}</b><small>${due.total}${t("병")}${due.ready ? ` · ${t("시음 적기")} ${due.ready}` : ""}${due.late ? ` · ${t("정점 지남")} ${due.late}` : ""}</small></span><em>›</em></button></section>
+      <span class="d2-rt"><b>${t("내 셀러")}</b><small>${due.total}${t("병")}${due.ready ? ` · ${t("시음 적기")} ${due.ready}` : ""}${due.past ? ` · ${t("정점 지남")} ${due.past}` : ""}</small></span><em>›</em></button></section>
     ${recentAll.length ? `<section class="d2-sec"><button class="d2-row" id="recRow" type="button"><span class="d2-ic"><svg viewBox="0 0 24 24" class="d2-svg"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
       <span class="d2-rt"><b>${t("최근 본 술")}</b><small>${esc(recentAll.slice(0, 2).map(nameOf).join(" · "))}</small></span><span class="d2-n">${recentAll.length}</span><em>›</em></button></section>` : ""}
     <section class="d2-sec"><div class="d2-h">${t("술 종류")}<span class="d2-n">${t("총")} ${DB.length.toLocaleString()}${t("종")}</span></div>
@@ -1937,13 +1943,13 @@ function applyTheme() {
 }
 // v296: 설정도 메뉴만 보여 주고, 누르면 말풍선으로 펼침
 let SET_OPEN = null;
-const SET_IC = { "앱 사용법": "📖", "화면 언어": "🌐", "화면 스타일": "🎨", "사진 검색 AI (Gemini)": "📷", "데이터": "💾", "검색 팁": "💡" };
+const SET_IC = { "앱 사용법": "📖", "화면 언어": "🌐", "화면 스타일": "🎨", "사진 검색 AI (Gemini)": "📷", "아이콘 배지": "🔔", "데이터": "💾", "검색 팁": "💡" };
 function settingsTips(reopen) {
   const panels = [...view.querySelectorAll(":scope > .panel")]; if (!panels.length) return;
   const sum = (title, p) => title === "화면 언어" ? (p.querySelector("#langPick option:checked")?.textContent || "")
     : title === "화면 스타일" ? [p.querySelector(".stylepick.active")?.textContent, p.querySelector("#theme .chip.active")?.textContent, p.querySelector("#d2Pick .chip.active")?.textContent].filter(Boolean).map((x) => x.trim()).join(" · ")
     : title.startsWith("사진 검색 AI") ? (geminiKey() ? "키 등록됨" : "키 없음 — 구글 렌즈 방식")
-    : title === "앱 사용법" ? "화면 사진으로 보는 기능 안내" : title === "데이터" ? `백업·복원 · 앱 버전 ${APP_VERSION}` : title === "검색 팁" ? "초성 · 일부 글자 · 섞어서" : "";
+    : title === "앱 사용법" ? "화면 사진으로 보는 기능 안내" : title === "데이터" ? `백업·복원 · 앱 버전 ${APP_VERSION}` : title === "검색 팁" ? "초성 · 일부 글자 · 섞어서" : title === "아이콘 배지" ? (store.get("badge", false) ? `켜짐 · 서둘러 마실 술 ${CELLAR.dueSummary().soon}병` : "꺼짐 — 서둘러 마실 술을 아이콘에 표시") : "";
   const list = document.createElement("div"); list.className = "set-list";
   panels.forEach((p, i) => {
     const h = p.querySelector(":scope > h3"), title = h?.textContent.trim() || "";
@@ -1996,6 +2002,7 @@ function renderSettings() {
       </ol>
       <p class="hint" style="margin:0">무료 사용량 안에서는 요금이 나오지 않아요 (결제 정보를 등록하지 않으면 유료로 넘어가지 않음). 사진은 인식에만 쓰여 구글로 전송돼요.</p>
     </div>
+    ${badgePanelHTML()}
     <div class="panel">
       <h3>데이터</h3>
       <p class="hint" style="margin-top:0">앱 버전 ${APP_VERSION} · 수록 ${DB.length.toLocaleString()}종 · 내가 수정한 술 ${nEdit}건 · 내가 저장한 술 ${nUser}건</p>
@@ -2041,6 +2048,7 @@ function renderSettings() {
   });
   $("#d2Pick").onclick = (e) => { const b = e.target.closest("[data-d2]"); if (b) { store.set("d2", b.dataset.d2 === "1"); renderSettings(); toast(b.dataset.d2 === "1" ? "모든 화면이 새 시안으로 바뀌었어요" : "기존 디자인으로 돌아왔어요"); } };
   $("#theme").onclick = (e) => { const b = e.target.closest("[data-t]"); if (b) { store.set("theme", b.dataset.t); renderSettings(); applyTheme(); } };
+  $("#badgePick").onclick = (e) => { const b = e.target.closest("[data-b]"); if (b) setBadge(b.dataset.b === "1"); };
   $("#bkSave").onclick = () => CELLAR.exportAll();
   $("#bkCsv").onclick = () => CELLAR.exportCSV();
   $("#bkLoad").onclick = () => $("#bkFile").click();
@@ -2079,6 +2087,8 @@ function renderHowto() {
     <section class="ht-step"><h3><span>✓</span>${t("알아 두면 좋은 것")}</h3><ul class="ht-list">
       <li>화면을 <b>좌우로 밀면</b> 아래 탭이 옆으로 바뀌어요.</li>
       <li><b>뒤로가기를 세 번</b> 누르면 앱이 닫혀요.</li>
+      <li>앱 아이콘을 <b>꾹 누르면</b> 음식 먼저·술 먼저·사진으로 찾기·내 셀러로 바로 가요.</li>
+      <li>설정 › 아이콘 배지를 켜면 서둘러 마실 술이 있을 때 아이콘에 표시돼요.</li>
       <li>인터넷이 없어도 저장된 정보는 볼 수 있어요.</li>
       <li>내 셀러·수정한 정보·키는 모두 <b>이 휴대폰에만</b> 저장돼요.</li></ul></section>`;
   view.querySelector(".ht-nav").onclick = (e) => { const b = e.target.closest("[data-j]"); if (b) $("#ht-" + b.dataset.j)?.scrollIntoView({ behavior: "smooth", block: "start" }); };
@@ -2094,12 +2104,57 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v309";
+const APP_VERSION = "2026.11-v310";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
 CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
+
+/* ───────── v310: 아이콘 배지 — 서둘러 마실 술(시음 적기 끝물 + 정점 지남) ─────────
+   - 숫자 배지(setAppBadge): 아이폰 홈 화면 앱(알림 허용 시)·PC 크롬/엣지
+   - 안드로이드 크롬은 숫자 배지를 지원하지 않고 '알림이 있으면 아이콘에 점'만 찍는다 →
+     조용한 알림(소리·진동 없음)을 개수가 바뀌었을 때나 일주일에 한 번만 띄운다. 판단은 서비스 워커(dueCheck)가 한다
+   - 하루 한 번 백그라운드 확인(periodicSync)은 크롬이 허락한 설치 앱에서만 돈다 — 안 되면 앱을 닫을 때 확인 */
+function badgePanelHTML() {
+  const on = store.get("badge", false), d = CELLAR.dueSummary(), perm = typeof Notification === "undefined" ? "none" : Notification.permission;
+  const names = d.soonNames.slice(0, 3).map(esc).join(", ") + (d.soonNames.length > 3 ? ` ${t("외")} ${d.soonNames.length - 3}` : "");
+  return `<div class="panel" id="badgePanel">
+      <h3>아이콘 배지</h3>
+      <p class="hint" style="margin-top:0">셀러에 <b>서둘러 마실 술</b>(시음 적기가 곧 끝나거나 정점이 지난 병)이 있으면 앱 아이콘에 표시해요.</p>
+      <div class="gem-state ${d.soon ? "on" : ""}">${d.soon ? `지금 ${d.soon}병 — ${names}` : "지금은 서둘러 마실 술이 없어요"}</div>
+      <div class="chips" id="badgePick" style="margin:10px 0 0;padding:0">${[[1, "켜기"], [0, "끄기"]].map(([k, v]) => `<button class="chip ${+on === k ? "active" : ""}" data-b="${k}">${v}</button>`).join("")}</div>
+      ${on && perm === "denied" ? `<p class="hint" style="margin:10px 0 0;color:var(--warn)">알림이 꺼져 있어 안드로이드에서는 아이콘 점이 안 보여요. 크롬 › 설정 › 사이트 설정 › 알림에서 이 앱을 허용해 주세요.</p>` : ""}
+      <p class="hint" style="margin:10px 0 0">· 안드로이드: 숫자 대신 아이콘에 <b>점</b>이 찍혀요. 이를 위해 조용한 알림(소리·진동 없음)이 개수가 바뀌었을 때나 일주일에 한 번만 와요.<br>· 아이폰(홈 화면에 추가한 앱)·PC: 아이콘에 <b>숫자</b>로 보여요.</p>
+    </div>`;
+}
+async function setBadge(on) {
+  if (on && typeof Notification !== "undefined" && Notification.permission === "default") { try { await Notification.requestPermission(); } catch {} }
+  store.set("badge", on);
+  if (on) regPeriodic();
+  await updateBadge(true);
+  toast(on ? (typeof Notification !== "undefined" && Notification.permission === "denied" ? "배지를 켰어요 — 알림이 차단돼 있어 안드로이드 점은 안 보여요" : "배지를 켰어요") : "배지를 껐어요");
+  if (location.hash.startsWith("#/settings")) renderSettings();
+}
+async function regPeriodic() {
+  try { const r = await navigator.serviceWorker?.ready; if (!r?.periodicSync) return;
+    const p = await navigator.permissions.query({ name: "periodic-background-sync" }); if (p.state === "granted") await r.periodicSync.register("due-check", { minInterval: 12 * 3600e3 }); } catch {}
+}
+var badgeN = -1;
+async function updateBadge(sync) {
+  let d; try { d = CELLAR.dueSummary(); } catch { return; }
+  const on = store.get("badge", false), n = on ? d.soon : 0;
+  if (n !== badgeN) { badgeN = n; try { if (navigator.setAppBadge) await (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()); } catch {} }
+  if (!sync || !("caches" in window)) return;
+  try {   // 서비스 워커가 앱이 닫혀 있을 때도 판단할 수 있게 병마다 시음 기간만 넘겨 둔다
+    const c = await caches.open("sulsajeon-meta");
+    await c.put("badge.json", new Response(JSON.stringify({ on, w: d.windows, label: t("서둘러 마실 술"), unit: t("병"), title: t("오늘술상") }), { headers: { "content-type": "application/json" } }));
+    (await navigator.serviceWorker?.ready)?.active?.postMessage({ type: "due-check" });
+  } catch {}
+}
+updateBadge(true); if (store.get("badge", false)) regPeriodic();
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") updateBadge(true); });
+navigator.serviceWorker?.addEventListener("message", (e) => { if (e.data?.type === "go" && e.data.hash) location.hash = e.data.hash; });   // 알림을 누르면 셀러로
 // 이전 버전에서 저장된 AI 설정·캐시 정리
 try { Object.keys(localStorage).filter((k) => /^sulsajeon\.(settings|aiItems|live\.|rank\.|regionImg\.)/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch {}
 /* 자동 업데이트: 새 버전이 올라오면 앱을 껐다 켤 필요 없이 스스로 바꿔 끼운다

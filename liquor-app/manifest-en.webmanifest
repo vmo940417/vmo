@@ -23,5 +23,55 @@
       "purpose": "any maskable"
     }
   ],
-  "id": "./index.html"
+  "id": "./index.html",
+  "shortcuts": [
+    {
+      "name": "Food first",
+      "short_name": "Food first",
+      "url": "./index.html#/pair",
+      "icons": [
+        {
+          "src": "sc-pair.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Drink first",
+      "short_name": "Drink first",
+      "url": "./index.html#/search",
+      "icons": [
+        {
+          "src": "sc-search.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Photo search",
+      "short_name": "Photo search",
+      "url": "./index.html#/search?cam=1",
+      "icons": [
+        {
+          "src": "sc-photo.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "My cellar",
+      "short_name": "My cellar",
+      "url": "./index.html#/cellar",
+      "icons": [
+        {
+          "src": "sc-cellar.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
 }

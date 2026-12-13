@@ -23,5 +23,59 @@
       "purpose": "any maskable"
     }
   ],
-  "id": "./index.html"
+  "id": "./index.html",
+  "shortcuts": [
+    {
+      "name": "음식 먼저",
+      "short_name": "음식 먼저",
+      "description": "음식에 어울리는 술 찾기",
+      "url": "./index.html#/pair",
+      "icons": [
+        {
+          "src": "sc-pair.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "술 먼저",
+      "short_name": "술 먼저",
+      "description": "술 이름으로 찾기",
+      "url": "./index.html#/search",
+      "icons": [
+        {
+          "src": "sc-search.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "사진으로 찾기",
+      "short_name": "사진으로 찾기",
+      "description": "라벨을 찍어 찾기",
+      "url": "./index.html#/search?cam=1",
+      "icons": [
+        {
+          "src": "sc-photo.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "내 셀러",
+      "short_name": "내 셀러",
+      "description": "내 셀러 열기",
+      "url": "./index.html#/cellar",
+      "icons": [
+        {
+          "src": "sc-cellar.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
 }

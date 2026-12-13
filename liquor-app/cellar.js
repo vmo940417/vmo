@@ -1056,10 +1056,13 @@ export function setupCellar(ctx) {
   }
   // 홈 화면 알림용
   function dueSummary() {
-    const A = load().bottles.filter((b) => b.qty > 0);
-    const late = A.filter((b) => statusOf(b).c === "late").reduce((s, b) => s + b.qty, 0);
-    const ready = A.filter((b) => statusOf(b).c === "ready").reduce((s, b) => s + b.qty, 0);
-    return { late, ready, total: A.reduce((s, b) => s + b.qty, 0) };
+    // v310: '서둘러요'(ST.late)는 c가 "ready"라 c==="late"로는 늘 0이었다 → 상태 객체로 센다. 아이콘 배지용 soon·windows 추가
+    const A = load().bottles.filter((b) => b.qty > 0), q = (L) => L.reduce((s, b) => s + b.qty, 0);
+    const S = A.map((b) => [b, statusOf(b)]), of = (f) => S.filter(([, s]) => f(s)).map(([b]) => b);
+    const hurry = of((s) => s === ST.late), past = of((s) => s === ST.past);
+    return { hurry: q(hurry), past: q(past), late: q(past), ready: q(of((s) => s.c === "ready")), total: q(A), soon: q(hurry) + q(past),
+      soonNames: [...hurry, ...past].map(nameOf),
+      windows: A.map((b) => { const w = windowOf(b); return w.from || w.to ? { f: w.from || 0, t: w.to || 0, q: b.qty, n: nameOf(b) } : null; }).filter(Boolean) };
   }
   // 페어링 탭용: 보유 중인 병 + 그 병(같은 와인)의 내 시음 기록
   function pairingList() {
