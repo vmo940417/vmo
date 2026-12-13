@@ -3444,3 +3444,38 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   X.patl.ja = [[/^서둘러 마실 술 ([\d,]+)병$/, "早めに飲む酒 $1本"], [/^앱 버전 (\S+)$/, "アプリ版 $1"], [/^시음 기록 ([\d,]+)회$/, "テイスティング記録 $1回"]];
   X.patl.zh = [[/^서둘러 마실 술 ([\d,]+)병$/, "尽快饮用 $1瓶"], [/^앱 버전 (\S+)$/, "应用版本 $1"], [/^시음 기록 ([\d,]+)회$/, "品鉴记录 $1次"]];
 })();
+
+/* v315: 설정 패널 안 문구 (Gemini 키 안내·아이콘 배지 설명·키 등록 상태) — 패널을 열어야 보이는 문장 */
+(() => { const X = window.I18N_X; X.patl = X.patl || {}; X.ml.fr = X.ml.fr || {}; X.ml.it = X.ml.it || {}; X.ml.zh = X.ml.zh || {};
+  const ROWS = [
+["키 등록됨", "Key saved", "Chiave salvata", "キー登録済み", "已保存密钥", "Clé enregistrée"],
+["키를 넣어 두면", "If you save a key,", "Se inserisci una chiave,", "キーを入れておくと", "保存密钥后，", "Si vous saisissez une clé,"],
+["사진만 찍어도", "just taking a photo", "basta una foto", "写真を撮るだけで", "只需拍照", "il suffit de photographier"],
+["구글 AI가 라벨(필기체 포함)을 읽어 술 이름을 바로 알려 줘요. 키는 이 휴대폰에만 저장돼요.", "Google AI reads the label (including handwriting) and gives the drink name right away. The key is saved only on this phone.", "l'IA di Google legge l'etichetta (anche scritta a mano) e dà subito il nome. La chiave è salvata solo su questo telefono.", "Google AIがラベル（手書き文字も）を読んで、お酒の名前をすぐ教えます。キーはこの端末にのみ保存されます。", "Google AI 会读取标签（包括手写体）并直接告诉您酒名。密钥仅保存在此手机上。", "l'IA de Google lit l'étiquette (même manuscrite) et donne aussitôt le nom. La clé n'est enregistrée que sur ce téléphone."],
+["구글 AI Studio 키 페이지", "Google AI Studio key page", "Pagina chiavi Google AI Studio", "Google AI Studio キーページ", "Google AI Studio 密钥页面", "Page des clés Google AI Studio"],
+["열기 (구글 계정 로그인)", "Open (sign in with a Google account)", "Apri (accedi con l'account Google)", "開く（Googleアカウントでログイン）", "打开（登录 Google 账号）", "Ouvrir (connexion au compte Google)"],
+["API 키 만들기", "Create an API key", "Crea una chiave API", "APIキーを作成", "创建 API 密钥", "Créer une clé API"],
+["(Create API key) 누르기", "tap “Create API key”", "tocca «Create API key»", "（Create API key）をタップ", "点击（Create API key）", "appuyez sur « Create API key »"],
+["만들어진 키를 복사해 위 칸에 붙여넣고", "Copy the new key, paste it in the box above and", "Copia la chiave creata, incollala nel campo sopra e", "作成されたキーをコピーして上の欄に貼り付け、", "复制生成的密钥，粘贴到上方输入框并", "Copiez la clé créée, collez-la dans la case ci-dessus et"],
+["무료 사용량 안에서는 요금이 나오지 않아요 (결제 정보를 등록하지 않으면 유료로 넘어가지 않음). 사진은 인식에만 쓰여 구글로 전송돼요.", "Within the free quota you are not charged (you don't move to paid unless you add payment details). Photos are used only for recognition and sent to Google.", "Entro il limite gratuito non si addebita nulla (senza dati di pagamento non si passa al piano a pagamento). Le foto servono solo al riconoscimento e vengono inviate a Google.", "無料枠内では料金はかかりません（支払い情報を登録しない限り有料には移行しません）。写真は認識にのみ使われ、Googleに送信されます。", "免费额度内不会收费（不绑定支付信息就不会转为付费）。照片仅用于识别，并发送至 Google。", "Dans le quota gratuit, aucun frais (sans carte enregistrée, pas de passage au payant). Les photos servent uniquement à la reconnaissance et sont envoyées à Google."],
+["셀러에", "In your cellar,", "In cantina,", "セラーに", "酒窖中", "Dans votre cave,"],
+["서둘러 마실 와인·사케", "wines or sakes to drink soon", "vini o sake da bere presto", "早めに飲むワイン・日本酒", "尽快饮用的葡萄酒或清酒", "des vins ou sakés à boire vite"],
+["(시음 적기가 곧 끝나거나 정점이 지난 병)가 있으면 앱 아이콘에 표시해요.", "(bottles whose drinking window is ending soon or already past peak) show on the app icon.", "(bottiglie la cui finestra sta per chiudersi o è già passata) vengono mostrate sull'icona.", "（飲み頃がもうすぐ終わる、または過ぎた酒）があれば、アプリのアイコンに表示します。", "（适饮期即将结束或已过的酒）会显示在应用图标上。", "(bouteilles dont la période de dégustation finit bientôt ou est dépassée) s'affichent sur l'icône."],
+["지금은 서둘러 마실 술이 없어요", "Nothing to drink soon right now", "Nessuna bevanda da bere presto ora", "今は早めに飲むお酒はありません", "目前没有需要尽快饮用的酒", "Rien à boire vite pour le moment"],
+["켜기", "On", "Attiva", "オン", "开启", "Activer"],
+["끄기", "Off", "Disattiva", "オフ", "关闭", "Désactiver"],
+["알림이 꺼져 있어 안드로이드에서는 아이콘 점이 안 보여요. 크롬 › 설정 › 사이트 설정 › 알림에서 이 앱을 허용해 주세요.", "Notifications are off, so the icon dot won't show on Android. Allow notifications for this app in Chrome › Settings › Site settings › Notifications.", "Le notifiche sono disattivate, quindi su Android il punto sull'icona non compare. Consenti le notifiche per questa app in Chrome › Impostazioni › Impostazioni sito › Notifiche.", "通知がオフのため、Androidではアイコンの点が表示されません。Chrome › 設定 › サイトの設定 › 通知 でこのアプリを許可してください。", "通知已关闭，因此安卓上不会显示图标小圆点。请在 Chrome › 设置 › 网站设置 › 通知 中允许此应用。", "Les notifications sont désactivées : le point n'apparaît pas sur Android. Autorisez-les pour cette app dans Chrome › Paramètres › Paramètres des sites › Notifications."],
+["안드로이드: 숫자 대신 아이콘에", "Android: a dot appears on the icon instead of a", "Android: sull'icona compare un punto al posto di un", "Android：数字の代わりにアイコンに", "安卓：图标上会以", "Android : un point s'affiche sur l'icône à la place d'un"],
+["이 찍혀요. 이를 위해 조용한 알림(소리·진동 없음)이 개수가 바뀌었을 때나 일주일에 한 번만 와요.", "number. For this, a quiet notification (no sound or vibration) arrives only when the count changes, or once a week.", "numero. Per questo arriva una notifica silenziosa (senza suono né vibrazione) solo quando il numero cambia, o una volta a settimana.", "が表示されます。このため、件数が変わったときか週1回だけ、静かな通知（音・振動なし）が届きます。", "小圆点代替数字显示。为此，仅在数量变化时或每周一次发送安静通知（无声音、无震动）。", "nombre. Une notification silencieuse (sans son ni vibration) n'arrive donc que quand le nombre change, ou une fois par semaine."],
+["아이폰(홈 화면에 추가한 앱)·PC: 아이콘에", "iPhone (app added to the home screen) · PC: a", "iPhone (app nella schermata Home) · PC: sull'icona compare un", "iPhone（ホーム画面に追加したアプリ）・PC：アイコンに", "iPhone（添加到主屏幕的应用）· 电脑：图标上以", "iPhone (appli ajoutée à l'écran d'accueil) · PC : un"],
+["숫자", "number", "numero", "数字", "数字", "nombre"],
+["로 보여요.", "is shown.", "viene mostrato.", "で表示されます。", "显示。", "s'affiche."],
+  ];
+  ROWS.forEach(([ko, en, it, ja, zh, fr]) => { X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; X.ui.push([ko, ja, en]); });
+  const addP = (L, rows) => { X.patl[L] = (X.patl[L] || []).concat(rows); };
+  addP("fr", [[/^✓ 키 등록됨 \((.+)\)$/, "✓ Clé enregistrée ($1)"], [/^지금 ([\d,]+)병 — (.+)$/, "Actuellement : $1 bouteille(s) — $2"], [/^외 ([\d,]+)$/, "+ $1 autres"]]);
+  addP("en", [[/^✓ 키 등록됨 \((.+)\)$/, "✓ Key saved ($1)"], [/^지금 ([\d,]+)병 — (.+)$/, "Now: $1 bottles — $2"], [/^외 ([\d,]+)$/, "+ $1 more"]]);
+  addP("it", [[/^✓ 키 등록됨 \((.+)\)$/, "✓ Chiave salvata ($1)"], [/^지금 ([\d,]+)병 — (.+)$/, "Ora: $1 bottiglie — $2"], [/^외 ([\d,]+)$/, "+ altri $1"]]);
+  addP("ja", [[/^✓ 키 등록됨 \((.+)\)$/, "✓ キー登録済み ($1)"], [/^지금 ([\d,]+)병 — (.+)$/, "現在 $1本 — $2"], [/^외 ([\d,]+)$/, "ほか $1"]]);
+  addP("zh", [[/^✓ 키 등록됨 \((.+)\)$/, "✓ 已保存密钥 ($1)"], [/^지금 ([\d,]+)병 — (.+)$/, "当前 $1瓶 — $2"], [/^외 ([\d,]+)$/, "等 $1 个"]]);
+})();
