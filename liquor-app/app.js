@@ -800,7 +800,7 @@ function setChrome(tab, title, back = false) {
   const home = !back && title != null && !!tabIco;
   if (home) h1.innerHTML = "";
   document.documentElement.dataset.home = home ? "1" : "0";
-  document.documentElement.dataset.d2 = store.get("d2", false) ? "1" : "0";   // v283: '술 먼저' 새 디자인 시안
+  document.documentElement.dataset.d2 = store.get("d2", true) ? "1" : "0";   // v283: '술 먼저' 새 디자인 시안
   $("#backBtn").classList.toggle("hidden", !back);
   window.scrollTo(0, 0);
 }
@@ -816,7 +816,7 @@ function render() {
       <button class="btn block" id="errReload">새로고침</button></div>`;
     $("#errReload").onclick = () => location.reload();
   }
-  if (store.get("d2", false)) view.querySelectorAll(".hero2 .h2-tag").forEach((g) => {   // v287 시안: 영어 머리말 → 우리말
+  if (store.get("d2", true)) view.querySelectorAll(".hero2 .h2-tag").forEach((g) => {   // v287 시안: 영어 머리말 → 우리말
     const MAP = { "Ranking": "랭킹", "Pairing Guide": "페어링 원칙", "My Cellar": "셀러" }, s = g.textContent.trim();
     const m = s.match(/^[A-Za-z][A-Za-z &]* · (.+)$/);
     g.textContent = MAP[s] ? t(MAP[s]) : m ? m[1] : s;
@@ -1090,7 +1090,7 @@ function tipRoom(box, tip) {
 /* ───────── 검색(홈) ───────── */
 function renderSearch(q) {
   setChrome("search", "술 먼저");
-  const D2 = store.get("d2", false);
+  const D2 = store.get("d2", true);
   view.innerHTML = D2 ? `
     <section class="home-hero d2-hero">
       <div class="d2-top"><span class="d2-eyebrow">${t("술 먼저")}</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></div>
@@ -1222,7 +1222,7 @@ function drawHome2(out) {
   bindItems(out);
 }
 function drawHome(out) {
-  if (store.get("d2", false)) return drawHome2(out);
+  if (store.get("d2", true)) return drawHome2(out);
   const recentAll = store.get("recent", []).map(findById).filter(Boolean);
   const rq = store.get(RQ_KEY, []);
   const due = CELLAR.dueSummary();
@@ -1979,7 +1979,7 @@ function renderSettings() {
       <div class="setlab">글자 크기</div>
       <div class="chips" id="fsize" style="margin:0;padding:0">${[[0.67, "아주 작게"], [0.8, "작게"], [1, "보통"], [1.12, "크게"], [1.25, "아주 크게"]].map(([k, v]) => `<button class="chip ${store.get("fs", 0.8) === k ? "active" : ""}" data-fs="${k}">${v}</button>`).join("")}</div>
       <div class="setlab">디자인 시안</div>
-      <div class="chips" id="d2Pick" style="margin:0;padding:0">${[[0, "기존 디자인"], [1, "새 시안"]].map(([k, v]) => `<button class="chip ${+store.get("d2", false) === k ? "active" : ""}" data-d2="${k}">${v}</button>`).join("")}</div>
+      <div class="chips" id="d2Pick" style="margin:0;padding:0">${[[0, "기존 디자인"], [1, "새 시안"]].map(([k, v]) => `<button class="chip ${+store.get("d2", true) === k ? "active" : ""}" data-d2="${k}">${v}</button>`).join("")}</div>
       <p class="hint" style="margin:12px 0 0">고르는 즉시 앱 전체에 적용돼요. 와인·사케 등 술 종류별 색은 구분을 위해 그대로 둡니다.</p>
     </div>
     <div class="panel" id="aiPanel">
@@ -2081,7 +2081,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v302";
+const APP_VERSION = "2026.11-v303";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;

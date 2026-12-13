@@ -623,7 +623,7 @@ export function setupCellar(ctx) {
       return `<div class="lg-tiles">${es.map(([k, L], i) => `<button class="lg-t" data-lgt="${i}" aria-haspopup="dialog">${rackBottle(null, null, domCol(L))}<span class="lg-n">${esc(k)}</span><small>${L.length}종 · ${qOf(L)}병</small></button>`).join("")}</div>
         <p class="hint" style="text-align:center;margin:6px 0 0">묶음을 누르면 말풍선에 병 목록이 열려요</p>`;
     }
-    const D2 = store.get("d2", false);   // v286: 새 디자인 시안
+    const D2 = store.get("d2", true);   // v286: 새 디자인 시안
     const heroD2 = `
       <section class="home-hero d2-hero d2-cellar">
         <div class="d2-top"><span class="d2-eyebrow">${SA().t("셀러")}</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></div>

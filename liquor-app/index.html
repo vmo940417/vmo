@@ -24,6 +24,80 @@
   <link rel="stylesheet" href="pairing.css" />
 </head>
 <body>
+  <!-- v303: 스플래시 — 삼겹살 술상 사진에 줌인·김·막 따른 잔의 물결 (약 2.2초, 누르면 건너뜀) -->
+  <style>
+    #splash { position: fixed; inset: 0; z-index: 100000; overflow: hidden; background: #120c08; color: #f7efe4; transition: opacity .45s ease, transform .45s ease; }
+    #splash.out { opacity: 0; transform: scale(1.03); pointer-events: none; }
+    #splash .sp-stage { position: absolute; width: max(100vw, 67.1vh); aspect-ratio: 720 / 1073; left: calc((100vw - max(100vw, 67.1vh)) * .9); top: calc((100vh - max(100vh, 149.03vw)) * .5);
+      transform-origin: 70% 55%; animation: spZoom 2.8s cubic-bezier(.25,.6,.3,1) forwards; }
+    #splash .sp-stage img, #splash .sp-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #splash .sp-stage img { opacity: 0; animation: spIn .7s .05s ease-out forwards; filter: saturate(1.08) contrast(1.04); }
+    #splash .sp-shade { position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 85% 60% at 55% 45%, rgba(0,0,0,0) 40%, rgba(10,6,3,.55) 100%), linear-gradient(180deg, rgba(10,6,3,.82) 0%, rgba(10,6,3,.35) 24%, rgba(10,6,3,0) 36%, rgba(10,6,3,0) 62%, rgba(10,6,3,.45) 100%); }
+    #splash .sp-quote { position: absolute; left: 0; right: 0; top: max(11vh, 64px); text-align: center; padding: 0 24px; text-shadow: 0 2px 18px rgba(0,0,0,.75); }
+    #splash .sp-q1 { font: 700 clamp(30px, 9vw, 40px)/1.2 "Nanum Myeongjo", "Noto Serif KR", "Noto Serif CJK KR", serif; letter-spacing: -.01em; color: #fbf3e6; opacity: 0; animation: spUp .8s .15s cubic-bezier(.2,.8,.2,1) forwards; }
+    #splash .sp-q2 { margin-top: 12px; font: 500 clamp(17px, 5vw, 21px)/1.4 "Nanum Myeongjo", "Noto Serif KR", "Noto Serif CJK KR", serif; color: #ecd9b8; opacity: 0; animation: spUp .8s .5s cubic-bezier(.2,.8,.2,1) forwards; }
+    #splash .sp-brand { position: absolute; left: 0; right: 0; bottom: max(9vh, 56px); text-align: center; padding: 0 24px; }
+    #splash .sp-eye { font: 600 11px/1 "Pretendard Variable", Pretendard, system-ui, sans-serif; letter-spacing: .42em; color: #d8b77a; opacity: 0; animation: spUp .7s 1.35s cubic-bezier(.2,.8,.2,1) forwards; }
+    #splash .sp-line { width: 0; height: 1px; margin: 12px auto 14px; background: linear-gradient(90deg, transparent, #d8b77a, transparent); animation: spLine .8s 1.45s ease-out forwards; }
+    #splash .sp-t { font: 800 clamp(40px, 12vw, 56px)/1.05 "Pretendard Variable", Pretendard, system-ui, sans-serif; letter-spacing: -.03em; text-shadow: 0 4px 24px rgba(0,0,0,.6); opacity: 0; animation: spUp .8s 1.55s cubic-bezier(.2,.8,.2,1) forwards; }
+    #splash .sp-s-unused { margin-top: 10px; font: 500 15px/1.4 "Pretendard Variable", Pretendard, system-ui, sans-serif; color: #e6d3bd; opacity: 0; animation: spUp .8s 1.5s cubic-bezier(.2,.8,.2,1) forwards; }
+    #splash .sp-steam path { fill: none; stroke: #fff; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: center bottom; filter: url(#spBlur); animation: spSteam 2.2s ease-out infinite; }
+    #splash .sp-steam path:nth-child(2) { animation-delay: .5s; } #splash .sp-steam path:nth-child(3) { animation-delay: 1s; } #splash .sp-steam path:nth-child(4) { animation-delay: 1.5s; }
+    #splash .sp-fire { mix-blend-mode: screen; transform-box: fill-box; transform-origin: center; animation: spFire .45s ease-in-out infinite alternate; }
+    #splash .sp-pop { fill: #fff3d6; opacity: 0; transform-box: fill-box; transform-origin: center; animation: spPop .9s ease-out infinite; }
+    #splash .sp-pour { transform-box: fill-box; transform-origin: top; transform: scaleY(0); animation: spPour .35s .55s ease-out forwards, spPourEnd .4s 2.15s ease-in forwards; }
+    #splash .sp-rip { fill: none; stroke: #f0b8a8; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; animation: spRip 1s .85s ease-out 3; }
+    #splash .sp-drops circle { opacity: 0; transform-box: fill-box; transform-origin: center; animation: spDrop .6s .9s ease-out 3; }
+    #splash .sp-drops circle:nth-child(2) { animation-delay: 1.15s; } #splash .sp-drops circle:nth-child(3) { animation-delay: 1.4s; }
+    @keyframes spDrop { 0% { opacity: 0; transform: translateY(6px) scale(.5); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateY(-12px) scale(1); } }
+    #splash .sp-glint { opacity: 0; transform-box: fill-box; animation: spGlint 1s 2.05s ease-out forwards; }
+    @keyframes spZoom { from { transform: scale(1.0); } to { transform: scale(1.14); } }
+    @keyframes spIn { to { opacity: 1; } }
+    @keyframes spUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @keyframes spLine { to { width: 120px; } }
+    @keyframes spSteam { 0% { opacity: 0; transform: translateY(10px) scale(.8, .7); } 30% { opacity: .32; } 100% { opacity: 0; transform: translateY(-70px) scale(1.25, 1.2); } }
+    @keyframes spFire { from { opacity: .35; } to { opacity: .6; } }
+    @keyframes spPop { 0% { opacity: 0; transform: scale(.3); } 25% { opacity: .95; } 100% { opacity: 0; transform: translateY(-14px) scale(1.1); } }
+    @keyframes spPour { to { transform: scaleY(1); } }
+    @keyframes spPourEnd { from { transform: scaleY(1); opacity: 1; } to { transform: scaleY(1) translateY(60px); opacity: 0; } }
+    @keyframes spRip { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.4); } }
+    @keyframes spGlint { 0% { opacity: 0; transform: translateX(-16px); } 40% { opacity: .85; } 100% { opacity: 0; transform: translateX(16px); } }
+    @media (prefers-reduced-motion: reduce) { #splash *, #splash .sp-stage { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; } }
+  </style>
+  <div id="splash" aria-hidden="true">
+    <div class="sp-stage">
+      <img src="bg/pair.webp" alt="" decoding="async" fetchpriority="high" />
+      <svg viewBox="0 0 720 1073" preserveAspectRatio="none">
+        <defs>
+          <filter id="spBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+          <radialGradient id="spFireG"><stop offset="0" stop-color="#ff8a2a" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="spPourG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d0a15"/><stop offset=".4" stop-color="#8e2238"/><stop offset=".55" stop-color="#d77b8c"/><stop offset=".7" stop-color="#8e2238"/><stop offset="1" stop-color="#3d0a15"/></linearGradient>
+          <linearGradient id="spPourFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff"/></linearGradient>
+          <mask id="spPourM"><rect x="600" y="300" width="60" height="330" fill="url(#spPourFade)"/></mask>
+          <filter id="spSoft"><feGaussianBlur stdDeviation="1.2"/></filter>
+        </defs>
+        <ellipse class="sp-fire" cx="370" cy="560" rx="190" ry="70" fill="url(#spFireG)"/>
+        <g class="sp-steam" stroke-width="14"><path d="M300 430 q-22 -40 0 -80 q22 -40 0 -80"/><path d="M370 410 q-22 -40 0 -80 q22 -40 0 -80"/><path d="M440 430 q-22 -40 0 -80 q22 -40 0 -80"/><path d="M335 440 q-22 -40 0 -80 q22 -40 0 -80"/></g>
+        <circle class="sp-pop" cx="300" cy="455" r="3.4"/><circle class="sp-pop" cx="402" cy="440" r="3" style="animation-delay:.3s"/><circle class="sp-pop" cx="350" cy="500" r="3.2" style="animation-delay:.6s"/><circle class="sp-pop" cx="452" cy="480" r="2.8" style="animation-delay:.45s"/><circle class="sp-pop" cx="268" cy="500" r="2.6" style="animation-delay:.75s"/>
+        <g class="sp-drops" fill="#c9566c"><circle cx="618" cy="622" r="2.6"/><circle cx="648" cy="618" r="2.2"/><circle cx="626" cy="612" r="1.8"/></g>
+        <ellipse class="sp-rip" cx="632" cy="630" rx="34" ry="7" filter="url(#spSoft)"/><ellipse class="sp-rip" cx="632" cy="630" rx="34" ry="7" filter="url(#spSoft)" style="animation-delay:1.3s"/>
+      </svg>
+    </div>
+    <div class="sp-shade"></div>
+    <div class="sp-quote" id="spQuote"><div class="sp-q1">술도 음식이다</div><div class="sp-q2">맛있게 술 드세요</div></div>
+  </div>
+  <script>
+    (function () {
+      var s = document.getElementById("splash"); if (!s) return;
+      try { if (navigator.webdriver || sessionStorage.getItem("sulsajeon.splashed")) { s.remove(); return; } sessionStorage.setItem("sulsajeon.splashed", "1"); } catch (e) {}
+      try { var l = JSON.parse(localStorage.getItem("sulsajeon.lang") || '"ko"'); var n = { ja: "今宵の酒肴", en: "Drinking Table", fr: "La Table à Boire", it: "La Tavola da Bere", zh: "今宵酒桌" }[l];
+        if (n) { document.getElementById("spQuote").remove(); } } catch (e) {}
+      var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function out() { if (!s.isConnected || s.classList.contains("out")) return; s.classList.add("out"); setTimeout(function () { s.remove(); }, 460); }
+      setTimeout(out, reduce ? 1400 : 2200); s.addEventListener("click", out);
+    })();
+  </script>
   <div id="bgPhoto" aria-hidden="true"></div>
   <header class="topbar">
     <button class="back hidden" id="backBtn" aria-label="뒤로">‹</button>

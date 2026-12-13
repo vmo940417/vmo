@@ -235,7 +235,7 @@ function renderPair() {
     const occ = (DATA.occasions || []).includes(queryParam("o")) ? queryParam("o") : "";
     const occTab = !!occ || queryParam("t") === "occ";
     const cat = occTab ? "" : CUISINES.includes(queryParam("c")) ? queryParam("c") : (catMode ? CUISINES[0] : "");
-    const D2 = A().store.get("d2", false);   // v284: 새 디자인 시안
+    const D2 = A().store.get("d2", true);   // v284: 새 디자인 시안
     const hero = D2 ? `
       <section class="home-hero d2-hero ${food || catMode ? "compact" : ""}">
         <div class="d2-top"><span class="d2-eyebrow">${t("음식 먼저")}</span><button type="button" class="h2-gear" aria-label="설정">${document.querySelector("#setBtn svg")?.outerHTML || ""}</button></div>
