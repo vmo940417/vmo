@@ -2014,7 +2014,7 @@ function renderSettings() {
     ${badgePanelHTML()}
     <div class="panel">
       <h3>데이터</h3>
-      <p class="hint" style="margin-top:0">앱 버전 ${APP_VERSION} · 수록 ${DB.length.toLocaleString()}종 · 내가 수정한 술 ${nEdit}건 · 내가 저장한 술 ${nUser}건</p>
+      <p class="hint" style="margin-top:0">앱 버전 ${APP_VERSION} · 수록 ${DB.length.toLocaleString()}종 · 내가 수정한 술 ${nEdit}건 · 내가 저장한 술 ${nUser}건 · <a href="privacy.html">개인정보처리방침</a></p>
       <div class="setlab" style="margin-top:4px">백업 · 복원</div>
       <p class="hint" style="margin-top:0">셀러·시음 기록·내가 고친 술·저장한 술·최근 기록·화면 설정이 모두 <b>이 휴대폰에만</b> 저장돼요. 폰을 바꾸거나 앱을 다시 설치하기 전에 백업 파일을 저장해 두세요.${(() => { const b = CELLAR.backupStats?.(); return b ? ` <br>지금: 셀러 ${b.bottles}종 · 시음 기록 ${b.log}회` : ""; })()}</p>
       <button class="btn block" id="bkSave">전체 백업 파일 저장</button>
@@ -2116,7 +2116,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v327";
+const APP_VERSION = "2026.11-v328";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;

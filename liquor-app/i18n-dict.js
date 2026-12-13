@@ -3484,3 +3484,12 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   ];
   PH.forEach(([ko, en, it, ja, zh, fr]) => { X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; X.ui.push([ko, ja, en]); });
 })();
+
+/* v328: 개인정보처리방침 링크 */
+(() => {
+  const X = window.I18N_X;
+  X.ui.push(["개인정보처리방침", "プライバシーポリシー", "Privacy policy"]);
+  X.ml.fr["개인정보처리방침"] = "Politique de confidentialité";
+  X.ml.it["개인정보처리방침"] = "Informativa sulla privacy";
+  X.ml.zh["개인정보처리방침"] = "隐私政策";
+})();
