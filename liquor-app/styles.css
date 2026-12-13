@@ -1443,3 +1443,9 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 .sc-pulse { animation: scPulse 1.1s ease-in-out 3; position: relative; z-index: 1; }
 @keyframes scPulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 0%, transparent); transform: scale(1.04); } }
 @media (prefers-reduced-motion: reduce) { .sc-pulse { animation: none; outline: 3px solid var(--accent); } }
+
+/* v321: 설정 톱니 버튼 1.3배 (모든 탭 + 설정 화면 상단) */
+.hero2 .h2-gear, .h2-top .h2-gear { width: 44px; height: 44px; border-radius: 13px; }
+.h2-row .h2-gear, .d2-top .h2-gear { width: 52px; height: 52px; border-radius: 16px; }
+.topbar .gear { width: 44px; height: 44px; }
+.h2-gear svg, .topbar .gear svg { width: 29px !important; height: 29px !important; }
