@@ -538,8 +538,8 @@
 
   /* ── 독일 · 오스트리아 · 기타 ── */
   W("whiteCrisp", "독일", [
-    ["에곤 뮐러 샤르츠호프베르거 카비넷", "Egon Müller Scharzhofberger Riesling Kabinett", "화이트 · 리슬링 카비넷", 8, "모젤 자르", "Egon Müller", 250000, "Riesling"],
-    ["에곤 뮐러 샤르츠호프베르거 슈페트레제", "Egon Müller Scharzhofberger Riesling Spätlese", "화이트 · 리슬링 슈페트레제", 8, "모젤 자르", "Egon Müller", 450000, "Riesling"],
+    ["에곤 뮐러 샤르츠호프베르거 카비넷", "Egon Müller Scharzhofberger Riesling Kabinett", "화이트 · 리슬링 카비넷", 8, "모젤 자르", "Egon Müller", 330000, "Riesling"],
+    ["에곤 뮐러 샤르츠호프베르거 슈페트레제", "Egon Müller Scharzhofberger Riesling Spätlese", "화이트 · 리슬링 슈페트레제", 8, "모젤 자르", "Egon Müller", 480000, "Riesling"],
     ["J.J. 프륌 벨레너 조넨우어 카비넷", "J.J. Prüm Wehlener Sonnenuhr Riesling Kabinett", "화이트 · 리슬링 카비넷", 8, "모젤", "Joh. Jos. Prüm", 80000, "Riesling"],
     ["J.J. 프륌 벨레너 조넨우어 슈페트레제", "J.J. Prüm Wehlener Sonnenuhr Riesling Spätlese", "화이트 · 리슬링 슈페트레제", 8, "모젤", "Joh. Jos. Prüm", 110000, "Riesling"],
     ["닥터 루젠 에르데너 트렙헨 카비넷", "Dr. Loosen Erdener Treppchen Riesling Kabinett", "화이트 · 리슬링 카비넷", 8.5, "모젤", "Weingut Dr. Loosen", 45000, "Riesling"],

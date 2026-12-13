@@ -115,7 +115,6 @@
     ["워릭 더 퍼스트 레이디 샤르도네","Warwick The First Lady Chardonnay","화이트 · 샤르도네",13.5,"남아프리카공화국","스텔렌보스","Warwick",28000,"Chardonnay","whiteCrisp"],
     ["스파이어 21 게이블스 슈냉 블랑","Spier 21 Gables Chenin Blanc","화이트 · 슈냉 블랑",13,"남아프리카공화국","스텔렌보스","Spier",40000,"Chenin Blanc","whiteCrisp"],
     ["스파이어 시그니처 슈냉 블랑","Spier Signature Chenin Blanc","화이트 · 슈냉 블랑",13,"남아프리카공화국","스텔렌보스","Spier",18000,"Chenin Blanc","whiteCrisp"],
-    ["바인구트 에곤 뮐러 샤르츠호프베르거 리슬링 QbA","Weingut Egon Müller Scharzhofberger Riesling QbA","화이트 · 리슬링",11.5,"독일","자르","Weingut Egon Müller",50000,"Riesling","whiteCrisp"],
     ["바인구트 프리츠 하크 브라우네베르거 유퍼 존넨우어 카비네트","Weingut Fritz Haag Brauneberger Juffer Sonnenuhr Kabinett","화이트 · 리슬링",11.5,"독일","모젤","Weingut Fritz Haag",50000,"Riesling","whiteCrisp"],
     ["바인구트 젤바흐 오스터 첼팅거 힘멜라이히 슈패트레제","Weingut Selbach-Oster Zeltinger Himmelreich Spätlese","화이트 · 리슬링",11.5,"독일","모젤","Weingut Selbach-Oster",40000,"Riesling","whiteCrisp"],
     ["바인구트 폰 슈베르트 막시민 그륀하우스 압츠베르크 리슬링 슈패트레제","Weingut von Schubert Maximin Grünhaus Abtsberg Riesling Spätlese","화이트 · 리슬링",11.5,"독일","루버","Weingut von Schubert Maximin Grünhaus",60000,"Riesling","whiteCrisp"],

@@ -600,7 +600,7 @@
   ]);
   P(R, "에곤 뮐러", "Egon Müller", DE, "독일 모젤 자르", "Egon Müller", [
     ["샤르츠호프 리슬링 카비넷", "Scharzhof Riesling Kabinett", WHT("리슬링 카비넷"), 8, 90000, RI, W],
-    ["샤르츠호프베르거 리슬링 아우슬레제", "Scharzhofberger Riesling Auslese", WHT("리슬링 아우슬레제"), 8, 300000, RI, SW],
+    ["샤르츠호프베르거 리슬링 아우슬레제", "Scharzhofberger Riesling Auslese", WHT("리슬링 아우슬레제"), 8, 1100000, RI, SW],
   ]);
   P(R, "라이츠", "Leitz", DE, "독일 라인가우", "Weingut Josef Leitz", [
     ["뤼데스하이머 베르크 슐로스베르크 리슬링", "Rüdesheimer Berg Schlossberg Riesling Spätlese", WHT("리슬링 슈페트레제"), 8, 55000, RI, W],
