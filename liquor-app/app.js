@@ -2080,7 +2080,8 @@ const HOWTO = [
 ];
 function renderHowto() {
   setChrome("settings", "앱 사용법", true);
-  const fig = ([f, cap], i) => `<figure class="ht-fig"><button type="button" class="ht-img" data-img="howto/${f}.webp" aria-label="크게 보기"><img src="howto/${f}.webp" alt="${esc(cap)}" loading="${i < 2 ? "eager" : "lazy"}" width="540" height="1169" /></button><figcaption>${esc(t(cap))}</figcaption></figure>`;
+  const HT_DIR = ["ja", "fr", "en", "it", "zh"].includes(LANG) ? `howto/${LANG}/` : "howto/";   // v317: 언어별 캡처본 (없으면 한국어)
+  const fig = ([f, cap], i) => `<figure class="ht-fig"><button type="button" class="ht-img" data-img="${HT_DIR}${f}.webp" aria-label="크게 보기"><img src="${HT_DIR}${f}.webp" alt="${esc(cap)}" loading="${i < 2 ? "eager" : "lazy"}" width="540" height="1169" /></button><figcaption>${esc(t(cap))}</figcaption></figure>`;
   view.innerHTML = `<p class="hint ht-lead">화면 사진의 <b class="ht-n">①</b> 표시를 따라 해 보세요. 사진을 누르면 크게 볼 수 있어요.</p>
     <nav class="ht-nav">${HOWTO.map(([k, h]) => `<button type="button" data-j="${k}">${esc(t(h.split(" — ")[0]))}</button>`).join("")}</nav>
     ${HOWTO.map(([k, h, figs, tip, link], si) => `<section class="ht-step" id="ht-${k}"><h3><span>${si + 1}</span>${esc(t(h))}</h3>
@@ -2106,7 +2107,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v316";
+const APP_VERSION = "2026.11-v317";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
