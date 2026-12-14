@@ -31,6 +31,7 @@ const store = {
   set(k, v) { try { localStorage.setItem("sulsajeon." + k, JSON.stringify(v)); } catch {} },
   del(k) { try { localStorage.removeItem("sulsajeon." + k); } catch {} },
 };
+if (store.get("d2", true) === false) store.del("d2");   // v334: 디자인 시안 선택지 제거 — 예전에 '기존 디자인'을 고른 사람도 현재 디자인으로
 function toast(msg) {
   const t = $("#toast"); t.textContent = msg; t.classList.remove("hidden");
   t.onclick = () => t.classList.add("hidden");   // 눌러서 닫기
@@ -1956,7 +1957,7 @@ const SET_IC = { "앱 사용법": "📖", "화면 언어": "🌐", "화면 스�
 function settingsTips(reopen) {
   const panels = [...view.querySelectorAll(":scope > .panel")]; if (!panels.length) return;
   const sum = (title, p) => title === "화면 언어" ? (p.querySelector("#langPick option:checked")?.textContent || "")
-    : title === "화면 스타일" ? [p.querySelector(".stylepick.active")?.textContent, p.querySelector("#theme .chip.active")?.textContent, p.querySelector("#d2Pick .chip.active")?.textContent].filter(Boolean).map((x) => x.trim()).join(" · ")
+    : title === "화면 스타일" ? [p.querySelector(".stylepick.active")?.textContent, p.querySelector("#theme .chip.active")?.textContent].filter(Boolean).map((x) => x.trim()).join(" · ")
     : title.startsWith("사진 검색 AI") ? (geminiKey() ? "키 등록됨" : "키 없음 — 구글 렌즈 방식")
     : title === "앱 사용법" ? "화면 사진으로 보는 기능 안내" : title === "데이터" ? `백업·복원 · 앱 버전 ${APP_VERSION}` : title === "검색 팁" ? "초성 · 일부 글자 · 섞어서" : title === "아이콘 배지" ? (store.get("badge", false) ? `켜짐 · 서둘러 마실 술 ${CELLAR.dueSummary().soon}병` : "꺼짐 — 서둘러 마실 술을 아이콘에 표시") : "";
   const list = document.createElement("div"); list.className = "set-list";
@@ -1994,8 +1995,6 @@ function renderSettings() {
       <div class="chips" id="theme" style="margin:0;padding:0">${[["system", "시스템 따라"], ["light", "라이트"], ["dark", "다크"]].map(([k, v]) => `<button class="chip ${store.get("theme", "system") === k ? "active" : ""}" data-t="${k}">${v}</button>`).join("")}</div>
       <div class="setlab">글자 크기</div>
       <div class="chips" id="fsize" style="margin:0;padding:0">${[[0.67, "아주 작게"], [0.8, "작게"], [1, "보통"], [1.12, "크게"], [1.25, "아주 크게"]].map(([k, v]) => `<button class="chip ${store.get("fs", 0.8) === k ? "active" : ""}" data-fs="${k}">${v}</button>`).join("")}</div>
-      <div class="setlab">디자인 시안</div>
-      <div class="chips" id="d2Pick" style="margin:0;padding:0">${[[0, "기존 디자인"], [1, "새 시안"]].map(([k, v]) => `<button class="chip ${+store.get("d2", true) === k ? "active" : ""}" data-d2="${k}">${v}</button>`).join("")}</div>
       <p class="hint" style="margin:12px 0 0">고르는 즉시 앱 전체에 적용돼요. 와인·사케 등 술 종류별 색은 구분을 위해 그대로 둡니다.</p>
     </div>
     <div class="panel" id="aiPanel">
@@ -2055,7 +2054,6 @@ function renderSettings() {
     toast(rs.some(Boolean) ? "연결됐어요 — 응답 시간은 아래에 표시돼요" : "두 모델 모두 응답하지 않았어요 — 아래 내용을 알려 주세요");
     b.disabled = false; b.textContent = "키 확인하기";
   });
-  $("#d2Pick").onclick = (e) => { const b = e.target.closest("[data-d2]"); if (b) { store.set("d2", b.dataset.d2 === "1"); renderSettings(); toast(b.dataset.d2 === "1" ? "모든 화면이 새 시안으로 바뀌었어요" : "기존 디자인으로 돌아왔어요"); } };
   $("#theme").onclick = (e) => { const b = e.target.closest("[data-t]"); if (b) { store.set("theme", b.dataset.t); renderSettings(); applyTheme(); } };
   $("#badgePick").onclick = (e) => { const b = e.target.closest("[data-b]"); if (b) setBadge(b.dataset.b === "1"); };
   $("#bkSave").onclick = () => CELLAR.exportAll();
@@ -2116,7 +2114,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v333";
+const APP_VERSION = "2026.11-v334";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
