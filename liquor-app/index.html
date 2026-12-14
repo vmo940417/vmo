@@ -56,6 +56,16 @@
     @keyframes spZoom { from { transform: scale(1.0); } to { transform: scale(1.14); } }
     @keyframes spIn { to { opacity: 1; } }
     @keyframes spUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    /* v332: 멘트 움직임 — 첫 줄은 글자마다 차례로 떠오르고, 둘째 줄 뒤 '!!'가 톡 튀며, 전체가 천천히 떠오른다 */
+    #splash .sp-quote { animation: spFloat 3.2s ease-in-out forwards; }
+    #splash .sp-q1 { opacity: 1; animation: none; }
+    #splash .sp-q1 .ch { display: inline-block; opacity: 0; animation: spCh .6s calc(.15s + var(--i) * .08s) cubic-bezier(.2,.8,.2,1) forwards; }
+    #splash .sp-q2 { animation-delay: .9s; }
+    #splash .sp-q2 .bang { display: inline-block; opacity: 0; transform-origin: 50% 80%; animation: spBang .55s 1.6s cubic-bezier(.3,1.6,.5,1) forwards, spWiggle .5s 2.2s ease-in-out 2; }
+    @keyframes spCh { from { opacity: 0; transform: translateY(20px) scale(.85); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+    @keyframes spBang { from { opacity: 0; transform: scale(0) rotate(-20deg); } to { opacity: 1; transform: scale(1); } }
+    @keyframes spWiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-10deg) scale(1.1); } 75% { transform: rotate(10deg) scale(1.1); } }
+    @keyframes spFloat { from { transform: translateY(6px) scale(.98); } to { transform: translateY(-8px) scale(1.03); } }
     @keyframes spLine { to { width: 120px; } }
     @keyframes spSteam { 0% { opacity: 0; transform: translateY(10px) scale(.8, .7); } 30% { opacity: .32; } 100% { opacity: 0; transform: translateY(-70px) scale(1.25, 1.2); } }
     @keyframes spFire { from { opacity: .35; } to { opacity: .6; } }
@@ -86,7 +96,7 @@
       </svg>
     </div>
     <div class="sp-shade"></div>
-    <div class="sp-quote" id="spQuote"><div class="sp-q1">술도 음식입니다</div><div class="sp-q2">맛있게 술 드세요 !!</div></div>
+    <div class="sp-quote" id="spQuote"><div class="sp-q1"><span class="ch" style="--i:0">술</span><span class="ch" style="--i:1">도</span> <span class="ch" style="--i:3">음</span><span class="ch" style="--i:4">식</span><span class="ch" style="--i:5">입</span><span class="ch" style="--i:6">니</span><span class="ch" style="--i:7">다</span></div><div class="sp-q2">맛있게 술 드세요 <span class="bang">!!</span></div></div>
   </div>
   <script>
     (function () {
