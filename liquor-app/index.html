@@ -86,7 +86,7 @@
       </svg>
     </div>
     <div class="sp-shade"></div>
-    <div class="sp-quote" id="spQuote"><div class="sp-q1">술도 음식이다</div><div class="sp-q2">맛있게 술 드세요</div></div>
+    <div class="sp-quote" id="spQuote"><div class="sp-q1">술도 음식입니다</div><div class="sp-q2">맛있게 술 드세요~~</div></div>
   </div>
   <script>
     (function () {
@@ -96,7 +96,7 @@
         if (n) { document.getElementById("spQuote").remove(); } } catch (e) {}
       var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       function out() { if (!s.isConnected || s.classList.contains("out")) return; s.classList.add("out"); setTimeout(function () { s.remove(); }, 460); }
-      setTimeout(out, reduce ? 1400 : 2200); s.addEventListener("click", out);
+      setTimeout(out, reduce ? 1400 : 3000); s.addEventListener("click", out);
     })();
   </script>
   <div id="bgPhoto" aria-hidden="true"></div>
