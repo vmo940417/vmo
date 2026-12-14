@@ -63,7 +63,7 @@
   const ask = () => {
     g.innerHTML = `<div class="ag-card">
       <div class="ag-mark" aria-hidden="true">🍶</div>
-      <div class="ag-eye">TODAY'S TABLE</div><div class="ag-line"></div>
+      <div class="ag-eye">DRINKING TABLE</div><div class="ag-line"></div>
       <h2 id="agQ">${t.q}</h2><p>${t.p}</p>
       <button type="button" class="ag-yes" id="agYes">${t.yes}</button>
       <button type="button" class="ag-no" id="agNo">${t.no}</button>
