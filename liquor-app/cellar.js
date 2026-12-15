@@ -582,6 +582,7 @@ export function setupCellar(ctx) {
   }
 
   function renderCellar(bid, arg, qs) {
+    if (bid === "soon") { SA().segOpen("cellar", "list"); ["cellar.c", "cellar.t"].forEach((x) => store.set(x, "all")); store.set("cellar.g.all", "none"); store.set("cellar.f", "soon"); bid = undefined; }   // v337: 알림·바로가기에서 '서둘러 마실 술' 목록으로
     if (bid === "dash") return renderDash();
     if (bid === "addmany") return addMany(qs);
     if (bid === "add") return quickAdd(arg, qs);
@@ -611,7 +612,8 @@ export function setupCellar(ctx) {
     const GFN = { cat: (b) => CATS[catOf(b)]?.ko || "기타", country: countryOf, grape: grapeOf, type: wineType, grade: gradeOf, vintage: (b) => b.vintage || "NV",
       region: (b) => (lc === "wine" ? `${countryOf(b)} · ${regionOf(b)}` : regionOf(b)) };
     const base = A.filter((b) => (lc === "all" || catOf(b) === lc) && (lt === "all" || wineType(b) === lt));
-    const fl = base.filter((b) => filt === "all" || statusOf(b).c === filt);
+    const isSoon = (b) => { const s = statusOf(b); return (s === ST.late || s === ST.past) && ["wine", "sake"].includes(itemOf(b)?.cat || b.cat || "wine"); };
+    const fl = base.filter((b) => filt === "all" || (filt === "soon" ? isSoon(b) : statusOf(b).c === filt));
     const key = { window: (b) => [statusOf(b).rank, windowOf(b).to || 9999], buy: (b) => [-(Date.parse(b.buyDate) || 0)], price: (b) => [-(wsVal(b) || (itemOf(b) && usdOf(itemOf(b))) || 0)], name: (b) => [nameOf(b)] }[sort] || ((b) => [0]);
     fl.sort((a, b) => { const x = key(a), y = key(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1; return 0; });
     function listHTML() {
@@ -664,7 +666,7 @@ export function setupCellar(ctx) {
       <div class="chips dchips" id="lcChips"><button class="chip ${lc === "all" ? "active" : ""}" data-lc="all">전체 <small>${n}</small></button>${[...catQ].map(([c, q]) => `<button class="chip ${lc === c ? "active" : ""}" data-lc="${c}">${CATS[c]?.emoji || ""} ${esc(CATS[c]?.ko || c)} <small>${q}</small></button>`).join("")}</div>
       ${lc === "wine" ? `<div class="chips dchips sub" id="ltChips"><button class="chip ${lt === "all" ? "active" : ""}" data-lt="all">와인 전체 <small>${qOf(WA)}</small></button>${[...typeQ].map(([t, q]) => `<button class="chip ${lt === t ? "active" : ""}" data-lt="${t}">${t} <small>${q}</small></button>`).join("")}</div>` : ""}
       <div class="chips dchips sub lgroup" id="lgChips">${GROUPS.map(([k, v]) => `<button class="chip ${lg === k ? "active" : ""}" data-lg="${k}">${v}</button>`).join("")}</div>
-      <div class="chips" id="cf">${[["all", "전체"], ["ready", "시음 적기"], ["aging", "숙성 중"], ["past", "지남"], ["any", "언제든"]].map(([k, v]) => `<button class="chip ${k === filt ? "active" : ""}" data-f="${k}">${v}</button>`).join("")}
+      <div class="chips" id="cf">${[["all", "전체"], ["soon", "서둘러 마실 술"], ["ready", "시음 적기"], ["aging", "숙성 중"], ["past", "지남"], ["any", "언제든"]].map(([k, v]) => `<button class="chip ${k === filt ? "active" : ""}" data-f="${k}">${v}</button>`).join("")}
 </div>
       <div class="chips" id="cs">${[["window", "적기순"], ["buy", "최근 구매"], ["price", "시세"], ["name", "이름"]].map(([k, v]) => `<button class="chip ${k === sort ? "active" : ""}" data-s="${k}">${v}</button>`).join("")}</div>
       <div id="clist">${listHTML()}</div></div>` : ""}
