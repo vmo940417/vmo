@@ -1147,6 +1147,9 @@ BLT 샌드위치|BLTサンド|BLT sandwich
 낙지찜|タコの蒸し煮|Braised octopus
 생태찜|スケトウダラの蒸し煮|Braised pollock
 가자미찜|カレイの蒸し煮|Braised flounder
+등뼈찜 (고추장)|豚背骨のコチュジャン煮込み|Gochujang-braised pork back bones
+등뼈찜 (간장)|豚背骨の醤油煮込み|Soy-braised pork back bones
+등뼈찜 (소금구이)|豚背骨の塩焼き|Salt-grilled pork back bones
 태국식 라임 생선찜|タイ風ライム蒸し魚|Thai-style lime steamed fish
 인도네시아식 바나나잎 생선찜|バナナの葉蒸し魚(ペペス・イカン)|Banana-leaf steamed fish (Pepes Ikan)
 도미 사카무시 (일본식 술찜)|鯛の酒蒸し|Sea bream sake-steamed
@@ -2481,6 +2484,9 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   A("낙지찜", "Poulpe braisé", "Polpo brasato", "炖章鱼");
   A("생태찜", "Lieu braisé", "Merluzzo bianco brasato", "炖明太鱼");
   A("가자미찜", "Plie braisée", "Passera brasata", "炖比目鱼");
+  A("등뼈찜 (고추장)", "Os de dos de porc braisés au gochujang", "Ossa di schiena di maiale brasate al gochujang", "辣酱炖猪脊骨");
+  A("등뼈찜 (간장)", "Os de dos de porc braisés à la sauce soja", "Ossa di schiena di maiale brasate alla salsa di soia", "酱油炖猪脊骨");
+  A("등뼈찜 (소금구이)", "Os de dos de porc grillés au sel", "Ossa di schiena di maiale alla griglia con sale", "盐烤猪脊骨");
   A("만두전골", "Hotpot aux raviolis", "Stufato di ravioli", "饺子火锅");
   A("불고기전골", "Hotpot de bulgogi", "Stufato di bulgogi", "烤肉火锅");
   A("소고기전골", "Hotpot de bœuf", "Stufato di manzo", "牛肉火锅");
