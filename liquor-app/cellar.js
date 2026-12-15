@@ -244,7 +244,8 @@ export function setupCellar(ctx) {
   };
   function bottleRow(b, extra = "") {
     const st = statusOf(b), w = windowOf(b), cat = catOf(b);
-    return `<button class="item cbtl" data-b="${esc(b.id)}">
+    const hurry = (st === ST.late || st === ST.past) && (cat === "wine" || cat === "sake");   // v338: 서둘러 마실 술은 카드에 음영
+    return `<button class="item cbtl${hurry ? " hurry" : ""}" data-b="${esc(b.id)}">
       ${b.photo ? `<img class="cthumb" src="${esc(b.photo)}" alt="" />` : `<span class="dot cat-${esc(cat)}">${bottle(cat)}</span>`}
       <span class="meta"><div class="name">${esc(nameOf(b))}${b.vintage ? ` <b class="vin">${esc(b.vintage)}</b>` : ""}</div>
         <div class="sub">${esc([b.size && b.size !== 750 ? (b.size >= 1000 ? b.size / 1000 + "L" : b.size + "ml") : "", b.loc].filter(Boolean).join(" · ") || placeOf(b))}</div>

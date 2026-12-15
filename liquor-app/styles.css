@@ -1449,3 +1449,8 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 .h2-row .h2-gear, .d2-top .h2-gear { width: 52px; height: 52px; border-radius: 16px; }
 .topbar .gear { width: 44px; height: 44px; }
 .h2-gear svg, .topbar .gear svg { width: 29px !important; height: 29px !important; }
+
+/* v338: 서둘러 마실 술 카드 음영 */
+.item.cbtl.hurry { background: linear-gradient(90deg, rgba(214,140,40,.20), rgba(214,140,40,.07) 60%); box-shadow: inset 4px 0 0 #d68c28, 0 1px 3px rgba(0,0,0,.05); }
+:root[data-theme="dark"] .item.cbtl.hurry { background: linear-gradient(90deg, rgba(214,140,40,.28), rgba(214,140,40,.08) 60%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .item.cbtl.hurry { background: linear-gradient(90deg, rgba(214,140,40,.28), rgba(214,140,40,.08) 60%); } }
