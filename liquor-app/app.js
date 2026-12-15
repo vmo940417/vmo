@@ -841,6 +841,10 @@ function renderRoute() {
       const hs = history.state; if (hs?.seg && hs.k) { SEG[hs.seg] = hs.k; SEGP[hs.seg] = 1; } } }   // v280: 상세에서 '뒤로' 오면 펼쳐 둔 칸을 다시 연다
   const [, route = "pair", a, b] = location.hash.split(/[\/?]/).map(decodeURIComponent);
   const qs = location.hash.split("?")[1] || "";
+  if ((route === "search" || route === "pair") && new URLSearchParams(qs).get("recent") === "1") {   // v339: 아이콘 꾹 누르기 › 최근 본 음식 / 최근 본 술 — 해당 목록을 바로 펼친다
+    history.replaceState(history.state, "", "#/" + route);
+    let n = 0; const open = () => { const el = document.querySelector(route === "pair" ? "#pRecRow, #pRecTile" : "#recRow, #home [data-k=recent], [data-pane-of=home]~* [data-k=recent], .segtabs [data-k=recent]"); if (el) el.click(); else if (++n < 12) setTimeout(open, 150); }; setTimeout(open, 150);
+  }
   applyTheme();
   $("#editSheet")?.remove();
   if (route === "item") return renderDetail(a, b || "overview");
@@ -2119,7 +2123,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v338";
+const APP_VERSION = "2026.11-v339";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
