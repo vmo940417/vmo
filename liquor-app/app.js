@@ -1552,13 +1552,17 @@ const STRIP_WORDS = /\s*(가격|최저가|추천|후기|리뷰|할인|구매|파
 function cleanQuery(q) { let s = q.trim(); for (let i = 0; i < 4; i++) s = s.replace(STRIP_WORDS, "").trim(); return s || q.trim(); }
 const simKey = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9가-힣぀-ヿ一-鿿]/g, "");
 
-async function wikiSearchLang(lang, q, strict) {
+const ORG_RE = /brewer|winery|wine\s?(?:maker|producer|estate)|distill|vineyard|sake|company|manufactur|producer|양조|주조|와이너리|증류|酒造|酒蔵|醸造|ワイナリー|蒸溜|蒸留/i;
+const PERSON_RE = /\b(?:actor|actress|singer|rapper|footballer|politician|born\s+\d|\(born)\b|배우|가수|\d{4}년\s*\d{1,2}월\s*\d{1,2}일\s*(?:~|-|출생|생)/i;
+const PLACEHOLDER_RE = /확인\s*필요|미상|불명|미확인|unknown|n\/a|없음|^-+$/i;
+async function wikiSearchLang(lang, q, strict, orgOnly) {
   const s = await getJSON(`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${enc(q)}&srlimit=4&format=json&origin=*`);
   const hits = (s?.query?.search || []).map((h) => h.title);
   const sums = await Promise.all(hits.map((t) => getJSON(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${enc(t.replace(/ /g, "_"))}`).catch(() => null)));
   for (const sum of sums) {
     if (!sum || sum.type === "disambiguation") continue;
     if (strict) { const a = simKey(sum.title), b = simKey(q); if (!(a.length >= 4 && (b.includes(a) || a.includes(b)))) continue; }
+    if (orgOnly) { const t = `${sum.description || ""} ${sum.extract || ""}`.slice(0, 400); if (!ORG_RE.test(t) || PERSON_RE.test(t)) continue; }
     else if (!DRINK_RE.test(`${sum.title} ${sum.description || ""} ${sum.extract || ""}`)) continue;
     return { lang, title: sum.title, desc: sum.description || "", extract: sum.extract || "", thumb: sum.thumbnail?.source, url: sum.content_urls?.mobile?.page || sum.content_urls?.desktop?.page, qid: sum.wikibase_item };
   }
@@ -1781,12 +1785,13 @@ async function findPhoto(it) {
     try { const w = await wikiSearchLang(lang, n, true); if (w?.thumb) return { src: w.thumb, cap: "사진: 위키백과", href: w.url }; } catch {}
   }
   if (it.en) { try { const h = await wikidataSearch(it.en, "en"); if (h) { const d = await wikidata(h.qid); if (d.image) return { src: d.image, cap: "사진: 위키미디어 공용", href: `https://www.wikidata.org/wiki/${h.qid}` }; } } catch {} }
-  if (it.producer) { try { const w = await wikiSearchLang("en", it.producer.split(/[,(]/)[0].trim(), true); if (w?.thumb) return { src: w.thumb, cap: `생산자 사진: ${w.title} (위키백과)`, href: w.url }; } catch {} }
+  const prod = String(it.producer || "").split(/[,(]/)[0].trim();
+  if (prod.length >= 3 && !PLACEHOLDER_RE.test(it.producer)) { try { const w = await wikiSearchLang("en", prod, true, true); if (w?.thumb) return { src: w.thumb, cap: `생산자 사진: ${w.title} (위키백과)`, href: w.url }; } catch {} }
   return null;
 }
 async function loadPhoto(it) {
   const fig = $("#photo"); if (!fig) return;
-  const key = "img." + it.id;
+  const key = "img2." + it.id;
   let ph = store.get(key);
   if (ph === undefined || (ph && ph.at && Date.now() - ph.at > 30 * 864e5)) {
     fig.classList.remove("hidden"); fig.classList.add("loading-photo");
@@ -1849,7 +1854,7 @@ function openEditor(it) {
       if (it.user) { const u = store.get("useritems", {}); u[it.id] = target; store.set("useritems", u); }
       else { const all = store.get("edits", {}); all[it.id] = { ...(all[it.id] || {}), ...f }; store.set("edits", all); }
     }
-    store.del("img." + target.id);
+    store.del("img2." + target.id);
     buildIndex(); close(); toast("저장했어요 — 다음 검색부터 반영됩니다");
     go(`#/item/${enc(target.id)}/overview`);
   };
@@ -2114,7 +2119,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v335";
+const APP_VERSION = "2026.11-v336";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
