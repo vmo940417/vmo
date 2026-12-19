@@ -1,0 +1,77 @@
+{
+  "name": "今宵の酒肴",
+  "short_name": "今宵の酒肴",
+  "description": "料理に合うお酒探しとお酒の情報検索 — ワイン・日本酒・ウイスキー・コニャック・中国酒・韓国酒のペアリング、解説、相場、評価",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#160d05",
+  "theme_color": "#160d05",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "./index.html",
+  "shortcuts": [
+    {
+      "name": "料理から",
+      "short_name": "料理から",
+      "url": "./index.html#/pair",
+      "icons": [
+        {
+          "src": "sc-pair.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "お酒から",
+      "short_name": "お酒から",
+      "url": "./index.html#/search",
+      "icons": [
+        {
+          "src": "sc-search.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "写真で検索",
+      "short_name": "写真で検索",
+      "url": "./index.html#/search?cam=1",
+      "icons": [
+        {
+          "src": "sc-photo.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "マイセラー",
+      "short_name": "マイセラー",
+      "url": "./index.html#/cellar",
+      "icons": [
+        {
+          "src": "sc-cellar.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

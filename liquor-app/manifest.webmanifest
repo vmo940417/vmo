@@ -1,0 +1,55 @@
+{
+  "name": "오늘술상",
+  "short_name": "오늘술상",
+  "description": "음식에 어울리는 술 찾기와 술 정보 검색 — 와인·사케·위스키·꼬냑·중국술·전통주의 페어링, 설명, 시세, 평가",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#160d05",
+  "theme_color": "#160d05",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "./index.html",
+  "shortcuts": [
+    {
+      "name": "최근 본 음식",
+      "short_name": "최근 본 음식",
+      "description": "최근 검색한 음식 다시 보기",
+      "url": "./index.html#/pair?recent=1",
+      "icons": [
+        {
+          "src": "sc-pair.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "최근 본 술",
+      "short_name": "최근 본 술",
+      "description": "최근 본 술 다시 보기",
+      "url": "./index.html#/search?recent=1",
+      "icons": [
+        {
+          "src": "sc-search.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

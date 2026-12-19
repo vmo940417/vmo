@@ -1,0 +1,77 @@
+{
+  "name": "La Table à Boire",
+  "short_name": "La Table à Boire",
+  "description": "Trouvez la boisson idéale pour votre plat : vins, sakés, whiskies, cognacs, baijiu et alcools coréens — accords, notes, prix et avis",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#160d05",
+  "theme_color": "#160d05",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "./index.html",
+  "shortcuts": [
+    {
+      "name": "Plat d'abord",
+      "short_name": "Plat d'abord",
+      "url": "./index.html#/pair",
+      "icons": [
+        {
+          "src": "sc-pair.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Boisson d'abord",
+      "short_name": "Boisson d'abord",
+      "url": "./index.html#/search",
+      "icons": [
+        {
+          "src": "sc-search.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Recherche photo",
+      "short_name": "Recherche photo",
+      "url": "./index.html#/search?cam=1",
+      "icons": [
+        {
+          "src": "sc-photo.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Ma cave",
+      "short_name": "Ma cave",
+      "url": "./index.html#/cellar",
+      "icons": [
+        {
+          "src": "sc-cellar.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

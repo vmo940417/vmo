@@ -1,0 +1,77 @@
+{
+  "name": "Drinking Table",
+  "short_name": "Drinking Table",
+  "description": "Find the right drink for your food and look up wine, sake, whisky, cognac, baijiu and Korean drinks — pairings, notes, prices and ratings",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#160d05",
+  "theme_color": "#160d05",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "./index.html",
+  "shortcuts": [
+    {
+      "name": "Food first",
+      "short_name": "Food first",
+      "url": "./index.html#/pair",
+      "icons": [
+        {
+          "src": "sc-pair.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Drink first",
+      "short_name": "Drink first",
+      "url": "./index.html#/search",
+      "icons": [
+        {
+          "src": "sc-search.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Photo search",
+      "short_name": "Photo search",
+      "url": "./index.html#/search?cam=1",
+      "icons": [
+        {
+          "src": "sc-photo.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "My cellar",
+      "short_name": "My cellar",
+      "url": "./index.html#/cellar",
+      "icons": [
+        {
+          "src": "sc-cellar.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

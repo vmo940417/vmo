@@ -1,0 +1,48 @@
+/* 술이 먼저야 대량 DB (25) — 아일랜드·잉글랜드 위스키 각 20종
+ * 도수는 대표값, 참고가(₩)는 근사치(추정).
+ */
+(() => {
+  const { rows } = window.BULK;
+  rows("whisky", "irish", [
+    ["레드브레스트 12년","Redbreast 12 Year Old Single Pot Still","싱글 팟 스틸",40,"아일랜드","코크 미들턴","Irish Distillers",110000,"맥아 보리/보리","irish"],
+    ["레드브레스트 러스타우 에디션","Redbreast Lustau Edition","싱글 팟 스틸",46,"아일랜드","코크 미들턴","Irish Distillers",150000,"맥아 보리/보리","irish"],
+    ["레드브레스트 27년","Redbreast 27 Year Old","싱글 팟 스틸",54.6,"아일랜드","코크 미들턴","Irish Distillers",2500000,"맥아 보리/보리","irish"],
+    ["레드브레스트 12년 캐스크 스트렝스","Redbreast 12 Year Old Cask Strength Batch","싱글 팟 스틸",58,"아일랜드","코크 미들턴","Irish Distillers",180000,"맥아 보리/보리","irish"],
+    ["레드브레스트 토니 포트 캐스크","Redbreast Tawny Port Cask Finish","싱글 팟 스틸",46,"아일랜드","코크 미들턴","Irish Distillers",200000,"맥아 보리/보리","irish"],
+    ["그린 스팟 샤토 레오빌 바톤","Green Spot Château Léoville Barton","싱글 팟 스틸",46,"아일랜드","코크 미들턴","Mitchell & Son",150000,"맥아 보리/보리","irish"],
+    ["레드 스팟 15년","Red Spot 15 Year Old","싱글 팟 스틸",46,"아일랜드","코크 미들턴","Mitchell & Son",350000,"맥아 보리/보리","irish"],
+    ["블루 스팟 7년","Blue Spot 7 Year Old","싱글 팟 스틸",58.7,"아일랜드","코크 미들턴","Mitchell & Son",400000,"맥아 보리/보리","irish"],
+    ["미들턴 데어 겔라크","Midleton Dair Ghaelach","싱글 팟 스틸",56.1,"아일랜드","코크 미들턴","Irish Distillers",450000,"맥아 보리/보리","irish"],
+    ["미들턴 베리 레어 빈티지 릴리스","Midleton Very Rare Vintage Release","블렌디드 아이리시",40,"아일랜드","코크 미들턴","Irish Distillers",350000,"맥아 보리","irish"],
+    ["메소드 앤 매드니스 싱글 팟 스틸","Method and Madness Single Pot Still","싱글 팟 스틸",46,"아일랜드","코크 미들턴","Irish Distillers",110000,"맥아 보리/보리","irish"],
+    ["파워스 쓰리 스왈로","Powers Three Swallow","싱글 팟 스틸",40,"아일랜드","코크 미들턴","Irish Distillers",90000,"맥아 보리/보리","irish"],
+    ["티링 21년 실버 리저브","Teeling 21 Year Old Silver Reserve","싱글 몰트",46,"아일랜드","더블린","Teeling Whiskey",700000,"맥아 보리","irish"],
+    ["티링 스타우트 캐스크","Teeling Stout Cask","블렌디드 아이리시",46,"아일랜드","더블린","Teeling Whiskey",70000,"맥아 보리","irish"],
+    ["티링 18년 골드 리저브","Teeling 18 Year Old Gold Reserve","싱글 몰트",46,"아일랜드","더블린","Teeling Whiskey",450000,"맥아 보리","irish"],
+    ["티링 원더스 오브 우드","Teeling Wonders of Wood","싱글 팟 스틸",50,"아일랜드","더블린","Teeling Whiskey",130000,"맥아 보리/보리","irish"],
+    ["티링 브라바존 시리즈","Teeling Brabazon Series","싱글 몰트",49.5,"아일랜드","더블린","Teeling Whiskey",200000,"맥아 보리","irish"],
+    ["티링 럼 캐스크","Teeling Rum Cask","블렌디드 아이리시",46,"아일랜드","더블린","Teeling Whiskey",75000,"맥아 보리","irish"],
+    ["딩글 싱글 팟 스틸","Dingle Single Pot Still","싱글 팟 스틸",46.5,"아일랜드","케리","Dingle Distillery",130000,"맥아 보리/보리","irish"],
+    ["딩글 싱글 몰트 배치 4","Dingle Single Malt Batch 4","싱글 몰트",46.5,"아일랜드","케리","Dingle Distillery",120000,"맥아 보리","irish"],
+    ["더 코츠월즈 파운더스 초이스","The Cotswolds Single Malt Founder's Choice","싱글 몰트",60.4,"잉글랜드","코츠월드","Cotswolds Distillery",130000,"맥아 보리","scotchLight"],
+    ["코츠월즈 피티드 캐스크","Cotswolds Peated Cask","싱글 몰트",59.1,"잉글랜드","코츠월드","Cotswolds Distillery",130000,"맥아 보리","scotchPeat"],
+    ["코츠월즈 버번 캐스크","Cotswolds Bourbon Cask","싱글 몰트",59.2,"잉글랜드","코츠월드","Cotswolds Distillery",120000,"맥아 보리","scotchLight"],
+    ["코츠월즈 쉐리 캐스크","Cotswolds Sherry Cask","싱글 몰트",59.3,"잉글랜드","코츠월드","Cotswolds Distillery",130000,"맥아 보리","scotchSherry"],
+    ["코츠월즈 리저브","Cotswolds Reserve","싱글 몰트",50,"잉글랜드","코츠월드","Cotswolds Distillery",110000,"맥아 보리","scotchLight"],
+    ["코츠월즈 오디세이 발리","Cotswolds Odyssey Barley","싱글 몰트",46,"잉글랜드","코츠월드","Cotswolds Distillery",110000,"맥아 보리","scotchLight"],
+    ["더 잉글리시 위스키 챕터 6","The English Whisky Co Chapter 6","싱글 몰트",46,"잉글랜드","노퍽","The English Distillery",90000,"맥아 보리","scotchLight"],
+    ["더 잉글리시 위스키 스모키","The English Whisky Co Smokey","싱글 몰트",43,"잉글랜드","노퍽","The English Distillery",100000,"맥아 보리","scotchPeat"],
+    ["더 잉글리시 싱글 몰트 클래식","The English Single Malt Classic","싱글 몰트",43,"잉글랜드","노퍽","The English Distillery",80000,"맥아 보리","scotchLight"],
+    ["더 잉글리시 위스키 챕터 11","The English Whisky Co Chapter 11","싱글 몰트",46,"잉글랜드","노퍽","The English Distillery",100000,"맥아 보리","scotchLight"],
+    ["더 잉글리시 위스키 10년 캐스크 스트렝스","The English Whisky Co 10 Year Old Cask Strength","싱글 몰트",59,"잉글랜드","노퍽","The English Distillery",220000,"맥아 보리","scotchLight"],
+    ["레이크스 위스키메이커스 에디션 콜헤이타","Lakes Distillery The Whisky Maker's Edition Colheita","블렌디드 몰트",53.7,"잉글랜드","컴브리아","Lakes Distillery",130000,"맥아 보리","scotchSherry"],
+    ["레이크스 위스키메이커스 리저브 No.5","Lakes Distillery The Whiskymaker's Reserve No.5","블렌디드 몰트",46,"잉글랜드","컴브리아","Lakes Distillery",130000,"맥아 보리","scotchLight"],
+    ["레이크스 스틸 보닛","Lakes Distillery Steel Bonnets","블렌디드 몰트",47,"잉글랜드","컴브리아","Lakes Distillery",130000,"맥아 보리","scotchLight"],
+    ["레이크스 위스키메이커스 에디션 오레스테스","Lakes Distillery The Whiskymaker's Edition Orestes","블렌디드 몰트",52,"잉글랜드","컴브리아","Lakes Distillery",180000,"맥아 보리","scotchSherry"],
+    ["스피릿 오브 요크셔 파일리 베이 플래그십","Spirit of Yorkshire Filey Bay Flagship","싱글 몰트",46,"잉글랜드","요크셔","Spirit of Yorkshire",90000,"맥아 보리","scotchLight"],
+    ["파일리 베이 모스카텔 피니시","Filey Bay Moscatel Finish","싱글 몰트",46,"잉글랜드","요크셔","Spirit of Yorkshire",110000,"맥아 보리","scotchLight"],
+    ["파일리 베이 쉐리 캐스크 피니시","Filey Bay Sherry Cask Finish","싱글 몰트",46,"잉글랜드","요크셔","Spirit of Yorkshire",110000,"맥아 보리","scotchSherry"],
+    ["파일리 베이 STR 레드 와인 캐스크","Filey Bay STR Red Wine Cask","싱글 몰트",46,"잉글랜드","요크셔","Spirit of Yorkshire",110000,"맥아 보리","scotchLight"],
+    ["빔버 엑스 버번 오크 캐스크","Bimber Single Malt Ex-Bourbon Oak Casks","싱글 몰트",51.2,"잉글랜드","런던","Bimber Distillery",120000,"맥아 보리","scotchLight"],
+  ]);
+})();
