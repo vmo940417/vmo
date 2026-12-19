@@ -12,5 +12,8 @@
     ["아이신줴뤄 성경주", "Aisin Gioro Shengjing Baijiu|爱新觉罗 盛京酒", "농향형 백주", 52, "중국", R, P, 40000, "수수"],
     ["아이신줴뤄 계화진양", "Aisin Gioro Osmanthus Chenniang|爱新觉罗 桂花陈酿", "농향형 백주", 52, "중국", R, P, 30000, "수수"],
     ["아이신줴뤄 국희 1949", "Aisin Gioro Guoxi 1949|爱新觉罗 国禧1949", "농향형 백주", 52, "중국", R, P, 90000, "수수"],
+    ["아이신줴뤄 성부일호 한정주", "Aisin Gioro Provincial No.1 Limited|爱新觉罗 省府一号限量酒 (省酿一号)", "농향형 백주", 52, "중국", R, P, 40000, "수수"],
+    ["아이신줴뤄 혼연주 (결혼 연회용)", "Aisin Gioro Wedding Banquet Baijiu|爱新觉罗 婚宴酒", "농향형 백주", 52, "중국", R, P, 68000, "수수"],
+    ["아이신줴뤄 원장주", "Aisin Gioro Original Pulp Baijiu|爱新觉罗 原浆酒", "농향형 백주", 52, "중국", R, P, 50000, "수수"],
   ]);
 })();
