@@ -362,21 +362,11 @@ function openCamera() { camInput.value = ""; camInput.click(); }
 /* v349: 사진 검색 → 안드로이드는 처음부터 구글 렌즈 카메라로 바로 연결
    렌즈에서 술 이름을 길게 눌러 '공유 › 오늘술상' 하면 share_target 으로 돌아와 바로 검색한다.
    (Gemini 키가 있거나 안드로이드가 아니면 예전처럼 앱 카메라 → 시트) */
-const IS_ANDROID = /Android/i.test(navigator.userAgent);
-const LENS_INTENT = "intent://lens/#Intent;scheme=googleapp;package=com.google.android.googlequicksearchbox;S.browser_fallback_url=" + encodeURIComponent("https://lens.google.com/") + ";end";
 function photoSearch() {
-  if (!IS_ANDROID || geminiKey()) return openCamera();
-  store.set("lensGo", Date.now());
-  toast(t("렌즈에서 술 이름을 길게 눌러 ‘공유 › 오늘술상’을 고르면 바로 찾아요"), 4200);
-  setTimeout(() => { location.href = LENS_INTENT; }, 900);
+  // v350: 렌즈 카메라를 바로 여는 주소(googleapp://lens)는 폰에서 렌즈 소개 웹페이지로만 넘어가서 뺐다.
+  // 앱 카메라로 찍으면 찍자마자 사진을 '공유 › Google 렌즈'로 넘기고(showLensSheet), 렌즈에서 '공유 › 오늘술상'으로 돌아온다.
+  openCamera();   // 복사해 돌아온 경우는 시트(showLensSheet)가 클립보드를 읽어 처리한다
 }
-// 렌즈에서 이름을 '복사'만 하고 돌아온 경우: 클립보드에 이름이 있으면 바로 검색
-document.addEventListener("visibilitychange", async () => {
-  if (document.visibilityState !== "visible") return;
-  const at = store.get("lensGo", 0); if (!at || Date.now() - at > 10 * 60e3) return;
-  store.del("lensGo");
-  try { const tx = sharedName(await navigator.clipboard.readText()); if (tx) location.hash = "#/search?q=" + enc(tx); } catch {}
-});
 function sharedName(s) {
   s = String(s || "").replace(/https?:\/\/\S+/g, " ").split(/\n/).map((x) => x.trim()).filter(Boolean)[0] || "";
   return s.replace(/^["'“”‘’]+|["'“”‘’]+$/g, "").replace(/\s+/g, " ").trim().slice(0, 80);
@@ -385,7 +375,6 @@ function sharedName(s) {
 (() => {
   const sp = new URLSearchParams(location.search); if (!sp.has("text") && !sp.has("title")) return;
   const name = sharedName(sp.get("text")) || sharedName(sp.get("title"));
-  store.del("lensGo");
   history.replaceState(null, "", location.pathname + (name ? "#/search?q=" + enc(name) : "#/search"));
 })();
 camInput.addEventListener("change", async () => {
@@ -559,8 +548,8 @@ function showLensSheet(shot, { ai } = {}) {
       <div class="lens-alt ${ai ? "hidden" : ""}">
       <ol class="lens-steps">
         <li><b>구글 렌즈 열기</b> → 공유 화면에서 <b>Google 렌즈</b> 선택</li>
-        <li>렌즈 결과에서 술 이름을 <b>길게 눌러 복사</b></li>
-        <li>이 앱으로 돌아와 <b>붙여넣고 찾기</b></li>
+        <li>렌즈 결과에서 술 이름을 <b>길게 눌러 공유 › 오늘술상</b> — 바로 검색돼요</li>
+        <li>또는 이름을 <b>복사</b>해 이 앱으로 돌아와 <b>붙여넣고 찾기</b></li>
       </ol>
       <div class="lens-main">
         <button class="btn gold" type="button" data-a="lens">구글 렌즈 열기</button>
@@ -2152,7 +2141,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v349";
+const APP_VERSION = "2026.11-v350";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
