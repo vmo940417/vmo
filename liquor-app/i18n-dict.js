@@ -3467,6 +3467,7 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
 ["셀러에", "In your cellar,", "In cantina,", "セラーに", "酒窖中", "Dans votre cave,"],
 ["서둘러 마실 와인·사케", "wines or sakes to drink soon", "vini o sake da bere presto", "早めに飲むワイン・日本酒", "尽快饮用的葡萄酒或清酒", "des vins ou sakés à boire vite"],
 ["(시음 적기가 곧 끝나거나 정점이 지난 병)가 있으면 앱 아이콘에 표시해요.", "(bottles whose drinking window is ending soon or already past peak) show on the app icon.", "(bottiglie la cui finestra sta per chiudersi o è già passata) vengono mostrate sull'icona.", "（飲み頃がもうすぐ終わる、または過ぎた酒）があれば、アプリのアイコンに表示します。", "（适饮期即将结束或已过的酒）会显示在应用图标上。", "(bouteilles dont la période de dégustation finit bientôt ou est dépassée) s'affichent sur l'icône."],
+["렌즈에서 술 이름을 길게 눌러 ‘공유 › 오늘술상’을 고르면 바로 찾아요", "In Lens, long-press the drink name and choose ‘Share › Drinking Table’ to search right away", "In Lens, tieni premuto il nome e scegli ‘Condividi › Drinking Table’ per cercarlo subito", "レンズでお酒の名前を長押しし「共有 › Drinking Table」を選ぶとすぐ検索します", "在 Lens 中长按酒名并选择“分享 › Drinking Table”即可立即搜索", "Dans Lens, appuyez longuement sur le nom puis « Partager › Drinking Table » pour le chercher aussitôt"],
 ["지금은 서둘러 마실 술이 없어요", "Nothing to drink soon right now", "Nessuna bevanda da bere presto ora", "今は早めに飲むお酒はありません", "目前没有需要尽快饮用的酒", "Rien à boire vite pour le moment"],
 ["켜기", "On", "Attiva", "オン", "开启", "Activer"],
 ["끄기", "Off", "Disattiva", "オフ", "关闭", "Désactiver"],

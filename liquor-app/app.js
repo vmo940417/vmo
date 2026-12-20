@@ -359,6 +359,35 @@ async function googleSuggest(q) {
  * 렌즈가 알려 준 이름은 시트의 입력칸에 넣어 바로 수록된 술에서 찾는다. */
 const camInput = $("#camInput");
 function openCamera() { camInput.value = ""; camInput.click(); }
+/* v349: 사진 검색 → 안드로이드는 처음부터 구글 렌즈 카메라로 바로 연결
+   렌즈에서 술 이름을 길게 눌러 '공유 › 오늘술상' 하면 share_target 으로 돌아와 바로 검색한다.
+   (Gemini 키가 있거나 안드로이드가 아니면 예전처럼 앱 카메라 → 시트) */
+const IS_ANDROID = /Android/i.test(navigator.userAgent);
+const LENS_INTENT = "intent://lens/#Intent;scheme=googleapp;package=com.google.android.googlequicksearchbox;S.browser_fallback_url=" + encodeURIComponent("https://lens.google.com/") + ";end";
+function photoSearch() {
+  if (!IS_ANDROID || geminiKey()) return openCamera();
+  store.set("lensGo", Date.now());
+  toast(t("렌즈에서 술 이름을 길게 눌러 ‘공유 › 오늘술상’을 고르면 바로 찾아요"), 4200);
+  setTimeout(() => { location.href = LENS_INTENT; }, 900);
+}
+// 렌즈에서 이름을 '복사'만 하고 돌아온 경우: 클립보드에 이름이 있으면 바로 검색
+document.addEventListener("visibilitychange", async () => {
+  if (document.visibilityState !== "visible") return;
+  const at = store.get("lensGo", 0); if (!at || Date.now() - at > 10 * 60e3) return;
+  store.del("lensGo");
+  try { const tx = sharedName(await navigator.clipboard.readText()); if (tx) location.hash = "#/search?q=" + enc(tx); } catch {}
+});
+function sharedName(s) {
+  s = String(s || "").replace(/https?:\/\/\S+/g, " ").split(/\n/).map((x) => x.trim()).filter(Boolean)[0] || "";
+  return s.replace(/^["'“”‘’]+|["'“”‘’]+$/g, "").replace(/\s+/g, " ").trim().slice(0, 80);
+}
+// 공유로 들어온 경우 (manifest share_target: index.html?title=&text=&url=)
+(() => {
+  const sp = new URLSearchParams(location.search); if (!sp.has("text") && !sp.has("title")) return;
+  const name = sharedName(sp.get("text")) || sharedName(sp.get("title"));
+  store.del("lensGo");
+  history.replaceState(null, "", location.pathname + (name ? "#/search?q=" + enc(name) : "#/search"));
+})();
 camInput.addEventListener("change", async () => {
   const f = camInput.files?.[0]; if (!f) return;
   let shot;
@@ -1128,7 +1157,7 @@ function renderSearch(q) {
     </section>
     <div id="results"></div>`;
   const input = $("#q");
-  view.querySelector('[data-act="photo"]').onclick = openCamera;
+  view.querySelector('[data-act="photo"]').onclick = photoSearch;
   if (new URLSearchParams(location.hash.split("?")[1] || "").get("cam") === "1") {   // v310: 아이콘 꾹 누르기 › 사진으로 찾기 — 카메라는 터치가 있어야 열려서 버튼을 짚어 준다
     history.replaceState(history.state, "", "#/search");
     const pb = view.querySelector('[data-act="photo"]'); pb.classList.add("sc-pulse"); setTimeout(() => pb.classList.remove("sc-pulse"), 4200);
@@ -2123,7 +2152,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v348";
+const APP_VERSION = "2026.11-v349";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
