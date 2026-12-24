@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "든든한 나",
     "꿈을 향해",
     "새로운 하루",
     "오늘의 용기",
@@ -59,15 +58,10 @@
     "웃음의 힘",
     "괜찮아요",
     "설렘 한 스푼",
-    "한 걸음의 용기"
+    "한 걸음의 용기",
+    "웃음의 힘"
   ],
   "uploads": [
-    {
-      "title": "든든한 나",
-      "category": "아침 활력 명언",
-      "video_id": "SLmaYVfBrgU",
-      "publish_at": "2026-09-18T18:00:00Z"
-    },
     {
       "title": "꿈을 향해",
       "category": "아침 활력 명언",
@@ -421,6 +415,12 @@
       "category": "아침 활력 명언",
       "video_id": "Wplk0RsIUiM",
       "publish_at": "2026-12-26T18:00:00Z"
+    },
+    {
+      "title": "웃음의 힘",
+      "category": "아침 활력 명언",
+      "video_id": "XTn3IT38qEQ",
+      "publish_at": "2026-12-27T18:00:00Z"
     }
   ]
 }
