@@ -320,9 +320,9 @@ Metaxa|증류주와 무스카트 와인을 섞어 오크통에서 숙성하는 �
 Asbach Uralt|1892년 후고 아스바흐가 라인강 변 뤼데스하임에서 시작한 독일 브랜디.|Asbach Uralt
 Ararat (brandy)|백포도와 샘물로 전통 방식에 따라 만드는 아르메니아 브랜디.|Ararat Akhtamar 10 Years; Ararat Nairi 20 Years; Ararat 5 Stars
 `;
-  const N = new Map();
+  const N = new Map(), D = window.NOTES3 = new Map();   // NOTES3: 출처 문서 → 설명 (번역 i18n-notes3.js 가 쓴다)
   for (const line of RAW.trim().split("\n")) {
-    const [src, desc, names] = line.split("|");
+    const [src, desc, names] = line.split("|"); D.set(src, desc);
     const ko = src.startsWith("ko:"), title = ko ? src.slice(3) : src;
     const s = { label: "Wikipedia", url: `https://${ko ? "ko" : "en"}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}` };
     for (const n of names.split("; ")) N.set(n.toLowerCase(), [desc, s]);

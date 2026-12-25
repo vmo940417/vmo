@@ -6,7 +6,7 @@
 - 작업 브랜치: `claude/alcohol-info-search-app-ogyv20`
 - 푸시하면 GitHub Pages가 https://vmo940417.github.io/vmo/liquor-app/ 에 배포
 - 배포 확인: `gh api "repos/vmo940417/vmo/actions/runs?per_page=1"`
-- 앱 파일을 바꾸면 `sw.js`의 CACHE와 `app.js`의 APP_VERSION 번호를 함께 올림 (현재 v371)
+- 앱 파일을 바꾸면 `sw.js`의 CACHE와 `app.js`의 APP_VERSION 번호를 함께 올림 (현재 v372)
 - 새 스크립트·데이터 파일은 `index.html`과 `sw.js`의 SHELL 목록에 추가
 
 ## 검사 (저장소 루트에서 둘을 병렬 실행)
@@ -26,7 +26,7 @@
 - 요청 없이 PR을 만들지 않음
 
 ## 남은 선택 과제 (요청할 때만)
-- 빈 상세 채우기 2단계는 v371에서 완료 (`data-notes-3.js`, 출처 링크 포함). 이 설명문의 5개 언어 번역은 아직 없음
+- 빈 상세 채우기 2단계는 v371에서 완료 (`data-notes-3.js`, 출처 링크 포함). 일본어·영어 번역은 `i18n-notes3.js`(v372), 프랑스어·이탈리아어·중국어는 영어로 표시. 설명 문구를 고치면 번역도 함께 고침
 - 번역 원어민 검수, 탭 이동을 뒤로 가기 기록에서 제외
 - 개인정보 처리방침 연락처, 플레이스토어 TWA·도메인, 사진 인식 중간 서버
 - 미확인: 휴대폰 공유 목록 표시, 카카오톡 카드 전송
