@@ -142,8 +142,8 @@ async function main() {
         await page.goto(BASE + "?w=" + ++nth + "#/pair"); await page.waitForSelector("#pform"); await sleep(300);   // 새 문서로 열어 기록을 새로 시작
         const seen = [await hash()], got = [];
         for (const s of steps) { await s(); seen.push(await hash()); }
-        for (let i = seen.length - 2; i >= 0; i--) { await page.goBack(); await sleep(450); got.push(await hash()); }
-        const want = seen.slice(0, -1).reverse(); check(`뒤로: ${name}`, got.join() === want.join(), got.join() === want.join() ? "" : `기대 ${want.join(" ← ")} / 실제 ${got.join(" ← ")}`);
+        for (let i = seen.length - 2, n = 0; i >= 0 && n < 3; i--, n++) { await page.goBack(); await sleep(450); got.push(await hash()); }   // 네 번째 '뒤로'는 앱 종료 (아래 검사)
+        const want = seen.slice(0, -1).reverse().slice(0, 3); check(`뒤로: ${name}`, got.join() === want.join(), got.join() === want.join() ? "" : `기대 ${want.join(" ← ")} / 실제 ${got.join(" ← ")}`);
       };
       const tab = (k) => () => tap(`#tabbar [data-tab="${k}"]`), find = (q) => async () => { await page.click("#q"); await page.fill("#q", q); await sleep(500); };
       const food = (f) => async () => { await page.fill("#pf", f); await page.press("#pf", "Enter"); await sleep(500); };
@@ -153,6 +153,17 @@ async function main() {
       await walk("탭 옮기기", [tab("search"), tab("cellar"), tab("pair")]);
       await walk("추천 결과 → 내 술 탭", [food("삼겹살"), tab("cellar")]);
       await walk("음식 두 번", [food("삼겹살"), food("광어회"), () => tap("#ppick .pk-main")]);
+      // v374: 이어서 네 번 누르면 앱 밖으로 (기록 맨 앞의 빈 문서로 나감)
+      const start = async () => { const p = await ctx.newPage(); await p.goto(BASE + "#/pair"); await p.waitForSelector("#pform"); await p.waitForTimeout(300);
+        for (const h of ["#/search", "#/ranking/wine", "#/item/opus-one/overview", "#/style/nebbiolo", "#/howto", "#/settings", "#/item/sassicaia/overview"]) { await p.evaluate((h) => { const a = document.createElement("a"); a.href = h; document.body.append(a); a.click(); a.remove(); }, h); await p.waitForTimeout(250); } return p; };
+      const back = async (p) => { await p.goBack().catch(() => {}); await p.waitForTimeout(450); return p.url() === "about:blank" ? "종료" : p.evaluate(() => location.hash); };
+      const p1 = await start(), b1 = []; for (let i = 0; i < 4; i++) { b1.push(await back(p1)); if (i === 2) b1.push(await p1.evaluate(() => (document.querySelector("#view").innerText.trim().length > 50 ? "그려짐" : "빈 화면"))); }
+      check("뒤로: 네 번 누르면 앱이 꺼짐", b1.join() === "#/settings,#/howto,#/style/nebbiolo,그려짐,종료", b1.join(" → ")); await p1.close();
+      const p2 = await start(), b2 = [await back(p2), await back(p2)]; await p2.evaluate(() => document.body.click()); b2.push(await back(p2), await back(p2), await back(p2), await back(p2));
+      check("뒤로: 중간에 화면을 누르면 다시 셈", b2.join() === "#/settings,#/howto,#/style/nebbiolo,#/item/opus-one/overview,#/ranking/wine,종료", b2.join(" → ")); await p2.close();
+      const p3 = await start(), b3 = []; for (let i = 0; i < 3; i++) b3.push(await back(p3)); await p3.evaluate(() => { const a = document.createElement("a"); a.href = "#/ranking/wine"; document.body.append(a); a.click(); a.remove(); }); await p3.waitForTimeout(300);
+      b3.push(await p3.evaluate(() => location.hash), await back(p3), await p3.evaluate(() => !!document.querySelector("#rChips")), await back(p3));
+      check("뒤로: 세 번 뒤에 다른 화면을 열어도 정상", b3.join() === "#/settings,#/howto,#/style/nebbiolo,#/ranking/wine,#/style/nebbiolo,false,종료", b3.join(" → ")); await p3.close();
       // 돌아온 자리
       await page.goto(BASE + "#/browse/wine"); await page.waitForSelector("#view .list .item"); await page.evaluate(() => scrollTo(0, 2400)); await sleep(300);
       await tap("#view .list .item[data-id]", 30); await page.goBack(); await sleep(800);
@@ -394,6 +405,22 @@ async function main() {
       await page.goto(BASE + "#/item/" + r.id + "/overview"); await page.waitForFunction(() => /Ribera|リベラ|리베라/.test(document.querySelector("#pane .lede")?.textContent || ""), null, { timeout: 5000 }).catch(() => {});
       const lede = await page.evaluate(() => document.querySelector("#pane .lede")?.textContent || "");
       check(`자동 설명 번역 (${lang})`, r.all > 15000 && !errs.length && (lang === "ko" ? !r.has && /의 스페인 .*리베라 델 두에로산 .+\.$/.test(lede) : r.n === r.all && !r.bad.length && /Ribera del Duero|リベラ・デル・ドゥエロ/.test(lede) && !/[가-힣]/.test(lede)), r.bad.slice(0, 3).join(" / ") || lede);
+      await ctx.close();
+    });
+
+    // v374: 기본 정보 칸과 직접 쓴 설명에 한국어가 남지 않는지 (모든 술). 뜻이 확실하지 않아 원문을 그대로 두는 값만 예외
+    for (const lang of ["ko", "ja", "en", "fr", "it", "zh"]) jobs.push(async () => {
+      const KEEP = ["아마라", "마운트 맥도널드", "벡셀라우", "마누엘", "크라쇼프", "와일드 커스", "캘리포니아 던 밸리"];
+      const { ctx, page, errs } = await fresh(browser, { init: `localStorage.setItem("sulsajeon.lang", JSON.stringify("${lang}"))` });
+      await page.goto(BASE + "#/item/opus-one/overview"); await page.waitForSelector("#pane .kv");
+      const r = await page.evaluate(async (KEEP) => { const seen = new Set(), d = document.createElement("div"), box = document.createElement("div"); let rows = 0, same = 0;
+        for (const x of window.LIQUORS) { d.innerHTML = window.SulApp.kvRows(x); rows += d.querySelectorAll("dd").length; if (!x.producer || d.textContent.includes(x.producer)) same++;
+          d.querySelectorAll("dt,dd").forEach((e) => seen.add(e.textContent.trim())); if (x.desc) seen.add(x.desc); }
+        for (const t of seen) if (/[가-힣]/.test(t)) { const e = document.createElement("p"); e.textContent = t; box.append(e); } document.querySelector("#pane").append(box);
+        const left = () => [...box.children].map((e) => e.textContent).filter((t) => /[가-힣]/.test(KEEP.reduce((s, k) => s.replace(k, ""), t)));
+        if (window.AutoInfo) for (let i = 0; i < 30 && left().length; i++) await new Promise((r) => setTimeout(r, 100));
+        return { rows, same, all: window.LIQUORS.length, left: left(), has: !!window.AutoInfo, year: window.AutoInfo?.({ inception: 2015 }).year }; }, KEEP);
+      check(`기본 정보·설명 번역 (${lang})`, r.rows > 60000 && !errs.length && (lang === "ko" ? !r.has && r.same === r.all : !r.left.length && /^2015年?$/.test(r.year)), lang === "ko" ? "" : r.left.slice(0, 5).join(" / ") || `칸 ${r.rows}개`);
       await ctx.close();
     });
 

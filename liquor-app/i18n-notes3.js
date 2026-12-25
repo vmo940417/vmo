@@ -323,4 +323,166 @@ Ararat (brandy)|白ブドウと湧き水を使い、伝統製法で造るアル�
     const [src, ja, en] = line.split("|"), ko = D.get(src);
     if (ko) X.ui.push([ko, ja, en]);
   }
+  // 그 밖에 직접 쓴 설명(data.js 등). 형식: 한국어 원문 그대로 | 日本語 | English — 원문을 고치면 여기도 함께 고친다
+  const HAND = `
+포이약 5등급. 진한 과일과 힘 있는 구조로 사랑받는 와인.|ポイヤック第5級。濃厚な果実味と力強い骨格で愛されるワイン。|Pauillac Fifth Growth, loved for its concentrated fruit and powerful structure.
+포이약 5등급. 바이오다이나믹 농법으로 유명하며 최상급 평가를 받는다.|ポイヤック第5級。ビオディナミ農法で知られ、最高級の評価を受ける。|Pauillac Fifth Growth, known for biodynamic farming and rated among the very best.
+포이약 2등급. 진하고 힘 있는 스타일.|ポイヤック第2級。濃厚で力強いスタイル。|Pauillac Second Growth in a rich, powerful style.
+포이약 2등급. 메를로 비중이 높아 우아하고 부드럽다.|ポイヤック第2級。メルローの比率が高く、優雅でやわらかい。|Pauillac Second Growth. A high share of Merlot makes it elegant and soft.
+생테스테프 2등급. 이국적인 탑 건물로 유명하고 진한 스타일.|サン・テステフ第2級。異国風の塔のある建物で有名な、濃厚なスタイル。|Saint-Estèphe Second Growth, famous for its exotic towers and rich style.
+생테스테프 2등급. 단단한 구조로 오래 숙성되는 와인.|サン・テステフ第2級。引き締まった骨格で長く熟成するワイン。|Saint-Estèphe Second Growth. Firmly structured and built for long ageing.
+마고 3등급이지만 상위 등급에 견주는 평가. 메를로 비중이 높다.|マルゴー第3級ながら、上位の格付けに並ぶ評価。メルローの比率が高い。|A Margaux Third Growth rated alongside higher classifications. High in Merlot.
+생쥘리앙 2등급. '슈퍼 세컨드'로 불리는 고품질 와인.|サン・ジュリアン第2級。「スーパーセカンド」と呼ばれる高品質なワイン。|Saint-Julien Second Growth, a high-quality wine known as a "super second".
+생쥘리앙 2등급. 우아하고 균형 잡힌 스타일.|サン・ジュリアン第2級。優雅でバランスの取れたスタイル。|Saint-Julien Second Growth in an elegant, balanced style.
+생쥘리앙 2등급. 고전적이고 단단한 스타일에 비해 가격이 합리적이다.|サン・ジュリアン第2級。古典的で引き締まったスタイルの割に価格が手ごろ。|Saint-Julien Second Growth. Reasonably priced for its classic, firm style.
+생쥘리앙 2등급. 진하고 풍성한 스타일.|サン・ジュリアン第2級。濃厚で豊かなスタイル。|Saint-Julien Second Growth in a rich, generous style.
+생쥘리앙 4등급. 우아하고 부드러운 스타일.|サン・ジュリアン第4級。優雅でやわらかいスタイル。|Saint-Julien Fourth Growth in an elegant, soft style.
+생테스테프 3등급. 하트 모양 라벨로 유명하다.|サン・テステフ第3級。ハート形のラベルで有名。|Saint-Estèphe Third Growth, famous for the heart on its label.
+마고 3등급. 진하고 힘 있는 스타일.|マルゴー第3級。濃厚で力強いスタイル。|Margaux Third Growth in a rich, powerful style.
+오메독 5등급. 부드럽고 우아한 스타일.|オー・メドック第5級。やわらかく優雅なスタイル。|Haut-Médoc Fifth Growth in a soft, elegant style.
+포이약 5등급. 클래식하고 단단한 스타일로 가성비가 좋다.|ポイヤック第5級。クラシックで引き締まったスタイルで、コストパフォーマンスが良い。|Pauillac Fifth Growth. Classic and firm, and good value.
+포이약 5등급. 전통적인 스타일로 가격 대비 만족도가 높다.|ポイヤック第5級。伝統的なスタイルで、価格に対する満足度が高い。|Pauillac Fifth Growth in a traditional style that is satisfying for the price.
+라피트 로쉴드의 세컨드 와인. 우아함을 합리적으로 맛볼 수 있다.|ラフィット・ロートシルトのセカンドワイン。優雅さを手ごろに味わえる。|The second wine of Lafite Rothschild, offering its elegance at a more reasonable price.
+무통 로쉴드의 세컨드 와인.|ムートン・ロートシルトのセカンドワイン。|The second wine of Mouton Rothschild.
+샤토 라투르의 세컨드 와인. 힘 있고 우아하다.|シャトー・ラトゥールのセカンドワイン。力強く優雅。|The second wine of Château Latour. Powerful and elegant.
+샤토 마고의 세컨드 와인.|シャトー・マルゴーのセカンドワイン。|The second wine of Château Margaux.
+샤토 오브리옹 가문이 만드는 세컨드급 와인.|シャトー・オー・ブリオンの一族が造るセカンド級のワイン。|A second-label wine made by the family behind Château Haut-Brion.
+페삭 레오냥 그랑 크뤼 클라세. 정밀하고 현대적인 스타일.|ペサック・レオニャンのグラン・クリュ・クラッセ。精密で現代的なスタイル。|A Pessac-Léognan Grand Cru Classé in a precise, modern style.
+페삭 레오냥 그랑 크뤼 클라세. 14세기부터 이어진 역사.|ペサック・レオニャンのグラン・クリュ・クラッセ。14世紀から続く歴史。|A Pessac-Léognan Grand Cru Classé with a history going back to the 14th century.
+생테밀리옹 프리미에 그랑 크뤼 클라세 A. 종소리 로고가 상징.|サン・テミリオンのプルミエ・グラン・クリュ・クラッセA。鐘のロゴが象徴。|A Saint-Émilion Premier Grand Cru Classé A, symbolised by its bell logo.
+생테밀리옹 프리미에 그랑 크뤼 클라세 A. 석회암 토양에서 나는 정교함.|サン・テミリオンのプルミエ・グラン・クリュ・クラッセA。石灰岩土壌から生まれる精緻さ。|A Saint-Émilion Premier Grand Cru Classé A with finesse drawn from limestone soils.
+생테밀리옹 프리미에 그랑 크뤼 클라세 A. 까베르네 비중이 높은 독특한 스타일.|サン・テミリオンのプルミエ・グラン・クリュ・クラッセA。カベルネの比率が高い独特のスタイル。|A Saint-Émilion Premier Grand Cru Classé A with a distinctive, Cabernet-heavy style.
+생테밀리옹 프리미에 그랑 크뤼 클라세 A. 풍성하고 힘 있는 스타일.|サン・テミリオンのプルミエ・グラン・クリュ・クラッセA。豊かで力強いスタイル。|A Saint-Émilion Premier Grand Cru Classé A in a generous, powerful style.
+포므롤. 메를로 중심의 풍성하고 우아한 와인.|ポムロール。メルロー主体の豊かで優雅なワイン。|Pomerol. A generous, elegant wine based on Merlot.
+포므롤의 컬트 와인. 극소량 생산되는 100% 메를로.|ポムロールのカルトワイン。ごく少量だけ造られるメルロー100%。|A cult wine from Pomerol: 100% Merlot, made in tiny quantities.
+제브레 샹베르탱 마을급 와인. 힘 있고 풍성한 피노 누아.|ジュヴレ・シャンベルタンの村名ワイン。力強く豊かなピノ・ノワール。|A village wine from Gevrey-Chambertin. Powerful, generous Pinot Noir.
+합리적인 가격의 부르고뉴 레드. 라포레는 드루앙의 대표 입문 퀴베.|手ごろな価格のブルゴーニュ赤。ラフォレはドルーアンの代表的な入門キュヴェ。|A reasonably priced red Burgundy. Laforêt is Drouhin's signature entry-level cuvée.
+부르고뉴 입문용 피노 누아. 붉은 과일이 풍부하다.|ブルゴーニュ入門向けのピノ・ノワール。赤い果実が豊か。|An introductory Burgundy Pinot Noir, full of red fruit.
+코트 샬로네즈의 풍성한 레드. 가격 대비 좋은 선택.|コート・シャロネーズの豊かな赤。価格に見合う良い選択。|A generous red from the Côte Chalonnaise and a good choice for the price.
+DRC의 그랑 크뤼 중 가장 접근하기 쉬운 편.|DRCのグラン・クリュの中で最も親しみやすい部類。|One of the most approachable of DRC's Grands Crus.
+부르고뉴 피노 누아 입문용 와인.|ブルゴーニュのピノ・ノワール入門向けワイン。|An introduction to Burgundy Pinot Noir.
+부르고뉴 입문용 샤르도네. 깨끗하고 신선하다.|ブルゴーニュ入門向けのシャルドネ。すっきりとして新鮮。|An introductory Burgundy Chardonnay, clean and fresh.
+마코네의 대표 화이트. 풍성하고 부드러운 샤르도네.|マコネを代表する白。豊かでやわらかいシャルドネ。|A leading white of the Mâconnais. Generous, soft Chardonnay.
+샤블리의 입문용 와인. 깨끗하고 신선한 스타일.|シャブリの入門ワイン。すっきりと新鮮なスタイル。|An entry-level Chablis in a clean, fresh style.
+샤블리 프리미에 크뤼의 대표 밭. 정밀하고 미네랄리한 스타일.|シャブリ・プルミエ・クリュを代表する畑。精密でミネラル感のあるスタイル。|A leading Chablis Premier Cru vineyard with a precise, mineral style.
+퓔리니 몽라셰의 대표 도멘. 정교하고 긴장감 있는 샤르도네.|ピュリニー・モンラッシェを代表するドメーヌ。精緻で緊張感のあるシャルドネ。|A leading Puligny-Montrachet domaine. Finely detailed, tense Chardonnay.
+세계에서 가장 많이 팔리는 샴페인 하우스의 로제 NV. 붉은 과일의 생동감이 돋보인다.|世界で最も売れているシャンパーニュ・メゾンのロゼNV。赤い果実の生き生きとした味わいが際立つ。|The non-vintage rosé of the world's best-selling Champagne house, with lively red fruit.
+피노 누아 비중이 높고 레드 와인을 블렌딩한 풍성한 로제 샴페인.|ピノ・ノワールの比率が高く、赤ワインをブレンドした豊かなロゼ・シャンパーニュ。|A generous rosé Champagne, high in Pinot Noir and blended with red wine.
+샤르도네 비중이 높아 우아하고 가벼운 스타일의 대표 NV.|シャルドネの比率が高く、優雅で軽やかなスタイルの代表的NV。|A flagship non-vintage with plenty of Chardonnay, elegant and light in style.
+테텡제의 프레스티지 퀴베. 샤르도네 100%의 정교한 블랑 드 블랑.|テタンジェのプレステージ・キュヴェ。シャルドネ100%の精緻なブラン・ド・ブラン。|Taittinger's prestige cuvée: a refined Blanc de Blancs of 100% Chardonnay.
+오크 발효와 긴 숙성으로 풍성한 맛을 내는 볼랑저의 대표 NV.|オーク発酵と長い熟成で豊かな味わいを出す、ボランジェの代表的NV。|Bollinger's flagship non-vintage, made rich by oak fermentation and long ageing.
+샤르도네 중심의 가볍고 신선한 NV 샴페인.|シャルドネ主体の軽やかで新鮮なNVシャンパーニュ。|A light, fresh non-vintage Champagne led by Chardonnay.
+100% 피노 누아를 침출해 만든 로제 샴페인의 대표 주자.|ピノ・ノワール100%をマセラシオンして造る、ロゼ・シャンパーニュの代表格。|A benchmark rosé Champagne, made by macerating 100% Pinot Noir.
+윈스턴 처칠이 즐긴 것으로 유명한 하우스. 우아하고 균형이 좋다.|ウィンストン・チャーチルが愛飲したことで有名なメゾン。優雅でバランスが良い。|A house famous as a favourite of Winston Churchill. Elegant and well balanced.
+신선하고 과일 향이 선명한 NV 샴페인.|新鮮で果実の香りがはっきりしたNVシャンパーニュ。|A fresh non-vintage Champagne with clear fruit aromas.
+리저브 와인 비중이 높아 깊이가 있는 NV 샴페인.|リザーヴワインの比率が高く、深みのあるNVシャンパーニュ。|A non-vintage Champagne given depth by a high share of reserve wine.
+붉은 띠 라벨로 유명한 마름의 대표 NV 샴페인.|赤いリボンのラベルで有名な、マムの代表的NVシャンパーニュ。|Mumm's flagship non-vintage Champagne, famous for the red ribbon on its label.
+가장 오래된 샴페인 하우스 뤼나르의 샤르도네 중심 NV.|最古のシャンパーニュ・メゾン、ルイナールのシャルドネ主体のNV。|A Chardonnay-led non-vintage from Ruinart, the oldest Champagne house.
+루이 로드레의 새 NV 블렌딩. 다년 리저브와 오크 숙성을 활용한다.|ルイ・ロデレールの新しいNVブレンド。複数年のリザーヴとオーク熟成を生かす。|Louis Roederer's new non-vintage blend, drawing on multi-year reserves and oak ageing.
+섬세하고 우아한 스타일로 평가받는 NV 샴페인.|繊細で優雅なスタイルと評されるNVシャンパーニュ。|A non-vintage Champagne regarded as delicate and elegant.
+가장 널리 알려진 NV 로제 샴페인 중 하나. 섬세한 과일감.|最も広く知られたNVロゼ・シャンパーニュの一つ。繊細な果実味。|One of the best-known non-vintage rosé Champagnes, with delicate fruit.
+샤르도네 비중이 높고 꽃향이 은은한 NV 샴페인.|シャルドネの比率が高く、花の香りがほのかなNVシャンパーニュ。|A non-vintage Champagne high in Chardonnay, with a gentle floral scent.
+금속 병으로 유명한 프리미엄 샴페인. 3개 빈티지를 블렌딩한다.|金属的なボトルで有名なプレミアム・シャンパーニュ。3つのヴィンテージをブレンドする。|A premium Champagne famous for its metallic bottle. It blends three vintages.
+하쿠슈 몰트와 치타 그레인을 섞은 가볍고 상쾌한 하이볼용 위스키.|白州モルトと知多グレーンを合わせた、軽やかで爽やかなハイボール向けウイスキー。|A light, refreshing whisky for highballs, blending Hakushu malt and Chita grain.
+51.4% 높은 도수에 풍성한 풍미를 담은 니카의 소형 블렌디드.|51.4%の高い度数に豊かな風味を詰めた、ニッカの小瓶のブレンデッド。|A small-bottle Nikka blend that packs rich flavour into a high 51.4%.
+호밀 비율이 높아 스파이시한 켄터키 버번.|ライ麦の比率が高くスパイシーなケンタッキー・バーボン。|A spicy Kentucky bourbon with a high proportion of rye.
+꽃향과 과일향이 풍부한 프랑스 꼬냑 VSOP.|花と果実の香りが豊かなフランスのコニャックVSOP。|A French VSOP cognac rich in floral and fruity aromas.
+스웨덴 남부의 겨울밀로 만든 보드카. 부드러운 곡물감이 특징.|スウェーデン南部の冬小麦で造るウォッカ。やわらかな穀物感が特徴。|A vodka made from winter wheat grown in southern Sweden, with a soft grain character.
+프랑스 밀과 샹파뉴 지방 물로 만든 프리미엄 보드카.|フランス産小麦とシャンパーニュ地方の水で造るプレミアム・ウォッカ。|A premium vodka made with French wheat and water from the Champagne region.
+세계에서 가장 많이 팔리는 보드카 중 하나로, 3회 증류·10회 여과한 깔끔한 스타일.|世界で最も売れているウォッカの一つ。3回蒸留・10回濾過のすっきりしたスタイル。|One of the world's best-selling vodkas. Distilled three times and filtered ten times for a clean style.
+주니퍼 중심의 정통 런던 드라이 진. 클래식 칵테일 베이스의 표준.|ジュニパー主体の正統派ロンドン・ドライ・ジン。クラシックカクテルのベースの定番。|A classic juniper-led London dry gin and a standard base for classic cocktails.
+10가지 보태니컬을 증기 침출로 뽑은 가볍고 우아한 진.|10種のボタニカルを蒸気で抽出した、軽やかで優雅なジン。|A light, elegant gin with ten botanicals extracted by vapour infusion.
+오이와 장미 꽃잎을 더한 스코틀랜드산 진.|キュウリとバラの花びらを加えたスコットランド産ジン。|A Scottish gin with added cucumber and rose petals.
+1863년부터 이어진 런던 드라이 진의 대표 브랜드.|1863年から続くロンドン・ドライ・ジンの代表的ブランド。|A leading London dry gin brand dating from 1863.
+가볍고 부드러운 푸에르토리코 화이트 럼. 모히또·다이키리의 기본.|軽くやわらかなプエルトリコのホワイトラム。モヒートやダイキリの基本。|A light, smooth white rum from Puerto Rico. A staple for mojitos and daiquiris.
+쿠바 럼의 대표 숙성 제품. 진한 캐러멜과 오크 풍미.|キューバ産ラムの代表的な熟成品。濃厚なキャラメルとオークの風味。|A flagship aged Cuban rum with rich caramel and oak flavours.
+과테말라 고지대에서 숙성한 솔레라 럼. 달콤하고 진한 스타일.|グアテマラの高地で熟成したソレラ・ラム。甘く濃厚なスタイル。|A solera rum aged in the highlands of Guatemala. Sweet and rich.
+100% 블루 아가베로 만든 테킬라. 신선하고 가벼운 스타일.|ブルーアガベ100%で造るテキーラ。新鮮で軽やかなスタイル。|A tequila made from 100% blue agave in a fresh, light style.
+부드럽고 균형 잡힌 블랑코 테킬라. 샷·칵테일 모두 무난.|やわらかくバランスの取れたブランコ・テキーラ。ショットにもカクテルにも合う。|A smooth, balanced blanco tequila that suits both shots and cocktails.
+2.5년 이상 숙성한 프리미엄 아녜호. 진한 캐러멜과 바닐라.|2.5年以上熟成したプレミアム・アネホ。濃厚なキャラメルとバニラ。|A premium añejo aged for more than two and a half years, with rich caramel and vanilla.
+56가지 허브·향신료로 만든 독일의 허브 리큐어. 차갑게 샷으로 즐긴다.|56種のハーブとスパイスで造るドイツのハーブ・リキュール。冷やしてショットで楽しむ。|A German herbal liqueur made with 56 herbs and spices. Drink it as an ice-cold shot.
+아이리시 위스키와 크림을 섞은 대표 크림 리큐어.|アイリッシュウイスキーとクリームを合わせた代表的なクリーム・リキュール。|The classic cream liqueur, combining Irish whiskey and cream.
+멕시코산 커피 리큐어. 화이트 러시안, 에스프레소 마티니에 쓰인다.|メキシコ産のコーヒー・リキュール。ホワイト・ルシアンやエスプレッソ・マティーニに使う。|A Mexican coffee liqueur used in the White Russian and the espresso martini.
+달고 쓴 오렌지 껍질을 쓴 프랑스 트리플 섹. 마가리타·코스모폴리탄에 필수.|甘くほろ苦いオレンジの皮を使ったフランスのトリプルセック。マルガリータやコスモポリタンに欠かせない。|A French triple sec made with sweet and bitter orange peel. Essential in margaritas and cosmopolitans.
+쌉싸름한 오렌지·허브 비터. 네그로니의 핵심 재료.|ほろ苦いオレンジとハーブのビター。ネグローニの要となる材料。|A bittersweet orange and herb bitter, and the key ingredient in a Negroni.
+Campari보다 가볍고 달콤한 오렌지 아페리티보. 아페롤 스프리츠의 주인공.|Campariより軽く甘いオレンジのアペリティーヴォ。アペロール・スプリッツの主役。|An orange aperitivo, lighter and sweeter than Campari. The star of the Aperol spritz.
+대한민국에서 가장 많이 팔리는 희석식 소주. 깔끔하고 순하다.|韓国で最も売れている希釈式焼酎。すっきりとしてまろやか。|Korea's best-selling diluted soju. Clean and mild.
+알칼리 환원수를 쓴 부드러운 희석식 소주.|アルカリ還元水を使ったやわらかな希釈式焼酎。|A smooth diluted soju made with alkaline reduced water.
+쌀로 빚은 프리미엄 증류식 소주. 부드럽고 깊은 맛.|米で造るプレミアム蒸留式焼酎。やわらかく深い味わい。|A premium distilled soju made from rice, with a smooth, deep flavour.
+세계적으로 가장 널리 퍼진 프리미엄 라거. 가볍고 깔끔하다.|世界で最も広く普及したプレミアム・ラガー。軽くすっきり。|The most widely available premium lager in the world. Light and clean.
+일본 드라이 라거의 대표. 뒷맛이 깔끔하고 청량하다.|日本の辛口ラガーの代表。後味がすっきりとして爽快。|Japan's leading dry lager, with a clean, refreshing finish.
+일본 맥주 중 부드러운 맛의 첫 번째 즙만 쓴 라거.|日本のビールの中でも、まろやかな一番搾り麦汁だけを使ったラガー。|A Japanese lager made only from the smooth first-press wort.
+일본 홋카이도의 오래된 라거. 쌉싸름하고 깔끔하다.|北海道の歴史あるラガー。ほろ苦くすっきり。|A long-established lager from Hokkaido, Japan. Pleasantly bitter and clean.
+100% 맥아로 만든 일본 프리미엄 맥주.|麦芽100%で造る日本のプレミアムビール。|A premium Japanese beer made with 100% malt.
+중국 칭다오의 대표 라거. 가볍고 약간 쌉싸름하다.|中国・青島を代表するラガー。軽く、わずかに苦い。|The signature lager of Qingdao, China. Light and slightly bitter.
+세계적 프리미엄 라거. 가볍고 약간 달다.|世界的なプレミアム・ラガー。軽く、わずかに甘い。|A global premium lager. Light and slightly sweet.
+미국 크래프트 비어의 상징. 캐스케이드 홉의 자몽·솔향이 돋보인다.|アメリカのクラフトビールの象徴。カスケードホップのグレープフルーツと松の香りが際立つ。|An icon of American craft beer, showing the grapefruit and pine of Cascade hops.
+캘리포니아 스타일 IPA. 홉 향이 풍부하고 쓴맛이 선명하다.|カリフォルニア・スタイルのIPA。ホップの香りが豊かで苦味がはっきりしている。|A California-style IPA with abundant hop aroma and distinct bitterness.
+라임을 꽂아 마시는 멕시코 라거. 가볍고 달큰하다.|ライムを挿して飲むメキシコのラガー。軽くほんのり甘い。|A Mexican lager served with a wedge of lime. Light and faintly sweet.
+1366년부터 이어진 벨기에 필스너. 부드럽고 약간 쌉싸름하다.|1366年から続くベルギーのピルスナー。やわらかく、わずかに苦い。|A Belgian pilsner with roots going back to 1366. Smooth and slightly bitter.
+고수씨와 오렌지 껍질을 넣은 벨기에 밀맥주(위트비어).|コリアンダーシードとオレンジの皮を加えたベルギーの小麦ビール(ウィットビア)。|A Belgian wheat beer (witbier) with coriander seed and orange peel.
+벨기에 골든 스트롱 에일의 고전. 8.5%인데도 가볍고 드라이하다.|ベルギーのゴールデン・ストロング・エールの古典。8.5%なのに軽くドライ。|A classic Belgian golden strong ale. Light and dry despite its 8.5%.
+진하고 복합적인 트라피스트 쿼드. 숙성 가능한 에일.|濃厚で複雑なトラピスト・クアドルペル。熟成できるエール。|A rich, complex Trappist quadrupel. An ale that can be aged.
+트라피스트 수도원 맥주. 과일향과 약간의 스파이스.|トラピスト修道院のビール。果実の香りと少しのスパイス。|A Trappist abbey beer with fruity aromas and a touch of spice.
+트리펠 스타일의 원조로 꼽히는 트라피스트 에일.|トリペル・スタイルの元祖とされるトラピスト・エール。|A Trappist ale regarded as the original tripel.
+핑크 코끼리 로고의 벨기에 스트롱 골든 에일.|ピンクの象のロゴで知られるベルギーのストロング・ゴールデン・エール。|A Belgian strong golden ale with a pink elephant logo.
+아일랜드의 대표 스타우트. 질소 가스로 크리미한 거품이 특징.|アイルランドを代表するスタウト。窒素ガスによるクリーミーな泡が特徴。|Ireland's signature stout, known for the creamy head created by nitrogen.
+덴마크 라거의 대표. 가볍고 깔끔한 쓴맛.|デンマークのラガーの代表。軽くすっきりした苦味。|Denmark's leading lager, with a light, clean bitterness.
+이탈리아의 가볍고 청량한 프리미엄 라거.|イタリアの軽く爽快なプレミアム・ラガー。|A light, refreshing premium lager from Italy.
+1842년 체코 플젠에서 탄생한 세계 최초의 필스너.|1842年にチェコのプルゼニで生まれた世界初のピルスナー。|The world's first pilsner, born in Plzeň in what is now Czechia in 1842.
+독일 북부의 전형적인 필스너. 쌉싸름하고 드라이하다.|ドイツ北部の典型的なピルスナー。ほろ苦くドライ。|A typical northern German pilsner. Bitter and dry.
+바나나·정향 향이 뚜렷한 독일 밀맥주(헤페바이젠).|バナナとクローブの香りがはっきりしたドイツの小麦ビール(ヘーフェヴァイツェン)。|A German wheat beer (hefeweizen) with distinct banana and clove aromas.
+독일 바이에른 밀맥주. 풍성한 거품과 과일향.|ドイツ・バイエルンの小麦ビール。豊かな泡と果実の香り。|A wheat beer from Bavaria, Germany, with a generous head and fruity aromas.
+니가타현 유자와의 시라타키주조(白瀧酒造)가 빚는 '조젠 미즈노고토시' 라인. '최고의 선은 물과 같다'는 노자의 말에서 이름을 딴 만큼, 물처럼 맑고 부드러운 목넘김이 특징이라 가볍고 깔끔하게 마시기 좋다. 사케 입문용으로 많이 찾는다.|新潟県湯沢の白瀧酒造が醸す「上善如水」シリーズ。「最高の善は水のようだ」という老子の言葉から名付けられたとおり、水のように澄んだやわらかな喉ごしが特徴で、軽くすっきりと飲みやすい。日本酒の入門用としてよく選ばれる。|The "Jozen Mizunogotoshi" line from Shirataki Shuzo in Yuzawa, Niigata. It is named after Laozi's saying that the highest good is like water, and it goes down as clear and soft as water, making it light, clean and easy to drink. A popular first sake.
+마고 2등급. 우아하고 섬세한 스타일.|マルゴー第2級。優雅で繊細なスタイル。|Margaux Second Growth in an elegant, delicate style.
+마고 2등급. 풍성하고 현대적인 스타일.|マルゴー第2級。豊かで現代的なスタイル。|Margaux Second Growth in a generous, modern style.
+마고 3등급. 진하고 풍성한 스타일.|マルゴー第3級。濃厚で豊かなスタイル。|Margaux Third Growth in a rich, generous style.
+페삭 레오냥 크뤼 클라세. 오브리옹의 길 건너 이웃으로 풍성하고 힘 있다.|ペサック・レオニャンのクリュ・クラッセ。オー・ブリオンの道向かいの隣人で、豊かで力強い。|A Pessac-Léognan Cru Classé. Haut-Brion's neighbour across the road, generous and powerful.
+페삭 레오냥 크뤼 클라세. 우아하고 정교한 스타일.|ペサック・レオニャンのクリュ・クラッセ。優雅で精緻なスタイル。|A Pessac-Léognan Cru Classé in an elegant, refined style.
+바르삭 프리미에 크뤼 클라세. 세미용 100%의 정교한 소테른.|バルサックのプルミエ・クリュ・クラッセ。セミヨン100%の精緻なソーテルヌ。|A Barsac Premier Cru Classé: a refined Sauternes of 100% Sémillon.
+바르삭 프리미에 크뤼 클라세. 균형 잡힌 우아한 소테른.|バルサックのプルミエ・クリュ・クラッセ。バランスの取れた優雅なソーテルヌ。|A Barsac Premier Cru Classé: a balanced, elegant Sauternes.
+소테른 프리미에 크뤼 클라세. 풍성하고 농밀한 스타일.|ソーテルヌのプルミエ・クリュ・クラッセ。豊かで濃密なスタイル。|A Sauternes Premier Cru Classé in a generous, dense style.
+소테른 프리미에 크뤼 클라세. 라피트 로쉴드 소유로 풍성하다.|ソーテルヌのプルミエ・クリュ・クラッセ。ラフィット・ロートシルトが所有し、豊かな味わい。|A Sauternes Premier Cru Classé owned by Lafite Rothschild. Generous in style.
+생테밀리옹 프리미에 그랑 크뤼 클라세 B. 우아하고 미네랄리한 스타일.|サン・テミリオンのプルミエ・グラン・クリュ・クラッセB。優雅でミネラル感のあるスタイル。|A Saint-Émilion Premier Grand Cru Classé B in an elegant, mineral style.
+포므롤. 진한 구조와 풍부한 과일감.|ポムロール。しっかりした骨格と豊かな果実味。|Pomerol with a dense structure and abundant fruit.
+포므롤. 우아하고 꽃향이 짙은 스타일.|ポムロール。優雅で花の香りが濃いスタイル。|Pomerol in an elegant, intensely floral style.
+포므롤. 소량 생산되는 깊고 정교한 와인.|ポムロール。少量だけ造られる、深く精緻なワイン。|Pomerol. A deep, refined wine made in small quantities.
+샤토 팔머의 세컨드 와인.|シャトー・パルメのセカンドワイン。|The second wine of Château Palmer.
+DRC의 모노폴 그랑 크뤼. 부르고뉴 최고의 와인 중 하나.|DRCのモノポールのグラン・クリュ。ブルゴーニュ最高のワインの一つ。|A DRC monopole Grand Cru and one of Burgundy's greatest wines.
+DRC의 그랑 크뤼. 풍성하고 힘 있는 피노 누아.|DRCのグラン・クリュ。豊かで力強いピノ・ノワール。|A DRC Grand Cru. Generous, powerful Pinot Noir.
+DRC의 그랑 크뤼. 우아하고 섬세한 스타일.|DRCのグラン・クリュ。優雅で繊細なスタイル。|A DRC Grand Cru in an elegant, delicate style.
+DRC의 그랑 크뤼. 힘 있고 깊은 스타일.|DRCのグラン・クリュ。力強く深いスタイル。|A DRC Grand Cru in a powerful, deep style.
+뮈지니에서 가장 넓은 밭을 가진 도멘의 대표 와인.|ミュジニーで最も広い畑を持つドメーヌの代表的ワイン。|The flagship wine of the domaine with the largest holding in Musigny.
+본 로마네의 대표 생산자. 풍성하고 우아한 스타일.|ヴォーヌ・ロマネを代表する生産者。豊かで優雅なスタイル。|A leading Vosne-Romanée producer with a generous, elegant style.
+제브레 샹베르탱의 대표 생산자. 힘과 우아함을 겸비했다.|ジュヴレ・シャンベルタンを代表する生産者。力強さと優雅さを兼ね備える。|A leading Gevrey-Chambertin producer that combines power and elegance.
+모레 생 드니의 대표 도멘. 전체 송이 발효로 향이 풍부하다.|モレ・サン・ドニを代表するドメーヌ。全房発酵で香りが豊か。|A leading Morey-Saint-Denis domaine. Whole-cluster fermentation gives abundant aroma.
+샹볼 뮈지니의 대표 도멘. 섬세하고 우아한 피노 누아.|シャンボール・ミュジニーを代表するドメーヌ。繊細で優雅なピノ・ノワール。|A leading Chambolle-Musigny domaine. Delicate, elegant Pinot Noir.
+샹볼 뮈지니 마을급 와인. 우아하고 부드러운 스타일.|シャンボール・ミュジニーの村名ワイン。優雅でやわらかいスタイル。|A village wine from Chambolle-Musigny in an elegant, soft style.
+클로 드 부조 그랑 크뤼. 힘 있고 단단한 스타일.|クロ・ド・ヴージョのグラン・クリュ。力強く引き締まったスタイル。|Clos de Vougeot Grand Cru in a powerful, firm style.
+코르통 그랑 크뤼 레드. 단단하고 오래 숙성되는 스타일.|コルトンのグラン・クリュの赤。引き締まり、長く熟成するスタイル。|A red Corton Grand Cru. Firm and long-ageing.
+코르통 샤를마뉴 그랑 크뤼. 농밀하고 미네랄리한 샤르도네.|コルトン・シャルルマーニュのグラン・クリュ。濃密でミネラル感のあるシャルドネ。|Corton-Charlemagne Grand Cru. Dense, mineral Chardonnay.
+루이 라투르의 대표 그랑 크뤼 화이트.|ルイ・ラトゥールを代表するグラン・クリュの白。|Louis Latour's flagship Grand Cru white.
+르플레브의 그랑 크뤼. 농밀하고 풍성한 샤르도네.|ルフレーヴのグラン・クリュ。濃密で豊かなシャルドネ。|A Leflaive Grand Cru. Dense, generous Chardonnay.
+부르고뉴 블랑 입문용으로 알려진 균형 잡힌 샤르도네.|ブルゴーニュ・ブランの入門向けとして知られる、バランスの取れたシャルドネ。|A balanced Chardonnay known as a good introduction to Bourgogne Blanc.
+뫼르소의 전설적인 생산자. 정밀하고 미네랄리한 스타일.|ムルソーの伝説的な生産者。精密でミネラル感のあるスタイル。|A legendary Meursault producer with a precise, mineral style.
+뫼르소의 컬트 생산자. 긴장감 있고 정밀한 스타일.|ムルソーのカルト的生産者。緊張感のある精密なスタイル。|A cult Meursault producer with a tense, precise style.
+샤블리 그랑 크뤼 중 가장 농밀한 밭. 미네랄과 힘이 돋보인다.|シャブリのグラン・クリュの中で最も濃密な畑。ミネラルと力強さが際立つ。|The densest of the Chablis Grand Cru vineyards, marked by minerality and power.
+작황이 좋은 해만 만드는 모엣의 빈티지 샴페인.|作柄の良い年にだけ造る、モエのヴィンテージ・シャンパーニュ。|Moët's vintage Champagne, made only in good years.
+최고 작황 해에만 만드는 볼랑저의 빈티지 샴페인. 힘 있는 피노 누아 스타일.|最良の年にだけ造る、ボランジェのヴィンテージ・シャンパーニュ。力強いピノ・ノワールのスタイル。|Bollinger's vintage Champagne, made only in the best years. A powerful Pinot Noir style.
+단맛을 높여 믹솔로지·얼음과 즐기도록 만든 샴페인.|甘みを高め、ミクソロジーや氷とともに楽しめるように造ったシャンパーニュ。|A sweeter Champagne made for mixology and for drinking over ice.
+가장 오래된 와인 하우스 중 하나. 말로락틱을 거치지 않아 신선하고 단단하다.|最古のワインハウスの一つ。マロラクティック発酵を行わず、新鮮で引き締まっている。|One of the oldest wine houses. Without malolactic fermentation, its wines are fresh and firm.
+섬세하고 우아한 스타일로 알려진 하우스의 NV.|繊細で優雅なスタイルで知られるメゾンのNV。|The non-vintage of a house known for its delicate, elegant style.
+샤르도네 중심의 신선하고 우아한 NV.|シャルドネ主体の新鮮で優雅なNV。|A fresh, elegant non-vintage led by Chardonnay.
+빈티지 대신 번호로 블렌드를 표기하는 하우스. 드라이하고 정밀한 스타일.|ヴィンテージの代わりに番号でブレンドを示すメゾン。ドライで精密なスタイル。|A house that labels its blends by number instead of vintage. Dry and precise.
+피노 누아 중심의 풍성한 NV. 레드 와인 리저브를 일부 사용한다.|ピノ・ノワール主体の豊かなNV。赤ワインのリザーヴを一部使う。|A generous non-vintage led by Pinot Noir, using some red reserve wine.
+말로락틱 발효를 하지 않아 신선한 산도가 특징인 NV.|マロラクティック発酵を行わず、新鮮な酸が特徴のNV。|A non-vintage made without malolactic fermentation and marked by fresh acidity.
+피노 누아 중심의 오브 지역 샴페인. 과일감이 풍부하다.|ピノ・ノワール主体のオーブ地区のシャンパーニュ。果実味が豊か。|A Pinot Noir-led Champagne from the Aube, full of fruit.
+그랑 크뤼 포도만 쓰는 소규모 장인 샴페인. 피노 누아의 힘이 느껴진다.|グラン・クリュのブドウだけを使う小規模な職人のシャンパーニュ。ピノ・ノワールの力強さが感じられる。|A small-scale artisan Champagne using only Grand Cru grapes. It shows the power of Pinot Noir.
+부드럽고 가벼운 스타일의 대표 NV 샴페인.|やわらかく軽やかなスタイルの代表的NVシャンパーニュ。|A flagship non-vintage Champagne in a soft, light style.
+생테스테프의 인기 와인. 풍성하고 접근하기 쉬운 스타일.|サン・テステフの人気ワイン。豊かで親しみやすいスタイル。|A popular Saint-Estèphe wine in a generous, approachable style.
+생테스테프의 견고한 와인. 가성비가 좋다.|サン・テステフの堅牢なワイン。コストパフォーマンスが良い。|A sturdy Saint-Estèphe wine that offers good value.
+단일 빈티지로 만든 샴페인. 묵직한 바디와 숙성미가 있다.|単一ヴィンテージで造るシャンパーニュ。重厚なボディと熟成感がある。|A single-vintage Champagne with a full body and mature character.
+컬트 생산자의 입문 퀴베. 오크 숙성과 솔레라 방식이 특징.|カルト的生産者の入門キュヴェ。オーク熟成とソレラ方式が特徴。|A cult producer's entry-level cuvée, marked by oak ageing and the solera method.
+`;
+  for (const line of HAND.trim().split("\n")) X.ui.push(line.split("|"));
 })();

@@ -1,5 +1,6 @@
 /* 자동 설명(app.js autoDesc)의 외국어 문장 — "생산자의 산지산 종류 (도수)." 를 항목별로 번역해 새로 짓는다.
- * 형식: 한국어|日本語|English. R = 산지, S = 술 종류, P = 생산자. 여기 없는 말은 i18n-dict.js 에서 찾는다.
+ * 상세의 '기본 정보' 칸도 같은 사전으로 번역한다 (AutoInfo).
+ * 형식: 한국어|日本語|English. R = 산지, S = 술 종류, P = 생산자, I = 기본 정보 칸 전용. 여기 없는 말은 i18n-dict.js 에서 찾는다.
  * 프랑스어·이탈리아어·중국어는 그 언어 사전에 없으면 영어(중국어는 한자로만 된 일본어 표기)를 쓴다.
  * 확실하지 않은 표기는 넣지 않는다 — 모르는 말은 문장에서 뺀다.
  */
@@ -957,6 +958,7 @@
 고슈|甲州|Koshu
 `;
   const S = `
+청주|清酒|Cheongju
 셰리 · 피노|シェリー · フィノ|Sherry · Fino
 금박 청주|金箔入り清酒|Sake with gold leaf
 블렌드|ブレンド|Blend
@@ -1529,6 +1531,62 @@
 대한민국 싱글 몰트|韓国シングル・モルト|Korean single malt
 퐁당|フォンダン|Fondant
 1er 크뤼|1er Cru|1er Cru
+장향형(酱香型) 백주|醤香型白酒|Sauce-aroma baijiu|酱香型白酒
+농향형(浓香型) 백주|濃香型白酒|Strong-aroma baijiu|浓香型白酒
+청향형(清香型) 백주|清香型白酒|Light-aroma baijiu|清香型白酒
+청향형(清香型) 고량주|清香型高粱酒|Light-aroma kaoliang|清香型高粱酒
+봉향형(凤香型) 백주|鳳香型白酒|Feng-aroma baijiu|凤香型白酒
+면유형(绵柔型) 백주|綿柔型白酒|Soft-style baijiu|绵柔型白酒
+준마이 긴죠 등|純米吟醸など|Junmai Ginjo and others|纯米吟酿等
+보통주~긴죠 (라벨별)|普通酒～吟醸 (ラベルによる)|Futsushu to Ginjo (varies by label)|普通酒～吟酿（因酒标而异）
+혼죠조~다이긴죠 (라벨별)|本醸造～大吟醸 (ラベルによる)|Honjozo to Daiginjo (varies by label)|本酿造～大吟酿（因酒标而异）
+휘티드 버번|ウィーテッド・バーボン|Wheated bourbon|小麦波本
+아페리티보|アペリティーヴォ|Aperitivo
+살균 막걸리|加熱殺菌マッコリ|Pasteurised makgeolli
+발포주|発泡酒|Happoshu (low-malt beer)|发泡酒
+웨스트코스트 IPA|ウエストコーストIPA|West Coast IPA
+트라피스트 다크 스트롱 에일|トラピスト・ダーク・ストロング・エール|Trappist dark strong ale
+트라피스트 두벨|トラピスト・ドゥッベル|Trappist dubbel
+트라피스트 트리펠|トラピスト・トリペル|Trappist tripel
+트라피스트 에일|トラピスト・エール|Trappist ale
+트라피스트 쿼드|トラピスト・クアドルペル|Trappist quadrupel
+트라피스트 블론드|トラピスト・ブロンド|Trappist blond
+사이더|シードル|Cider|苹果酒
+숙성주 (농약 불사용미 전량)|熟成酒 (農薬不使用米100%)|Aged sake (100% pesticide-free rice)|陈酿清酒（全部使用无农药米）
+플랜더스 레드|フランダース・レッド|Flanders red ale
+플랜더스 브라운|フランダース・ブラウン|Flanders brown ale
+람빅 크릭|ランビック・クリーク|Kriek lambic
+람빅 프람부아즈|ランビック・フランボワーズ|Framboise lambic
+람빅 복숭아|ピーチ・ランビック|Peach lambic
+헬레스 엑스포트|ヘレス・エクスポート|Helles export
+크리스탈바이젠|クリスタルヴァイツェン|Kristallweizen
+슈바르츠비어|シュヴァルツビア|Schwarzbier
+라우흐비어|ラオホビア|Rauchbier
+프레시 홉 IPA|フレッシュホップIPA|Fresh hop IPA
+글루텐 감소 IPA|グルテン低減IPA|Gluten-reduced IPA
+레드 라이스 에일|レッドライスエール|Red rice ale
+빌라주|村名|Village
+부르고뉴 빌라주|ブルゴーニュ村名|Burgundy Village
+허브 리큐어|ハーブ・リキュール|Herbal liqueur|草本利口酒
+비터 리큐어|ビター・リキュール|Bitter liqueur
+데킬라향 라거|テキーラ風味ラガー|Tequila-flavoured lager
+체코 필스너|チェコ・ピルスナー|Czech pilsner
+체코 다크 라거|チェコ・ダーク・ラガー|Czech dark lager
+이탈리아 화이트|イタリアの白|Italian white
+스페인 화이트|スペインの白|Spanish white
+사과 증류주|リンゴ蒸留酒|Apple spirit|苹果蒸馏酒
+아이리시 드라이 스타우트|アイリッシュ・ドライ・スタウト|Irish dry stout
+아이리시 레드 에일|アイリッシュ・レッド・エール|Irish red ale
+과일 위트 에일|フルーツ・ウィート・エール|Fruit wheat ale
+화이트 포트|ホワイト・ポート|White Port
+화이트 진판델|ホワイト・ジンファンデル|White Zinfandel
+토니 포트 10년|トウニー・ポート 10年|10 Year Tawny Port
+토니 포트 20년|トウニー・ポート 20年|20 Year Tawny Port
+카베르네 프랑 중심|カベルネ・フラン主体|Cabernet Franc-based
+메를로 중심|メルロー主体|Merlot-based
+꼬냑 XO급|コニャック XOクラス|XO-grade cognac
+꼬냑 최고급|コニャック最高級|Top-grade cognac
+생주(나마)|生酒|Namazake (unpasteurised)|生酒
 `;
   const P = `
 롯데칠성음료|ロッテ七星飲料|Lotte Chilsung
@@ -1575,6 +1633,305 @@
 더쎄를라잇브루잉|ザ・セルライト・ブルーイング|The Satellite Brewing
 예산사과와인|礼山りんごワイン|Yesan Apple Wine
 `;
+  // I = 기본 정보 칸에서만 쓰는 값 통째 번역 (산지·생산자·도수). 자동 설명 문장에는 쓰지 않는다
+  const I = `
+59~61% (배치별)|59～61% (バッチによる)|59–61% (varies by batch)|59～61%（因批次而异）
+사우스 오스트레일리아 (멀티 리전 블렌드)|サウス・オーストラリア (複数産地のブレンド)|South Australia (multi-region blend)
+멘도사 (고지대)|メンドーサ (高地)|Mendoza (high altitude)
+멘도사 남동부|メンドーサ南東部|South-eastern Mendoza
+야마가타현 무라야마|山形県 村山|Murayama, Yamagata
+아키타현 아키타시|秋田県 秋田市|Akita City, Akita
+사가현 카시마|佐賀県 鹿島|Kashima, Saga|佐贺县 鹿岛
+니가타현 나가오카|新潟県 長岡|Nagaoka, Niigata|新潟县 长冈
+후쿠이현 에이헤이지|福井県 永平寺|Eiheiji, Fukui
+아오모리현 아오모리시|青森県 青森市|Aomori City, Aomori
+나라현 고세|奈良県 御所|Gose, Nara
+니가타현 미나미우오누마|新潟県 南魚沼|Minamiuonuma, Niigata|新潟县 南鱼沼
+니가타현 유자와|新潟県 湯沢|Yuzawa, Niigata|新潟县 汤泽
+니가타 유자와|新潟 湯沢|Yuzawa, Niigata|新潟 汤泽
+이시카와현 하쿠산|石川県 白山|Hakusan, Ishikawa
+미야기현 시오가마|宮城県 塩竈|Shiogama, Miyagi|宫城县 盐灶
+후쿠시마현 니혼마츠|福島県 二本松|Nihonmatsu, Fukushima|福岛县 二本松
+시즈오카현 야이즈|静岡県 焼津|Yaizu, Shizuoka|静冈县 烧津
+야마자키·하쿠슈·치타 원액 블렌드|山崎・白州・知多の原酒ブレンド|Blend of Yamazaki, Hakushu and Chita whiskies|山崎、白州、知多原酒调和
+야마자키·하쿠슈·치타 원액|山崎・白州・知多の原酒|Yamazaki, Hakushu and Chita whiskies|山崎、白州、知多原酒
+요이치·미야기쿄|余市・宮城峡|Yoichi / Miyagikyo|余市、宫城峡
+블렌디드(다수 증류소)|ブレンデッド (複数の蒸留所)|Blended (several distilleries)|调和（多家蒸馏厂）
+블렌디드|ブレンデッド|Blended|调和
+블렌디드 (스트라스아일라 중심)|ブレンデッド (ストラスアイラ主体)|Blended (mainly Strathisla)|调和（以 Strathisla 为主）
+블렌디드 몰트|ブレンデッドモルト|Blended malt|调和麦芽
+켄터키 프랭크퍼트|ケンタッキー フランクフォート|Frankfort, Kentucky
+켄터키 클러몬트|ケンタッキー クレアモント|Clermont, Kentucky
+켄터키 로레토|ケンタッキー ロレット|Loretto, Kentucky
+켄터키 베르사유|ケンタッキー ヴァーセイルズ|Versailles, Kentucky
+테네시 린치버그|テネシー リンチバーグ|Lynchburg, Tennessee
+텍사스 오스틴|テキサス オースティン|Austin, Texas
+캘리포니아 치코|カリフォルニア チコ|Chico, California
+캘리포니아 페탈루마|カリフォルニア ペタルマ|Petaluma, California
+캘리포니아 에스콘디도|カリフォルニア エスコンディード|Escondido, California
+캘리포니아 레이크 카운티|カリフォルニア レイク郡|Lake County, California
+일리노이 시카고|イリノイ シカゴ|Chicago, Illinois
+뉴욕 롱아일랜드|ニューヨーク ロングアイランド|Long Island, New York
+로스앤젤레스|ロサンゼルス|Los Angeles|洛杉矶
+디트로이트|デトロイト|Detroit|底特律
+할리우드|ハリウッド|Hollywood|好莱坞
+하와이|ハワイ|Hawaii|夏威夷
+장쑤성 쑤첸|江蘇省 宿遷|Suqian, Jiangsu|江苏省 宿迁
+산둥성 취푸 (공자의 고향)|山東省 曲阜 (孔子の故郷)|Qufu, Shandong (birthplace of Confucius)|山东省 曲阜（孔子故里）
+산둥성 옌타이|山東省 煙台|Yantai, Shandong|山东省 烟台
+산시(陝西)성 펑샹|陝西省 鳳翔|Fengxiang, Shaanxi|陕西省 凤翔
+안후이성 보저우|安徽省 亳州|Bozhou, Anhui|安徽省 亳州
+허난 뤼양|河南 汝陽|Ruyang, Henan|河南 汝阳
+진먼섬|金門島|Kinmen Island|金门岛
+보르도 · 카디약 코트 드 보르도|ボルドー カディヤック・コート・ド・ボルドー|Cadillac Côtes de Bordeaux, Bordeaux
+보르도 코트·앙트르 되 메르|ボルドー コート / アントル・ドゥー・メール|Bordeaux Côtes / Entre-Deux-Mers
+보르도 보르도 화이트|ボルドー (ボルドー・ブラン)|Bordeaux (Bordeaux Blanc)
+부르고뉴 부르고뉴 샤르도네|ブルゴーニュ (ブルゴーニュ・シャルドネ)|Burgundy (Bourgogne Chardonnay)
+부르고뉴 생토뱅|ブルゴーニュ サントーバン|Saint-Aubin, Burgundy
+부르고뉴 페르낭 베르줄레스|ブルゴーニュ ペルナン・ヴェルジュレス|Pernand-Vergelesses, Burgundy
+부르고뉴 플라제 에셰조|ブルゴーニュ フラジェ・エシェゾー|Flagey-Échezeaux, Burgundy
+피에몬테 아스티|ピエモンテ アスティ|Asti, Piedmont
+토스카나 판차노 인 키안티(그레베) · IGT 콜리 토스카나 센트랄레|トスカーナ パンツァーノ・イン・キアンティ (グレーヴェ)、IGTコッリ・トスカーナ・チェントラーレ|Panzano in Chianti (Greve), Tuscany; Colli Toscana Centrale IGT
+랑그도크 (피 도크 IGP)|ラングドック (ペイ・ドックIGP)|Languedoc (Pays d'Oc IGP)
+론 벨뤼슈|ローヌ (Belleruche)|Rhône (Belleruche)
+론 벨뤼슈 로제|ローヌ (Belleruche ロゼ)|Rhône (Belleruche rosé)
+론 마리위스|ローヌ (Marius)|Rhône (Marius)
+론 크로즈 에르미타주 레 메종니에|ローヌ クローズ・エルミタージュ (Les Meysonniers)|Crozes-Hermitage, Rhône (Les Meysonniers)
+론 생 조제프 데샹|ローヌ サン・ジョセフ (Deschants)|Saint-Joseph, Rhône (Deschants)
+론 코트 로티 레 베카스|ローヌ コート・ロティ (Les Bécasses)|Côte-Rôtie, Rhône (Les Bécasses)
+론 콩드리외 앵비타르|ローヌ コンドリュー (Invitare)|Condrieu, Rhône (Invitare)
+론 에르미타주 샹트 알루에트|ローヌ エルミタージュ (Chante-Alouette)|Hermitage, Rhône (Chante-Alouette)
+론 생 조제프 리유디|ローヌ サン・ジョセフ (Lieu-dit)|Saint-Joseph, Rhône (Lieu-dit)
+론 샤또 당퓌 코트 로티|ローヌ コート・ロティ (Château d'Ampuis)|Côte-Rôtie, Rhône (Château d'Ampuis)
+론 파라렐 45|ローヌ (Parallèle 45)|Rhône (Parallèle 45)
+론 파라렐 45 로제|ローヌ (Parallèle 45 ロゼ)|Rhône (Parallèle 45 rosé)
+론 크로즈 에르미타주 레 잘레|ローヌ クローズ・エルミタージュ (Les Jalets)|Crozes-Hermitage, Rhône (Les Jalets)
+론 생 조제프 르 그랑 퐁페|ローヌ サン・ジョセフ (Le Grand Pompée)|Saint-Joseph, Rhône (Le Grand Pompée)
+론 코트 로티 레 쥐멜|ローヌ コート・ロティ (Les Jumelles)|Côte-Rôtie, Rhône (Les Jumelles)
+론 샤또네프 뒤 파프 레 세드르|ローヌ シャトーヌフ・デュ・パプ (Les Cèdres)|Châteauneuf-du-Pape, Rhône (Les Cèdres)
+론 생 에스프리 꼬뜨 뒤 론|ローヌ コート・デュ・ローヌ (Saint-Esprit)|Côtes du Rhône, Rhône (Saint-Esprit)
+론 생 조제프 프랑수아 드 투르농|ローヌ サン・ジョセフ (François de Tournon)|Saint-Joseph, Rhône (François de Tournon)
+론 코트 로티 세뇨르 드 모지롱|ローヌ コート・ロティ (Seigneur de Maugiron)|Côte-Rôtie, Rhône (Seigneur de Maugiron)
+론 콩드리외 라 갈란티에르|ローヌ コンドリュー (La Galopine)|Condrieu, Rhône (La Galopine)
+론 에르미타주 마르키즈 드 라 투레트|ローヌ エルミタージュ (Marquise de la Tourette)|Hermitage, Rhône (Marquise de la Tourette)
+론 코뒬레 드 보카스텔|ローヌ (Coudoulet de Beaucastel)|Rhône (Coudoulet de Beaucastel)
+론 뱅소브르 레 코르뉘|ローヌ ヴァンソーブル (Les Cornuds)|Vinsobres, Rhône (Les Cornuds)
+론 라스토 랑데올|ローヌ ラストー (L'Andéol)|Rasteau, Rhône (L'Andéol)
+론 케란 페르 블랑슈|ローヌ ケランヌ (Peyre Blanche)|Cairanne, Rhône (Peyre Blanche)
+론 바케라스 레 크리스탱|ローヌ ヴァケラス (Les Christins)|Vacqueyras, Rhône (Les Christins)
+론 꼬뜨 뒤 론 레제르브|ローヌ コート・デュ・ローヌ (Réserve)|Côtes du Rhône, Rhône (Réserve)
+론 샤또 드 보카스텔|ローヌ (Château de Beaucastel)|Rhône (Château de Beaucastel)
+론 헤리티지 꼬뜨 뒤 론|ローヌ コート・デュ・ローヌ (Héritages)|Côtes du Rhône, Rhône (Héritages)
+론 샤또네프 뒤 파프 클로 드 로라투아르 데 파프|ローヌ シャトーヌフ・デュ・パプ (Clos de l'Oratoire des Papes)|Châteauneuf-du-Pape, Rhône (Clos de l'Oratoire des Papes)
+론 코트 로티 브륀 에 블롱드|ローヌ コート・ロティ (Brune et Blonde)|Côte-Rôtie, Rhône (Brune et Blonde)
+슬로베니아 카르스트|カルスト|Karst
+자팔라|サパジャール|Zapallar
+달루 모아레|デアル・マーレ|Dealu Mare
+브리소비체|ヴィゾヴィツェ|Vizovice
+북아일랜드 부시밀스|北アイルランド ブッシュミルズ|Bushmills, Northern Ireland
+오펄리 툴라모어|オファリー タラモア|Tullamore, Offaly
+킬케니|キルケニー|Kilkenny
+섀넌|シャノン|Shannon
+방갈로르|ベンガルール|Bangalore|班加罗尔
+코냐크 지역|コニャック地方|Cognac region|干邑地区
+스키담|スキーダム|Schiedam
+코스켄코르바|コスケンコルヴァ|Koskenkorva
+비아위스토크|ビャウィストク|Białystok
+햄프셔 라버스토크|ハンプシャー ラヴァーストーク|Laverstoke, Hampshire
+스코틀랜드 거번|スコットランド ガーヴァン|Girvan, Scotland
+스코틀랜드 엘런|スコットランド エロン|Ellon, Scotland
+헤리퍼드|ヘレフォード|Hereford
+볼펜뷔텔|ヴォルフェンビュッテル|Wolfenbüttel
+크로이츠탈|クロイツタール|Kreuztal
+바르슈타인|ヴァルシュタイン|Warstein
+브레멘|ブレーメン|Bremen|不来梅
+비트부르크|ビットブルク|Bitburg
+프라이징|フライジング|Freising
+작센|ザクセン|Saxony|萨克森
+튀링겐|テューリンゲン|Thuringia|图林根
+베라크루스|ベラクルス|Veracruz
+과달라하라|グアダラハラ|Guadalajara
+멕시코시티|メキシコシティ|Mexico City|墨西哥城
+사론노|サロンノ|Saronno
+볼로냐|ボローニャ|Bologna|博洛尼亚
+볼차노|ボルツァーノ|Bolzano
+피렌체|フィレンツェ|Florence|佛罗伦萨
+베네치아 해리스 바|ヴェネツィア ハリーズ・バー|Harry's Bar, Venice
+파리 해리스 뉴욕 바|パリ ハリーズ・ニューヨーク・バー|Harry's New York Bar, Paris
+보아롱|ヴォワロン|Voiron
+페캉|フェカン|Fécamp
+강원 강릉|江原 江陵|Gangneung, Gangwon
+강원 횡성|江原 横城|Hoengseong, Gangwon
+전남 목포|全南 木浦|Mokpo, Jeonnam
+전북 전주|全北 全州|Jeonju, Jeonbuk
+충남 계룡|忠南 鶏龍|Gyeryong, Chungnam|忠南 鸡龙
+대구·경북|大邱・慶北|Daegu / Gyeongbuk|大邱、庆北
+뢰번|ルーヴェン|Leuven|鲁汶
+후가르던|フーハールデン|Hoegaarden
+후가든|フーハールデン|Hoegaarden
+디낭|ディナン|Dinant
+브렌동크|ブレーンドンク|Breendonk
+스쿠르몽|スクールモン|Scourmont
+시메이|シメイ|Chimay
+베스트말레|ウェストマール|Westmalle
+멜레|メレ|Melle
+부덴하우트|ブッヘンハウト|Buggenhout
+브뤼셀|ブリュッセル|Brussels|布鲁塞尔
+오르발|オルヴァル|Orval
+로슈포르|ロシュフォール|Rochefort
+베스트블레테렌|ウェストフレテレン|Westvleteren
+로셀라레|ルーセラーレ|Roeselare
+투흐니|トゥルプ|Tourpes
+체스케부데요비체|チェスケー・ブジェヨヴィツェ|České Budějovice
+체스케 부데요비체|チェスケー・ブジェヨヴィツェ|České Budějovice
+벨케포포비체|ヴェルケー・ポポヴィツェ|Velké Popovice
+벨코포포비체|ヴェルケー・ポポヴィツェ|Velké Popovice
+프라하|プラハ|Prague|布拉格
+포르투|ポルト|Porto|波尔图
+방콕|バンコク|Bangkok|曼谷
+마닐라|マニラ|Manila|马尼拉
+호찌민|ホーチミン|Ho Chi Minh City|胡志明市
+다이키리|ダイキリ|Daiquirí
+래플스 호텔|ラッフルズ・ホテル|Raffles Hotel|莱佛士酒店
+해밀턴|ハミルトン|Hamilton
+앨버타|アルバータ|Alberta
+코르도바|コルドバ|Córdoba
+세인트 루시|セント・ルーシー|Saint Lucy
+치난데가|チナンデガ|Chinandega
+프리토리아|プレトリア|Pretoria
+아사히주조 (旭酒造)|旭酒造|Asahi Shuzo
+타카기주조 (高木酒造)|高木酒造|Takagi Shuzo
+아라마사주조 (新政酒造)|新政酒造|Aramasa Shuzo
+키야쇼주조 (木屋正酒造)|木屋正酒造|Kiyasho Shuzo
+후쿠치요주조 (富久千代酒造)|富久千代酒造|Fukuchiyo Shuzo
+아사히주조 (朝日酒造, 니가타)|朝日酒造 (新潟)|Asahi Shuzo (Niigata)
+고쿠류주조 (黒龍酒造)|黒龍酒造|Kokuryu Shuzo|黑龙酒造
+니시다주조점 (西田酒造店)|西田酒造店|Nishida Shuzoten
+유초주조 (油長酒造)|油長酒造|Yucho Shuzo|油长酒造
+핫카이주조 (八海醸造)|八海醸造|Hakkai Jozo|八海酿造
+시라타키주조 (白瀧酒造)|白瀧酒造|Shirataki Shuzo|白泷酒造
+샤다주조 (車多酒造)|車多酒造|Shata Shuzo|车多酒造
+사우라 (佐浦)|佐浦|Saura
+이마니시주조 (今西酒造)|今西酒造|Imanishi Shuzo
+난요주조 (南陽醸造)|南陽醸造|Nanyo Jozo|南阳酿造
+미야사카양조 (宮坂醸造)|宮坂醸造|Miyasaka Jozo|宫坂酿造
+스이게이주조 (酔鯨酒造)|酔鯨酒造|Suigei Shuzo|醉鲸酒造
+이시모토주조 (石本酒造)|石本酒造|Ishimoto Shuzo
+키쿠스이주조 (菊水酒造)|菊水酒造|Kikusui Shuzo
+다이시치주조 (大七酒造)|大七酒造|Daishichi Shuzo
+이소지만주조 (磯自慢酒造)|磯自慢酒造|Isojiman Shuzo|矶自慢酒造
+켄비시주조 (剣菱酒造)|剣菱酒造|Kenbishi Shuzo|剑菱酒造
+Suntory (산토리)|サントリー|Suntory|三得利
+귀주 마오타이 (贵州茅台酒股份有限公司)|貴州茅台酒|Kweichow Moutai|贵州茅台酒股份有限公司
+오량액 그룹 (宜宾五粮液)|宜賓五糧液|Wuliangye Yibin|宜宾五粮液
+루저우라오자오 (泸州老窖)|瀘州老窖|Luzhou Laojiao|泸州老窖
+산시 행화촌 분주 (山西杏花村汾酒)|山西杏花村汾酒|Shanxi Xinghuacun Fenjiu|山西杏花村汾酒
+산시 행화촌 분주 (汾酒 계열)|山西杏花村汾酒 (汾酒系列)|Shanxi Xinghuacun Fenjiu (Fenjiu group)|山西杏花村汾酒（汾酒旗下）
+장쑤 양하 (江苏洋河酒厂)|江蘇洋河酒廠|Jiangsu Yanghe Distillery|江苏洋河酒厂
+금문주창 (金門酒廠)|金門酒廠|Kinmen Kaoliang Liquor|金门酒厂
+산둥 공부가 주업 (孔府家酒业)|孔府家酒業|Kong Fu Jia, Shandong|孔府家酒业
+쓰촨 수정방 (Diageo 계열)|四川水井坊 (Diageo系列)|Sichuan Shui Jing Fang (Diageo group)|四川水井坊（Diageo 旗下）
+쓰촨 검남춘 그룹 (剑南春)|四川剣南春集団|Sichuan Jiannanchun Group|四川剑南春集团
+옌타이 구냥 주업 (烟台古酿)|煙台古醸酒業|Yantai Guniang|烟台古酿酒业
+베이징 홍성 (北京红星)|北京紅星|Beijing Red Star|北京红星
+산시 서봉주 (陕西西凤酒)|陝西西鳳酒|Shaanxi Xifeng|陕西西凤酒
+랑주 그룹 (郎酒)|郎酒集団|Langjiu Group|郎酒集团
+안후이 고정 그룹 (古井集团)|安徽古井集団|Anhui Gujing Group|安徽古井集团
+Pétrus (Moueix 가문)|Pétrus (ムエックス家)|Pétrus (Moueix family)|Pétrus（Moueix 家族）
+Camus (가족 경영)|Camus (家族経営)|Camus (family-run)|Camus（家族经营）
+Azienda Agricola Fontodi (Manetti 가문)|Azienda Agricola Fontodi (マネッティ家)|Azienda Agricola Fontodi (Manetti family)|Azienda Agricola Fontodi（Manetti 家族）
+Dana Estates (다나 에스테이트)|Dana Estates|Dana Estates|Dana Estates
+확인 필요 (라벨: 全量農薬不使用米)|要確認 (ラベル: 全量農薬不使用米)|To be confirmed (label: 全量農薬不使用米)|待确认（酒标：全量農薬不使用米）
+확인 필요|要確認|To be confirmed|待确认
+클래식 칵테일|クラシックカクテル|Classic cocktail|经典鸡尾酒
+모던 클래식 칵테일|モダンクラシックカクテル|Modern classic cocktail|现代经典鸡尾酒
+모던 칵테일|モダンカクテル|Modern cocktail|现代鸡尾酒
+한국식 칵테일|韓国式カクテル|Korean-style cocktail|韩式鸡尾酒
+일본식 칵테일|日本式カクテル|Japanese-style cocktail|日式鸡尾酒
+대선주조|大鮮酒造|Daesun Distilling
+보해양조|宝海醸造|Bohae Brewery|宝海酿造
+금복주|金福酒|Geumbokju
+금복주(경주법주)|金福酒 (慶州法酒)|Geumbokju (Gyeongju Beopju)|金福酒（庆州法酒）
+민속주안동소주|民俗酒 安東焼酒|Minsokju Andong Soju|民俗酒 安东烧酒
+명인안동소주|名人 安東焼酒|Myungin Andong Soju|名人 安东烧酒
+안동소주|安東焼酒|Andong Soju|安东烧酒
+문배주양조원|ムンベ酒醸造院|Moonbaeju Brewery
+문배주|ムンベ酒|Moonbaeju
+전주이강주|全州梨薑酒|Jeonju Igangju|全州梨姜酒
+한산소곡주|韓山素麯酒|Hansan Sogokju|韩山素曲酒
+제주고소리술|済州コソリ酒|Jeju Gosorisul
+제주 고소리술|済州コソリ酒|Jeju Gosorisul
+제주 술|済州の酒|Jeju liquor|济州酒
+더한주류|トハン酒類|The Han Liquor
+명가원|ミョンガウォン|Myeonggawon
+삼해소주가|三亥焼酒家|Samhae Sojuga|三亥烧酒家
+이화백주|梨花白酒|Ewha Baekju
+우곡주조|ウゴク酒造|Ugok Brewery
+면천두견주보존회|沔川杜鵑酒保存会|Myeoncheon Dugyeonju Preservation Society|沔川杜鹃酒保存会
+좋은술|チョウンスル|Joeunsul
+화양|ファヤン|Hwayang
+선운산복분자주흥진|禅雲山覆盆子酒フンジン|Seonunsan Bokbunja Heungjin
+박재서 명인|パク・ジェソ名人|Master Park Jae-seo
+조옥화 명인|チョ・オクファ名人|Master Jo Ok-hwa
+김연박 명인|キム・ヨンバク名人|Master Kim Yeon-bak
+계룡백일주|鶏龍百日酒|Gyeryong Baekilju|鸡龙百日酒
+송로주|松露酒|Songnoju
+대대포|テデポ|Daedaepo
+배다리술박물관|ペダリ酒博物館|Baedari Liquor Museum
+이화주|梨花酒|Ihwaju
+부의주|浮蟻酒|Buuiju|浮蚁酒
+호산춘|湖山春|Hosanchun
+향온주|香醞酒|Hyangonju|香酝酒
+교동법주|校洞法酒|Gyodong Beopju
+송화주|松花酒|Songhwaju
+국화주|菊花酒|Gukhwaju
+연엽주|蓮葉酒|Yeonyeopju|莲叶酒
+청명주|清明酒|Cheongmyeongju
+금산 인삼주|錦山 人参酒|Geumsan Insamju|锦山 人参酒
+오가피주|五加皮酒|Ogapiju
+청양 구기자|青陽 クコ|Cheongyang goji|青阳 枸杞
+진도 홍주|珍島 紅酒|Jindo Hongju|珍岛 红酒
+추성주|秋成酒|Chuseongju
+가야곡왕주|カヤゴク王酒|Gayagok Wangju
+고창 복분자|高敞 覆盆子|Gochang Bokbunja
+문경 고운달|聞慶 コウンダル|Mungyeong Gounday
+예산 사과와인|礼山 リンゴワイン|Yesan apple wine|礼山 苹果酒
+스파클링 · 논빈티지 브뤼|スパークリング · ノンヴィンテージ・ブリュット|Sparkling · Non-vintage Brut
+다이긴죠 · 시즈쿠도리(자연 낙하)|大吟醸 · 雫取り (自然落下)|Daiginjo · Shizuku-dori (gravity drip)|大吟酿 · 雫取（自然滴落）
+준마이 · 무여과 무가수 생원주|純米 · 無濾過 無加水 生原酒|Junmai · Unfiltered, undiluted, unpasteurised genshu|纯米 · 无过滤、不加水、生原酒
+혼죠조 · 생원주 (캔)|本醸造 · 生原酒 (缶)|Honjozo · Unpasteurised genshu (can)|本酿造 · 生原酒（罐装）
+꼬냑 (칵테일용 고도수)|コニャック (カクテル向け高アルコール)|Cognac (high proof, for cocktails)|干邑（高度数，调酒用）
+꼬냑 (VSOP~XO 사이)|コニャック (VSOPとXOの間)|Cognac (between VSOP and XO)|干邑（介于 VSOP 与 XO 之间）
+스위트 · 약발포(프리잔테) 모스카토|甘口 · 微発泡 (フリッツァンテ) モスカート|Sweet · Lightly sparkling (frizzante) Moscato
+레드 · 아마로네(건조 포도)|赤 · アマローネ (陰干しブドウ)|Red · Amarone (dried grapes)
+화이트 · 샤르도네(무오크)|白 · シャルドネ (樽不使用)|White · Chardonnay (unoaked)
+화이트 · 리슬링 드라이 (그로쎄스 게벡스)|白 · リースリング 辛口 (グローセス・ゲヴェクス)|White · Dry Riesling (Grosses Gewächs)
+화이트 · 로마 DOC 비앙코|白 · ローマDOC ビアンコ|White · Roma DOC Bianco
+싱글 몰트 스카치 · 헤비 피티드|シングルモルト・スコッチ · ヘビーピーテッド|Single malt Scotch · Heavily peated|单一麦芽苏格兰威士忌 · 重泥煤
+데킬라 (믹스토)|テキーラ (ミクスト)|Tequila (mixto)|龙舌兰酒（mixto）
+스파클링 · 믹솔로지용 샴페인|スパークリング · ミクソロジー向けシャンパーニュ|Sparkling · Champagne for mixology|起泡 · 调酒用香槟
+레드 · 빌라주 (비에이 비뉴)|赤 · 村名 (ヴィエイユ・ヴィーニュ)|Red · Village (Vieilles Vignes)
+레드 · 바르바레스코 리제르바 (단일 포도밭 아실리)|赤 · バルバレスコ・リゼルヴァ (単一畑アジリ)|Red · Barbaresco Riserva (single vineyard Asili)
+스파클링 · 스페셜 클럽 (프리미에 크뤼)|スパークリング · スペシャル・クラブ (プルミエ・クリュ)|Sparkling · Special Club (Premier Cru)
+스위트 · 아이스바인|甘口 · アイスヴァイン|Sweet · Eiswein|甜型 · 冰酒
+레드 · 생테밀리옹 그랑 크뤼 (스페셜 라벨)|赤 · サン・テミリオン・グラン・クリュ (特別ラベル)|Red · Saint-Émilion Grand Cru (special label)
+칵테일 · 폭탄주|カクテル · 爆弾酒|Cocktail · Poktanju (Korean bomb shot)|鸡尾酒 · 炸弹酒
+스파클링 · 오로라|スパークリング · Aurora|Sparkling · Aurora
+레드 · 빌라주 (샹 페르드릭스)|赤 · 村名 (Champs-Perdrix)|Red · Village (Champs-Perdrix)
+칵테일 · 블렌드|カクテル · ブレンド|Cocktail · Blended
+토스카나 키안티 클라시코 지역|トスカーナ キアンティ・クラシコ地区|Chianti Classico area, Tuscany
+오사카 시마모토 · 야마자키 증류소|大阪 島本・山崎蒸溜所|Shimamoto, Osaka / Yamazaki Distillery|大阪 岛本・山崎蒸馏所
+야마나시현 · 하쿠슈 증류소|山梨県・白州蒸溜所|Yamanashi / Hakushu Distillery|山梨县・白州蒸馏所
+꼬냑 (4개 크뤼 블렌드)|コニャック (4つのクリュのブレンド)|Cognac (blend of four crus)
+꼬냑 · 보르드리 중심|コニャック・ボルドリ主体|Cognac / mainly Borderies
+꼬냑 · 그랑드 샹파뉴 + 보르드리|コニャック・グランド・シャンパーニュ + ボルドリ|Cognac / Grande Champagne + Borderies
+보르도 · 페삭 레오냥(그라브)|ボルドー・ペサック・レオニャン (グラーヴ)|Bordeaux / Pessac-Léognan (Graves)
+캘리포니아 오클랜드|カリフォルニア オークランド|Oakland, California
+워싱턴 D.C.|ワシントンD.C.|Washington, D.C.|华盛顿特区
+아콩카구아 코스타|アコンカグア・コスタ|Aconcagua Costa
+아콩카과 코스타|アコンカグア・コスタ|Aconcagua Costa
+워싱턴·오리건 왈라 왈라 밸리|ワシントン・オレゴン ワラワラ・ヴァレー|Walla Walla Valley, Washington / Oregon
+`;
   const { lang } = window.I18N, X = window.I18N_X, ja = lang === "ja", H = /[가-힣]/;
   // 중국어: 일본어 한자 표기를 간체자로 바꾼다
   const T1 = "倉勝馬馬徳慶懐斉新広庫廈張彦後東條楡樟沢済湾漢澠瀋瀏灘焼爾犁産竜粛紅綿義聞聾興蔵蔚藺蘭訪諏論諸豊貫賀賢軽輪連進遠遼鄧醸鈴錦鎮長門陽隴雲順驪鮮鳳鶴麹黒済両仏実国気浜発醤薬貴剤飲過宝県関双巻営鉄覚雑甕濁紹専種壩伝統無東麦銀豚単質時児浄経鹸聖薫闘団寧陝島賓瀘習楊蘇遷華龍愛岡鳥葉静宮韓財廃見機溝樹戸煙場飯崍鐘優鮭塩穀粮麺醞菓";
@@ -1583,7 +1940,7 @@
     .replace(/[^\x00-\x7f]/g, (c) => { const i = T1.indexOf(c); return i < 0 ? c : T2[i]; });
   const pick = (j, e) => (ja ? j : lang === "zh" && !/[\u3040-\u30ff]/.test(j) && /[\u4e00-\u9fff]/.test(j) ? zhs(j) : e);
   const load = (raw) => new Map(raw.trim().split("\n").map((l) => { const [k, j, e, z] = l.split("|"); return [k, (lang === "zh" && z) || pick(j, e)]; }));
-  const D = { R: load(R), S: load(S), P: load(P) };
+  const D = { R: load(R), S: load(S), P: load(P), I: load(I) };
   const ok = (v) => (v && !H.test(v) && v.length <= 40 && !/[.。:：]\s*$/.test(v) ? v : null);   // 음식 안내용 긴 문장은 이름으로 쓰지 않는다
   const W = { ...(ja ? X.wja : X.wen), ...(X.wml?.[lang] || {}) };
   const PART = new Set("델 데 드 뒤 레 르 라 생 그랑 꼬뜨 코트 그랑드 바 샤또네프 파프 빌라주 드라이 샤르도네 화이트 로제 블렌디드 샤토 샤또".split(" "));   // 지명 안에서 혼자서는 뜻이 없는 말
@@ -1599,18 +1956,20 @@
     return ok(window.I18N.t(k)) || ok(W[k]);
   };
   // 띄어 쓴 말을 가장 긴 이름부터 맞춰 나눈다. 모르는 말은 null
+  let miss = 0;   // 뜻을 몰라 뺀 말의 수 (AutoInfo 가 확인)
   const split = (s, dicts) => {
     const w = s.trim().split(/\s+/), out = [];
     for (let i = 0; i < w.length;) {
       let j = w.length, v = null;
       for (; j > i; j--) if ((v = find(w.slice(i, j).join(" "), dicts)) != null) break;
-      if (v == null) { out.push(null); i++; } else { out.push(v); i = j; }
+      if (v == null) { miss++; out.push(null); i++; } else { out.push(v); i = j; }
     }
     return out;
   };
   const VALLEY = { 밸리: ["・ヴァレー", " Valley"], 카운티: ["郡", " County"] };
   function placePart(s) {   // 넓은 곳 → 좁은 곳 순서의 이름 목록
     const whole = find(s, ["R"]); if (whole) return [whole];
+    const ao = s.match(/^(.+?)\s*\(?\b(AOC|DOCG?|IGT|IGP)\)?$/); if (ao) { const a = placePart(ao[1]); if (a.length) a.push(a.pop() + " " + ao[2]); return a; }   // 등급 표시는 바로 앞 지명에 붙인다
     const m = s.match(/^(.+?)\s*\((.+)\)$/); if (m) return [...placePart(m[1]), ...placePart(m[2])];
     const out = []; let buf = [];
     const flush = () => { if (buf.length) out.push(...split(buf.join(" "), ["R"])); buf = []; };
@@ -1644,6 +2003,13 @@
     if (/[\/·,]/.test(s)) return s.split(/\s*[\/·,]\s*/).map(name).filter(Boolean).join(ja ? "・" : " / ");
     const a = split(s, ["S", "R"]); return a.includes(null) ? "" : joinS(a);
   }
+  /** 기본 정보 칸(app.js kvRows)의 값. 모르는 말이 하나라도 있으면 빼지 않고 원래 값을 그대로 보여 준다 */
+  window.AutoInfo = (it) => {
+    const all = (s, f) => { if (E(s) || !H.test(s)) return s; if (D.I.has(s)) return D.I.get(s); miss = 0; const v = f(s); return v && !miss && !H.test(v) ? v : s; };
+    const jp = (s) => (it.country === "일본" && !ja && s ? s.replace(/\bsoju\b/gi, "Shochu") : s);
+    return { producer: all(it.producer, (s) => find(s, ["P"])), country: all(it.country, (s) => find(s, ["R"])), region: all(it.region, (s) => place({ region: s })),
+      style: jp(all(it.style, name)), abv: all(it.abv, () => null), year: it.inception ? it.inception + (ja || lang === "zh" ? "年" : "") : "" };
+  };
   /** 자동 설명 한 줄. 내가 저장한 술에 모르는 말이 있으면 null (원래 문장을 그대로 보여 준다) */
   window.AutoDesc = (it, catKo) => {
     const style0 = (it.style && name(it.style)) || name(catKo || "") || "", where = place(it);
