@@ -3347,7 +3347,7 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   "바로 가 보기 ›": "Y aller ›", "와인·위스키 등 공식 랭킹과 오늘의 추천": "Classements officiels des vins, whiskies, etc. et recommandations du jour",
   "점수를 매기는 7가지 페어링 원칙": "Les 7 principes d'accord utilisés pour la notation",
   "아이콘 — 꾹 누르기 · 배지": "Icône — appui long · badge",
-  "① 아이콘을 꾹 누르면 바로가기 4개 ② 서둘러 마실 와인·사케가 있으면 아이콘에 점": "① Appui long sur l'icône : 4 raccourcis ② S'il y a des vins ou sakés à boire vite, un point apparaît sur l'icône",
+  "① 아이콘을 꾹 누르면 바로가기 ② 서둘러 마실 와인·사케가 있으면 아이콘에 점": "① Appui long sur l'icône : raccourcis ② S'il y a des vins ou sakés à boire vite, un point apparaît sur l'icône",
   "설정 › 아이콘 배지에서 ① 켜기 — 지금 해당하는 병도 보여 줘요": "Réglages › Badge d'icône : ① Activer — les bouteilles concernées s'affichent aussi",
   "안드로이드는 아이콘에 점, 아이폰(홈 화면에 추가한 앱)·PC는 숫자로 보여요. 꾹 누르기 메뉴는 앱을 설치하면 생겨요.": "Sur Android, un point apparaît sur l'icône ; sur iPhone (app ajoutée à l'écran d'accueil) et PC, un nombre. Le menu d'appui long apparaît après l'installation de l'app.",
   "언어·화면 스타일·사진 AI·아이콘 배지·데이터(백업·복원)": "Langue · style d'écran · IA photo · badge d'icône · données (sauvegarde et restauration)",
@@ -3421,7 +3421,7 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
 ["와인·위스키 등 공식 랭킹과 오늘의 추천", "Official rankings for wines, whiskies, etc. and today's picks", "Classifiche ufficiali di vini, whisky, ecc. e consigli del giorno", "ワインやウイスキーなどの公式ランキングと今日のおすすめ", "葡萄酒、威士忌等官方排行榜和今日推荐"],
 ["점수를 매기는 7가지 페어링 원칙", "The 7 pairing principles used for scoring", "I 7 principi di abbinamento usati per il punteggio", "採点に使う7つのペアリング原則", "用于评分的 7 条搭配原则"],
 ["아이콘 — 꾹 누르기 · 배지", "Icon — long press · badge", "Icona — pressione lunga · badge", "アイコン — 長押し · バッジ", "图标 — 长按 · 角标"],
-["① 아이콘을 꾹 누르면 바로가기 4개 ② 서둘러 마실 와인·사케가 있으면 아이콘에 점", "① Long-press the icon for 4 shortcuts ② If there are wines or sakes to drink soon, a dot appears on the icon", "① Pressione lunga sull'icona per 4 scorciatoie ② Se ci sono vini o sake da bere presto, sull'icona compare un punto", "① アイコンを長押しで4つのショートカット ② 早めに飲むワイン・日本酒があると、アイコンに点が付きます", "① 长按图标可使用 4 个快捷方式 ② 有适合尽快饮用的葡萄酒或清酒时，图标上会出现一个小圆点"],
+["① 아이콘을 꾹 누르면 바로가기 ② 서둘러 마실 와인·사케가 있으면 아이콘에 점", "① Long-press the icon for shortcuts ② If there are wines or sakes to drink soon, a dot appears on the icon", "① Pressione lunga sull'icona per le scorciatoie ② Se ci sono vini o sake da bere presto, sull'icona compare un punto", "① アイコンを長押しでショートカット ② 早めに飲むワイン・日本酒があると、アイコンに点が付きます", "① 长按图标可使用快捷方式 ② 有适合尽快饮用的葡萄酒或清酒时，图标上会出现一个小圆点"],
 ["설정 › 아이콘 배지에서 ① 켜기 — 지금 해당하는 병도 보여 줘요", "Settings › Icon badge: ① Turn on — the matching bottles are shown too", "Impostazioni › Badge icona: ① Attiva — mostra anche le bottiglie interessate", "設定 › アイコンバッジ：① オン — 該当するボトルも表示されます", "设置 › 图标角标：① 开启 — 也会显示对应的酒"],
 ["안드로이드는 아이콘에 점, 아이폰(홈 화면에 추가한 앱)·PC는 숫자로 보여요. 꾹 누르기 메뉴는 앱을 설치하면 생겨요.", "On Android, a dot appears on the icon; on iPhone (app added to the home screen) and PC, a number. The long-press menu appears once the app is installed.", "Su Android compare un punto sull'icona; su iPhone (app nella schermata Home) e PC un numero. Il menu con pressione lunga appare dopo l'installazione.", "Androidではアイコンに点、iPhone（ホーム画面に追加したアプリ）とPCでは数字で表示されます。長押しメニューはアプリをインストールすると表示されます。", "安卓上图标显示小圆点；iPhone（添加到主屏幕的应用）和电脑上显示数字。安装应用后会出现长按菜单。"],
 ["언어·화면 스타일·사진 AI·아이콘 배지·데이터(백업·복원)", "Language · display style · photo AI · icon badge · data (backup and restore)", "Lingua · stile schermo · IA foto · badge icona · dati (backup e ripristino)", "言語・画面スタイル・写真AI・アイコンバッジ・データ（バックアップと復元）", "语言 · 显示风格 · 图片 AI · 图标角标 · 数据（备份与恢复）"],
@@ -3598,4 +3598,37 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   U("그림을 만들지 못했어요. 링크로 보내 주세요.", "画像を作成できませんでした。リンクで送ってください。", "Couldn’t create the image. Please send the link.", "Image impossible à créer. Envoyez le lien.", "Impossibile creare l’immagine. Invia il link.", "无法生成图片,请发送链接。");
   U("닫기", "閉じる", "Close", "Fermer", "Chiudi", "关闭");
   P(/^스타일 순위 전체 보기 \((\d+)\)$/, "スタイル順位をすべて見る ($1)", "See full style ranking ($1)", "Voir tout le classement ($1)", "Vedi tutta la classifica ($1)", "查看全部风格排名 ($1)");
+})();
+
+/* v363: 탭 3개(추천·검색·내 술) · 마신 기록 */
+(() => {
+  const X = window.I18N_X;
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("내 술", "私のお酒", "My drinks", "Mes boissons", "Le mie bevande", "我的酒");
+  U("검색", "検索", "Search", "Recherche", "Cerca", "搜索");
+  U("마신 기록", "飲んだ記録", "Drink log", "Journal", "Diario", "饮酒记录");
+  U("＋ 기록하기", "＋ 記録する", "＋ Add entry", "＋ Ajouter", "＋ Aggiungi", "＋ 记录");
+  U("✓ 마셨어요", "✓ 飲みました", "✓ I drank this", "✓ Je l’ai bu", "✓ L’ho bevuto", "✓ 喝过了");
+  U("마신 술과 함께 먹은 음식을 적어 두면", "飲んだお酒と一緒に食べた料理を書いておくと", "Note what you drank and what you ate with it", "Notez ce que vous avez bu et mangé", "Annota cosa hai bevuto e mangiato", "记下喝过的酒和搭配的菜");
+  U("내 셀러 추천에 반영돼요", "次のおすすめに反映されます", "and it will shape your cellar picks", "pour affiner les suggestions de votre cave", "per migliorare i consigli della tua cantina", "就会用于之后的酒窖推荐");
+  U("술 이름", "お酒の名前", "Drink name", "Nom de la boisson", "Nome della bevanda", "酒名");
+  U("예: 오퍼스 원", "例:オーパス・ワン", "e.g. Opus One", "ex. Opus One", "es. Opus One", "例:作品一号");
+  U("마신 기록에 남겼어요", "記録しました", "Added to your drink log", "Ajouté au journal", "Aggiunto al diario", "已加入饮酒记录");
+  U("왜 어울려요?", "なぜ合うの?", "Why it works", "Pourquoi ça marche", "Perché funziona", "为什么合适?");
+  U("페어링 원칙", "ペアリングの原則", "Pairing guide", "Principes d’accord", "Principi di abbinamento", "搭配原则");
+  U("공식 랭킹과 산지 이야기", "公式ランキングと産地の話", "Official rankings and region stories", "Classements officiels et terroirs", "Classifiche ufficiali e territori", "官方排名与产地故事");
+  U("자세히 보기", "詳しく見る", "See details", "Voir le détail", "Vedi dettagli", "查看详情");
+  U("추천 — 음식에 맞는 술 찾기", "おすすめ — 料理に合うお酒を探す", "Picks — find a drink for your food", "Sélection — la boisson pour votre plat", "Consigli — la bevanda per il tuo piatto", "推荐 — 按菜找酒");
+  U("검색 — 술 이름으로 찾기", "検索 — お酒の名前で探す", "Search — find by drink name", "Recherche — par nom", "Cerca — per nome", "搜索 — 按酒名查找");
+  U("내 술 — 셀러와 마신 기록", "私のお酒 — セラーと飲んだ記録", "My drinks — cellar and drink log", "Mes boissons — cave et journal", "Le mie bevande — cantina e diario", "我的酒 — 酒窖与饮酒记录");
+  U("오늘의 한 병과 이유가 나와요. ① 다른 병 보기 ② 공유하기", "今日の一本と理由が出ます。① 別のボトルを見る ② 共有する", "See tonight’s bottle and why. ① Show another ② Share", "La bouteille du soir et pourquoi. ① Une autre ② Partager", "La bottiglia di stasera e perché. ① Un’altra ② Condividi", "显示今晚的酒和理由。① 换一瓶 ② 分享");
+  U("가격대별 병과 스타일 순위는 아래에 있어요. 내 셀러에서도 골라 볼 수 있어요.", "価格帯別のボトルとスタイル順位は下にあります。マイセラーからも選べます。", "Bottles by budget and the style ranking are further down. You can also pick from your cellar.", "Les bouteilles par budget et le classement sont plus bas. Vous pouvez aussi choisir dans votre cave.", "Più in basso trovi le bottiglie per budget e la classifica. Puoi scegliere anche dalla tua cantina.", "按价位的酒和风格排名在下方,也可以从我的酒窖中挑选。");
+  U("도수·산지·추정 가격과 개요·가격·품종·평가·페어링 탭", "度数・産地・推定価格と、概要・価格・品種・評価・ペアリングのタブ", "ABV, origin and estimated price, plus overview, price, grape, ratings and pairing tabs", "Degré, origine, prix estimé et onglets aperçu, prix, cépage, notes, accords", "Gradazione, origine, prezzo stimato e schede panoramica, prezzo, vitigno, valutazioni, abbinamenti", "度数、产地、估价,以及概览、价格、品种、评分、搭配标签");
+  U("마신 술은 ‘마신 기록’에 남겨요. 셀러에 없는 술도 적을 수 있어요. 백업·복원은 설정 › 데이터에서 앱 전체를 한 번에 할 수 있어요.", "飲んだお酒は「飲んだ記録」に残せます。セラーにないお酒も書けます。バックアップと復元は設定 › データでまとめてできます。", "Keep what you drank in the Drink log, even bottles not in your cellar. Back up or restore the whole app in Settings › Data.", "Notez ce que vous buvez dans le Journal, même hors cave. Sauvegarde et restauration dans Réglages › Données.", "Annota ciò che bevi nel Diario, anche fuori cantina. Backup e ripristino in Impostazioni › Dati.", "喝过的酒记在“饮酒记录”里,不在酒窖的酒也可以记。备份与恢复请在 设置 › 数据 中操作。");
+  U("검색 화면 아래 ‘랭킹’에서 열어요", "検索画面の下の「ランキング」から開きます", "Open it from Ranking at the bottom of Search", "À ouvrir depuis Classement, en bas de Recherche", "Si apre da Classifica, in fondo a Cerca", "从搜索页下方的“排名”打开");
+  U("추천 결과의 ‘왜 어울려요?’에서 열어요", "おすすめ結果の「なぜ合うの?」から開きます", "Open it from “Why it works” in a result", "À ouvrir depuis « Pourquoi ça marche »", "Si apre da “Perché funziona”", "从推荐结果的“为什么合适?”打开");
+  U("최근 본 음식·최근 본 술로 바로 가요.", "で最近見た料理・お酒へすぐ行けます。", "to jump to recent dishes or drinks.", "pour ouvrir les plats ou boissons récents.", "per aprire piatti o bevande recenti.", "可直接打开最近看过的菜和酒。");
+  U("내 점수", "私の点数", "My score", "Ma note", "Il mio voto", "我的评分");
+  U("① 내 셀러에 추가 ② 마셨어요 · 그 아래는 살 수 있는 곳", "① マイセラーに追加 ② 飲みました · その下は買える場所", "① Add to my cellar ② I drank this · where to buy is below", "① Ajouter à ma cave ② Je l’ai bu · où acheter, plus bas", "① Aggiungi alla cantina ② L’ho bevuto · sotto, dove comprare", "① 加入我的酒窖 ② 喝过了 · 下方是购买地点");
+  U("① 셀러에 추가 ② 마신 기록", "① セラーに追加 ② 飲んだ記録", "① Add to cellar ② Drink log", "① Ajouter à la cave ② Journal", "① Aggiungi alla cantina ② Diario", "① 加入酒窖 ② 饮酒记录");
 })();

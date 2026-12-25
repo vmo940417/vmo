@@ -89,6 +89,26 @@ async function main() {
       await ctx.close();
     });
 
+    /* 2-3. 탭 3개 · 마신 기록(셀러에 없는 술) · 랭킹에서 뒤로 */
+    jobs.push(async () => {
+      const { ctx, page, errs } = await fresh(browser);
+      await page.goto(BASE + "#/pair"); await page.waitForSelector("#pform");
+      check("탭: 추천·검색·내 술 3개", (await page.$$eval("#tabbar button", (L) => L.map((x) => x.innerText.trim()).join())) === "추천,검색,내 술");
+      await page.click('#tabbar [data-tab="cellar"]'); await page.waitForSelector("#logAdd");
+      await page.click("#logAdd"); await page.fill('[name="nm"]', "오퍼스"); await page.click("#dSug button");
+      await page.fill('[name="food"]', "채끝 스테이크"); await page.fill('[name="score"]', "94"); await page.click("#editSheet [type=submit]");
+      await page.waitForSelector("#logList .item"); await sleep(500);
+      const log = await page.evaluate(() => { const c = JSON.parse(localStorage.getItem("sulsajeon.cellar")); return { log: c.log, n: c.bottles.length, txt: document.querySelector("#logList").innerText }; });
+      check("마신 기록: 셀러에 없는 술도 남음", log.log.length === 1 && log.log[0].itemId && !log.log[0].bottleId && log.n === 0 && log.txt.includes("94"), log.txt.split("\n").join(" "));
+      await page.click("#logList .item"); await page.waitForSelector("#dDel"); await page.fill('[name="score"]', "95"); await page.click("#editSheet [type=submit]"); await sleep(400);
+      check("마신 기록: 고치면 바뀜", (await page.$eval("#logList", (x) => x.innerText)).includes("95"));
+      await page.click('#tabbar [data-tab="search"]'); await page.waitForSelector('a[href="#/ranking/wine"]');
+      await page.click('a[href="#/ranking/wine"]'); await page.waitForSelector("#rChips", { state: "attached" }); await page.goBack(); await sleep(500);
+      check("랭킹: 검색에서 열고 뒤로 가면 검색", (await page.evaluate(() => location.hash)) === "#/search");
+      check("탭·기록: 앱 오류 없음", !errs.length, errs.join(" | "));
+      await ctx.close();
+    });
+
     /* 3. 주요 화면 — 6개 언어 모두 오류 없이 그려짐 */
     for (const lang of ["ko", "ja", "en", "fr", "it", "zh"]) jobs.push(async () => {
       const { ctx, page, errs } = await fresh(browser, { init: `localStorage.setItem("sulsajeon.lang", ${JSON.stringify(JSON.stringify(lang))})` });

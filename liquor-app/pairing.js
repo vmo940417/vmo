@@ -284,7 +284,7 @@ function wireCatBubbles(root, poolSet) {
 const D2_CLOCK = `<svg viewBox="0 0 24 24" class="d2-svg"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`;
 function renderPair() {
     const { setChrome, view, esc, enc, go, $, searchStack, wireClear, voiceInput, ICO, t } = A();
-    setChrome("pair", "음식 먼저");
+    setChrome("pair", "추천");
     const food = queryParam("f");
     const filter = queryParam("t") || "all";
     const catMode = queryParam("m") === "cat";
@@ -294,7 +294,7 @@ function renderPair() {
     const D2 = A().store.get("d2", true);   // v284: 새 디자인 시안
     const hero = D2 ? `
       <section class="home-hero d2-hero ${food || catMode ? "compact" : ""}">
-        <div class="d2-top"><span class="d2-eyebrow">${t("음식 먼저")}</span><button type="button" class="h2-gear" aria-label="설정">${document.querySelector("#setBtn svg")?.outerHTML || ""}</button></div>
+        <div class="d2-top"><span class="d2-eyebrow">${t("추천")}</span><button type="button" class="h2-gear" aria-label="설정">${document.querySelector("#setBtn svg")?.outerHTML || ""}</button></div>
         <h2 class="d2-title">오늘 뭐 드세요?</h2>
         ${searchStack({ form: "pform", input: "pf", placeholder: t("음식 이름 검색"), value: food, acts: [
           { act: "voice", icon: ICO.mic, label: t("음성 검색") },
@@ -460,6 +460,7 @@ function renderPair() {
             <span class="pk-meta"><span>${esc(b.name_ko)}</span>${it.country ? `<span>${esc(it.country)}</span>` : ""}</span>
             <span class="pk-price"><b>${esc(priceShort(it))}</b> <small>${priceTag(it)}</small></span></span>
           <span class="p-score ${scoreClass(m.r.score)}"><b>${m.r.score}</b>점</span></button>
+        <div class="pk-why"><b>왜 어울려요?</b><a href="#/guide">페어링 원칙 ›</a></div>
         ${reasonsHtml(m.r.reasons, 2)}
         <div class="pk-acts">${p.count > 1 ? `<button type="button" class="btn ghost" data-next>다른 병 보기</button>` : ""}<button type="button" class="btn" data-share>공유하기</button></div>
       </section>

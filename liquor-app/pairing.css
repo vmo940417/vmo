@@ -34,7 +34,7 @@ a.item { text-decoration: none; }
 
 /* 궁합 이유 */
 .p-reasons { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: calc(14px * var(--fs)); color: var(--ink-2); }
-.p-reasons li { display: flex; gap: 8px; }
+.p-reasons li { display: flex; gap: 8px; overflow-wrap: anywhere; }
 .p-reasons b { flex: none; }
 .p-reasons .plus b { color: var(--s-great); }
 .p-reasons .minus b { color: var(--s-bad); }
@@ -134,7 +134,8 @@ a.item { text-decoration: none; }
 .pk-price { margin-top: 4px; color: var(--ink); }
 .pk-price b { font-size: calc(15px * var(--fs)); }
 .pk-price small { color: var(--muted); font-size: calc(12px * var(--fs)); }
-.pk .p-reasons { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.pk-why { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); font-size: calc(14px * var(--fs)); }
+.pk-why a { color: var(--accent); font-size: calc(13px * var(--fs)); text-decoration: none; padding: 4px 0; }
 .pk-acts { display: flex; gap: 8px; margin-top: 14px; }
 .pk-acts .btn { flex: 1; margin: 0; }
 .pk-band { font-size: calc(11px * var(--fs)); font-weight: 700; color: var(--accent); }

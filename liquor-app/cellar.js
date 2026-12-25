@@ -403,7 +403,7 @@ export function setupCellar(ctx) {
         <tr class="sum"><th>합계</th>${ts.map((t) => `<td>${qtyOf(WA.filter((b) => wineType(b) === t))}</td>`).join("")}<td class="tot">${qtyOf(WA)}</td></tr></tbody></table></div>`;
     };
     // 소비 기록 (전체 보기에서만)
-    const cut = Date.now() - 365 * 864e5, drank = C.log.filter((l) => Date.parse(l.date) >= cut).reduce((s, l) => s + (l.n || 1), 0);
+    const cut = Date.now() - 365 * 864e5, drank = C.log.filter((l) => l.bottleId && Date.parse(l.date) >= cut).reduce((s, l) => s + (l.n || 1), 0);
     const scores = C.log.map((l) => +l.score).filter((v) => v > 0), avg = scores.length ? Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 10) / 10 : null;
     const stockYrs = drank ? Math.round((n / drank) * 10) / 10 : null;
     // 살펴볼 점
@@ -589,7 +589,7 @@ export function setupCellar(ctx) {
     if (bid === "addmany") return addMany(qs);
     if (bid === "add") return quickAdd(arg, qs);
     if (bid) return renderBottle(bid);
-    setChrome("cellar", "셀러");
+    setChrome("cellar", "내 술");
     C = load();
     const A = active(), n = A.reduce((s, b) => s + b.qty, 0);
     const wsN = A.filter(wsVal).length, ws = A.reduce((s, b) => s + (wsVal(b) || 0) * b.qty, 0);
@@ -632,7 +632,7 @@ export function setupCellar(ctx) {
     const D2 = store.get("d2", true);   // v286: 새 디자인 시안
     const heroD2 = `
       <section class="home-hero d2-hero d2-cellar">
-        <div class="d2-top"><span class="d2-eyebrow">${SA().t("셀러")}</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></div>
+        <div class="d2-top"><span class="d2-eyebrow">${SA().t("내 술")}</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></div>
         <h2 class="d2-title">${n ? `${n}병 <small>${A.length}종</small>` : "셀러가 비어 있어요"}</h2>
         ${n ? `<div class="d2-sum"><div class="d2-rt"><small>참고 가격 합계 (추정)</small><b>${val ? band(val) : "—"}</b></div></div>
           <div class="d2-acts"><button class="sbtn" id="cAdd" type="button"><b>＋ 셀러에 추가</b></button><button class="sbtn" id="cDash" type="button"><b>셀러 분석</b></button></div>` : `<p class="d2-sub">와인을 추가하면 시음 적기와 페어링을 관리해 드려요</p>`}
@@ -654,7 +654,7 @@ export function setupCellar(ctx) {
         <button data-f="aging" class="al aging"><b>${cnt("aging")}</b><span>숙성 중</span></button>
         <button data-f="ready" class="al ready"><b>${cnt("ready")}</b><span>시음 적기</span></button>
         <button data-f="past" class="al past"><b>${cnt("past")}</b><span>정점 지남</span></button></div>
-      ${SA().segTabs("cellar", [{ k: "rack", label: "셀러 랙" }, { k: "list", label: "상세 목록", n: qOf(A) }, { k: "pair", label: "페어링" }, ...(C.log.length ? [{ k: "log", label: "시음 기록", n: C.log.length }] : [])], "rack")}
+      ${SA().segTabs("cellar", [{ k: "rack", label: "셀러 랙" }, { k: "list", label: "상세 목록", n: qOf(A) }, { k: "pair", label: "페어링" }, { k: "log", label: "마신 기록", n: C.log.length || undefined }], "rack")}
       <div data-pane-of="cellar" data-pane="rack" id="rkPane">${(() => { try { return rackHTML(A); } catch (e) { console.error(e); return `<p class="hint">셀러 랙을 그리지 못했어요 (${esc(e?.message || e)}). 보유 목록 탭은 그대로 쓸 수 있어요.</p>`; } })()}</div>
       <div class="panel" data-pane-of="cellar" data-pane="pair"><h3>페어링 검색</h3><p class="hint" style="margin:0 0 10px">음식을 고르면 내 셀러에 있는 술 중에서만 어울리는 병을 점수 순으로 골라 드려요</p>
         ${SA().searchStack({ form: "pfForm", input: "pfQ", placeholder: SA().t("단어로 검색 (광어회, 마라탕)"), value: store.get("cellar.pq", ""), acts: [
@@ -672,8 +672,10 @@ export function setupCellar(ctx) {
 </div>
       <div class="chips" id="cs">${[["window", "적기순"], ["buy", "최근 구매"], ["price", "시세"], ["name", "이름"]].map(([k, v]) => `<button class="chip ${k === sort ? "active" : ""}" data-s="${k}">${v}</button>`).join("")}</div>
       <div id="clist">${listHTML()}</div></div>` : ""}
-      ${C.log.length ? `<div data-pane-of="cellar" data-pane="log"><div class="section-title">시음 기록 <small>${C.log.length}회</small></div>
-      <div class="list">${C.log.slice().sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 15).map(logRow).join("")}</div></div>` : ""}
+      <div ${n ? `data-pane-of="cellar" data-pane="log"` : `style="margin-top:18px"`} id="logPane">
+        <div class="log-head"><div class="section-title">마신 기록 <small>${C.log.length}회</small></div><button type="button" class="btn ghost" id="logAdd">＋ 기록하기</button></div>
+        ${C.log.length ? `<div class="list" id="logList">${logSorted().slice(0, 20).map(logRow).join("")}</div>${C.log.length > 20 ? `<button type="button" class="btn ghost block" id="logMore" style="margin-top:10px">더 보기</button>` : ""}`
+          : `<div class="panel log-empty">마신 술과 함께 먹은 음식을 적어 두면<br>내 셀러 추천에 반영돼요</div>`}</div>
       ${n ? "" : `<p class="hint" style="margin:14px 2px 0">예전에 저장한 백업 파일이 있으면 <a href="#/settings?open=%EB%8D%B0%EC%9D%B4%ED%84%B0">설정 › 데이터</a>에서 불러올 수 있어요.</p>`}`; }
     // '상세 목록'(v275, 옛 보유 목록)을 열 때마다 술 종류·묶기·상태 필터를 모두 '전체'로 되돌린다
     SA().wireSeg(view, (k) => { if (k !== "list") return; ["cellar.c", "cellar.t", "cellar.f"].forEach((x) => store.set(x, "all")); store.set("cellar.g.all", "none"); renderCellar(); });
@@ -701,7 +703,10 @@ export function setupCellar(ctx) {
       tip.classList.add("wide"); tip.style.left = "0px"; bindRows(tip);
     }); }
     bindRows(view);
-    view.querySelectorAll("[data-log]").forEach((el) => (el.onclick = () => openDrinkSheet(C.bottles.find((b) => b.id === el.dataset.bid), C.log.find((l) => l.id === el.dataset.log))));
+    const bindLog = () => view.querySelectorAll("[data-log]").forEach((el) => (el.onclick = () => openDrinkSheet(C.bottles.find((b) => b.id === el.dataset.bid), C.log.find((l) => l.id === el.dataset.log))));
+    bindLog();
+    $("#logAdd").onclick = () => openDrinkSheet();
+    $("#logMore")?.addEventListener("click", (e) => { $("#logList").innerHTML = logSorted().map(logRow).join(""); e.target.remove(); bindLog(); });
     view.querySelectorAll(".alerts [data-f], #cf [data-f]").forEach((el) => (el.onclick = () => { SA().segOpen("cellar", "list"); store.set("cellar.f", el.dataset.f === filt && el.closest(".alerts") ? "all" : el.dataset.f); renderCellar(); }));
     view.querySelectorAll("#cs [data-s]").forEach((el) => (el.onclick = () => { store.set("cellar.s", el.dataset.s); renderCellar(); }));
     const anc = () => $('[data-pane="list"] .section-title');   // v285: 칩 줄은 말풍선 안에 있으므로 제목 위치로 화면을 고정
@@ -766,10 +771,11 @@ export function setupCellar(ctx) {
     }
     window.Daily?.mount(view, "cellar");
   }
+  const logSorted = () => C.log.slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
   function logRow(l) {
-    const b = C.bottles.find((x) => x.id === l.bottleId);
+    const b = C.bottles.find((x) => x.id === l.bottleId), lc = b ? catOf(b) : findById(l.itemId)?.cat || "wine";
     return `<button class="item" data-log="${esc(l.id)}" data-bid="${esc(l.bottleId || "")}">
-      <span class="dot cat-wine">${bottle(b ? catOf(b) : "wine")}</span>
+      <span class="dot cat-${esc(lc)}">${bottle(lc)}${SA().labelThumb(findById(l.itemId) || { cat: lc, ko: l.name, en: l.name })}</span>
       <span class="meta"><div class="name">${esc(l.name || (b ? nameOf(b) : ""))}${l.vintage ? ` <b class="vin">${esc(l.vintage)}</b>` : ""}</div>
         <div class="sub">${esc([l.date, l.with, l.occasion].filter(Boolean).join(" · "))}</div>
         ${l.food || l.foods?.length ? `<div class="sub">${l.pair === "good" ? "👍 " : l.pair === "bad" ? "👎 " : ""}${esc(l.food || l.foods.join(", "))}</div>` : ""}</span>
@@ -815,7 +821,7 @@ export function setupCellar(ctx) {
           ${p.avoid?.length ? `<div class="pair-card no"><h4>피하세요</h4><ul>${p.avoid.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}</div>` : ""}
         ${[["서빙 온도", p.temp], ["잔", p.glass], ["디캔팅", p.decant]].filter(([, v]) => v).length ? `<div class="serve" style="grid-template-columns:repeat(${[p.temp, p.glass, p.decant].filter(Boolean).length},1fr)">${[["서빙 온도", p.temp], ["잔", p.glass], ["디캔팅", p.decant]].filter(([, v]) => v).map(([k, v]) => `<div><small>${k}</small>${esc(v)}</div>`).join("")}</div>` : ""}
       </div>` : ""}
-      ${logs.length ? `<div class="section-title">시음 기록 <small>${logs.length}회</small></div><div class="list">${logs.map(logRow).join("")}</div>` : ""}
+      ${logs.length ? `<div class="section-title">마신 기록 <small>${logs.length}회</small></div><div class="list">${logs.map(logRow).join("")}</div>` : ""}
       <button class="btn ghost block" id="bDel" style="margin-top:14px;color:var(--warn)">셀러에서 삭제</button>`;
     $("#bDrink").onclick = () => openDrinkSheet(b);
     $("#bWs")?.addEventListener("click", async (e) => {
@@ -946,19 +952,21 @@ export function setupCellar(ctx) {
       const i = C.bottles.findIndex((x) => x.id === b.id);
       if (i >= 0) C.bottles[i] = b; else C.bottles.push({ ...b, added: today() });
       if (!save()) return;
-      close(); toast(edit ? "저장했어요" : "셀러에 추가했어요 🍷");
+      close(); toast(edit ? "저장했어요" : free ? "마신 기록에 남겼어요" : "셀러에 추가했어요 🍷");
       go("#/cellar/" + enc(b.id));
     };
   }
 
   /* ───────── 시음 기록 시트 ───────── */
-  function openDrinkSheet(b, l0) {
-    const edit = !!l0;
-    const l = l0 ? { ...l0, foods: [...(l0.foods || [])] } : { id: uid(), bottleId: b?.id, itemId: b?.itemId || "", name: b ? nameOf(b) : "", vintage: b?.vintage || "", date: today(), n: 1, with: "", occasion: "", food: "", foods: [], pair: "", score: "", note: "" };
+  function openDrinkSheet(b, l0, item) {   // b = 셀러 병, item = 셀러에 없는 술(상세 화면에서), 둘 다 없으면 이름을 적는다
+    const edit = !!l0, free = !b && !edit;
+    const l = l0 ? { ...l0, foods: [...(l0.foods || [])] } : { id: uid(), bottleId: b?.id, itemId: b?.itemId || item?.id || "", name: b ? nameOf(b) : item ? SA().nameOf(item) : "", vintage: b?.vintage || "", date: today(), n: 1, with: "", occasion: "", food: "", foods: [], pair: "", score: "", note: "" };
     const { el, form, close } = sheet(`
-      <h3 class="sheet-h">${edit ? "시음 기록" : "한 병 마셨어요"} <small>${esc(l.name)}${l.vintage ? " " + esc(l.vintage) : ""}</small></h3>
+      <h3 class="sheet-h">${edit || free ? "마신 기록" : "한 병 마셨어요"} <small>${esc(l.name)}${l.vintage ? " " + esc(l.vintage) : ""}</small></h3>
+      ${free ? `<div class="frow"><div class="field"><label>술 이름</label><input name="nm" value="${esc(l.name)}" placeholder="예: 오퍼스 원" autocomplete="off" required /><div class="log-sug" id="dSug"></div></div>
+        <div class="field" style="max-width:96px"><label>빈티지</label><input name="vt" inputmode="numeric" maxlength="4" placeholder="2019" /></div></div>` : ""}
       <div class="frow"><div class="field"><label>날짜</label><input name="date" type="date" value="${esc(l.date)}" /></div>
-        ${edit ? "" : `<div class="field" style="max-width:96px"><label>병 수</label><input name="n" type="number" min="1" max="${b?.qty || 1}" value="1" /></div>`}</div>
+        ${edit || free ? "" : `<div class="field" style="max-width:96px"><label>병 수</label><input name="n" type="number" min="1" max="${b?.qty || 1}" value="1" /></div>`}</div>
       <div class="frow"><div class="field"><label>함께한 사람</label><input name="with" value="${esc(l.with)}" placeholder="예: 가족, 김 대표" /></div>
         <div class="field"><label>자리</label><input name="occasion" value="${esc(l.occasion)}" placeholder="예: 생일, 접대" /></div></div>
       <div class="field"><label>음식</label><input name="food" value="${esc(l.food)}" placeholder="예: 한우 채끝 스테이크" />
@@ -966,9 +974,17 @@ export function setupCellar(ctx) {
       <div class="field"><label>페어링은 어땠나요?</label><div class="seg3" id="dPair">${[["good", "👍 좋았어요"], ["ok", "보통"], ["bad", "👎 별로"]].map(([k, v]) => `<button type="button" data-p="${k}" class="${l.pair === k ? "active" : ""}">${v}</button>`).join("")}</div></div>
       <div class="field"><label>내 점수 (100점)</label><input name="score" type="number" min="50" max="100" inputmode="numeric" value="${esc(l.score)}" placeholder="예: 92" /></div>
       <div class="field"><label>한 줄 노트</label><textarea name="note" rows="2" placeholder="향·맛·상태 (예: 2시간 디캔팅 후 활짝)">${esc(l.note)}</textarea></div>
-      <button class="btn block" type="submit">${edit ? "저장" : "기록하고 1병 빼기"}</button>
+      <button class="btn block" type="submit">${edit || free ? "저장" : "기록하고 1병 빼기"}</button>
       ${edit ? `<button class="btn ghost block" type="button" id="dDel" style="margin-top:8px;color:var(--warn)">기록 삭제</button>` : ""}
       <button class="btn ghost block" type="button" data-close style="margin-top:8px">취소</button>`);
+    if (free) {
+      const nm = form.elements.nm, sug = el.querySelector("#dSug");
+      nm.oninput = () => {
+        l.itemId = ""; const q = nm.value.trim();
+        sug.innerHTML = q.length < 2 ? "" : search(q, 4).map((x) => `<button type="button" data-i="${esc(x.id)}">${esc(SA().nameOf(x))}</button>`).join("");
+      };
+      sug.onclick = (e) => { const x = findById(e.target.closest("[data-i]")?.dataset.i); if (!x) return; nm.value = SA().nameOf(x); l.itemId = x.id; sug.innerHTML = ""; };
+    }
     el.querySelector("#dFoods").onclick = (e) => { const c = e.target.closest("[data-f]"); if (!c) return; c.classList.toggle("active"); const f = c.dataset.f; l.foods = l.foods.includes(f) ? l.foods.filter((x) => x !== f) : [...l.foods, f]; };
     // 입력한 음식 이름으로 분류 칩 자동 선택
     form.elements.food.addEventListener("change", () => {
@@ -983,13 +999,14 @@ export function setupCellar(ctx) {
     form.onsubmit = (e) => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(form));
+      if (free) { l.name = f.nm.trim(); l.vintage = (f.vt || "").trim(); if (!l.name) return; }
       Object.assign(l, { date: f.date, with: f.with.trim(), occasion: f.occasion.trim(), food: f.food.trim(), score: f.score ? Math.min(100, Math.max(0, +f.score)) : "", note: f.note.trim() });
       FOODS.forEach(([fd, re]) => { if (re.test(l.food) && !l.foods.includes(fd)) l.foods.push(fd); });
       C = load();
       if (edit) C.log = C.log.map((x) => (x.id === l.id ? l : x));
       else {
         const n = Math.max(1, parseInt(f.n) || 1); l.n = n; C.log.push(l);
-        const bb = C.bottles.find((x) => x.id === b.id); if (bb) bb.qty = Math.max(0, bb.qty - n);
+        const bb = b && C.bottles.find((x) => x.id === b.id); if (bb) bb.qty = Math.max(0, bb.qty - n);
       }
       if (!save()) return;
       close();
@@ -1052,10 +1069,12 @@ export function setupCellar(ctx) {
     const mine = load().bottles.filter((b) => b.itemId === it.id && b.qty > 0);
     const n = mine.reduce((s, b) => s + b.qty, 0);
     return `<div class="incellar">${n ? `<button class="incellar-on" id="inCellar">🍷 내 셀러에 <b>${n}병</b> · ${mine.map((b) => `${b.vintage || "NV"} ${statusOf(b).t}(${winText(windowOf(b))})`).join(", ")} ›</button>` : ""}
-      <button class="btn ghost block" id="toCellar">＋ 내 셀러에 추가</button></div>`;
+      <button class="btn ghost block" id="toCellar">＋ 내 셀러에 추가</button>
+      <button class="btn ghost block" id="toLog" style="margin-top:8px">✓ 마셨어요</button></div>`;
   }
   function wireItemCellar(it) {
     $("#toCellar")?.addEventListener("click", () => openBottleSheet(null, it));
+    $("#toLog")?.addEventListener("click", () => { const mine = load().bottles.filter((x) => x.itemId === it.id && x.qty > 0); C = load(); openDrinkSheet(mine.length === 1 ? mine[0] : null, null, it); });
     $("#inCellar")?.addEventListener("click", () => { const b = load().bottles.find((x) => x.itemId === it.id && x.qty > 0); if (b) go("#/cellar/" + enc(b.id)); });
   }
   // 홈 화면 알림용

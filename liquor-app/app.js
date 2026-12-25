@@ -704,7 +704,7 @@ const go = (h) => { onSheets(sheetObs.takeRecords()); if (sheetBack) { sheetBack
   if (isTabRoot(h)) return goTab(h);
   if (location.hash !== h) { if (hdNow() >= HCAP) { history.replaceState(noTip(), "", h); render(); } else location.hash = h; } else render(); };
 // v274·v277: 뒤로가기 = 직전 화면. 탭 이동이든 상세 화면이든 들어간 순서대로 기록을 쌓는다
-const TAB_ROOT = /^#?\/?(pair|search|cellar|ranking|guide)?$/;
+const TAB_ROOT = /^#?\/?(pair|search|cellar)?$/;
 function isTabRoot(h) { h = String(h || ""); return !h.includes("?") && TAB_ROOT.test(h); }   // 검색어가 붙은 결과 화면은 상세 화면처럼 쌓음
 const tabOf = (h) => (String(h || "").match(TAB_ROOT) || [])[1] || "pair";   // 주소가 비어 있으면 첫 탭(음식 먼저)
 // v290: 기록은 3단만 — [첫 화면(음식 먼저)] → [탭 첫 화면] → [상세 화면] → 그래서 '뒤로'는 최대 3번이면 앱이 닫힌다
@@ -773,9 +773,9 @@ $("#tabbar").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-tab]"); if (!b) return;
   go("#/" + b.dataset.tab);
 });
-/* 좌우로 밀어서 탭 이동 (페어링 ↔ 술검색 ↔ 셀러 ↔ 랭킹)
+/* 좌우로 밀어서 탭 이동 (추천 ↔ 검색 ↔ 내 술)
    손가락을 따라 화면이 움직이고, 놓으면 이전 화면은 밀려나고 다음 화면이 옆에서 들어온다 (빈 화면 없이 이어짐) */
-const TABS = ["pair", "search", "cellar", "ranking", "guide"];
+const TABS = ["pair", "search", "cellar"];   // v363: 추천 · 검색 · 내 술 (랭킹은 검색 안, 페어링 원칙은 추천 결과 안)
 (() => {
   const view = $("#view");
   let sx = 0, sy = 0, st = 0, on = false, lock = null, dx = 0, cur = null, idx = -1, busy = false;
@@ -1138,11 +1138,11 @@ function tipRoom(box, tip) {
 
 /* ───────── 검색(홈) ───────── */
 function renderSearch(q) {
-  setChrome("search", "술 먼저");
+  setChrome("search", "검색");
   const D2 = store.get("d2", true);
   view.innerHTML = D2 ? `
     <section class="home-hero d2-hero">
-      <div class="d2-top"><span class="d2-eyebrow">${t("술 먼저")}</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></div>
+      <div class="d2-top"><span class="d2-eyebrow">${t("검색")}</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></div>
       <h2 class="d2-title">오늘의 한잔은?</h2>
       ${searchStack({ form: "sform", input: "q", placeholder: t("술 이름 검색"), value: q, acts: [
         { act: "voice", icon: ICO.mic, label: t("음성 검색") },
@@ -1262,7 +1262,9 @@ function drawHome2(out) {
     ${recentAll.length ? `<section class="d2-sec"><button class="d2-row" id="recRow" type="button"><span class="d2-ic"><svg viewBox="0 0 24 24" class="d2-svg"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
       <span class="d2-rt"><b>${t("최근 본 술")}</b><small>${esc(recentAll.slice(0, 2).map(nameOf).join(" · "))}</small></span><span class="d2-n">${recentAll.length}</span><em>›</em></button></section>` : ""}
     <section class="d2-sec"><div class="d2-h">${t("술 종류")}<span class="d2-n">${t("총")} ${DB.length.toLocaleString()}${t("종")}</span></div>
-      <div class="d2-cats">${keys.map((k) => `<button class="d2-cat" data-cat="${k}"><span class="lt lt-${k}">${bottle(k)}</span><span class="d2-ct"><b>${CATS[k].ko}</b><small>${DB.filter((x) => x.cat === k).length.toLocaleString()}${t("종")}</small></span></button>`).join("")}</div></section>`;
+      <div class="d2-cats">${keys.map((k) => `<button class="d2-cat" data-cat="${k}"><span class="lt lt-${k}">${bottle(k)}</span><span class="d2-ct"><b>${CATS[k].ko}</b><small>${DB.filter((x) => x.cat === k).length.toLocaleString()}${t("종")}</small></span></button>`).join("")}</div></section>
+    <section class="d2-sec"><a class="d2-row" href="#/ranking/wine"><span class="d2-ic"><svg viewBox="0 0 24 24" class="d2-svg"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/></svg></span>
+      <span class="d2-rt"><b>${t("랭킹")}</b><small>${t("공식 랭킹과 산지 이야기")}</small></span><em>›</em></a></section>`;
   window.Daily?.mount(out, "search");
   out.querySelectorAll(".d2-cat").forEach((x) => (x.onclick = () => go("#/browse/" + x.dataset.cat)));
   $("#recRow")?.addEventListener("click", (e) => {   // v288: 최근 본 술은 말풍선
@@ -1909,14 +1911,14 @@ const RANK_INFO = {
   beer: { t: "맥주 랭킹", d: "World Beer Cup · Untappd · RateBeer", links: [["World Beer Cup", "https://www.worldbeercup.org/"], ["Untappd Top", "https://untappd.com/beer/top_rated"], ["RateBeer Top", "https://www.ratebeer.com/top"]] },
 };
 function renderRanking(cat) {
-  setChrome("ranking", "랭킹");
+  setChrome("search", "랭킹", true);
   if (cat === "soju") cat = "makgeolli";
   for (const k of Object.keys(RANK_INFO)) if (!CATS[k]) delete RANK_INFO[k];
   if (!RANK_INFO[cat]) cat = "wine";
   const info = RANK_INFO[cat];
   view.innerHTML = `
     <section class="hero cat-${cat} hero2" style="margin-bottom:12px">
-      <div class="h2-top"><span class="h2-tag">Ranking</span><span class="h2-right"><span class="h2-idx">04 / RANKING</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></span></div>
+      <div class="h2-top"><span class="h2-tag">Ranking</span><span class="h2-right"><span class="h2-idx">04 / RANKING</span></span></div>
       <div class="h2-main"><div class="h2-txt"><h2>${esc(info.t)}</h2><p>${esc(info.d)}</p></div><img class="h2-thumb" src="bg/thumb-ranking.webp" alt="" /></div></section>
     <div class="chips" id="rChips">${Object.keys(RANK_INFO).map((k) => `<button class="chip ${k === cat ? "active" : ""}" data-c="${k}">${CATS[k].emoji} ${CATS[k].ko}</button>`).join("")}</div>
     <div class="panel"><h3>최신 순위 공식 사이트</h3><div class="linkbtns">${info.links.map(([n, u]) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div></div>
@@ -1933,7 +1935,7 @@ function renderRanking(cat) {
   };
   wireSeg(view);
   window.Daily?.mount(view, "ranking");
-  $("#rChips").onclick = (e) => { const b = e.target.closest("[data-c]"); if (b) go("#/ranking/" + b.dataset.c); };
+  $("#rChips").onclick = (e) => { const b = e.target.closest("[data-c]"); if (b) { history.replaceState(history.state, "", "#/ranking/" + b.dataset.c); render(); } };   // 종류만 바꾸는 것이라 뒤로가기 칸은 쌓지 않는다
 }
 
 /* ───────── 설정 ───────── */
@@ -2119,20 +2121,20 @@ function renderSettings() {
 
 /* ───────── v300: 앱 사용법 (화면 사진 위주) ───────── */
 const HOWTO = [
-  ["pair", "음식 먼저 — 음식에 맞는 술 찾기", [["01-pair", "① 먹을 음식을 검색하거나 ② 추천 음식을 눌러요"], ["02-pair-result", "어울리는 술이 점수순으로 나와요. 이유도 한 줄로"]],
-    "음성 검색, 분류·상황별(한식·회식·데이트 등) 검색도 돼요. 결과는 주종별·내 셀러에서도 골라 볼 수 있어요."],
-  ["search", "술 먼저 — 술 이름으로 찾기", [["03-search", "① 이름 검색 ② 사진 검색 · 아래는 술 종류별 목록"], ["04-search-chosung", "초성만 쳐도 찾아요 (ㅂㅂㄴ → 발베니)"]],
+  ["pair", "추천 — 음식에 맞는 술 찾기", [["01-pair", "① 먹을 음식을 검색하거나 ② 추천 음식을 눌러요"], ["02-pair-result", "오늘의 한 병과 이유가 나와요. ① 다른 병 보기 ② 공유하기"]],
+    "가격대별 병과 스타일 순위는 아래에 있어요. 내 셀러에서도 골라 볼 수 있어요."],
+  ["search", "검색 — 술 이름으로 찾기", [["03-search", "① 이름 검색 ② 사진 검색 · 아래는 술 종류별 목록"], ["04-search-chosung", "초성만 쳐도 찾아요 (ㅂㅂㄴ → 발베니)"]],
     "영어·일본어·중국어 이름도 돼요. 없는 술은 Enter를 누르면 웹에서 정보를 모아 같은 형식으로 보여 줘요."],
   ["photo", "사진으로 찾기", [["05-photo", "라벨 글자로 알아낸 술을 바로 보여 줘요. 못 찾으면 구글 렌즈 열기"]],
     "렌즈 결과에서 술 이름을 길게 눌러 복사하거나 오늘술상으로 공유"],
-  ["item", "술 정보 보기", [["06-item", "도수·산지·현지가와 개요·가격·품종·평가·페어링 탭"], ["07-item-more", "테이스팅 노트, 내 셀러에 추가, 살 수 있는 곳"]],
+  ["item", "술 정보 보기", [["06-item", "도수·산지·추정 가격과 개요·가격·품종·평가·페어링 탭"], ["07-item-more", "① 내 셀러에 추가 ② 마셨어요 · 그 아래는 살 수 있는 곳"]],
     "정보가 틀리면 ‘정보 수정’으로 직접 고칠 수 있어요 (이 휴대폰에만 저장)."],
-  ["cellar", "내 셀러 — 가진 술 관리", [["08-cellar", "① 셀러에 추가 · 시음 적기 요약과 셀러 랙"], ["09-cellar-add", "술 이름을 검색해 고르고 빈티지·병수를 적어요. ① 라벨 사진도 넣을 수 있어요"]],
-    "병을 누르면 말풍선으로 정보가 열려요. 백업·복원은 설정 › 데이터에서 앱 전체를 한 번에 할 수 있어요."],
+  ["cellar", "내 술 — 셀러와 마신 기록", [["08-cellar", "① 셀러에 추가 ② 마신 기록"], ["09-cellar-add", "술 이름을 검색해 고르고 빈티지·병수를 적어요. ① 라벨 사진도 넣을 수 있어요"]],
+    "마신 술은 ‘마신 기록’에 남겨요. 셀러에 없는 술도 적을 수 있어요. 백업·복원은 설정 › 데이터에서 앱 전체를 한 번에 할 수 있어요."],
   ["dash", "셀러 분석", [["10-cellar-dash", "지금 마시기 좋은 병, 종류별 비중, 연도별 시음 적기를 그래픽으로"]],
     "도넛·막대를 누르면 해당하는 술 목록이 말풍선으로 나와요.", "#/cellar/dash"],
-  ["rank", "랭킹 · 페어링 원칙", [["11-ranking", "와인·위스키 등 공식 랭킹과 오늘의 추천"], ["12-guide", "점수를 매기는 7가지 페어링 원칙"]], ""],
-  ["icon", "아이콘 — 꾹 누르기 · 배지", [["14-shortcut", "① 아이콘을 꾹 누르면 바로가기 4개 ② 서둘러 마실 와인·사케가 있으면 아이콘에 점"], ["15-badge", "설정 › 아이콘 배지에서 ① 켜기 — 지금 해당하는 병도 보여 줘요"]],
+  ["rank", "랭킹 · 페어링 원칙", [["11-ranking", "검색 화면 아래 ‘랭킹’에서 열어요"], ["12-guide", "추천 결과의 ‘왜 어울려요?’에서 열어요"]], ""],
+  ["icon", "아이콘 — 꾹 누르기 · 배지", [["14-shortcut", "① 아이콘을 꾹 누르면 바로가기 ② 서둘러 마실 와인·사케가 있으면 아이콘에 점"], ["15-badge", "설정 › 아이콘 배지에서 ① 켜기 — 지금 해당하는 병도 보여 줘요"]],
     "안드로이드는 아이콘에 점, 아이폰(홈 화면에 추가한 앱)·PC는 숫자로 보여요. 꾹 누르기 메뉴는 앱을 설치하면 생겨요.", "#/settings?open=%EC%95%84%EC%9D%B4%EC%BD%98%20%EB%B0%B0%EC%A7%80"],
   ["set", "설정", [["13-settings", "언어·화면 스타일·아이콘 배지·데이터(백업·복원)"]], ""],
 ];
@@ -2148,7 +2150,7 @@ function renderHowto() {
     <section class="ht-step"><h3><span>✓</span>${t("알아 두면 좋은 것")}</h3><ul class="ht-list">
       <li>화면을 <b>좌우로 밀면</b> 아래 탭이 옆으로 바뀌어요.</li>
       <li><b>뒤로가기를 세 번</b> 누르면 앱이 닫혀요.</li>
-      <li>앱 아이콘을 <b>꾹 누르면</b> 음식 먼저·술 먼저·사진으로 찾기·내 셀러로 바로 가요.</li>
+      <li>앱 아이콘을 <b>꾹 누르면</b> 최근 본 음식·최근 본 술로 바로 가요.</li>
       <li>설정 › 아이콘 배지를 켜면 서둘러 마실 술이 있을 때 아이콘에 표시돼요.</li>
       <li>인터넷이 없어도 저장된 정보는 볼 수 있어요.</li>
       <li>내 셀러·수정한 정보는 모두 <b>이 휴대폰에만</b> 저장돼요.</li></ul></section>`;
@@ -2165,7 +2167,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, refUSD, krwOf, priceShort, priceLong, priceTag, searchGuard, goFromSearch, nameOf, altNames, labelThumb, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v362";
+const APP_VERSION = "2026.11-v363";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;

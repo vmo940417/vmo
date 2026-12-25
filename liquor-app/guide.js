@@ -86,13 +86,13 @@
 
   function render() {
     const { setChrome, view, esc } = window.SulApp;
-    setChrome("guide", "페어링 원칙");
+    setChrome("pair", "페어링 원칙", true);
     const table = (head, rows) => `<div class="g-table"><table><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
       <tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-l="${esc(head[i])}"${i === 0 ? ' class="g-key"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     const fold = (title, body, sub = "") => `<details class="panel fold"><summary><h3>${title}${sub ? ` <small class="prov">${esc(sub)}</small>` : ""}</h3></summary>${body}</details>`;
     view.innerHTML = `
       <section class="hero cat-wine guide-hero hero2">
-        <div class="h2-top"><span class="h2-tag">Pairing Guide</span><span class="h2-right"><span class="h2-idx">05 / GUIDE</span><button type="button" class="h2-gear" aria-label="설정">${document.querySelector("#setBtn svg")?.outerHTML || ""}</button></span></div>
+        <div class="h2-top"><span class="h2-tag">Pairing Guide</span><span class="h2-right"><span class="h2-idx">05 / GUIDE</span></span></div>
         <div class="h2-main"><div class="h2-txt"><h2>술과 음식의 페어링 원칙</h2><p>와인 · 사케 · 위스키 · 맥주를 위한 실전 가이드</p></div>
           <img class="h2-thumb" src="bg/thumb-guide.webp" alt="" /></div></section>
       <div class="panel g-core"><h3>핵심 개념</h3>
