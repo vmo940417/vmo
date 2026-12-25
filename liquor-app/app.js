@@ -404,7 +404,24 @@ function openLensPage() {
   window.open("https://lens.google.com/", "_blank", "noopener");
   toast("렌즈 화면에서 방금 찍은 사진을 선택해 주세요");
 }
+/* v352: 찍은 사진을 구글 렌즈 검색 결과 페이지로 바로 보낸다 (공유 화면에서 렌즈를 고르는 단계 없이)
+   lens.google.com/v3/upload 에 사진을 폼으로 올리는 방식 — '이미지로 검색' 확장 프로그램들이 쓰는 비공식 경로라 구글이 바꾸면 막힐 수 있다.
+   막히면 예전처럼 공유 화면 → Google 렌즈. */
+function lensUpload(shot, target) {
+  try {
+    if (typeof DataTransfer === "undefined") return false;
+    const dt = new DataTransfer(); dt.items.add(lensFile(shot));
+    const f = document.createElement("form");
+    f.method = "POST"; f.enctype = "multipart/form-data"; f.target = target; f.style.display = "none";
+    f.action = `https://lens.google.com/v3/upload?hl=ko&re=df&st=${Date.now()}&ep=gsbubb`;
+    const inp = document.createElement("input"); inp.type = "file"; inp.name = "encoded_image"; inp.files = dt.files;
+    if (!inp.files?.length) return false;
+    f.appendChild(inp); document.body.appendChild(f); f.submit(); setTimeout(() => f.remove(), 3000);
+    return true;
+  } catch { return false; }
+}
 async function shareToLens(shot, auto) {   // auto: 찍자마자 자동으로 — 휴대폰이 막으면 조용히 그만두고 버튼을 기다림 (true = 보냄)
+  if (store.get("lensDirect", true) && lensUpload(shot, auto ? "_self" : "_blank")) return true;
   if (!canShareShot(shot)) { if (auto) return false; openLensPage(); return true; }
   try { await navigator.share({ files: [lensFile(shot)] }); return true; }
   catch (e) { if (e?.name === "AbortError") return false; if (auto) return false; openLensPage(); return true; }   // 사용자가 공유 창을 닫은 경우는 그대로 둔다
@@ -547,7 +564,7 @@ function showLensSheet(shot, { ai } = {}) {
       ${ai ? `<div class="ocr-box ai-box"></div>` : `<p class="hint ai-tip">설정에 <b>Gemini 키</b>를 넣으면 사진만 찍어도 이름을 바로 찾아요 · <a href="#/settings" data-a="toset">설정하기</a></p>`}
       <div class="lens-alt ${ai ? "hidden" : ""}">
       <ol class="lens-steps">
-        <li><b>구글 렌즈 열기</b> → 공유 화면에서 <b>Google 렌즈</b> 선택</li>
+        <li>찍으면 <b>구글 렌즈 검색 결과</b>가 바로 열려요 (안 열리면 <b>구글 렌즈 열기</b>)</li>
         <li>렌즈 결과에서 술 이름을 <b>길게 눌러 공유 › 오늘술상</b> — 바로 검색돼요</li>
         <li>또는 이름을 <b>복사</b>해 이 앱으로 돌아와 <b>붙여넣고 찾기</b></li>
       </ol>
@@ -2141,7 +2158,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v351";
+const APP_VERSION = "2026.11-v352";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
