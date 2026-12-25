@@ -658,10 +658,8 @@ function priceLinks(it) {
   return L;
 }
 /* ───────── 현지가 → USD (실시간 환율) ───────── */
-const SYM = { USD: "$", EUR: "€", GBP: "£", JPY: "¥", CNY: "¥", KRW: "₩", AUD: "A$", NZD: "NZ$", CAD: "C$", TWD: "NT$", CLP: "CLP ", ZAR: "R", MXN: "MX$", HUF: "Ft ", INR: "₹" };
 let FX = store.get("fx", null);                       // { rates, date, at }
 const fxRate = (cur) => (FX?.rates?.[cur]) || window.FX_REF?.[cur] || null;
-const fxLabel = () => FX?.rates ? `실시간 환율 (${FX.date || "오늘"}, open.er-api.com)` : "내장 기준 환율(근사)";
 async function loadFX() {
   if (FX && Date.now() - FX.at < 6 * 3600e3) return;
   try {
@@ -671,8 +669,23 @@ async function loadFX() {
 }
 const usdOf = (it) => { const p = it.price; if (!p?.local) return null; const r = fxRate(p.cur); return r ? p.local / r : null; };
 const fmtUSDv = (v) => v == null ? "" : "$" + (v >= 100 ? Math.round(v).toLocaleString("en-US") : v >= 10 ? v.toFixed(1).replace(/\.0$/, "") : v.toFixed(2));
-const fmtLocal = (p) => p?.local ? `${SYM[p.cur] || p.cur + " "}${Number(p.local).toLocaleString("en-US")}` : "";
-function priceShort(it) { return fmtUSDv(usdOf(it)); }
+/* v361: 가격은 대부분 추정치라 정확한 값처럼 보이지 않게 '약 5만 원대'처럼 묶어서 보여 준다.
+ *  · 한국어: 국내에서 살 때의 값(price.krw). 없으면 현지가를 환율로 바꾼 값 — 이때는 '현지 추정'이라고 적는다
+ *  · 다른 언어: 현지가를 달러 두 자리 숫자로 반올림 */
+const KR = LANG === "ko";
+const krwOf = (it) => { const p = it?.price; if (!p) return null; if (p.krw) return p.krw; const u = usdOf(it); return u ? u * (fxRate("KRW") || 1400) : null; };
+function krwBand(v) {
+  if (!v) return "";
+  if (v < 1e4) return `약 ${Math.max(1, Math.round(v / 1e3))}천 원`;
+  if (v >= 1e8) return `약 ${(Math.floor(v / 1e7) / 10).toLocaleString("ko-KR")}억 원대`;
+  const man = v / 1e4, step = man < 10 ? 1 : man < 30 ? 5 : man < 100 ? 10 : man < 1000 ? 10 : 100;
+  return `약 ${(Math.floor(man / step + 1e-9) * step).toLocaleString("ko-KR")}만 원대`;
+}
+const usdBand = (u) => { if (!u) return ""; const d = 10 ** Math.max(0, Math.floor(Math.log10(u)) - 1); return "≈ $" + (Math.round(u / d) * d).toLocaleString("en-US"); };
+const refUSD = (it) => (KR ? (krwOf(it) || 0) / (fxRate("KRW") || 1400) || null : usdOf(it));   // 정렬·합계용 (화면에 보이는 값과 같은 기준)
+const priceLong = (it) => (KR ? krwBand(krwOf(it)) : usdBand(usdOf(it)));
+const priceShort = (it) => priceLong(it).replace("약 ", "");   // 좁은 칸용 (옆에 '추정'이라고 적혀 있음)
+const priceTag = (it) => (it.price?.basis === "직접 입력" ? "직접 입력" : KR && it.price?.krw ? "국내 추정" : "현지 추정");
 
 /* ───────── 라우팅 ───────── */
 // 탭 화면에서 검색어를 입력하기 시작하면 기록을 하나 쌓아 둔다 → 휴대폰 '뒤로'를 누르면 다른 탭으로 가지 않고 검색만 지워진다
@@ -882,11 +895,11 @@ function renderRoute() {
 
 /* ───────── 공통 렌더 조각 ───────── */
 function topScore(it, priceFirst) {
-  if (priceFirst) { const p = priceShort(it); return `<div class="score"><b>${esc(p || "—")}</b>${p ? "현지가" : "가격 정보 없음"}</div>`; }
+  if (priceFirst) { const p = priceShort(it); return `<div class="score est"><b>${esc(p || "—")}</b>${p ? priceTag(it) : "가격 정보 없음"}</div>`; }
   const r = (it.ratings || []).find((x) => /\d/.test(x.score));
   if (r) return `<div class="score"><b>${esc(r.score)}</b>${esc(r.src.split(" (")[0])}</div>`;
   const p = priceShort(it);
-  return p ? `<div class="score"><b>${esc(p)}</b>현지가</div>` : "";
+  return p ? `<div class="score est"><b>${esc(p)}</b>${priceTag(it)}</div>` : "";
 }
 // 언어에 맞는 대표 이름과 나머지 이름
 const nameOf = (it) => (LANG === "ja" ? it.ja || it.en || it.ko : LANG === "zh" ? it.zh || it.en || it.ko : LANG === "ko" ? it.ko || it.en : it.en || it.ko);
@@ -1298,7 +1311,7 @@ function catGrid() {
 }
 
 /* ───────── 분류 ───────── */
-const priceVal = (x) => usdOf(x) || 0;
+const priceVal = (x) => refUSD(x) || 0;
 function renderBrowse(cat) {
   if (cat === "soju") cat = "makgeolli";
   setChrome("search", cat && CATS[cat] ? `${CATS[cat].ko} <small style="font-family:var(--sans);font-size:12px;color:var(--muted)">${CATS[cat].en}</small>` : "분류", true);
@@ -1414,7 +1427,7 @@ function renderItem(it, tab, base) {
   const c = CATS[it.cat] || CATS.other;
   setChrome("search", esc(nameOf(it)), true);
   const tabs = [["overview", "개요"], ["price", "가격"], ["ingredients", ING_LABEL[it.cat] || "원료"], ["ratings", "평가"], ["pairing", "페어링"]];
-  const stats = [["도수", it.abv], ["산지", it.country], ["현지가", priceShort(it)]].filter(([, v]) => !EMPTY(v));
+  const stats = [["도수", it.abv], ["산지", it.country], [priceTag(it), priceShort(it)]].filter(([, v]) => !EMPTY(v));
   view.innerHTML = `
     <section class="hero cat-${esc(it.cat)} hero2">
       <div class="h2-top"><span class="h2-tag">${esc(c.en)}${c.ko !== c.en ? ` · ${esc(c.ko)}` : ""}${it.web ? " · WEB" : ""}${it.user || it.edited ? " · 내 정보" : ""}</span><span class="h2-idx">02 / DRINK</span></div>
@@ -1448,7 +1461,7 @@ const prov = (it, k) => it.prov?.[k] ? ` <small class="prov">${esc(it.prov[k])}<
 function kvRows(it) {
   const rows = [
     ["생산자", it.producer, "producer"], ["국가 · 산지", [it.country, it.region].filter((x) => !EMPTY(x)).join(" · "), "country"],
-    ["스타일", it.style, "style"], ["도수", it.abv, "abv"], ["현지 참고가", usdOf(it) ? `${priceShort(it)}${it.price.cur !== "USD" ? ` (${fmtLocal(it.price)})` : ""}` : "", "price"],
+    ["스타일", it.style, "style"], ["도수", it.abv, "abv"], [priceTag(it), priceShort(it), "price"],
     ["출시", it.inception ? `${it.inception}년` : "", "inception"],
   ].filter(([, v]) => !EMPTY(v));
   const site = it.website ? `<dt>공식 사이트</dt><dd><a href="${safeUrl(it.website)}" target="_blank" rel="noopener">${esc(it.website.replace(/^https?:\/\//, ""))}</a></dd>` : "";
@@ -1496,13 +1509,13 @@ function buyPanel(it) {
 function panePrice(it) {
   const p = it.price || {}, usd = usdOf(it);
   return `<div class="panel">
-      ${usd ? `<h3>현지 참고가 <small style="font-family:var(--sans);font-weight:400;color:var(--muted);font-size:12px">생산국 소매가 → 달러</small></h3>
-      <div class="price-card"><div class="price-big">${fmtUSDv(usd)}</div>
-        <div class="price-sub">${p.cur !== "USD" ? `${esc(fmtLocal(p))} · ` : ""}${esc(it.country || "")} 현지 ${it.cat === "sake" ? "720ml" : it.cat === "beer" || it.cat === "soju" || it.cat === "makgeolli" ? "1병" : "750ml"} 기준</div>
-        <div class="price-sub">${esc(p.basis || "추정")} · ${esc(fxLabel())}</div></div>` : ""}
+      ${usd ? `<h3>참고 가격 <span class="est-tag">추정</span></h3>
+      <div class="price-card"><div class="price-big">${esc(priceLong(it))}</div>
+        <div class="price-sub">${KR && p.krw ? "국내에서 살 때" : (KR ? esc(it.country || "") + " " : "") + "현지에서 살 때"} · ${it.cat === "sake" ? "720ml" : it.cat === "beer" || it.cat === "soju" || it.cat === "makgeolli" ? "1병" : "750ml"} 기준</div>
+        ${KR && p.krw && p.cur !== "KRW" ? `<div class="price-sub">${esc(it.country || "")} 현지에서는 ${esc(krwBand(usd * (fxRate("KRW") || 1400)))}</div>` : ""}</div>` : ""}
       <h3>최신 시세 확인</h3>
       <div class="linkbtns">${priceLinks(it).map(([n, url]) => `<a href="${safeUrl(url)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div>
-      <div class="notice">${usd ? "현지 참고가는 추정치이며 환율은 열 때마다 최신으로 갱신됩니다. " : ""}조회 시점 실제 판매가는 위 사이트에서 확인하세요.</div>
+      <div class="notice">${usd ? "참고 가격은 실제 판매가가 아니라 대략 계산한 값이에요. 매장·빈티지에 따라 많이 달라질 수 있어요. " : ""}실제 판매가는 위 사이트에서 확인하세요.</div>
     </div>`;
 }
 function paneIngredients(it) {
@@ -2149,14 +2162,14 @@ function renderHowto() {
 
 /* ───────── 시작 ───────── */
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
-window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
+window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, refUSD, krwOf, priceShort, priceLong, priceTag, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v360";
+const APP_VERSION = "2026.11-v361";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
-CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
+CELLAR = setupCellar({ store, $, view, esc, enc, toast, go, setChrome, bottle: window.bottle, CATS, findById, search, usdOf, refUSD, krwBand, usdBand, KR, fmtUSDv, fxRate, shrink, cse, cseOn, inferFromName, render: () => render() });
 loadFX().then(() => { if (/#\/(item|browse|ranking)/.test(location.hash)) render(); });
 
 /* ───────── v310: 아이콘 배지 — 서둘러 마실 술(시음 적기 끝물 + 정점 지남) ─────────

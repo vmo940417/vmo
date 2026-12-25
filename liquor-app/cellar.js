@@ -2,7 +2,7 @@
  * 보유(병) · 시음 적기 · 오늘 뭘 열까(음식 → 보유 와인) · 시음 기록 · 백업
  * 데이터는 이 기기 localStorage("sulsajeon.cellar")에만 저장된다. */
 export function setupCellar(ctx) {
-  const { store, $, view, esc, enc, toast, go, setChrome, bottle, CATS, findById, search, usdOf, fmtUSDv, fxRate, shrink, cse, cseOn } = ctx;
+  const { store, $, view, esc, enc, toast, go, setChrome, bottle, CATS, findById, search, usdOf, refUSD, krwBand, usdBand, KR, fmtUSDv, fxRate, shrink, cse, cseOn } = ctx;
   const KEY = "cellar";
   const load = () => { const c = store.get(KEY, null) || {}; return { bottles: c.bottles || [], log: c.log || [] }; };
   let C = load();
@@ -321,13 +321,14 @@ export function setupCellar(ctx) {
     return GRAPE_KO[k] || n;
   };
   const priceTier = (b) => {
-    const v = wsVal(b) || (itemOf(b) && usdOf(itemOf(b))) || 0;
+    const v = wsVal(b) || (itemOf(b) && refUSD(itemOf(b))) || 0;
+    if (KR) { const w = (v * (fxRate("KRW") || 1400)) / 1e4; return w >= 50 ? "50만 원 이상" : w >= 20 ? "20–50만 원" : w >= 10 ? "10–20만 원" : w >= 5 ? "5–10만 원" : w > 0 ? "5만 원 미만" : "가격 미상"; }
     return v >= 200 ? "$200 이상" : v >= 100 ? "$100–200" : v >= 60 ? "$60–100" : v >= 30 ? "$30–60" : v > 0 ? "$30 미만" : "가격 미상";
   };
-  const TIER_ORDER = ["$30 미만", "$30–60", "$60–100", "$100–200", "$200 이상", "가격 미상"];
+  const TIER_ORDER = KR ? ["5만 원 미만", "5–10만 원", "10–20만 원", "20–50만 원", "50만 원 이상", "가격 미상"] : ["$30 미만", "$30–60", "$60–100", "$100–200", "$200 이상", "가격 미상"];
   const WINE_TYPES = ["레드", "화이트", "로제", "스파클링", "기타"];
   const wineType = (b) => { const t = typeOf(b); return WINE_TYPES.includes(t) ? t : "기타"; };   // 스위트·주정강화 → 기타
-  const valUSD = (b) => wsVal(b) || (itemOf(b) && usdOf(itemOf(b))) || 0;
+  const valUSD = (b) => wsVal(b) || (itemOf(b) && refUSD(itemOf(b))) || 0;
   const countryOf = (b) => itemOf(b)?.country || "기타·미상";
   // 산지: 첫 단어(보르도·부르고뉴·토스카나…). 캘리포니아는 그 아래(나파 밸리·소노마 코스트)까지
   const REGION_ALIAS = { "나파": "나파 밸리", "소노마 코스트": "소노마", "러시안": "소노마", "페네데스": "카탈루냐", "아콩카구아": "아콩카과" };
@@ -454,9 +455,9 @@ export function setupCellar(ctx) {
         <div class="h2-main"><div class="h2-txt"><h2>${n}병 <small>${A.length}종</small></h2><p>보유 술의 시세·시음 적기·구성을 한눈에 봐요.</p></div>
           <div class="h2-thumb h2-glyph">${bottle(heroCat)}</div></div>
         <div class="stats" style="grid-template-columns:repeat(2,1fr)">
-          <div class="stat"><small>시세 합계</small><b>${total ? fmtUSDv(total) : "—"}</b>${total ? `<small>≈ ${won(total * krw)}</small>` : ""}</div>
-          <div class="stat"><small>병당 평균</small><b>${total ? fmtUSDv(total / n) : "—"}</b>${total ? `<small>≈ ${won((total / n) * krw)}</small>` : ""}</div></div></section>
-      <p class="hint" style="margin:8px 2px 0">${wsN ? `시세는 와인서쳐 평균가(${wsN}종)를 우선하고, 없는 병은 앱 내장 현지 참고가(${known - wsN}종)를 씁니다.` : cseOn() ? "시세는 앱 내장 현지 참고가 기준이에요. 셀러 화면의 ‘와인서쳐 시세 모두 불러오기’를 쓰면 와인은 더 정확해져요." : "시세는 앱 내장 현지 참고가(추정치) 기준이에요. 최신 시세는 각 병 화면의 와인서쳐 링크에서 확인하세요."}${known < A.length ? ` 가격 정보가 없는 ${A.length - known}종은 제외했어요.` : ""} 막대·칸을 누르면 어떤 술인지 보여요.</p>
+          <div class="stat"><small>시세 합계</small><b>${total ? (KR ? krwBand(total * krw) : usdBand(total)) : "—"}</b></div>
+          <div class="stat"><small>병당 평균</small><b>${total ? (KR ? krwBand((total / n) * krw) : usdBand(total / n)) : "—"}</b></div></div></section>
+      <p class="hint" style="margin:8px 2px 0">${((x) => (KR ? x.replace("앱 내장 현지 참고가", "앱에 넣어 둔 국내 참고가") : x))(`${wsN ? `시세는 와인서쳐 평균가(${wsN}종)를 우선하고, 없는 병은 앱 내장 현지 참고가(${known - wsN}종)를 씁니다.` : cseOn() ? "시세는 앱 내장 현지 참고가 기준이에요. 셀러 화면의 ‘와인서쳐 시세 모두 불러오기’를 쓰면 와인은 더 정확해져요." : "시세는 앱 내장 현지 참고가(추정치) 기준이에요. 최신 시세는 각 병 화면의 와인서쳐 링크에서 확인하세요."}${known < A.length ? ` 가격 정보가 없는 ${A.length - known}종은 제외했어요.` : ""} 막대·칸을 누르면 어떤 술인지 보여요.`)}</p>
       ${overview}
       ${tipsL.length ? panel("살펴볼 점", `<ul class="dtips">${tipsL.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`) : ""}
       ${dc === "all" && shelfData.length < 2 ? panel("술 종류", bars(groupBy((b) => CATS[catOf(b)]?.ko || "기타"))) : ""}
@@ -592,9 +593,9 @@ export function setupCellar(ctx) {
     C = load();
     const A = active(), n = A.reduce((s, b) => s + b.qty, 0);
     const wsN = A.filter(wsVal).length, ws = A.reduce((s, b) => s + (wsVal(b) || 0) * b.qty, 0);
-    const val = A.reduce((s, b) => s + ((itemOf(b) && usdOf(itemOf(b))) || 0) * b.qty, 0);
+    const val = A.reduce((s, b) => s + ((itemOf(b) && refUSD(itemOf(b))) || 0) * b.qty, 0);
     const krw = fxRate("KRW") || 1400;
-    const krwOf = (usd) => "≈ " + won(usd * krw);
+    const band = (usd) => (KR ? krwBand(usd * krw) : usdBand(usd));
     const cnt = (k) => A.filter((b) => statusOf(b).c === k).reduce((s, b) => s + b.qty, 0);
     const filt = store.get("cellar.f", "all"), sort = store.get("cellar.s", "window");
     // 목록 세분화: 술 종류(lc) → 와인 종류(lt) → 묶어 보기(lg)
@@ -615,7 +616,7 @@ export function setupCellar(ctx) {
     const base = A.filter((b) => (lc === "all" || catOf(b) === lc) && (lt === "all" || wineType(b) === lt));
     const isSoon = (b) => { const s = statusOf(b); return (s === ST.late || s === ST.past) && ["wine", "sake"].includes(itemOf(b)?.cat || b.cat || "wine"); };
     const fl = base.filter((b) => filt === "all" || (filt === "soon" ? isSoon(b) : statusOf(b).c === filt));
-    const key = { window: (b) => [statusOf(b).rank, windowOf(b).to || 9999], buy: (b) => [-(Date.parse(b.buyDate) || 0)], price: (b) => [-(wsVal(b) || (itemOf(b) && usdOf(itemOf(b))) || 0)], name: (b) => [nameOf(b)] }[sort] || ((b) => [0]);
+    const key = { window: (b) => [statusOf(b).rank, windowOf(b).to || 9999], buy: (b) => [-(Date.parse(b.buyDate) || 0)], price: (b) => [-(wsVal(b) || (itemOf(b) && refUSD(itemOf(b))) || 0)], name: (b) => [nameOf(b)] }[sort] || ((b) => [0]);
     fl.sort((a, b) => { const x = key(a), y = key(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1; return 0; });
     function listHTML() {
       if (!fl.length) return `<div class="empty">해당하는 병이 없어요</div>`;
@@ -633,7 +634,7 @@ export function setupCellar(ctx) {
       <section class="home-hero d2-hero d2-cellar">
         <div class="d2-top"><span class="d2-eyebrow">${SA().t("셀러")}</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></div>
         <h2 class="d2-title">${n ? `${n}병 <small>${A.length}종</small>` : "셀러가 비어 있어요"}</h2>
-        ${n ? `<div class="d2-sum"><div class="d2-rt"><small>현지 참고가 합계</small><b>${val ? fmtUSDv(val) : "—"}</b>${val ? `<small>${krwOf(val)}</small>` : ""}</div></div>
+        ${n ? `<div class="d2-sum"><div class="d2-rt"><small>참고 가격 합계 (추정)</small><b>${val ? band(val) : "—"}</b></div></div>
           <div class="d2-acts"><button class="sbtn" id="cAdd" type="button"><b>＋ 셀러에 추가</b></button><button class="sbtn" id="cDash" type="button"><b>셀러 분석</b></button></div>` : `<p class="d2-sub">와인을 추가하면 시음 적기와 페어링을 관리해 드려요</p>`}
       </section>`;
     view.innerHTML = D2 ? `${heroD2}
@@ -643,7 +644,7 @@ export function setupCellar(ctx) {
         <div class="h2-main"><div class="h2-txt"><h2>${n ? `${n}병 <small>${A.length}종</small>` : "셀러가 비어 있어요"}</h2><p>${n ? "오늘 열기 좋은 병을 확인해 보세요." : "와인을 추가하면 시음 적기와 페어링을 관리해 드려요"}</p></div>
           <img class="h2-thumb" src="bg/thumb-cellar.webp" alt="" /></div>
         ${n ? `<div class="stats" style="grid-template-columns:1fr">
-          <div class="stat c-sum"><div><small>현지 참고가 합계</small><b>${val ? fmtUSDv(val) : "—"}</b>${val ? `<small>${krwOf(val)}</small>` : ""}</div>
+          <div class="stat c-sum"><div><small>참고 가격 합계 (추정)</small><b>${val ? band(val) : "—"}</b></div>
             <div class="c-mini"><button class="mini" id="cAdd">＋ 셀러에 추가</button><button class="mini" id="cDash">📊 셀러 분석</button></div></div></div>` : ""}
       </section>
       ${n ? "" : `<button class="btn gold block" id="cAdd" style="margin-top:12px">＋ 셀러에 추가</button>`}` + REST();
@@ -805,7 +806,7 @@ export function setupCellar(ctx) {
           : `<p class="hint" style="margin:0 0 10px">${cseOn() ? "아래 버튼으로 와인서쳐 평균가를 불러올 수 있어요." : "최신 평균가는 아래 와인서쳐 링크에서 확인하세요."}</p>`}
         <div class="linkbtns"><a class="btn ghost" href="${esc(b.ws?.url || wsUrl(b))}" target="_blank" rel="noopener">와인서쳐에서 보기 ↗</a>
           ${cseOn() ? `<button class="btn ghost" id="bWs">${b.ws ? "다시 불러오기" : "평균가 불러오기"}</button>` : ""}</div>
-        ${it && usdOf(it) ? `<p class="hint" style="margin:10px 0 0">참고: 앱 내장 현지 참고가 ${fmtUSDv(usdOf(it))} (빈티지 무관 추정)</p>` : ""}</div>` : ""}
+        ${it && usdOf(it) ? `<p class="hint" style="margin:10px 0 0">참고: 앱 내장 ${KR ? "참고가" : "현지 참고가"} ${KR ? krwBand(refUSD(it) * krw) : usdBand(usdOf(it))} (빈티지 무관 추정)</p>` : ""}</div>` : ""}
       <div class="panel"><h3>보유 정보</h3><dl class="kv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
         ${it ? `<button class="btn ghost block" id="bItem" style="margin-top:12px">술 정보 보기 (설명·가격·평가)</button>` : ""}</div>
       ${p.good?.length || p.avoid?.length || myPairs.length ? `<div class="panel"><h3>페어링</h3>

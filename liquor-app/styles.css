@@ -1454,3 +1454,7 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 .item.cbtl.hurry { background: linear-gradient(90deg, rgba(214,140,40,.20), rgba(214,140,40,.07) 60%); box-shadow: inset 4px 0 0 #d68c28, 0 1px 3px rgba(0,0,0,.05); }
 :root[data-theme="dark"] .item.cbtl.hurry { background: linear-gradient(90deg, rgba(214,140,40,.28), rgba(214,140,40,.08) 60%); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .item.cbtl.hurry { background: linear-gradient(90deg, rgba(214,140,40,.28), rgba(214,140,40,.08) 60%); } }
+
+/* v361: 추정 가격 — 평점 숫자와 헷갈리지 않게 차분한 색으로 */
+.item .score.est b { font-family: var(--sans); font-size: calc(13px * var(--fs)); font-weight: 700; color: var(--ink); }
+.est-tag { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font: 700 calc(11px * var(--fs)) var(--sans); vertical-align: middle; }

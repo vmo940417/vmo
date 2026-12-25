@@ -3555,3 +3555,18 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   U("언어·화면 스타일·아이콘 배지·데이터(백업·복원)", "言語・画面スタイル・アイコンバッジ・データ（バックアップ・復元）", "Language · display style · icon badge · data (backup & restore)", "Langue · style d’écran · badge d’icône · données (sauvegarde et restauration)", "Lingua · stile · badge icona · dati (backup e ripristino)", "语言·界面风格·图标角标·数据（备份与恢复）");
   U("라벨 사진을 넣었어요. 술 이름은 검색해서 골라 주세요.", "ラベル写真を追加しました。お酒の名前は検索して選んでください。", "Label photo added. Search for the drink name to pick it.", "Photo ajoutée. Cherchez le nom de la boisson pour la choisir.", "Foto aggiunta. Cerca il nome della bevanda per sceglierla.", "已添加标签照片。请搜索并选择酒名。");
 })();
+
+/* v361: 추정 가격 표시 */
+(() => {
+  const X = window.I18N_X;
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("현지 추정", "現地価格(推定)", "Local est.", "Prix local est.", "Stima locale", "当地估价");
+  U("추정", "推定", "estimate", "estimation", "stima", "估算");
+  U("직접 입력", "自分で入力", "Your entry", "Votre saisie", "Inserito da te", "自行输入");
+  U("참고 가격", "参考価格", "Reference price", "Prix indicatif", "Prezzo indicativo", "参考价格");
+  U("참고 가격 합계 (추정)", "参考価格の合計(推定)", "Total reference price (est.)", "Total indicatif (est.)", "Totale indicativo (stima)", "参考价格合计(估算)");
+  U("참고 가격은 실제 판매가가 아니라 대략 계산한 값이에요. 매장·빈티지에 따라 많이 달라질 수 있어요. 실제 판매가는 위 사이트에서 확인하세요.", "参考価格は実際の販売価格ではなく、おおよその計算値です。店舗やヴィンテージで大きく変わることがあります。実際の価格は上のサイトで確認してください。", "The reference price is a rough calculation, not an actual selling price. It can vary a lot by shop and vintage. Check the sites above for actual prices.", "Le prix indicatif est un calcul approximatif, pas un prix de vente réel. Il peut beaucoup varier selon la boutique et le millésime. Vérifiez les prix réels sur les sites ci-dessus.", "Il prezzo indicativo è un calcolo approssimativo, non un prezzo reale. Può variare molto secondo il negozio e l'annata. Verifica i prezzi reali sui siti qui sopra.", "参考价格是大致估算,并非实际售价,会因店铺和年份有较大差异。实际售价请在上方网站确认。");
+  for (const [ko, ja, en, fr, it, zh] of [["750ml", "750ml", "750ml", "750 ml", "750 ml", "750ml"], ["720ml", "720ml", "720ml", "720 ml", "720 ml", "720ml"], ["1병", "1本", "one bottle", "une bouteille", "una bottiglia", "1瓶"]])
+    U(`현지에서 살 때 · ${ko} 기준`, `現地で買う場合 · ${ja}`, `Bought locally · ${en}`, `Acheté sur place · ${fr}`, `Acquistato sul posto · ${it}`, `当地购买 · ${zh}`);
+  U("실제 판매가는 위 사이트에서 확인하세요.", "実際の販売価格は上のサイトで確認してください。", "Check the sites above for actual prices.", "Vérifiez les prix réels sur les sites ci-dessus.", "Verifica i prezzi reali sui siti qui sopra.", "实际售价请在上方网站确认。");
+})();

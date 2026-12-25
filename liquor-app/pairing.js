@@ -480,7 +480,7 @@ function renderPair() {
     if (!items.length) return;
     // 이 스타일의 술: 가나다순 / 가격 높은순 / 가격 낮은순 (가격 없는 술은 맨 뒤)
     const draw = () => {
-      const usd = (x) => A().usdOf(x) || 0, ko = (x) => x.ko || x.en || "";
+      const usd = (x) => A().refUSD(x) || 0, ko = (x) => x.ko || x.en || "";
       const list = [...items].sort(sort === "priceHigh" ? (x, y) => usd(y) - usd(x) || ko(x).localeCompare(ko(y), "ko")
         : sort === "priceLow" ? (x, y) => (usd(x) || 1e12) - (usd(y) || 1e12) || ko(x).localeCompare(ko(y), "ko")
         : (x, y) => ko(x).localeCompare(ko(y), "ko"));
