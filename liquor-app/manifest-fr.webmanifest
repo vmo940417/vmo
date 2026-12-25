@@ -26,52 +26,30 @@
   "id": "./index.html",
   "shortcuts": [
     {
-      "name": "Plat d'abord",
-      "short_name": "Plat d'abord",
-      "url": "./index.html#/pair",
+      "name": "Plats récents",
+      "short_name": "Plats récents",
+      "url": "./index.html#/pair?recent=1",
       "icons": [
         {
           "src": "sc-pair.png",
           "sizes": "96x96",
           "type": "image/png"
         }
-      ]
+      ],
+      "description": "Plats recherchés récemment"
     },
     {
-      "name": "Boisson d'abord",
-      "short_name": "Boisson d'abord",
-      "url": "./index.html#/search",
+      "name": "Boissons récentes",
+      "short_name": "Boissons récentes",
+      "url": "./index.html#/search?recent=1",
       "icons": [
         {
           "src": "sc-search.png",
           "sizes": "96x96",
           "type": "image/png"
         }
-      ]
-    },
-    {
-      "name": "Recherche photo",
-      "short_name": "Recherche photo",
-      "url": "./index.html#/search?cam=1",
-      "icons": [
-        {
-          "src": "sc-photo.png",
-          "sizes": "96x96",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "Ma cave",
-      "short_name": "Ma cave",
-      "url": "./index.html#/cellar",
-      "icons": [
-        {
-          "src": "sc-cellar.png",
-          "sizes": "96x96",
-          "type": "image/png"
-        }
-      ]
+      ],
+      "description": "Boissons consultées récemment"
     }
   ],
   "share_target": {

@@ -1,0 +1,219 @@
+// 오늘술상 회귀 테스트 (브라우저).  실행: node liquor-app/tests/regress.js
+// 필요: Playwright(전역 설치 시 NODE_PATH=$(npm root -g)), 파이썬3 (테스트용 로컬 서버를 스스로 띄움).
+// 결과: 항목마다 ok / FAIL 을 찍고, 하나라도 실패하면 종료 코드 1.
+// 외부 사이트(환율·폰트·구글)는 막혀 있어도 되도록 짜여 있다 — 앱 자체 오류(pageerror)만 실패로 본다.
+const { spawn } = require("child_process");
+const path = require("path");
+const fs = require("fs");
+const os = require("os");
+const { chromium, devices } = require("playwright");
+
+const ROOT = path.join(__dirname, "..");
+const PORT = 8800 + Math.floor(Math.random() * 100);
+const BASE = `http://localhost:${PORT}/index.html`;
+const AGE = () => localStorage.setItem("sulsajeon.age19", JSON.stringify({ ok: true, t: 1 }));
+const results = [];
+const check = (name, ok, detail = "") => { results.push({ name, ok: !!ok, detail }); console.log(`${ok ? "ok  " : "FAIL"} ${name}${detail ? " — " + detail : ""}`); };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function fresh(browser, opt = {}) {
+  const ctx = await browser.newContext({ serviceWorkers: "block", ...opt.ctx });
+  if (opt.age !== false) await ctx.addInitScript(AGE);
+  if (opt.init) await ctx.addInitScript(opt.init);
+  // 바깥 사이트는 바로 끊어서 기다리지 않게 (구글 렌즈는 따로 가로챔)
+  await ctx.route(/^https?:\/\/(?!localhost)/, (r) => (opt.allow?.(r.request().url()) ? r.fallback() : r.abort()));
+  const page = await ctx.newPage();
+  const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  return { ctx, page, errs };
+}
+
+async function main() {
+  const srv = spawn("python3", ["-m", "http.server", String(PORT)], { cwd: ROOT, stdio: "ignore" });
+  try {
+    for (let i = 0; i < 40; i++) { try { const r = await fetch(BASE); if (r.ok) break; } catch {} await sleep(150); }
+    const browser = await chromium.launch();
+
+    /* 1. 버전 번호 짝 맞춤 (sw.js 캐시 이름 ↔ app.js APP_VERSION) */
+    {
+      const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8"), app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+      const a = sw.match(/sulsajeon-v(\d+)/)?.[1], b = app.match(/APP_VERSION = "[^"]*-v(\d+)"/)?.[1];
+      check("버전 번호 짝 (sw.js ↔ app.js)", a && a === b, `sw v${a} / app v${b}`);
+      const shell = JSON.parse(sw.match(/const SHELL = (\[[^\]]*\])/)[1]);
+      const missing = shell.filter((f) => f !== "./" && !fs.existsSync(path.join(ROOT, f)));
+      check("SHELL 목록 파일이 모두 있음", !missing.length, missing.join(", "));
+      const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+      const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]).filter((s) => !/^https?:/.test(s));
+      const notCached = scripts.filter((s) => !shell.includes(s));
+      check("index.html 스크립트가 모두 SHELL(오프라인)에 있음", !notCached.length, notCached.join(", "));
+    }
+
+    /* 2. 나이 확인 */
+    {
+      const { ctx, page, errs } = await fresh(browser, { age: false });
+      await page.goto(BASE); await page.waitForSelector("#ageGate", { timeout: 8000 }).catch(() => {});
+      const shown = await page.$("#ageGate");
+      if (shown) await page.click("#agYes");
+      await sleep(400);
+      const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("sulsajeon.age19") || "null")?.ok);
+      await page.reload(); await sleep(1200);
+      const again = await page.$("#ageGate");
+      check("나이 확인: 처음엔 뜨고, '네' 후 다시 안 뜸", shown && saved && !again);
+      check("나이 확인: 앱 오류 없음", !errs.length, errs.join(" | "));
+      await ctx.close();
+    }
+
+    /* 3. 주요 화면 — 6개 언어 모두 오류 없이 그려짐 */
+    for (const lang of ["ko", "ja", "en", "fr", "it", "zh"]) {
+      const { ctx, page, errs } = await fresh(browser, { init: `localStorage.setItem("sulsajeon.lang", ${JSON.stringify(JSON.stringify(lang))})` });
+      const empty = [];
+      for (const h of ["#/pair", "#/search", "#/cellar", "#/ranking", "#/guide", "#/settings", "#/howto", "#/browse/wine", "#/cellar/dash"]) {
+        await page.goto(BASE + h); await sleep(700);
+        const len = await page.evaluate(() => document.querySelector("#view")?.innerText.trim().length || 0);
+        if (len < 20) empty.push(h);
+      }
+      check(`주요 화면 9곳 (${lang})`, !errs.length && !empty.length, [...errs, ...empty.map((h) => "빈 화면 " + h)].join(" | "));
+      await ctx.close();
+    }
+
+    const { ctx, page, errs } = await fresh(browser, { allow: (u) => u.startsWith("https://lens.google.com/") });
+
+    /* 4. 술 검색 → 상세 */
+    {
+      await page.goto(BASE + "#/search"); await sleep(1200);
+      await page.fill("#q", "오퍼스 원"); await sleep(900);
+      const n = await page.$$eval("#results .item", (L) => L.length);
+      const href = await page.$eval("#results a[href*='#/item/'], #results [data-id]", (a) => a.getAttribute("href") || a.dataset.id).catch(() => null);
+      check("술 검색: '오퍼스 원' 결과", n > 0, `${n}건`);
+      if (href) { await page.goto(BASE + (href.startsWith("#") ? href : `#/item/${encodeURIComponent(href)}/overview`)); await sleep(1200); }
+      const title = await page.evaluate(() => document.querySelector("#view")?.innerText.slice(0, 200) || "");
+      check("술 상세 화면 열림", /오퍼스|Opus/i.test(title));
+    }
+
+    /* 5. 최근 추가한 술이 검색됨 (데이터 파일 등록 확인) */
+    {
+      const want = { "반 폴크센": "Scharzhofberger", "골든 블랑": "Five Star", "아이씬주로": "正黄旗", "리버스 마리": "Summa", "켄달 잭슨": "Camelot", "타임세터": "Timesetter" };
+      const miss = [];
+      await page.goto(BASE + "#/search"); await sleep(800);
+      for (const [q, k] of Object.entries(want)) {
+        await page.fill("#q", q); await sleep(700);
+        const txt = await page.$$eval("#results .item", (L) => L.map((x) => x.innerText).join("\n"));
+        if (!txt.includes(k)) miss.push(q);
+      }
+      check("최근 추가한 술 6묶음이 검색됨", !miss.length, miss.join(", "));
+    }
+
+    /* 6. 음식 먼저 — 음식 찾기·페어링 엔진 */
+    {
+      await page.goto(BASE + "#/pair"); await sleep(1200);
+      const r = await page.evaluate(() => {
+        const E = window.PairingEngine.createEngine(window.PAIRING_DATA);
+        const f = E.findFood("등뼈찜"); const res = f ? E.pair(f.name_ko || f.food?.name_ko) : null; const list = Array.isArray(res) ? res : (res?.results || res?.top || res?.ranked || []);
+        return { food: f?.name_ko || f?.food?.name_ko || null, n: window.PAIRING_DATA.foods.length, ids: new Set(window.PAIRING_DATA.foods.map((x) => x.id)).size, top: list.length };
+      }).catch((e) => ({ err: e.message }));
+      check("페어링: '등뼈찜' 음식 찾기 + 추천 술", r.food && r.food.includes("등뼈찜") && r.top > 0, JSON.stringify(r));
+      check("페어링: 음식 id 중복 없음", r.n && r.n === r.ids, `${r.n}종 / 고유 ${r.ids}`);
+    }
+
+    /* 7. 셀러 — 서둘러 마실 술 필터·음영 */
+    {
+      await page.evaluate(() => {
+        localStorage.setItem("sulsajeon.cellar", JSON.stringify({ bottles: [
+          { id: "old", itemId: "", name: "오래된 와인", vintage: "1990", size: 750, qty: 2, buyDate: "2020-01-01", winFrom: "1995", winTo: "2005" },
+          { id: "young", itemId: "", name: "어린 와인", vintage: "2024", size: 750, qty: 1, buyDate: "2025-01-01", winFrom: "2030", winTo: "2040" } ], log: [] }));
+      });
+      await page.goto(BASE + "#/cellar/soon"); await sleep(1400);
+      const s = await page.evaluate(() => ({ chip: document.querySelector("#cf .chip.active")?.textContent, rows: [...document.querySelectorAll(".cbtl")].map((x) => x.innerText.split("\n")[0]), hurry: document.querySelectorAll(".cbtl.hurry").length }));
+      check("셀러: 알림 주소(#/cellar/soon) → '서둘러 마실 술' 필터", s.chip === "서둘러 마실 술" && s.rows.length === 1 && /오래된/.test(s.rows[0]), JSON.stringify(s));
+      check("셀러: 서둘러 마실 병에 음영", s.hurry === 1);
+    }
+
+    /* 8. 백업 → 비우기 → 복원 */
+    {
+      await page.goto(BASE + "#/settings"); await sleep(900);
+      await page.click('.set-row[data-sp="데이터"]'); await sleep(600);   // 설정은 줄을 눌러야 칸이 열린다
+      const [dl] = await Promise.all([page.waitForEvent("download"), page.evaluate(() => document.querySelector("#bkSave").click())]);
+      const file = path.join(os.tmpdir(), `sulsang-bk-${PORT}.json`); await dl.saveAs(file);
+      const bk = JSON.parse(fs.readFileSync(file, "utf8"));
+      check("백업 파일 저장 (셀러 포함)", bk.kind === "full-backup" && bk.data?.cellar?.bottles?.length === 2);
+      await page.evaluate(() => localStorage.removeItem("sulsajeon.cellar"));
+      page.once("dialog", (d) => d.accept());
+      await page.setInputFiles("#bkFile", file); await sleep(2200);
+      const n = await page.evaluate(() => JSON.parse(localStorage.getItem("sulsajeon.cellar") || "{}").bottles?.length || 0);
+      check("백업 복원 → 셀러 2병 돌아옴", n === 2, `${n}병`);
+      fs.rmSync(file, { force: true });
+    }
+
+    /* 9. 아이콘 꾹 누르기 바로가기 — 최근 본 음식/술 */
+    {
+      await page.evaluate(() => { localStorage.setItem("sulsajeon.pairRecent", JSON.stringify(["삼겹살"])); localStorage.setItem("sulsajeon.recent", JSON.stringify(["b-chateaubatailley"])); });
+      const got = {};
+      for (const [h, k] of [["#/pair?recent=1", "food"], ["#/search?recent=1", "drink"]]) {
+        await page.goto(BASE + "#/settings"); await sleep(400);
+        await page.evaluate((x) => (location.hash = x), h); await sleep(2200);
+        got[k] = await page.evaluate(() => document.querySelector(".gtip-h")?.textContent || (document.querySelector("#pRecBox:not(.hidden), [data-pane=recent]:not(.hidden)") ? "열림" : ""));
+      }
+      check("바로가기: 최근 본 음식 목록이 펼쳐짐", !!got.food, got.food);
+      check("바로가기: 최근 본 술 목록이 펼쳐짐", !!got.drink, got.drink);
+    }
+
+    /* 10. 공유로 들어온 이름 → 바로 검색 */
+    {
+      await page.goto(`http://localhost:${PORT}/index.html?title=&text=${encodeURIComponent("Opus One 2019\nhttps://example.com")}&url=`); await sleep(1800);
+      const s = await page.evaluate(() => ({ h: location.hash, search: location.search, q: document.querySelector("#q")?.value, n: document.querySelectorAll("#results .item").length }));
+      check("공유 받기: 'Opus One 2019' → 검색", s.q === "Opus One 2019" && s.n > 0 && !s.search, JSON.stringify(s));
+    }
+
+    /* 11. 사진 검색 → 구글 렌즈로 사진 업로드 */
+    {
+      let hit = null;
+      await ctx.route("https://lens.google.com/**", async (r) => { const q = r.request(); hit = { m: q.method(), f: /name="encoded_image"; filename=/.test((q.postDataBuffer() || Buffer.alloc(0)).toString("latin1")) }; await r.fulfill({ status: 200, contentType: "text/html", body: "<h1>lens</h1>" }); });
+      await page.goto(BASE + "#/search"); await sleep(1000);
+      const shot = path.join(os.tmpdir(), `sulsang-shot-${PORT}.jpg`); await page.screenshot({ path: shot, type: "jpeg" });
+      await page.setInputFiles("#camInput", shot); await sleep(2500);
+      check("사진 검색: 렌즈로 사진(encoded_image) POST", hit?.m === "POST" && hit.f, JSON.stringify(hit));
+      fs.rmSync(shot, { force: true });
+    }
+
+    check("기능 검사 중 앱 오류 없음", !errs.length, errs.join(" | "));
+    await ctx.close();
+
+    /* 12. 앱 설정 파일(manifest) — 크롬 검사 + 공유 받기·바로가기 */
+    {
+      const c2 = await browser.newContext(); await c2.addInitScript(AGE); const p2 = await c2.newPage();
+      await p2.goto(BASE); await sleep(1500);
+      const s = await c2.newCDPSession(p2); const r = await s.send("Page.getAppManifest");
+      const crit = (r.errors || []).filter((e) => e.critical); const warn = (r.errors || []).filter((e) => !e.critical);
+      check("manifest: 크롬 검사 오류·경고 없음", !crit.length && !warn.length, [...crit, ...warn].map((e) => e.message).join(" | "));
+      const bad = [];
+      for (const f of fs.readdirSync(ROOT).filter((x) => /^manifest.*\.webmanifest$/.test(x))) {
+        const m = JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
+        if (m.share_target?.method !== "GET" || m.share_target?.params?.text !== "text") bad.push(f + " share_target");
+        if ((m.shortcuts || []).length > 3) bad.push(f + " 바로가기 4개 이상");
+      }
+      check("manifest 6개 언어: 공유 받기 설정", !bad.length, bad.join(", "));
+      await c2.close();
+    }
+
+    /* 13. 서비스 워커 — 설치 후 오프라인으로 열림 */
+    {
+      const c3 = await browser.newContext(); await c3.addInitScript(AGE);
+      await c3.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
+      const p3 = await c3.newPage(); const e3 = []; p3.on("pageerror", (e) => e3.push(e.message));
+      await p3.goto(BASE + "#/search");
+      await p3.evaluate(() => navigator.serviceWorker.ready.then(() => true)); await sleep(4000);
+      const cached = await p3.evaluate(async () => { const k = await caches.keys(); const c = await caches.open(k.find((x) => /^sulsajeon-v/.test(x))); return (await c.keys()).length; });
+      await c3.setOffline(true);
+      await p3.reload(); await sleep(2000);
+      const ok = await p3.evaluate(() => (document.querySelector("#view")?.innerText || "").length > 20);
+      check("서비스 워커: 캐시 저장 후 오프라인에서도 열림", cached > 50 && ok, `캐시 ${cached}개`);
+      check("서비스 워커: 앱 오류 없음", !e3.length, e3.join(" | "));
+      await c3.close();
+    }
+
+    await browser.close();
+  } finally { srv.kill(); }
+  const fail = results.filter((r) => !r.ok);
+  console.log(`\n${results.length - fail.length}/${results.length} 통과${fail.length ? " — 실패: " + fail.map((f) => f.name).join(", ") : ""}`);
+  process.exit(fail.length ? 1 : 0);
+}
+main().catch((e) => { console.error(e); process.exit(1); });

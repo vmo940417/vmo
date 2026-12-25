@@ -26,52 +26,30 @@
   "id": "./index.html",
   "shortcuts": [
     {
-      "name": "料理から",
-      "short_name": "料理から",
-      "url": "./index.html#/pair",
+      "name": "最近の料理",
+      "short_name": "最近の料理",
+      "url": "./index.html#/pair?recent=1",
       "icons": [
         {
           "src": "sc-pair.png",
           "sizes": "96x96",
           "type": "image/png"
         }
-      ]
+      ],
+      "description": "最近検索した料理"
     },
     {
-      "name": "お酒から",
-      "short_name": "お酒から",
-      "url": "./index.html#/search",
+      "name": "最近のお酒",
+      "short_name": "最近のお酒",
+      "url": "./index.html#/search?recent=1",
       "icons": [
         {
           "src": "sc-search.png",
           "sizes": "96x96",
           "type": "image/png"
         }
-      ]
-    },
-    {
-      "name": "写真で検索",
-      "short_name": "写真で検索",
-      "url": "./index.html#/search?cam=1",
-      "icons": [
-        {
-          "src": "sc-photo.png",
-          "sizes": "96x96",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "マイセラー",
-      "short_name": "マイセラー",
-      "url": "./index.html#/cellar",
-      "icons": [
-        {
-          "src": "sc-cellar.png",
-          "sizes": "96x96",
-          "type": "image/png"
-        }
-      ]
+      ],
+      "description": "最近見たお酒"
     }
   ],
   "share_target": {
