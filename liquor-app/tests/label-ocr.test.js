@@ -3,8 +3,10 @@
 const path = require("path");
 global.window = {}; global.localStorage = { getItem: () => null, setItem() {} };
 const dir = path.join(__dirname, "..");
-for (const f of ["icons.js", "data.js", "data-extra.js", "data-bulk-1.js", "data-bulk-2.js", "data-bulk-3.js", "data-bulk-4.js",
-  "data-bulk-5.js", "data-bulk-6.js", "data-bulk-7.js", "label-ocr.js"]) require(path.join(dir, f));
+// 앱과 같은 순서로 데이터 파일을 모두 불러온다 (index.html 의 data-*.js 순서)
+const html = require("fs").readFileSync(path.join(dir, "index.html"), "utf8");
+const files = [...html.matchAll(/<script src="((?:icons|data[^"]*)\.js)"/g)].map((m) => m[1]);
+for (const f of [...files, "label-ocr.js"]) require(path.join(dir, f));
 
 const CASES = [
   ["CLOUDY BAY\nSAUVIGNON BLANC\nMarlborough New Zealand 2023", "Cloudy Bay Sauvignon Blanc"],
@@ -15,19 +17,22 @@ const CASES = [
   ["화요 25 증류식 소주 HWAYO", "Hwayo 25"],
   ["贵州茅台酒 飞天 53%vol", "Kweichow Moutai Feitian 53%"],
   ["KWEICHOW MOUTAI 53% vol", "Kweichow Moutai Feitian 53%"],
-  ["THE MACALLAN\nHIGHLAND SINGLE MALT SCOTCH WHISKY\nSHERRY OAK CASK\n12 YEARS OLD", "The Macallan 12 Sherry Oak"],
+  ["THE MACALLAN\nHIGHLAND SINGLE MALT SCOTCH WHISKY\nSHERRY OAK CASK\n12 YEARS OLD", ["The Macallan 12 Sherry Oak", "The Macallan 12 Year Old Sherry Oak"]],   // 같은 술이 두 이름으로 수록됨
   ["CHATEAU MARGAUX\nPREMIER GRAND CRU CLASSE\nMARGAUX 2015", "Château Margaux"],
   ["JOHNNIE WALKER\nBLACK LABEL\nAGED 12 YEARS\nBLENDED SCOTCH WHISKY", "Johnnie Walker Black Label 12"],
   ["MOËT & CHANDON\nCHAMPAGNE\nIMPERIAL BRUT", "Moët & Chandon Impérial Brut"],
   ["참이슬 fresh 16.5%", "Chamisul Fresh"],
   ["2022\nAubert\nEastside\nRussian River Valley Chardonnay", null],
   ["Chardonnay California 2021", null],
+  // 같은 생산자의 수록된 퀴베는 그대로 맞혀야 한다 (수록 안 된 퀴베 'Eastside' 만 걸러야 함)
+  ["AUBERT\nRitchie Vineyard\nSonoma Coast Chardonnay 2021", "Aubert Ritchie Vineyard Chardonnay"],
+  ["AUBERT\nRussian River Valley\nChardonnay 2022", "Aubert Russian River Valley Chardonnay"],
 ];
 let fail = 0;
 for (const [text, want] of CASES) {
   const got = window.LabelOCR.match(text);
   const top = got[0]?.it.en ?? null;
-  const ok = want ? top === want : got.length === 0;
+  const ok = want ? [].concat(want).includes(top) : got.length === 0;
   if (!ok) fail++;
   console.log(ok ? "ok  " : "FAIL", JSON.stringify(text.split("\n")[0]), "→", top ?? "없음");
 }

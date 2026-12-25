@@ -47,8 +47,10 @@ async function main() {
       check("index.html 스크립트가 모두 SHELL(오프라인)에 있음", !notCached.length, notCached.join(", "));
     }
 
+    // 서로 상관없는 묶음은 동시에 돌린다 (각자 다른 브라우저 컨텍스트)
+    const jobs = [];
     /* 2. 나이 확인 */
-    {
+    jobs.push(async () => {
       const { ctx, page, errs } = await fresh(browser, { age: false });
       await page.goto(BASE); await page.waitForSelector("#ageGate", { timeout: 8000 }).catch(() => {});
       const shown = await page.$("#ageGate");
@@ -60,10 +62,10 @@ async function main() {
       check("나이 확인: 처음엔 뜨고, '네' 후 다시 안 뜸", shown && saved && !again);
       check("나이 확인: 앱 오류 없음", !errs.length, errs.join(" | "));
       await ctx.close();
-    }
+    });
 
     /* 3. 주요 화면 — 6개 언어 모두 오류 없이 그려짐 */
-    for (const lang of ["ko", "ja", "en", "fr", "it", "zh"]) {
+    for (const lang of ["ko", "ja", "en", "fr", "it", "zh"]) jobs.push(async () => {
       const { ctx, page, errs } = await fresh(browser, { init: `localStorage.setItem("sulsajeon.lang", ${JSON.stringify(JSON.stringify(lang))})` });
       const empty = [];
       for (const h of ["#/pair", "#/search", "#/cellar", "#/ranking", "#/guide", "#/settings", "#/howto", "#/browse/wine", "#/cellar/dash"]) {
@@ -73,8 +75,10 @@ async function main() {
       }
       check(`주요 화면 9곳 (${lang})`, !errs.length && !empty.length, [...errs, ...empty.map((h) => "빈 화면 " + h)].join(" | "));
       await ctx.close();
-    }
+    });
 
+    /* 4~11 은 같은 화면·저장소를 이어서 쓰므로 한 묶음 */
+    jobs.push(async () => {
     const { ctx, page, errs } = await fresh(browser, { allow: (u) => u.startsWith("https://lens.google.com/") });
 
     /* 4. 술 검색 → 상세 */
@@ -176,9 +180,10 @@ async function main() {
 
     check("기능 검사 중 앱 오류 없음", !errs.length, errs.join(" | "));
     await ctx.close();
+    });
 
     /* 12. 앱 설정 파일(manifest) — 크롬 검사 + 공유 받기·바로가기 */
-    {
+    jobs.push(async () => {
       const c2 = await browser.newContext(); await c2.addInitScript(AGE); const p2 = await c2.newPage();
       await p2.goto(BASE); await sleep(1500);
       const s = await c2.newCDPSession(p2); const r = await s.send("Page.getAppManifest");
@@ -192,10 +197,10 @@ async function main() {
       }
       check("manifest 6개 언어: 공유 받기 설정", !bad.length, bad.join(", "));
       await c2.close();
-    }
+    });
 
     /* 13. 서비스 워커 — 설치 후 오프라인으로 열림 */
-    {
+    jobs.push(async () => {
       const c3 = await browser.newContext(); await c3.addInitScript(AGE);
       await c3.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
       const p3 = await c3.newPage(); const e3 = []; p3.on("pageerror", (e) => e3.push(e.message));
@@ -208,7 +213,12 @@ async function main() {
       check("서비스 워커: 캐시 저장 후 오프라인에서도 열림", cached > 50 && ok, `캐시 ${cached}개`);
       check("서비스 워커: 앱 오류 없음", !e3.length, e3.join(" | "));
       await c3.close();
-    }
+    });
+
+    // 컴퓨터가 버벅이면 결과가 흔들리므로 CPU 수만큼만 (최대 4) 동시에. 한 묶음이 터져도 나머지는 끝까지 돈다
+    const order = [jobs[7], ...jobs.filter((_, i) => i !== 7)];   // 가장 긴 기능 묶음부터
+    const work = async () => { for (let j; (j = order.shift()); ) try { await j(); } catch (e) { check("검사 중단", false, String(e.message).split("\n")[0]); } };
+    await Promise.all(Array.from({ length: Math.min(4, os.cpus().length) }, work));
 
     await browser.close();
   } finally { srv.kill(); }

@@ -11,6 +11,8 @@
   const LATIN_STOP = new Set(["the", "and", "of", "de", "la", "le", "les", "du", "des", "di", "del", "della", "da", "von", "van", "et",
     "wine", "vin", "vino", "red", "white", "rouge", "blanc", "product", "produce", "produced", "bottled", "by", "estate", "year", "years", "old", "aged", "ml", "vol", "alc"]);
 
+  const GRAPES = new Set(["sauvignon", "cabernet", "chardonnay", "pinot", "merlot", "syrah", "shiraz", "riesling", "zinfandel", "malbec", "tempranillo", "sangiovese", "nebbiolo", "grenache", "garnacha", "viognier", "chenin", "gewurztraminer", "semillon", "barbera", "carmenere", "mourvedre", "gamay"]);
+
   /* ── 토큰 ───────────────── */
   const fold = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   // OCR 이 자주 헷갈리는 숫자↔글자(0/O, 1/l, 5/S)를 글자가 섞인 단어 안에서만 바로잡는다
@@ -60,14 +62,22 @@
       const first = x.nameLatin.find((t) => idf(t) >= 4);
       x.brand = [...(first ? [first] : []), ...x.prodLatin.filter((t) => idf(t) >= 4)];
     }
-    return { items, idf };
+    // 생산자별 수록 개수 (여러 퀴베를 내는 생산자인지 보려고)
+    const perProd = new Map();   // 생산자 → 그 생산자 술 이름에 나오는 단어들
+    for (const x of items) { const p = x.pk = fold(x.it.producer || ""); if (!p) continue; const o = perProd.get(p) || { n: 0, w: new Set() }; o.n++; for (const t of [...x.nameLatin, ...x.prodLatin, ...x.aliasLatin]) o.w.add(t); perProd.set(p, o); }
+    const cdf = new Map(); for (const x of items) for (const c of new Set(x.han.join(""))) cdf.set(c, (cdf.get(c) || 0) + 1);   // 한자 한 글자가 몇 개 술에 나오는지
+    return { items, idf, df, perProd, cdf };
   }
 
   /** 라벨 글자 → 수록된 술 후보 (점수 높은 순) */
   function match(text, db = window.LIQUORS, limit = 5) {
     INDEX ||= buildIndex(db);
-    const { items, idf } = INDEX;
+    const { items, idf, df, perProd } = INDEX;
     const ocrLatin = [...new Set(latinTokens(text))];
+    // 한 줄을 통째로 차지하는 드문 단어 = 퀴베·밭 이름일 가능성 (예: Aubert 'Eastside'). 그 생산자 술 이름에 없는 단어면 수록되지 않은 술로 본다
+    const loneRare = String(text || "").split(/\n/).map((l) => latinTokens(l)).filter((L) => L.length === 1 && L[0].length >= 6 && /[aeiouy]/.test(L[0]) && (df.get(L[0]) || 0) <= 3).map((L) => L[0]);
+    const near = (a, b) => a === b || (allowed(a.length) && lev(a, b, allowed(a.length)) <= allowed(a.length));
+    const ocrGrapes = ocrLatin.filter((t) => GRAPES.has(t));
     const ocrHangul = new Set(hangulTokens(text));
     const ocrHan = cjk(text);
     const ocrHanBi = bigrams(ocrHan);
@@ -77,8 +87,8 @@
       || (t.length >= 7 && joined.includes(t));
     const out = [];
     for (const x of items) {
-      let got = 0, total = 0, distinctive = 0, script = false;
-      for (const t of x.nameLatin) { const w = idf(t); total += w; if (hit(t)) { got += w; if (w > 3) distinctive++; } }
+      let got = 0, total = 0, distinctive = 0, script = false, latinGot = 0, latinMiss = 0;
+      for (const t of x.nameLatin) { const w = idf(t); total += w; if (hit(t)) { got += w; latinGot += w; if (w > 3) distinctive++; } else latinMiss += w; }
       for (const t of x.aliasLatin) { if (hit(t)) { got += idf(t) * 0.8; distinctive++; } }
       for (const t of x.prodLatin) { if (hit(t)) { const w = idf(t) * 0.6; got += w; if (idf(t) > 3) distinctive++; } }
       for (const t of x.hangul) { const w = idf(t); total += w; if ([...ocrHangul].some((o) => o.includes(t) || (t.includes(o) && o.length >= 2))) { got += w; script = true; if (w > 3) distinctive++; } }
@@ -92,9 +102,17 @@
       // 'Russian River Valley Chardonnay' 같은 흔한 산지·품종명만으로 다른 와이너리를 고르지 않게
       if (!script && x.brand.length && !x.brand.some(hit) && !x.aliasLatin.some(hit)) continue;
       const coverage = total ? Math.min(1, got / total) : 0.5;
-      let score = got * (0.5 + coverage);
-      if (x.nums.length) score *= x.nums.some((n) => ocrNums.has(n)) ? 1.35 : 0.85;   // 12년·25도·23 같은 숫자로 정확한 제품을 고른다
+      const raw = got * (0.5 + coverage);
+      let score = raw - (latinGot ? Math.min(latinMiss * 0.6, raw * 0.3) : 0);   // 이름에 있는데 라벨에 없는 단어(예: 'Cask Strength')만큼 뺀다
+      const yr = `${x.it.en}`.match(/\b(19|20)\d\d\b/)?.[0];
+      if (yr && !ocrNums.has(yr)) score *= 0.5;   // 이름에 연도가 든 한정품(예: 마오타이 1983)은 라벨에 그 연도가 있어야 한다
+      const g = x.nameLatin.filter((t) => GRAPES.has(t));
+      if (ocrGrapes.length && g.length && !g.some((t) => ocrGrapes.includes(t))) score *= 0.5;   // 라벨에 적힌 품종과 다른 술 (소비뇽 블랑 ↔ 피노 누아)
+      if (x.nums.length) score *= x.nums.some((n) => ocrNums.has(n)) ? 1.35 : 0.5;   // 12년·25도·23 같은 숫자로 정확한 제품을 고른다
       if (!script && score < 7) continue;   // 라틴 문자로 약하게만 맞은 후보는 버린다
+      // 여러 퀴베를 내는 생산자인데 라벨에 모르는 퀴베 이름이 따로 적혀 있으면, 그 생산자의 다른 술로 단정하지 않는다 (느슨한 후보로만)
+      const pr = !script && loneRare.length ? perProd.get(x.pk) : null;
+      if (pr && pr.n >= 2 && loneRare.some((u) => ![...pr.w].some((w) => near(w, u)))) continue;
       out.push({ it: x.it, score });
     }
     out.sort((a, b) => b.score - a.score);
@@ -106,27 +124,31 @@
   /** 느슨한 후보: 확실하진 않지만 라벨 글자와 이름이 비슷한 술 (흐릿·필기체 라벨에서 고를 거리를 주려고) */
   function loose(text, exclude = new Set(), limit = 8, db = window.LIQUORS) {
     INDEX ||= buildIndex(db);
-    const { items, idf } = INDEX;
+    const { items, idf, cdf } = INDEX;
+    const rareHan = [...new Set(cjk(text))].filter((c) => (cdf.get(c) || 0) > 0 && cdf.get(c) <= 40);   // 獺 처럼 드문 한자는 한 글자만 읽혀도 단서
     const ocr = [...new Set(latinTokens(text))].filter((t) => t.length >= 4);
     const ocrHangul = hangulTokens(text);
     const ocrHanBi = bigrams(cjk(text));
     const near = (o, t) => {
-      if (o === t) return true;
-      const m = t.length >= 6 ? 2 : t.length >= 5 ? 1 : 0;
-      if (m && lev(o, t, m) <= m) return true;
-      return o.length >= 5 && t.length >= 5 && o.slice(0, 5) === t.slice(0, 5);   // 앞 다섯 글자가 같으면 (끝이 잘린 글자)
+      if (o === t) return 1;
+      const m = t.length >= 6 ? 2 : t.length >= 5 ? 1 : 0, d = m ? lev(o, t, m) : 9;
+      if (d === 1) return 0.9;
+      if (o.length >= 5 && t.length >= 5 && o.slice(0, 5) === t.slice(0, 5)) return 0.8;   // 앞 다섯 글자가 같으면 (끝이 잘린 글자)
+      return d <= m ? 0.45 : 0;   // 두 글자 틀린 건 약하게 (hennesy → hennessy 는 1, henners 는 2)
     };
+    const best = (t) => ocr.reduce((m, o) => Math.max(m, near(o, t)), 0);
     const out = [];
     for (const x of items) {
       if (exclude.has(x.it.id)) continue;
       let s = 0, hits = 0;
-      for (const t of [...x.nameLatin, ...x.aliasLatin]) if (t.length >= 4 && ocr.some((o) => near(o, t))) { s += idf(t); hits++; }
-      for (const t of x.prodLatin) if (t.length >= 4 && ocr.some((o) => near(o, t))) { s += idf(t) * 0.6; hits++; }
+      for (const t of [...x.nameLatin, ...x.aliasLatin]) if (t.length >= 4) { const w = best(t); if (w) { s += idf(t) * w; hits++; } }
+      for (const t of x.prodLatin) if (t.length >= 4) { const w = best(t); if (w) { s += idf(t) * 0.6 * w; hits++; } }
       for (const t of x.hangul) if (ocrHangul.some((o) => o === t || (o.length >= 2 && t.includes(o)) || o.includes(t))) { s += idf(t); hits++; }
       for (const h of x.han) {
         const hb = bigrams(h); let common = 0; hb.forEach((b) => ocrHanBi.has(b) && common++);
         if (common && common / Math.min(hb.size, ocrHanBi.size) >= 0.5) { s += 3 * common / hb.size + h.length / 3; hits++; break; }
       }
+      if (rareHan.length) { const all = x.han.join(""); for (const c of rareHan) if (all.includes(c)) { s += 6; hits++; } }
       if (!hits || s < 3) continue;
       out.push({ it: x.it, score: s, loose: true });
     }
