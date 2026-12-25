@@ -676,7 +676,7 @@ export function setupCellar(ctx) {
         <div class="log-head"><div class="section-title">마신 기록 <small>${C.log.length}회</small></div><button type="button" class="btn ghost" id="logAdd">＋ 기록하기</button></div>
         ${C.log.length ? `<div class="list" id="logList">${logSorted().slice(0, 20).map(logRow).join("")}</div>${C.log.length > 20 ? `<button type="button" class="btn ghost block" id="logMore" style="margin-top:10px">더 보기</button>` : ""}`
           : `<div class="panel log-empty">마신 술과 함께 먹은 음식을 적어 두면<br>내 셀러 추천에 반영돼요</div>`}</div>
-      ${n ? "" : `<p class="hint" style="margin:14px 2px 0">예전에 저장한 백업 파일이 있으면 <a href="#/settings?open=%EB%8D%B0%EC%9D%B4%ED%84%B0">설정 › 데이터</a>에서 불러올 수 있어요.</p>`}`; }
+      ${n ? "" : `<a class="bk-link" href="#/settings?open=%EB%8D%B0%EC%9D%B4%ED%84%B0">예전에 저장한 백업 파일이 있으면 설정에서 불러올 수 있어요</a>`}`; }
     // '상세 목록'(v275, 옛 보유 목록)을 열 때마다 술 종류·묶기·상태 필터를 모두 '전체'로 되돌린다
     SA().wireSeg(view, (k) => { if (k !== "list") return; ["cellar.c", "cellar.t", "cellar.f"].forEach((x) => store.set(x, "all")); store.set("cellar.g.all", "none"); renderCellar(); });
     $("#cAdd").onclick = () => openBottleSheet();
@@ -902,34 +902,16 @@ export function setupCellar(ctx) {
     };
     ["vintage", "buyDate"].forEach((n) => form.elements[n].addEventListener("input", hint));
     hint();
-    // v298: 사진으로 찾기 — Gemini가 라벨을 읽어 수록된 술 후보를 보여 주고, 빈티지·라벨 사진도 채움 (키가 없으면 라벨 사진만)
+    // 라벨 사진 넣기 — 술 이름은 검색해서 고른다
     el.querySelector("#bCam").onclick = () => { const i = el.querySelector("#bCamFile"); i.value = ""; i.click(); };
     el.querySelector("#bCamFile").onchange = async (e) => {
       const f = e.target.files?.[0]; if (!f) return;
-      const A = window.SulApp;
-      let small;
       try {
         const thumb = await shrink(f, 520);
         b.photo = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(thumb.blob); });
         const im = el.querySelector("#bPh"); im.src = b.photo; im.classList.remove("hidden"); el.querySelector("#bPhoto").textContent = "📷 사진 바꾸기";
-        small = await shrink(f, 1024);
       } catch { toast("사진을 열 수 없어요"); return; }
-      if (!A.geminiKey()) { res.innerHTML = `<p class="hint" style="margin:6px 2px">라벨 사진을 넣었어요. 술 이름은 검색해서 골라 주세요.</p>`; return; }
-      const t0 = Date.now(), msg = (m) => { res.innerHTML = `<div class="ocr-status"><span class="ocr-spin"></span><span>${m} ${Math.round((Date.now() - t0) / 1000)}초</span></div>`; };
-      let stage = "AI가 라벨을 읽는 중…"; msg(stage); const tick = setInterval(() => (el.isConnected ? msg(stage) : clearInterval(tick)), 1000);
-      A.geminiIdentify.onSearch = () => { stage = "구글 검색으로 한 번 더 찾는 중…"; msg(stage); };
-      try {
-        const r = await A.geminiIdentify(small.blob); clearInterval(tick);
-        if (!r?.found || !r.name) { res.innerHTML = `<p class="hint" style="margin:6px 2px">라벨에서 와인을 찾지 못했어요. 이름을 직접 입력해 주세요.</p>`; return; }
-        const name = A.aiName(r), list = A.aiMatches(r);
-        if (r.vintage && !form.elements.vintage.value) form.elements.vintage.value = r.vintage;
-        if (list[0] && list[0].v >= 1) pick(list[0].it); else { b.itemId = ""; b.name = name; q.value = name; picked.textContent = `직접 입력: ${name}`; hint(); }
-        res.innerHTML = `<div class="ai-hit sm"><small>AI가 읽은 라벨${r.searched ? " · 구글 검색으로 확인" : ""}</small><b>${esc([name, r.vintage].filter(Boolean).join(" "))}</b></div>`
-          + (list.length ? `<div class="hint" style="margin:4px 2px">${list[0].v >= 1 ? "맞는 술을 골랐어요 — 다르면 아래에서 고르세요" : "수록된 비슷한 술 — 같은 술이면 누르세요 (아니면 AI가 읽은 이름으로 저장돼요)"}</div>`
-            + list.map((x) => `<button type="button" class="item${x.it.id === b.itemId ? " on" : ""}" data-pid="${esc(x.it.id)}"><span class="dot cat-${esc(x.it.cat)}">${bottle(x.it.cat)}</span><span class="meta"><div class="name">${esc(x.it.ko || x.it.en)}</div><div class="sub">${esc([x.it.en !== x.it.ko ? x.it.en : "", x.it.country, x.it.style].filter(Boolean).join(" · "))}</div></span></button>`).join("") : "");
-        res.querySelectorAll("[data-pid]").forEach((x) => (x.onclick = () => { pick(findById(x.dataset.pid)); }));
-        hint();
-      } catch (err) { clearInterval(tick); res.innerHTML = `<p class="hint" style="margin:6px 2px">${esc(A.geminiErr(err))}</p>`; }
+      res.innerHTML = `<p class="hint" style="margin:6px 2px">라벨 사진을 넣었어요. 술 이름은 검색해서 골라 주세요.</p>`;
     };
     el.querySelector("#bPhoto").onclick = () => el.querySelector("#bPhFile").click();
     el.querySelector("#bPhFile").onchange = async (e) => {
@@ -1029,7 +1011,7 @@ export function setupCellar(ctx) {
     a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
-  // v306: 전체 백업 — 셀러·내가 고친/저장한 술·최근 기록·화면 설정을 한 파일로 (캐시와 Gemini 키는 제외)
+  // v306: 전체 백업 — 셀러·내가 고친/저장한 술·최근 기록·화면 설정을 한 파일로 (캐시는 제외)
   const SKIP = /^sulsajeon\.(web2?|img)\.|^sulsajeon\.gemini$/;
   function backupStats(o) { const c = o.cellar || {}; return { bottles: (c.bottles || []).length, log: (c.log || []).length, edits: Object.keys(o.edits || {}).length, user: Object.keys(o.useritems || {}).length }; }
   function exportAll() {

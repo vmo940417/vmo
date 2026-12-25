@@ -1,6 +1,6 @@
 /* 술사전 기본 데이터베이스
  * - price.usd: 해외 소매 '참고 범위'(USD, 750ml/720ml 기준, 수집 시점 표기). 최신가는 앱의 "최신 시세" 조회(AI 웹검색)로 확인.
- * - ratings: 평가기관의 '최근 빈티지/출품 기준 통상 범위' 또는 확인된 수상 이력. 정확한 최신 점수는 각 출처 링크로 확인.
+ * - ratings: 수상 이력·등급만. 매체 점수(근사치)는 싣지 않는다 — 최신 점수는 각 출처 링크로 확인.
  */
 window.LIQUOR_ASOF = "2025 하반기";
 
@@ -30,10 +30,6 @@ window.LIQUORS = [
     ingredientNote: "빈티지별 블렌딩 비율이 달라짐(위는 최근 빈티지 대표값).",
     price: { usd: [400, 520] },
     ratings: [
-      { src: "Robert Parker (Wine Advocate)", score: "94–98", note: "최근 빈티지 통상 범위" },
-      { src: "Wine Spectator", score: "93–97", note: "최근 빈티지 통상 범위" },
-      { src: "James Suckling", score: "95–99", note: "최근 빈티지 통상 범위" },
-      { src: "Vivino", score: "4.5", note: "사용자 평균(5점 만점) 근사치" },
     ],
     pairing: {
       good: ["드라이 에이징 립아이 스테이크", "양갈비 로즈메리 구이", "숙성 체다·콩테", "버섯 리조토"],
@@ -53,10 +49,6 @@ window.LIQUORS = [
     ingredientNote: "빈티지에 따라 카베르네 소비뇽 비중 75~95%.",
     price: { usd: [650, 1000] },
     ratings: [
-      { src: "Robert Parker (Wine Advocate)", score: "96–100", note: "우수 빈티지 다수 100점" },
-      { src: "Wine Spectator", score: "95–99", note: "최근 빈티지 통상 범위" },
-      { src: "James Suckling", score: "97–100", note: "최근 빈티지 통상 범위" },
-      { src: "Vivino", score: "4.6", note: "사용자 평균 근사치" },
     ],
     pairing: {
       good: ["양갈비·안심 스테이크", "트러플 요리", "오리 가슴살", "숙성 하드치즈"],
@@ -76,9 +68,6 @@ window.LIQUORS = [
     ingredientNote: "빈티지별로 Cabernet Franc, Petit Verdot 소량이 들어가기도 함.",
     price: { usd: [650, 950] },
     ratings: [
-      { src: "Robert Parker (Wine Advocate)", score: "95–100", note: "최근 빈티지 통상 범위" },
-      { src: "Wine Spectator", score: "94–99", note: "최근 빈티지 통상 범위" },
-      { src: "Vivino", score: "4.6", note: "사용자 평균 근사치" },
     ],
     pairing: {
       good: ["로스트 양고기", "소고기 안심", "포르치니 버섯", "콩테·그뤼에르"],
@@ -97,10 +86,6 @@ window.LIQUORS = [
     ingredients: [{ name: "Cabernet Sauvignon", pct: 85 }, { name: "Cabernet Franc", pct: 15 }],
     price: { usd: [250, 400] },
     ratings: [
-      { src: "Robert Parker (Wine Advocate)", score: "95–100", note: "2016 빈티지 100점 등" },
-      { src: "Wine Spectator", score: "93–97", note: "2015 빈티지 WS Top 100 1위(2018)" },
-      { src: "James Suckling", score: "96–100", note: "최근 빈티지 통상 범위" },
-      { src: "Vivino", score: "4.5", note: "사용자 평균 근사치" },
     ],
     pairing: {
       good: ["비스테카 알라 피오렌티나(T본)", "멧돼지 라구 파스타", "파르미지아노 레자노", "구운 양고기"],
@@ -119,10 +104,6 @@ window.LIQUORS = [
     ingredients: [{ name: "Sangiovese", pct: 80 }, { name: "Cabernet Sauvignon", pct: 15 }, { name: "Cabernet Franc", pct: 5 }],
     price: { usd: [130, 190] },
     ratings: [
-      { src: "Robert Parker (Wine Advocate)", score: "93–97", note: "최근 빈티지 통상 범위" },
-      { src: "Wine Spectator", score: "93–96", note: "최근 빈티지 통상 범위" },
-      { src: "James Suckling", score: "95–98", note: "최근 빈티지 통상 범위" },
-      { src: "Vivino", score: "4.4", note: "사용자 평균 근사치" },
     ],
     pairing: {
       good: ["토마토 라구 파스타", "그릴 소고기", "페코리노 토스카노", "버섯 피자"],
@@ -142,10 +123,6 @@ window.LIQUORS = [
     ingredientNote: "카베르네 소비뇽 비중은 빈티지별 0~10% 내외.",
     price: { usd: [650, 900] },
     ratings: [
-      { src: "Robert Parker (Wine Advocate)", score: "96–100", note: "최근 빈티지 통상 범위" },
-      { src: "Wine Spectator", score: "94–99", note: "1990 빈티지 WS 올해의 와인(1995)" },
-      { src: "James Suckling", score: "97–100", note: "최근 빈티지 통상 범위" },
-      { src: "Vivino", score: "4.6", note: "사용자 평균 근사치" },
     ],
     pairing: {
       good: ["바비큐 소갈비", "숯불 양고기", "스모크 브리스킷", "블루치즈"],
@@ -164,9 +141,6 @@ window.LIQUORS = [
     ingredients: [{ name: "Pinot Noir", pct: 100 }],
     price: { usd: [18000, 30000] },
     ratings: [
-      { src: "Robert Parker (Wine Advocate)", score: "96–100", note: "최근 빈티지 통상 범위" },
-      { src: "Wine Spectator", score: "95–99", note: "최근 빈티지 통상 범위" },
-      { src: "Vivino", score: "4.7", note: "사용자 평균 근사치" },
     ],
     pairing: {
       good: ["로스트 비둘기·메추리", "트러플 오리", "버섯 콩소메", "숙성 콩테"],
@@ -185,9 +159,6 @@ window.LIQUORS = [
     ingredients: [{ name: "Sémillon", pct: 75 }, { name: "Sauvignon Blanc", pct: 25 }],
     price: { usd: [350, 600] },
     ratings: [
-      { src: "Robert Parker (Wine Advocate)", score: "95–100", note: "최근 빈티지 통상 범위" },
-      { src: "Wine Spectator", score: "95–99", note: "최근 빈티지 통상 범위" },
-      { src: "Vivino", score: "4.6", note: "사용자 평균 근사치" },
     ],
     pairing: {
       good: ["푸아그라", "로크포르(블루치즈)", "타르트 타탱", "구운 복숭아"],
@@ -206,9 +177,6 @@ window.LIQUORS = [
     ingredients: [{ name: "Nebbiolo", pct: 100 }],
     price: { usd: [230, 320] },
     ratings: [
-      { src: "Robert Parker (Wine Advocate)", score: "93–97", note: "최근 빈티지 통상 범위" },
-      { src: "Wine Spectator", score: "93–96", note: "최근 빈티지 통상 범위" },
-      { src: "Vivino", score: "4.4", note: "사용자 평균 근사치" },
     ],
     pairing: {
       good: ["화이트 트러플 타야린", "브라사토(레드와인 소고기찜)", "버섯 리조토"],
@@ -227,9 +195,6 @@ window.LIQUORS = [
     ingredients: [{ name: "Sauvignon Blanc", pct: 100 }],
     price: { usd: [28, 40] },
     ratings: [
-      { src: "Wine Spectator", score: "89–92", note: "최근 빈티지 통상 범위" },
-      { src: "James Suckling", score: "91–93", note: "최근 빈티지 통상 범위" },
-      { src: "Vivino", score: "4.0", note: "사용자 평균 근사치" },
     ],
     pairing: {
       good: ["생굴·조개", "염소치즈 샐러드", "아스파라거스", "베트남·태국 허브 요리", "회·세비체"],
@@ -249,10 +214,6 @@ window.LIQUORS = [
     ingredientNote: "빈티지별로 대략 50:50 내외.",
     price: { usd: [220, 300] },
     ratings: [
-      { src: "Robert Parker (Wine Advocate)", score: "94–97", note: "최근 빈티지 통상 범위" },
-      { src: "Wine Spectator", score: "93–97", note: "최근 빈티지 통상 범위" },
-      { src: "James Suckling", score: "95–98", note: "최근 빈티지 통상 범위" },
-      { src: "Vivino", score: "4.5", note: "사용자 평균 근사치" },
     ],
     pairing: {
       good: ["캐비어", "랍스터·관자", "스시·사시미", "트러플 감자 요리", "튀김"],
@@ -271,9 +232,6 @@ window.LIQUORS = [
     ingredients: [{ name: "Pinot Noir", pct: 35 }, { name: "Pinot Meunier", pct: 35 }, { name: "Chardonnay", pct: 30 }],
     price: { usd: [45, 60] },
     ratings: [
-      { src: "Wine Spectator", score: "89–91", note: "NV 통상 범위" },
-      { src: "James Suckling", score: "90–92", note: "NV 통상 범위" },
-      { src: "Vivino", score: "4.0", note: "사용자 평균 근사치" },
     ],
     pairing: {
       good: ["프라이드 치킨", "새우튀김·덴푸라", "카나페", "부드러운 치즈(브리)"],
@@ -292,9 +250,6 @@ window.LIQUORS = [
     ingredients: [{ name: "Malbec", pct: 100 }],
     price: { usd: [18, 26] },
     ratings: [
-      { src: "Wine Spectator", score: "88–91", note: "최근 빈티지 통상 범위" },
-      { src: "James Suckling", score: "90–93", note: "최근 빈티지 통상 범위" },
-      { src: "Vivino", score: "3.9", note: "사용자 평균 근사치" },
     ],
     pairing: {
       good: ["아사도(소고기 숯불구이)", "삼겹살·목살 구이", "치미추리 스테이크", "엠파나다"],
@@ -313,8 +268,6 @@ window.LIQUORS = [
     ingredients: [{ name: "Riesling", pct: 100 }],
     price: { usd: [12, 17] },
     ratings: [
-      { src: "Wine Spectator", score: "87–89", note: "최근 빈티지 통상 범위" },
-      { src: "Vivino", score: "3.7", note: "사용자 평균 근사치" },
     ],
     pairing: {
       good: ["떡볶이·매콤한 한식", "태국·인도 커리", "돼지고기 수육", "중식 탕수육"],

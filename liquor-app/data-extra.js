@@ -1,5 +1,5 @@
 /* 술사전 추가 데이터 — 한국에서 많이 마시는 술 100종
- * 가격: 해외 소매 참고 범위(USD) · 평가: 근사치/통상 범위 또는 '확인'(최신 점수는 출처 링크)
+ * 가격: 해외 소매 참고 범위(USD) · 평가: 수상 이력 또는 '확인'(최신 점수는 출처 링크)
  */
 (() => {
   /* ── 페어링 프리셋 ── */
@@ -33,10 +33,7 @@
     spirit: { good: ["칵테일 베이스", "라임·레몬", "타코(데킬라)", "훈제 연어(보드카)"], avoid: ["공복 음용", "에너지음료 혼합"], temp: "상온 / 냉동(보드카)", glass: "샷잔·록 글라스", decant: "불필요", caution: "고도주 — 물과 함께 천천히." },
   });
   window.PAIRING_PRESETS = P;
-  const V = (x) => ({ src: "Vivino", score: String(x), note: "사용자 평균 근사치" });
   const C = (src, note = "최신 점수·수상은 출처 링크로 확인") => ({ src, score: "확인", note });
-  const RR = (score, note = "최근 빈티지 통상 범위") => ({ src: "Robert Parker (Wine Advocate)", score, note });
-  const WS = (score, note = "최근 빈티지 통상 범위") => ({ src: "Wine Spectator", score, note });
   const SF = (note = "수상 이력 — 연도별 확인") => ({ src: "San Francisco WSC", score: "수상", note });
   const IW = (note = "수상 이력 — 연도별 확인") => ({ src: "IWSC", score: "수상", note });
   const NOWA = (score = "인기", note = "さけのわ 인기 브랜드 — 실시간 순위는 랭킹 탭") => ({ src: "さけのわ (Sakenowa)", score, note });
@@ -54,182 +51,182 @@
     producer: "Viña Montes", country: "칠레", region: "콜차구아 밸리", style: "레드 · 카베르네 소비뇽", abv: "14.5%",
     desc: "한국 수입 와인 판매 최상위권의 스테디셀러. 칠레 프리미엄 와인 붐을 이끈 몬테스의 대표작으로 진한 과실과 오크 풍미가 균형 잡혀 있다.",
     tasting: T("블랙커런트, 블랙체리, 바닐라, 민트", "풀바디, 부드러운 탄닌", "모카·향신료"), ingredients: g(["Cabernet Sauvignon", 90], ["Merlot", 10]),
-    price: { usd: [20, 26] }, ratings: [V(3.8), WS("87–90"), C("James Suckling")], p: "redFull", pc: "한국식 고기구이와 궁합이 좋은 가성비 레드." });
+    price: { usd: [20, 26] }, ratings: [C("James Suckling")], p: "redFull", pc: "한국식 고기구이와 궁합이 좋은 가성비 레드." });
   add({ id: "montes-alpha-m", cat: "wine", ko: "몬테스 알파 엠", en: "Montes Alpha M", ja: "モンテス・アルファ エム", aliases: ["montes m", "알파엠"],
     producer: "Viña Montes", country: "칠레", region: "콜차구아 · 아팔타", style: "레드 · 보르도 블렌드", abv: "14.5%",
     desc: "몬테스의 아이콘 와인. 아팔타 언덕 포도로 만든 보르도 스타일 블렌드로, 칠레 최고급 와인 중 하나로 꼽힌다.",
     tasting: T("카시스, 삼나무, 담배, 다크초콜릿", "농밀한 풀바디, 정제된 탄닌", "길고 우아함"), ingredients: g(["Cabernet Sauvignon", 80], ["Cabernet Franc", 10], ["Merlot", 5], ["Petit Verdot", 5]),
-    price: { usd: [90, 120] }, ratings: [V(4.3), C("James Suckling"), C("Robert Parker (Wine Advocate)")], p: "redIcon" });
+    price: { usd: [90, 120] }, ratings: [C("James Suckling"), C("Robert Parker (Wine Advocate)")], p: "redIcon" });
   add({ id: "purple-angel", cat: "wine", ko: "몬테스 퍼플 엔젤", en: "Montes Purple Angel", ja: "モンテス パープル・エンジェル", aliases: ["purple angel", "퍼플엔젤"],
     producer: "Viña Montes", country: "칠레", region: "콜차구아", style: "레드 · 카르메네르", abv: "15%",
     desc: "칠레의 상징 품종 카르메네르로 만든 몬테스의 프리미엄 레드. 진한 색과 스파이시한 풍미가 특징.",
     tasting: T("블랙베리, 후추, 파프리카, 초콜릿", "농밀하고 부드러움", "스파이시한 여운"), ingredients: g(["Carmenère", 92], ["Petit Verdot", 8]),
-    price: { usd: [55, 75] }, ratings: [V(4.3), C("James Suckling")], p: "redFull" });
+    price: { usd: [55, 75] }, ratings: [C("James Suckling")], p: "redFull" });
   add({ id: "1865-cs", cat: "wine", ko: "1865 싱글 빈야드 카베르네 소비뇽", en: "1865 Single Vineyard Cabernet Sauvignon (San Pedro)", aliases: ["1865", "일팔육오", "산페드로"],
     producer: "Viña San Pedro", country: "칠레", region: "마이포 밸리", style: "레드 · 카베르네 소비뇽", abv: "14.5%",
     desc: "'18홀을 65타에 치라'는 골프 마케팅으로 한국에서 크게 유명해진 칠레 와인. 단일 포도밭 카베르네의 진한 과실미.",
     tasting: T("블랙체리, 자두, 바닐라", "풀바디, 매끄러운 탄닌", "토스트·초콜릿"), ingredients: g(["Cabernet Sauvignon", 100]),
-    price: { usd: [18, 25] }, ratings: [V(3.8), C("James Suckling")], p: "redFull" });
+    price: { usd: [18, 25] }, ratings: [C("James Suckling")], p: "redFull" });
   add({ id: "casillero-cs", cat: "wine", ko: "까시예로 델 디아블로 카베르네 소비뇽", en: "Casillero del Diablo Cabernet Sauvignon", ja: "カッシェロ・デル・ディアブロ", aliases: ["casillero del diablo", "카시예로", "악마의 와인"],
     producer: "Concha y Toro", country: "칠레", region: "센트럴 밸리", style: "레드 · 카베르네 소비뇽", abv: "13.5%",
     desc: "'악마의 저장고' 전설로 유명한 콘차이토로의 데일리 와인. 편의점·마트에서 쉽게 구할 수 있는 대중적 칠레 레드.",
     tasting: T("체리, 블랙커런트, 바닐라", "미디엄 바디, 부드러움", "짧고 깔끔"), ingredients: g(["Cabernet Sauvignon", 100]),
-    price: { usd: [10, 13] }, ratings: [V(3.5)], p: "redMed" });
+    price: { usd: [10, 13] }, ratings: [], p: "redMed" });
   add({ id: "don-melchor", cat: "wine", ko: "돈 멜초", en: "Don Melchor", ja: "ドン・メルチョー", aliases: ["don melchor", "돈멜쵸"],
     producer: "Concha y Toro (Viña Don Melchor)", country: "칠레", region: "마이포 밸리 · 푸엔테 알토", style: "레드 · 카베르네 소비뇽", abv: "14.5%",
     desc: "칠레 최초의 아이콘급 카베르네 소비뇽. 안데스 산자락 푸엔테 알토의 단일 포도밭에서 생산하며 세계 평론가 고득점 단골.",
     tasting: T("카시스, 흑연, 삼나무, 제비꽃", "정교한 탄닌, 우아한 풀바디", "매우 길다"), ingredients: g(["Cabernet Sauvignon", 92], ["Cabernet Franc", 6], ["Merlot", 1], ["Petit Verdot", 1]),
-    ingredientNote: "빈티지별 비율 상이.", price: { usd: [110, 150] }, ratings: [V(4.4), RR("94–98"), C("James Suckling")], p: "redIcon" });
+    ingredientNote: "빈티지별 비율 상이.", price: { usd: [110, 150] }, ratings: [C("James Suckling")], p: "redIcon" });
   add({ id: "almaviva", cat: "wine", ko: "알마비바", en: "Almaviva", ja: "アルマヴィーヴァ", aliases: ["almaviva"],
     producer: "Viña Almaviva (Baron Philippe de Rothschild × Concha y Toro)", country: "칠레", region: "마이포 밸리 · 푸엔테 알토", style: "레드 · 보르도 블렌드", abv: "14.5%",
     desc: "무통 로칠드 가문과 콘차이토로의 합작 와인. 칠레의 '오퍼스 원'으로 불리며 카르메네르를 블렌딩하는 것이 특징.",
     tasting: T("블랙커런트, 흑연, 허브, 카카오", "실키한 풀바디", "길고 우아함"), ingredients: g(["Cabernet Sauvignon", 70], ["Carmenère", 22], ["Cabernet Franc", 6], ["Petit Verdot", 2]),
-    ingredientNote: "빈티지별 비율 상이.", price: { usd: [130, 180] }, ratings: [V(4.5), RR("93–97"), C("James Suckling")], p: "redIcon" });
+    ingredientNote: "빈티지별 비율 상이.", price: { usd: [130, 180] }, ratings: [C("James Suckling")], p: "redIcon" });
   add({ id: "escudo-rojo", cat: "wine", ko: "에스쿠도 로호 그란 레세르바", en: "Escudo Rojo Gran Reserva", aliases: ["escudo rojo", "에스쿠도로호"],
     producer: "Baron Philippe de Rothschild Chile", country: "칠레", region: "마이포 밸리", style: "레드 · 블렌드", abv: "14%",
     desc: "무통 로칠드 가문이 칠레에서 만드는 블렌드 와인. 합리적 가격에 보르도식 구조감을 보여준다.",
     tasting: T("블랙베리, 후추, 바닐라", "미디엄+ 바디", "스파이시한 여운"), ingredients: g(["Cabernet Sauvignon", 50], ["Carmenère", 30], ["Syrah", 15], ["Cabernet Franc", 5]),
-    ingredientNote: "비율은 빈티지별 상이(추정치).", price: { usd: [18, 25] }, ratings: [V(3.7)], p: "redFull" });
+    ingredientNote: "비율은 빈티지별 상이(추정치).", price: { usd: [18, 25] }, ratings: [], p: "redFull" });
   add({ id: "mouton", cat: "wine", ko: "샤또 무통 로칠드", en: "Château Mouton Rothschild", ja: "シャトー・ムートン・ロートシルト", aliases: ["mouton", "무똥", "무통"],
     producer: "Château Mouton Rothschild", country: "프랑스", region: "보르도 · 포이약", style: "레드 · 1855 그랑 크뤼 1등급", abv: "13~14%",
     desc: "1973년 2등급에서 1등급으로 승격된 유일한 샤또. 매년 유명 화가가 그리는 아트 레이블로도 유명하다.",
     tasting: T("카시스, 커피, 삼나무, 시가박스", "풍성하고 화려한 풀바디", "매우 길다"), ingredients: g(["Cabernet Sauvignon", 85], ["Merlot", 13], ["Cabernet Franc", 2]),
-    ingredientNote: "빈티지별 비율 상이.", price: { usd: [600, 900] }, ratings: [RR("95–100"), WS("94–99"), V(4.6)], p: "redIcon" });
+    ingredientNote: "빈티지별 비율 상이.", price: { usd: [600, 900] }, ratings: [], p: "redIcon" });
   add({ id: "latour", cat: "wine", ko: "샤또 라뚜르", en: "Château Latour", ja: "シャトー・ラトゥール", aliases: ["latour", "라투르"],
     producer: "Château Latour", country: "프랑스", region: "보르도 · 포이약", style: "레드 · 1855 그랑 크뤼 1등급", abv: "13~14%",
     desc: "가장 남성적이고 장기 숙성형인 1등급. 2012 빈티지부터 앙프리뫼르 판매를 중단하고 숙성 후 출시하는 것으로 유명.",
     tasting: T("카시스, 흑연, 호두, 시가", "강건한 구조, 촘촘한 탄닌", "매우 길다"), ingredients: g(["Cabernet Sauvignon", 90], ["Merlot", 9], ["Petit Verdot", 1]),
-    ingredientNote: "빈티지별 비율 상이.", price: { usd: [600, 1000] }, ratings: [RR("95–100"), WS("94–99"), V(4.6)], p: "redIcon" });
+    ingredientNote: "빈티지별 비율 상이.", price: { usd: [600, 1000] }, ratings: [], p: "redIcon" });
   add({ id: "haut-brion", cat: "wine", ko: "샤또 오브리옹", en: "Château Haut-Brion", ja: "シャトー・オー・ブリオン", aliases: ["haut brion", "오브리온"],
     producer: "Domaine Clarence Dillon", country: "프랑스", region: "보르도 · 페삭 레오냥(그라브)", style: "레드 · 1855 그랑 크뤼 1등급", abv: "13.5~14.5%",
     desc: "1855 등급에서 메독 외 지역으로 유일하게 1등급에 오른 샤또. 흙·담배·스모키한 그라브 특유의 개성.",
     tasting: T("블랙베리, 담배, 그을린 흙, 트러플", "부드럽고 관능적인 질감", "긴 미네랄 여운"), ingredients: g(["Merlot", 45], ["Cabernet Sauvignon", 43], ["Cabernet Franc", 12]),
-    ingredientNote: "빈티지별 비율 상이.", price: { usd: [500, 800] }, ratings: [RR("95–100"), WS("94–99"), V(4.6)], p: "redIcon" });
+    ingredientNote: "빈티지별 비율 상이.", price: { usd: [500, 800] }, ratings: [], p: "redIcon" });
   add({ id: "petrus", cat: "wine", ko: "페트뤼스", en: "Pétrus", ja: "ペトリュス", aliases: ["petrus", "페트루스"],
     producer: "Pétrus (Moueix 가문)", country: "프랑스", region: "보르도 · 포므롤", style: "레드 · 메를로", abv: "14~14.5%",
     desc: "점토 토양의 포므롤에서 메를로로 만드는 보르도 최고가 와인. 공식 등급은 없지만 1등급 이상의 위상.",
     tasting: T("블랙체리, 트러플, 모카, 제비꽃", "벨벳 같은 질감, 풍성함", "매우 길다"), ingredients: g(["Merlot", 100]),
-    price: { usd: [4000, 6500] }, ratings: [RR("96–100"), WS("95–99"), V(4.7)], p: "redIcon" });
+    price: { usd: [4000, 6500] }, ratings: [], p: "redIcon" });
   add({ id: "cheval-blanc", cat: "wine", ko: "샤또 슈발 블랑", en: "Château Cheval Blanc", ja: "シャトー・シュヴァル・ブラン", aliases: ["cheval blanc", "슈발블랑"],
     producer: "Château Cheval Blanc (LVMH)", country: "프랑스", region: "보르도 · 생테밀리옹", style: "레드 · 카베르네 프랑 중심", abv: "14%",
     desc: "카베르네 프랑 비중이 높은 생테밀리옹 최정상 샤또. 2022년 생테밀리옹 등급 분류 참여를 거부하고 등급 밖으로 나왔다.",
     tasting: T("라즈베리, 제비꽃, 민트, 향신료", "실키하고 정교함", "길고 향기로움"), ingredients: g(["Cabernet Franc", 55], ["Merlot", 45]),
-    ingredientNote: "빈티지별로 Cabernet Sauvignon 소량 포함.", price: { usd: [600, 900] }, ratings: [RR("95–100"), WS("94–99"), V(4.6)], p: "redIcon" });
+    ingredientNote: "빈티지별로 Cabernet Sauvignon 소량 포함.", price: { usd: [600, 900] }, ratings: [], p: "redIcon" });
   add({ id: "talbot", cat: "wine", ko: "샤또 딸보", en: "Château Talbot", ja: "シャトー・タルボ", aliases: ["talbot", "탈보"],
     producer: "Château Talbot", country: "프랑스", region: "보르도 · 생쥘리앙", style: "레드 · 1855 그랑 크뤼 4등급", abv: "13~13.5%",
     desc: "한국에서 특히 사랑받는 그랑 크뤼. 합리적 가격에 클래식 보르도의 구조감을 보여준다.",
     tasting: T("카시스, 삼나무, 가죽", "미디엄+ 바디, 단정한 탄닌", "중간 길이"), ingredients: g(["Cabernet Sauvignon", 66], ["Merlot", 26], ["Petit Verdot", 5], ["Cabernet Franc", 3]),
-    price: { usd: [50, 80] }, ratings: [V(4.0), C("Robert Parker (Wine Advocate)")], p: "redFull" });
+    price: { usd: [50, 80] }, ratings: [C("Robert Parker (Wine Advocate)")], p: "redFull" });
   add({ id: "mont-perat", cat: "wine", ko: "샤또 몽페라", en: "Château Mont-Pérat", ja: "シャトー・モンペラ", aliases: ["mont perat", "몽페라"],
     producer: "Vignobles Despagne", country: "프랑스", region: "보르도 · 카디약 코트 드 보르도", style: "레드 · 메를로 중심", abv: "13.5~14%",
     desc: "만화 '신의 물방울'에 등장하며 한국·일본에서 유명해진 보르도 레드. 부드럽고 과실미가 풍부해 입문자에게 인기.",
     tasting: T("자두, 블랙체리, 바닐라", "부드러운 미디엄+ 바디", "모카 여운"), ingredients: g(["Merlot", 70], ["Cabernet Sauvignon", 20], ["Cabernet Franc", 10]),
-    ingredientNote: "비율 추정치.", price: { usd: [20, 30] }, ratings: [V(3.7)], p: "redMed" });
+    ingredientNote: "비율 추정치.", price: { usd: [20, 30] }, ratings: [], p: "redMed" });
   add({ id: "jadot-bourgogne", cat: "wine", ko: "루이 자도 부르고뉴 피노 누아", en: "Louis Jadot Bourgogne Pinot Noir", ja: "ルイ・ジャド ブルゴーニュ ピノ・ノワール", aliases: ["louis jadot", "루이자도"],
     producer: "Maison Louis Jadot", country: "프랑스", region: "부르고뉴", style: "레드 · 피노 누아", abv: "12.5~13%",
     desc: "부르고뉴 대형 네고시앙 루이 자도의 기본급 피노 누아. 부르고뉴 입문용으로 무난한 선택.",
     tasting: T("체리, 라즈베리, 흙내음", "라이트~미디엄, 상쾌한 산미", "가볍고 깔끔"), ingredients: g(["Pinot Noir", 100]),
-    price: { usd: [18, 25] }, ratings: [V(3.7)], p: "pinot" });
+    price: { usd: [18, 25] }, ratings: [], p: "pinot" });
   add({ id: "kim-crawford-sb", cat: "wine", ko: "킴 크로포드 소비뇽 블랑", en: "Kim Crawford Sauvignon Blanc", ja: "キム・クロフォード ソーヴィニヨン・ブラン", aliases: ["kim crawford", "킴크로포드"],
     producer: "Kim Crawford", country: "뉴질랜드", region: "말보로", style: "화이트 · 소비뇽 블랑", abv: "12.5~13%",
     desc: "열대과일 향이 폭발적인 말보로 소비뇽 블랑. 마트·레스토랑에서 흔히 보는 대중적 화이트.",
     tasting: T("패션프루트, 자몽, 풀", "상쾌한 산미", "시트러스"), ingredients: g(["Sauvignon Blanc", 100]),
-    price: { usd: [15, 19] }, ratings: [V(3.8), WS("87–90")], p: "whiteCrisp" });
+    price: { usd: [15, 19] }, ratings: [], p: "whiteCrisp" });
   add({ id: "villa-m-bianco", cat: "wine", ko: "빌라 엠 비앙코", en: "Villa M Bianco", ja: "ヴィラ・エム ビアンコ", aliases: ["villa m", "빌라엠"],
     producer: "Gianni Gagliardo", country: "이탈리아", region: "피에몬테", style: "스위트 · 약발포(프리잔테) 모스카토", abv: "5.5%",
     desc: "한국에서 '달달한 와인'의 대명사가 된 모스카토. 낮은 도수와 은은한 기포, 꽃·복숭아 향으로 입문자에게 인기.",
     tasting: T("복숭아, 오렌지 꽃, 머스캣", "달콤하고 가벼움, 은은한 기포", "산뜻함"), ingredients: g(["Moscato Bianco", 100]),
-    price: { usd: [15, 20] }, ratings: [V(3.9)], p: "sweet" });
+    price: { usd: [15, 20] }, ratings: [], p: "sweet" });
   add({ id: "veuve-clicquot", cat: "wine", ko: "뵈브 클리코 옐로 라벨", en: "Veuve Clicquot Brut Yellow Label", ja: "ヴーヴ・クリコ イエローラベル", aliases: ["veuve clicquot", "뵈브클리코", "뵈브"],
     producer: "Veuve Clicquot Ponsardin (LVMH)", country: "프랑스", region: "샹파뉴", style: "스파클링 · 논빈티지 브뤼", abv: "12%",
     desc: "노란 레이블로 유명한 샴페인. 피노 누아 비중이 높아 과실미와 바디감이 풍부한 하우스 스타일.",
     tasting: T("사과, 배, 브리오슈, 바닐라", "풍성한 과실, 크리미한 기포", "토스트 여운"), ingredients: g(["Pinot Noir", 52], ["Chardonnay", 30], ["Pinot Meunier", 18]),
-    price: { usd: [55, 70] }, ratings: [V(4.1), WS("89–92")], p: "bubbly" });
+    price: { usd: [55, 70] }, ratings: [], p: "bubbly" });
   add({ id: "krug-gc", cat: "wine", ko: "크룩 그랑 퀴베", en: "Krug Grande Cuvée", ja: "クリュッグ グランド・キュヴェ", aliases: ["krug", "크룩", "크루그"],
     producer: "Krug (LVMH)", country: "프랑스", region: "샹파뉴", style: "스파클링 · 프레스티지 퀴베", abv: "12%",
     desc: "10개 이상 빈티지, 100종이 넘는 원액을 블렌딩해 매년 '에디션'으로 출시하는 최고급 논빈티지 샴페인.",
     tasting: T("구운 견과, 브리오슈, 꿀, 시트러스", "풍부하고 복합적", "매우 긴 여운"), ingredients: g(["Pinot Noir", 45], ["Chardonnay", 35], ["Pinot Meunier", 20]),
-    ingredientNote: "에디션별 비율 상이.", price: { usd: [200, 280] }, ratings: [V(4.5), RR("94–97"), C("James Suckling")], p: "bubbly" });
+    ingredientNote: "에디션별 비율 상이.", price: { usd: [200, 280] }, ratings: [C("James Suckling")], p: "bubbly" });
   add({ id: "belle-epoque", cat: "wine", ko: "페리에 주에 벨 에포크", en: "Perrier-Jouët Belle Epoque", ja: "ペリエ・ジュエ ベル・エポック", aliases: ["belle epoque", "벨에포크", "perrier jouet"],
     producer: "Perrier-Jouët (Pernod Ricard)", country: "프랑스", region: "샹파뉴", style: "스파클링 · 빈티지 프레스티지", abv: "12.5%",
     desc: "아르누보 아네모네 꽃 그림 병으로 유명한 빈티지 샴페인. 샤르도네 중심의 섬세하고 꽃향 가득한 스타일.",
     tasting: T("흰 꽃, 복숭아, 브리오슈", "섬세하고 우아한 기포", "길고 꽃향기"), ingredients: g(["Chardonnay", 50], ["Pinot Noir", 45], ["Pinot Meunier", 5]),
-    price: { usd: [150, 200] }, ratings: [V(4.4), C("James Suckling")], p: "bubbly" });
+    price: { usd: [150, 200] }, ratings: [C("James Suckling")], p: "bubbly" });
   add({ id: "mondavi-napa-cs", cat: "wine", ko: "로버트 몬다비 나파 밸리 카베르네 소비뇽", en: "Robert Mondavi Napa Valley Cabernet Sauvignon", ja: "ロバート・モンダヴィ ナパ・ヴァレー カベルネ", aliases: ["robert mondavi", "몬다비"],
     producer: "Robert Mondavi Winery", country: "미국", region: "캘리포니아 나파 밸리", style: "레드 · 카베르네 소비뇽", abv: "14.5%",
     desc: "나파 밸리를 세계에 알린 로버트 몬다비의 대표 카베르네. 잘 익은 과실과 부드러운 탄닌의 정석적 나파 스타일.",
     tasting: T("블랙체리, 카시스, 바닐라, 코코아", "풀바디, 부드러움", "모카 여운"), ingredients: g(["Cabernet Sauvignon", 90], ["Merlot", 5], ["Cabernet Franc", 3], ["Petit Verdot", 2]),
-    ingredientNote: "비율 추정치.", price: { usd: [30, 40] }, ratings: [V(3.9)], p: "redFull" });
+    ingredientNote: "비율 추정치.", price: { usd: [30, 40] }, ratings: [], p: "redFull" });
   add({ id: "caymus-cs", cat: "wine", ko: "케이머스 카베르네 소비뇽", en: "Caymus Napa Valley Cabernet Sauvignon", ja: "ケイマス カベルネ・ソーヴィニヨン", aliases: ["caymus", "케이머스"],
     producer: "Caymus Vineyards (Wagner Family)", country: "미국", region: "캘리포니아 나파 밸리", style: "레드 · 카베르네 소비뇽", abv: "14.5~15%",
     desc: "진하고 부드러운 '벨벳' 스타일로 미국 레스토랑에서 가장 많이 팔리는 고급 카베르네 중 하나.",
     tasting: T("블랙베리 잼, 코코아, 바닐라", "농밀하고 매끈함", "달콤한 여운"), ingredients: g(["Cabernet Sauvignon", 100]),
-    price: { usd: [90, 110] }, ratings: [V(4.3), C("Wine Spectator")], p: "redFull" });
+    price: { usd: [90, 110] }, ratings: [C("Wine Spectator")], p: "redFull" });
   add({ id: "silver-oak-av", cat: "wine", ko: "실버 오크 알렉산더 밸리 카베르네 소비뇽", en: "Silver Oak Alexander Valley Cabernet Sauvignon", aliases: ["silver oak", "실버오크"],
     producer: "Silver Oak Cellars", country: "미국", region: "캘리포니아 소노마 · 알렉산더 밸리", style: "레드 · 카베르네 소비뇽", abv: "13.9~14.2%",
     desc: "미국산 오크통만 고집하는 카베르네 전문 와이너리. 딜·바닐라 향이 특징적이며 출시 시 이미 마시기 좋게 숙성되어 나온다.",
     tasting: T("블랙체리, 딜, 바닐라, 코코넛", "부드러운 풀바디", "달콤한 오크"), ingredients: g(["Cabernet Sauvignon", 100]),
-    price: { usd: [80, 100] }, ratings: [V(4.2)], p: "redFull" });
+    price: { usd: [80, 100] }, ratings: [], p: "redFull" });
   add({ id: "19-crimes", cat: "wine", ko: "19 크라임스 레드 블렌드", en: "19 Crimes Red Blend", aliases: ["19 crimes", "나인틴크라임스"],
     producer: "Treasury Wine Estates", country: "호주", region: "사우스 이스턴 오스트레일리아", style: "레드 · 블렌드", abv: "13.5%",
     desc: "호주로 유배된 죄수들의 사연을 레이블에 담고, 앱으로 비추면 레이블이 말하는 AR 마케팅으로 유명한 데일리 와인.",
     tasting: T("잼 같은 붉은 과실, 바닐라", "부드럽고 달콤한 미디엄 바디", "짧음"), ingredients: g(["Shiraz", 60], ["Grenache / 기타", 40]),
-    ingredientNote: "블렌딩 비율 비공개(추정).", price: { usd: [10, 13] }, ratings: [V(3.6)], p: "redMed" });
+    ingredientNote: "블렌딩 비율 비공개(추정).", price: { usd: [10, 13] }, ratings: [], p: "redMed" });
   add({ id: "yellow-tail-shiraz", cat: "wine", ko: "옐로우 테일 쉬라즈", en: "[yellow tail] Shiraz", ja: "イエローテイル シラーズ", aliases: ["yellow tail", "옐로우테일", "옐로테일"],
     producer: "Casella Family Brands", country: "호주", region: "사우스 이스턴 오스트레일리아", style: "레드 · 쉬라즈", abv: "13.5%",
     desc: "캥거루 레이블로 유명한 세계적 대중 와인. 과일잼 같은 부드러운 맛으로 가볍게 즐기기 좋다.",
     tasting: T("자두, 블랙베리, 향신료", "부드럽고 과즙 풍부", "짧음"), ingredients: g(["Shiraz", 100]),
-    price: { usd: [7, 10] }, ratings: [V(3.4)], p: "redMed" });
+    price: { usd: [7, 10] }, ratings: [], p: "redMed" });
   add({ id: "penfolds-bin389", cat: "wine", ko: "펜폴즈 빈 389", en: "Penfolds Bin 389 Cabernet Shiraz", ja: "ペンフォールズ ビン389", aliases: ["bin 389", "빈389", "baby grange"],
     producer: "Penfolds", country: "호주", region: "사우스 오스트레일리아", style: "레드 · 카베르네-쉬라즈 블렌드", abv: "14.5%",
     desc: "그랜지를 숙성했던 오크통을 사용해 '베이비 그랜지'로 불린다. 호주 특유의 카베르네·쉬라즈 블렌드.",
     tasting: T("블랙커런트, 자두, 모카, 민트", "풀바디, 탄탄한 구조", "긴 오크·향신료"), ingredients: g(["Cabernet Sauvignon", 55], ["Shiraz", 45]),
-    ingredientNote: "빈티지별 비율 상이.", price: { usd: [60, 80] }, ratings: [V(4.2), C("James Suckling")], p: "redFull" });
+    ingredientNote: "빈티지별 비율 상이.", price: { usd: [60, 80] }, ratings: [C("James Suckling")], p: "redFull" });
   add({ id: "santa-cristina", cat: "wine", ko: "안티노리 산타 크리스티나 로쏘", en: "Antinori Santa Cristina Toscana Rosso", aliases: ["santa cristina", "산타크리스티나"],
     producer: "Marchesi Antinori", country: "이탈리아", region: "토스카나", style: "레드 · 산지오베제 블렌드", abv: "13%",
     desc: "안티노리의 데일리 토스카나 레드. 산지오베제의 체리 풍미와 산뜻한 산미로 이탈리아 음식과 무난하게 어울린다.",
     tasting: T("체리, 제비꽃, 허브", "미디엄 바디, 산뜻한 산미", "깔끔함"), ingredients: g(["Sangiovese", 70], ["Merlot / 기타", 30]),
-    ingredientNote: "비율 추정치.", price: { usd: [12, 16] }, ratings: [V(3.6)], p: "italian" });
+    ingredientNote: "비율 추정치.", price: { usd: [12, 16] }, ratings: [], p: "italian" });
   add({ id: "banfi-brunello", cat: "wine", ko: "반피 브루넬로 디 몬탈치노", en: "Castello Banfi Brunello di Montalcino", ja: "バンフィ ブルネッロ・ディ・モンタルチーノ", aliases: ["banfi", "브루넬로", "brunello"],
     producer: "Castello Banfi", country: "이탈리아", region: "토스카나 · 몬탈치노 (DOCG)", style: "레드 · 산지오베제(브루넬로)", abv: "14%",
     desc: "브루넬로 디 몬탈치노를 세계 시장에 알린 대표 생산자. 법정 장기 숙성을 거쳐 출시되는 이탈리아 최고급 산지오베제.",
     tasting: T("체리, 가죽, 담배, 허브", "탄탄한 산미와 탄닌", "긴 여운"), ingredients: g(["Sangiovese (Brunello)", 100]),
-    price: { usd: [60, 80] }, ratings: [V(4.1), C("Wine Spectator")], p: "italian" });
+    price: { usd: [60, 80] }, ratings: [C("Wine Spectator")], p: "italian" });
   add({ id: "ornellaia", cat: "wine", ko: "오르넬라이아", en: "Ornellaia", ja: "オルネッライア", aliases: ["ornellaia"],
     producer: "Tenuta dell'Ornellaia (Frescobaldi)", country: "이탈리아", region: "토스카나 · 볼게리", style: "레드 · 슈퍼 투스칸", abv: "14.5%",
     desc: "사시까이아와 함께 볼게리를 대표하는 슈퍼 투스칸. 매년 예술가와 협업한 한정 레이블을 선보인다.",
     tasting: T("블랙커런트, 지중해 허브, 감초, 초콜릿", "풍성하고 정교한 풀바디", "매우 길다"), ingredients: g(["Cabernet Sauvignon", 55], ["Merlot", 30], ["Cabernet Franc", 10], ["Petit Verdot", 5]),
-    ingredientNote: "빈티지별 비율 상이.", price: { usd: [200, 280] }, ratings: [V(4.5), RR("94–98"), C("James Suckling")], p: "redIcon" });
+    ingredientNote: "빈티지별 비율 상이.", price: { usd: [200, 280] }, ratings: [C("James Suckling")], p: "redIcon" });
   add({ id: "masi-amarone", cat: "wine", ko: "마시 코스타세라 아마로네", en: "Masi Costasera Amarone della Valpolicella Classico", ja: "マァジ コスタセラ アマローネ", aliases: ["amarone", "아마로네", "masi"],
     producer: "Masi Agricola", country: "이탈리아", region: "베네토 · 발폴리첼라", style: "레드 · 아마로네(건조 포도)", abv: "15%",
     desc: "수확한 포도를 몇 달간 말려(아파시멘토) 당도와 풍미를 응축시킨 뒤 드라이하게 발효한 묵직한 레드.",
     tasting: T("건포도, 체리 리큐어, 초콜릿, 향신료", "농밀한 풀바디", "길고 따뜻함"), ingredients: g(["Corvina", 70], ["Rondinella", 25], ["Molinara", 5]),
-    price: { usd: [45, 60] }, ratings: [V(4.1), C("Wine Spectator")], p: "redFull", pc: "15% 고도수 — 숙성 치즈·브레이즈드 요리와. 매운 음식은 피할 것." });
+    price: { usd: [45, 60] }, ratings: [C("Wine Spectator")], p: "redFull", pc: "15% 고도수 — 숙성 치즈·브레이즈드 요리와. 매운 음식은 피할 것." });
   add({ id: "sangre-de-toro", cat: "wine", ko: "토레스 상그레 데 토로", en: "Torres Sangre de Toro", ja: "トーレス サングレ・デ・トロ", aliases: ["sangre de toro", "상그레데토로", "황소피"],
     producer: "Familia Torres", country: "스페인", region: "카탈루냐", style: "레드 · 가르나차 블렌드", abv: "13.5%",
     desc: "병목에 달린 작은 플라스틱 황소 장식으로 유명한 스페인 데일리 레드. 따뜻한 과실미와 향신료 풍미.",
     tasting: T("딸기, 자두, 후추", "부드러운 미디엄 바디", "스파이시"), ingredients: g(["Garnacha", 60], ["Cariñena", 40]),
-    ingredientNote: "비율 추정치.", price: { usd: [10, 13] }, ratings: [V(3.5)], p: "spanish" });
+    ingredientNote: "비율 추정치.", price: { usd: [10, 13] }, ratings: [], p: "spanish" });
   add({ id: "vega-sicilia-unico", cat: "wine", ko: "베가 시실리아 우니코", en: "Vega Sicilia Único", ja: "ベガ・シシリア ウニコ", aliases: ["vega sicilia", "우니코", "unico"],
     producer: "Bodegas Vega Sicilia", country: "스페인", region: "리베라 델 두에로", style: "레드 · 템프라니요", abv: "14%",
     desc: "스페인 최고의 와인으로 꼽히는 전설적 레드. 10년 안팎의 긴 숙성 후 출시된다.",
     tasting: T("블랙체리, 시가, 가죽, 발사믹", "실키하고 복합적", "끝없이 길다"), ingredients: g(["Tempranillo (Tinto Fino)", 94], ["Cabernet Sauvignon", 6]),
-    ingredientNote: "빈티지별 비율 상이.", price: { usd: [450, 600] }, ratings: [RR("95–99"), V(4.6)], p: "redIcon" });
+    ingredientNote: "빈티지별 비율 상이.", price: { usd: [450, 600] }, ratings: [], p: "redIcon" });
   add({ id: "riscal-reserva", cat: "wine", ko: "마르케스 데 리스칼 레세르바", en: "Marqués de Riscal Reserva", ja: "マルケス・デ・リスカル レセルバ", aliases: ["marques de riscal", "리스칼"],
     producer: "Herederos del Marqués de Riscal", country: "스페인", region: "리오하", style: "레드 · 템프라니요 (레세르바)", abv: "14%",
     desc: "리오하의 가장 오래된 와이너리 중 하나. 오크 숙성 레세르바의 바닐라·가죽 풍미가 매력.",
     tasting: T("체리, 바닐라, 가죽, 딜", "미디엄+ 바디, 부드러운 탄닌", "향신료 여운"), ingredients: g(["Tempranillo", 90], ["Graciano / Mazuelo", 10]),
-    price: { usd: [20, 26] }, ratings: [V(3.8)], p: "spanish" });
+    price: { usd: [20, 26] }, ratings: [], p: "spanish" });
   add({ id: "fevre-chablis", cat: "wine", ko: "윌리엄 페브르 샤블리", en: "William Fèvre Chablis", ja: "ウィリアム・フェーブル シャブリ", aliases: ["chablis", "샤블리", "william fevre"],
     producer: "Domaine William Fèvre", country: "프랑스", region: "부르고뉴 · 샤블리", style: "화이트 · 샤르도네(무오크)", abv: "12.5%",
     desc: "석회질 토양에서 자란 샤르도네로 만드는 샤블리의 정석. 오크 풍미 없이 날카로운 산미와 미네랄이 특징.",
     tasting: T("레몬, 청사과, 굴껍질 미네랄", "상쾌하고 단정함", "짭조름한 미네랄"), ingredients: g(["Chardonnay", 100]),
-    price: { usd: [25, 35] }, ratings: [V(3.9)], p: "whiteCrisp", pc: "생굴과의 페어링이 클래식." });
+    price: { usd: [25, 35] }, ratings: [], p: "whiteCrisp", pc: "생굴과의 페어링이 클래식." });
   add({ id: "guigal-cdr", cat: "wine", ko: "이 기갈 꼬뜨 뒤 론 루즈", en: "E. Guigal Côtes du Rhône Rouge", ja: "ギガル コート・デュ・ローヌ", aliases: ["guigal", "기갈", "꼬뜨뒤론"],
     producer: "E. Guigal", country: "프랑스", region: "론 밸리", style: "레드 · GSM 블렌드", abv: "14%",
     desc: "론 최고 명가 기갈의 데일리 레드. 시라 비중이 높아 같은 가격대에서 구조감과 향신료 풍미가 돋보인다.",
     tasting: T("블랙베리, 후추, 라벤더", "미디엄+ 바디", "스파이시"), ingredients: g(["Syrah", 50], ["Grenache", 45], ["Mourvèdre", 5]),
-    price: { usd: [15, 20] }, ratings: [V(3.7), C("Wine Spectator")], p: "redMed" });
+    price: { usd: [15, 20] }, ratings: [C("Wine Spectator")], p: "redMed" });
 
   /* ═════════════ 사케 14 ═════════════ */
   add({ id: "dassai-45", cat: "sake", ko: "닷사이 45", en: "Dassai 45 Junmai Daiginjo", ja: "獺祭 純米大吟醸45", aliases: ["獺祭45", "닷사이45", "dassai 45"],

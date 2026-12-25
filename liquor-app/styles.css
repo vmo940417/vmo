@@ -1241,7 +1241,7 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 .d2-cat { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 14px; padding: 10px 12px; text-align: left; font: inherit; }
 .d2-cat .lt { width: 32px; height: 40px; }
 .d2-ct { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
-.d2-ct b { font-size: calc(15px * var(--fs)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.d2-ct b { font-size: calc(15px * var(--fs)); line-height: 1.2; word-break: keep-all; overflow-wrap: anywhere; }
 .d2-ct small { font-size: calc(12.5px * var(--fs)); color: var(--muted); }
 :root[data-d2="1"] .daily-wrap { margin: 26px 16px 8px; }
 :root[data-d2="1"] .daily-head::before, :root[data-d2="1"] .daily-head::after { display: none; }
@@ -1338,18 +1338,8 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 .lens-main.sent [data-a="lens"] { background: var(--chip); color: var(--ink); }
 .lens-main.sent [data-a="paste"] { background: var(--gold, #c9a227); color: #1b140a; box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold, #c9a227) 30%, transparent); }
 .sheet .lens-name { margin-top: 12px; }
-/* v293: 사진 검색 AI (Gemini) */
-.ai-hit { display: grid; gap: 4px; padding: 14px; margin: 12px 0 10px; border-radius: 14px; background: var(--chip); }
-.ai-hit small { color: var(--muted); font-size: calc(12px * var(--fs)); }
-.ai-hit b { font-size: calc(17px * var(--fs)); line-height: 1.35; color: var(--ink); }
-.ai-hit span { color: var(--muted); font-size: calc(13px * var(--fs)); }
-.ai-hit .btn { margin-top: 8px; text-align: center; text-decoration: none; }
-.ai-box .ocr-status { margin: 14px 0; }
-.ai-tip { margin: 10px 0 0; font-size: calc(12.5px * var(--fs)); }
-.ai-tip a { color: var(--accent, #2f6b48); font-weight: 700; }
 .gem-state { font-size: calc(13px * var(--fs)); color: var(--muted); }
 .gem-state.on { color: var(--accent, #2f6b48); font-weight: 700; }
-#aiPanel .lens-steps a { color: inherit; }
 /* v296: 설정 메뉴 → 말풍선 */
 .set-list { display: grid; gap: 8px; margin: 14px 0 20px; }
 .set-row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--paper, var(--card)); color: var(--ink); cursor: pointer; }
@@ -1361,17 +1351,10 @@ details.panel.fold[open] { background: color-mix(in srgb, var(--accent) 15%, var
 .set-row.tip-open { border-color: var(--accent, #2f6b48); }
 .set-row.tip-open em { transform: rotate(90deg); }
 .gtip.set-tip .set-pane { margin: 0; padding: 0; border: 0; box-shadow: none; background: none; max-height: 62vh; overflow-y: auto; }
-/* v297: Gemini 진단 */
-.gem-diag { display: grid; gap: 6px; margin: 10px 0; padding: 10px 12px; border-radius: 12px; background: var(--chip); font-size: calc(12.5px * var(--fs)); word-break: break-all; }
-.gem-diag b { font-weight: 700; }
-.gem-diag .ok { color: var(--accent, #2f6b48); }
-.gem-diag .bad { color: #c0392b; }
 /* v298: 셀러에 추가 — 사진으로 찾기 */
 .bq-row { display: flex; gap: 8px; align-items: stretch; }
 .bq-row input { flex: 1; min-width: 0; }
 .bq-row .bq-cam { flex: none; padding: 0 12px; white-space: nowrap; font-size: calc(13px * var(--fs)); }
-.ai-hit.sm { margin: 8px 0 6px; padding: 10px 12px; }
-.ai-hit.sm b { font-size: calc(15px * var(--fs)); }
 #bRes .item.on { outline: 2px solid var(--accent, #2f6b48); outline-offset: -2px; }
 /* v299: 셀러 분석 — 입체 그래픽 */
 .dviz { margin: 14px 0 6px; padding: 16px 14px 14px; border-radius: 20px; background: var(--paper, var(--card)); border: 1px solid var(--line); box-shadow: 0 10px 24px -14px rgba(0,0,0,.35); }
@@ -1467,3 +1450,19 @@ a.d2-row { text-decoration: none; }
 .log-empty { text-align: center; padding: 26px 12px; color: var(--muted); line-height: 1.6; }
 .log-sug { display: grid; gap: 4px; margin-top: 6px; }
 .log-sug button { text-align: left; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 10px; padding: 9px 12px; font: inherit; font-size: calc(14px * var(--fs)); }
+/* v377: 좁은 화면·긴 언어에서 글자가 넘치거나 잘리지 않게, 작은 링크는 누르기 쉽게 */
+.d2-hero .sstack:has(#pform) { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
+.d2-hero .sbtn { padding-inline: 8px; min-width: 0; }
+.d2-hero .sbtn i { flex: none; }
+.d2-hero .sbtn span { flex: 0 1 auto; min-width: 0; }
+.d2-hero .sbtn b { line-height: 1.25; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+.d2-cat { padding-inline: 10px; gap: 8px; min-width: 0; }
+.d2-ct { flex: 1; }
+.d-sub a, .d-link { display: inline-flex; align-items: center; min-height: 44px; }
+.d-link { margin-top: 0; }
+.bk-link { display: flex; align-items: center; min-height: 44px; margin: 8px 2px 0; color: var(--accent); font-size: calc(13px * var(--fs)); line-height: 1.5; }
+.bk-link, .log-empty { overflow-wrap: anywhere; word-break: normal; }
+:lang(ko) .bk-link, :lang(ko) .log-empty { word-break: keep-all; }
+:lang(ja) .d2-ct b { font-size: calc(13.5px * var(--fs)); }
+.medal.sm { overflow-wrap: anywhere; text-align: center; }
+.rating .note a { display: inline-flex; align-items: center; min-height: 40px; }

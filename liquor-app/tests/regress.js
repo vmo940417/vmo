@@ -308,14 +308,13 @@ async function main() {
       const miss = await page.waitForSelector("#lensSheet .ocr-box .ocr-h", { timeout: 30000 }).then((x) => x.innerText()).catch(async (e) => "X " + e.message.split("\n")[0] + " / " + (await page.evaluate(() => (document.querySelector("#lensSheet")?.innerText || "시트 없음") + location.hash).catch(() => "")).replace(/\n+/g, " ").slice(0, 150));
       check("사진 검색: 못 읽으면 후보 목록 없이 구글 렌즈로", /찾지 못했어요/.test(miss) && !(await page.$("#lensSheet .ocr-list")), miss);
       await page.evaluate(() => document.querySelector("#lensSheet")?.remove());
-      // Gemini 설정은 숨김, 앱 버전 7번 누르면 나타남
-      await page.goto(BASE + "#/settings"); await sleep(800);
-      const ai = () => page.evaluate(() => !!document.querySelector('.set-row[data-sp^="사진 검색 AI"]'));
-      const before = await ai();
-      await page.click('.set-row[data-sp="데이터"]'); await sleep(400);
-      await page.evaluate(() => { for (let i = 0; i < 7; i++) document.querySelector("#appVer").click(); }); await sleep(500);
-      const after = await ai();
-      check("설정: Gemini 칸은 숨김, 앱 버전 7번 눌러야 나타남", !before && after, JSON.stringify({ before, after }));
+      // v377: 사진 검색 AI(Gemini)는 삭제 — 메뉴가 없고, 전에 저장한 키도 지워짐
+      await page.evaluate(() => { localStorage.setItem("sulsajeon.gemini", '"x"'); localStorage.setItem("sulsajeon.aiMenu", "true"); });
+      await page.goto(BASE + "?r=1#/settings"); await sleep(800);
+      const ai = await page.evaluate(() => ({ row: !!document.querySelector('.set-row[data-sp^="사진 검색 AI"]'), txt: /gemini/i.test(document.body.innerText), key: localStorage.getItem("sulsajeon.gemini"), menu: localStorage.getItem("sulsajeon.aiMenu"), rows: document.querySelectorAll(".set-row").length }));
+      check("설정: 사진 검색 AI 없음, 저장된 키 지워짐", ai.rows >= 5 && !ai.row && !ai.txt && ai.key === null && ai.menu === null, JSON.stringify(ai));
+      const num = await page.evaluate(() => window.LIQUORS.filter((x) => (x.ratings || []).some((r) => /근사|통상/.test(r.note || "") || /^(Vivino|Robert Parker|Wine Spectator|James Suckling)/.test(r.src) && /\d/.test(r.score || ""))).length);
+      check("평가: 매체 점수(근사치)를 싣지 않음", num === 0, String(num));
       fs.rmSync(shot, { force: true });
     }
 

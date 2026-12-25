@@ -6,7 +6,7 @@
 - 작업 브랜치: `claude/alcohol-info-search-app-ogyv20`
 - 푸시하면 GitHub Pages가 https://vmo940417.github.io/vmo/liquor-app/ 에 배포
 - 배포 확인: `gh api "repos/vmo940417/vmo/actions/runs?per_page=1"`
-- 앱 파일을 바꾸면 `sw.js`의 CACHE와 `app.js`의 APP_VERSION 번호를 함께 올림 (현재 v376)
+- 앱 파일을 바꾸면 `sw.js`의 CACHE와 `app.js`의 APP_VERSION 번호를 함께 올림 (현재 v377)
 - 새 스크립트·데이터 파일은 `index.html`과 `sw.js`의 SHELL 목록에 추가
 
 ## 검사 (저장소 루트에서 둘을 병렬 실행)
@@ -21,7 +21,8 @@
 - 탭 이름: 음식 먼저 · 술 먼저 · 내 셀러
 
 ## 규칙
-- 평점이나 테이스팅 노트를 지어내지 않음
+- 평점이나 테이스팅 노트를 지어내지 않음. 매체 점수(Vivino·Parker 등) 근사치는 v377에서 모두 삭제, 다시 넣지 않음
+- 플레이스토어: 대상 연령은 성인(18세 이상), 콘텐츠 등급 설문에 주류 표시. 병 사진(`photos/`)은 사용자가 직접 찍은 것
 - API 키를 채팅으로 받지 않음
 - 요청 없이 PR을 만들지 않음
 

@@ -3295,13 +3295,8 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   U("구글 렌즈 열기", "Googleレンズを開く", "Open Google Lens", "Ouvrir Google Lens", "Apri Google Lens", "打开 Google 智能镜头");
   U("붙여넣고 찾기", "貼り付けて検索", "Paste & search", "Coller et chercher", "Incolla e cerca", "粘贴并搜索");
   U("이름으로 찾기", "名前で探す", "Search by name", "Chercher par nom", "Cerca per nome", "按名称搜索");
-  U("사진 검색 AI (Gemini)", "写真検索AI（Gemini）", "Photo search AI (Gemini)", "IA de recherche photo (Gemini)", "IA ricerca foto (Gemini)", "照片搜索 AI（Gemini）");
   U("사진 속 술 찾기", "写真のお酒を探す", "Find the drink in the photo", "Trouver la boisson sur la photo", "Trova la bevanda nella foto", "查找照片中的酒");
-  U("AI가 라벨을 읽는 중…", "AIがラベルを読み取り中…", "AI is reading the label…", "L’IA lit l’étiquette…", "L’IA sta leggendo l’etichetta…", "AI 正在识别标签…");
-  U("AI가 찾은 술", "AIが見つけたお酒", "Drink found by AI", "Boisson trouvée par l’IA", "Bevanda trovata dall’IA", "AI 识别的酒");
   U("이 술 정보 보기", "このお酒の情報を見る", "View this drink", "Voir cette boisson", "Vedi questa bevanda", "查看此酒信息");
-  U("키 확인하기", "キーを確認", "Check key", "Vérifier la clé", "Verifica chiave", "检查密钥");
-  U("키 지우기", "キーを削除", "Delete key", "Supprimer la clé", "Elimina chiave", "删除密钥");
   U("저장", "保存", "Save", "Enregistrer", "Salva", "保存");
   U("기기에서 라벨 글자 읽기", "端末でラベルを読み取る", "Read label on device", "Lire l’étiquette sur l’appareil", "Leggi l’etichetta sul dispositivo", "在本机识别标签文字");
   U("렌즈가 알아낸 술 이름을 복사해 돌아오면 바로 찾아 드려요", "レンズで分かったお酒の名前をコピーして戻ると、すぐに探します", "Copy the name Lens finds, come back, and we’ll look it up", "Copiez le nom trouvé par Lens et revenez : on le cherche aussitôt", "Copia il nome trovato da Lens e torna: lo cerchiamo subito", "复制智能镜头识别出的酒名后返回，即可立即查找");
@@ -3310,7 +3305,7 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
 /* v313: 프랑스어 — 설정·사용법(아이콘 항목 포함)·셀러 분석에서 번역이 빠져 한국어로 남아 있던 문구 */
 (() => { const M = window.I18N_X.ml.fr; Object.assign(M, {
   "앱 사용법": "Mode d'emploi", "화면 사진으로 보는 기능 안내": "Guide des fonctions en photos", "새 시안": "Nouveau design",
-  "키 없음 — 구글 렌즈 방식": "Pas de clé — via Google Lens", "아이콘 배지": "Badge d'icône", "켜짐": "Activé", "꺼짐": "Désactivé",
+  "아이콘 배지": "Badge d'icône", "켜짐": "Activé", "꺼짐": "Désactivé",
   "꺼짐 — 서둘러 마실 술을 아이콘에 표시": "Désactivé — afficher sur l'icône les bouteilles à boire vite", "서둘러 마실 술": "Boissons à boire vite",
   "백업": "Sauvegarde", "복원": "Restauration", "앱 버전": "Version de l'app", "초성": "Initiales", "일부 글자": "Lettres partielles", "섞어서": "Mélangé",
   "셀러·시음 기록·내가 고친 술·저장한 술·최근 기록·화면 설정이 모두": "Votre cave, vos dégustations, vos modifications, vos ajouts, l'historique récent et les réglages d'affichage sont tous",
@@ -3319,7 +3314,6 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   "지금:": "Actuellement :", "지금": "Actuellement", "시음 기록": "Dégustations",
   "전체 백업 파일 저장": "Enregistrer une sauvegarde complète", "백업 파일 불러오기": "Importer un fichier de sauvegarde",
   "셀러 목록 엑셀(CSV)로 저장": "Enregistrer la liste de la cave (Excel / CSV)",
-  "Gemini 키는 백업에 넣지 않아요 (파일이 공유돼도 키가 새지 않도록). 새 폰에서는 키를 다시 넣어 주세요.": "La clé Gemini n'est pas incluse dans la sauvegarde, pour qu'elle ne fuite pas si le fichier est partagé. Sur un nouveau téléphone, saisissez-la de nouveau.",
   "정리": "Nettoyage",
   "화면 사진의": "Suivez le repère", "표시를 따라 해 보세요. 사진을 누르면 크게 볼 수 있어요.": "de la photo et faites comme indiqué. Touchez une photo pour l'agrandir.",
   "사진으로 찾기": "Recherche par photo", "술 정보 보기": "Voir la fiche de la boisson", "아이콘": "Icône",
@@ -3332,8 +3326,6 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   "초성만 쳐도 찾아요 (ㅂㅂㄴ → 발베니)": "Les initiales suffisent (ㅂㅂㄴ → Balvenie)",
   "영어·일본어·중국어 이름도 돼요. 없는 술은 Enter를 누르면 웹에서 정보를 모아 같은 형식으로 보여 줘요.": "Les noms en anglais, japonais et chinois fonctionnent aussi. Pour une boisson absente, appuyez sur Entrée : les infos sont rassemblées sur le web et affichées dans le même format.",
   "사진으로 찾기 — 라벨만 찍으면 끝": "Recherche par photo — photographiez simplement l'étiquette",
-  "AI가 라벨을 읽어 술 이름을 알려 주고, 바로 정보로 이동": "L'IA lit l'étiquette, donne le nom de la boisson et ouvre directement sa fiche",
-  "설정 › 사진 검색 AI에 구글 AI 키(무료)를 한 번 넣어 두면 돼요. 키가 없으면 구글 렌즈로 찾아요.": "Réglages › saisissez une fois une clé Google AI (gratuite) dans la recherche photo par IA. Sans clé, la recherche se fait avec Google Lens.",
   "설정에서 키 넣기 ›": "Saisir la clé dans les réglages ›",
   "도수·산지·현지가와 개요·가격·품종·평가·페어링 탭": "Onglets : degré, origine et prix local, aperçu, prix, cépage, notes et accords",
   "테이스팅 노트, 내 셀러에 추가, 살 수 있는 곳": "Notes de dégustation, ajout à ma cave, où acheter",
@@ -3367,7 +3359,6 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
 ["앱 사용법", "App guide", "Guida all'app", "アプリの使い方", "应用使用指南"],
 ["화면 사진으로 보는 기능 안내", "Feature guide with photos", "Guida alle funzioni con foto", "写真で見る機能ガイド", "图片功能介绍"],
 ["새 시안", "New design", "Nuovo design", "新デザイン", "新设计"],
-["키 없음 — 구글 렌즈 방식", "No key — via Google Lens", "Nessuna chiave — tramite Google Lens", "キーなし — Google レンズで検索", "无密钥 — 通过 Google Lens"],
 ["아이콘 배지", "Icon badge", "Badge icona", "アイコンバッジ", "图标角标"],
 ["켜짐", "On", "Attivo", "オン", "已开启"],
 ["꺼짐", "Off", "Disattivato", "オフ", "已关闭"],
@@ -3389,7 +3380,6 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
 ["전체 백업 파일 저장", "Save full backup", "Salva backup completo", "全体のバックアップを保存", "保存完整备份"],
 ["백업 파일 불러오기", "Import backup file", "Importa file di backup", "バックアップファイルを読み込む", "导入备份文件"],
 ["셀러 목록 엑셀(CSV)로 저장", "Save cellar list (Excel / CSV)", "Salva elenco cantina (Excel / CSV)", "セラー一覧をExcel(CSV)で保存", "保存酒窖列表（Excel / CSV）"],
-["Gemini 키는 백업에 넣지 않아요 (파일이 공유돼도 키가 새지 않도록). 새 폰에서는 키를 다시 넣어 주세요.", "The Gemini key is not included in the backup, so it isn't leaked if the file is shared. On a new phone, enter the key again.", "La chiave Gemini non è inclusa nel backup, così non viene esposta se il file è condiviso. Su un nuovo telefono, inseriscila di nuovo.", "Geminiキーはバックアップに含まれません（ファイルを共有してもキーが漏れないように）。新しい端末では再入力してください。", "Gemini 密钥不包含在备份中（文件分享时密钥不会泄露）。在新手机上请重新输入密钥。"],
 ["정리", "Clean up", "Pulizia", "整理", "整理"],
 ["화면 사진의", "Follow the marker", "Segui il riferimento", "写真の", "请参照"],
 ["표시를 따라 해 보세요. 사진을 누르면 크게 볼 수 있어요.", "in the photo and do the same. Tap a photo to enlarge it.", "nella foto e fai come indicato. Tocca una foto per ingrandirla.", "マークに従ってお試しください。写真をタップすると拡大できます。", "照片中的标记操作即可。点击照片可放大查看。"],
@@ -3405,8 +3395,6 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
 ["초성만 쳐도 찾아요 (ㅂㅂㄴ → 발베니)", "Initials are enough (ㅂㅂㄴ → Balvenie)", "Bastano le iniziali (ㅂㅂㄴ → Balvenie)", "頭文字だけでも探せます（ㅂㅂㄴ → バルヴェニー）", "输入首字母即可（ㅂㅂㄴ → Balvenie）"],
 ["영어·일본어·중국어 이름도 돼요. 없는 술은 Enter를 누르면 웹에서 정보를 모아 같은 형식으로 보여 줘요.", "English, Japanese and Chinese names work too. For a drink not found, press Enter: its info is gathered from the web and shown in the same format.", "Funzionano anche nomi in inglese, giapponese e cinese. Per una bevanda non trovata, premi Invio: le info vengono raccolte dal web e mostrate nello stesso formato.", "英語・日本語・中国語の名前でも検索できます。見つからないお酒はEnterを押すと、ウェブで情報を集めて同じ形式で表示します。", "也可以用英文、日文、中文名称搜索。找不到的酒按回车，会从网上收集信息并以相同格式显示。"],
 ["사진으로 찾기 — 라벨만 찍으면 끝", "Photo search — just photograph the label", "Ricerca per foto — basta fotografare l'etichetta", "写真で検索 — ラベルを撮るだけ", "拍照搜索 — 只需拍下标签"],
-["AI가 라벨을 읽어 술 이름을 알려 주고, 바로 정보로 이동", "AI reads the label, gives the drink name and opens its details", "L'IA legge l'etichetta, dà il nome della bevanda e apre la scheda", "AIがラベルを読んでお酒の名前を伝え、そのまま詳細に移動します", "AI 读取标签，给出酒名并直接打开详情"],
-["설정 › 사진 검색 AI에 구글 AI 키(무료)를 한 번 넣어 두면 돼요. 키가 없으면 구글 렌즈로 찾아요.", "Settings › enter a Google AI key (free) once for photo search. Without a key, Google Lens is used.", "Impostazioni › inserisci una volta una chiave Google AI (gratuita) per la ricerca per foto. Senza chiave si usa Google Lens.", "設定 › 写真検索AIに Google AI キー（無料）を一度入れておけば使えます。キーがなければ Google レンズで探します。", "设置 › 只需输入一次 Google AI 密钥（免费）即可用于拍照搜索。没有密钥时使用 Google Lens。"],
 ["설정에서 키 넣기 ›", "Enter key in settings ›", "Inserisci la chiave nelle impostazioni ›", "設定でキーを入力 ›", "在设置中输入密钥 ›"],
 ["도수·산지·현지가와 개요·가격·품종·평가·페어링 탭", "Tabs: ABV, origin and local price, overview, price, grape, ratings and pairings", "Schede: gradazione, origine e prezzo locale, panoramica, prezzo, vitigno, valutazioni e abbinamenti", "タブ：度数・産地と現地価格・概要・価格・品種・評価・ペアリング", "标签：酒精度、产地和当地价格、概览、价格、品种、评价和搭配"],
 ["테이스팅 노트, 내 셀러에 추가, 살 수 있는 곳", "Tasting notes, add to my cellar, where to buy", "Note di degustazione, aggiungi alla cantina, dove comprare", "テイスティングノート、マイセラーへの追加、購入できる場所", "品鉴笔记、添加到我的酒窖、购买渠道"],
@@ -3451,19 +3439,9 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   X.patl.zh = [[/^서둘러 마실 술 ([\d,]+)병$/, "尽快饮用 $1瓶"], [/^앱 버전 (\S+)$/, "应用版本 $1"], [/^시음 기록 ([\d,]+)회$/, "品鉴记录 $1次"]];
 })();
 
-/* v315: 설정 패널 안 문구 (Gemini 키 안내·아이콘 배지 설명·키 등록 상태) — 패널을 열어야 보이는 문장 */
+/* v315: 설정 패널 안 문구 (아이콘 배지 설명) — 패널을 열어야 보이는 문장 */
 (() => { const X = window.I18N_X; X.patl = X.patl || {}; X.ml.fr = X.ml.fr || {}; X.ml.it = X.ml.it || {}; X.ml.zh = X.ml.zh || {};
   const ROWS = [
-["키 등록됨", "Key saved", "Chiave salvata", "キー登録済み", "已保存密钥", "Clé enregistrée"],
-["키를 넣어 두면", "If you save a key,", "Se inserisci una chiave,", "キーを入れておくと", "保存密钥后，", "Si vous saisissez une clé,"],
-["사진만 찍어도", "just taking a photo", "basta una foto", "写真を撮るだけで", "只需拍照", "il suffit de photographier"],
-["구글 AI가 라벨(필기체 포함)을 읽어 술 이름을 바로 알려 줘요. 키는 이 휴대폰에만 저장돼요.", "Google AI reads the label (including handwriting) and gives the drink name right away. The key is saved only on this phone.", "l'IA di Google legge l'etichetta (anche scritta a mano) e dà subito il nome. La chiave è salvata solo su questo telefono.", "Google AIがラベル（手書き文字も）を読んで、お酒の名前をすぐ教えます。キーはこの端末にのみ保存されます。", "Google AI 会读取标签（包括手写体）并直接告诉您酒名。密钥仅保存在此手机上。", "l'IA de Google lit l'étiquette (même manuscrite) et donne aussitôt le nom. La clé n'est enregistrée que sur ce téléphone."],
-["구글 AI Studio 키 페이지", "Google AI Studio key page", "Pagina chiavi Google AI Studio", "Google AI Studio キーページ", "Google AI Studio 密钥页面", "Page des clés Google AI Studio"],
-["열기 (구글 계정 로그인)", "Open (sign in with a Google account)", "Apri (accedi con l'account Google)", "開く（Googleアカウントでログイン）", "打开（登录 Google 账号）", "Ouvrir (connexion au compte Google)"],
-["API 키 만들기", "Create an API key", "Crea una chiave API", "APIキーを作成", "创建 API 密钥", "Créer une clé API"],
-["(Create API key) 누르기", "tap “Create API key”", "tocca «Create API key»", "（Create API key）をタップ", "点击（Create API key）", "appuyez sur « Create API key »"],
-["만들어진 키를 복사해 위 칸에 붙여넣고", "Copy the new key, paste it in the box above and", "Copia la chiave creata, incollala nel campo sopra e", "作成されたキーをコピーして上の欄に貼り付け、", "复制生成的密钥，粘贴到上方输入框并", "Copiez la clé créée, collez-la dans la case ci-dessus et"],
-["무료 사용량 안에서는 요금이 나오지 않아요 (결제 정보를 등록하지 않으면 유료로 넘어가지 않음). 사진은 인식에만 쓰여 구글로 전송돼요.", "Within the free quota you are not charged (you don't move to paid unless you add payment details). Photos are used only for recognition and sent to Google.", "Entro il limite gratuito non si addebita nulla (senza dati di pagamento non si passa al piano a pagamento). Le foto servono solo al riconoscimento e vengono inviate a Google.", "無料枠内では料金はかかりません（支払い情報を登録しない限り有料には移行しません）。写真は認識にのみ使われ、Googleに送信されます。", "免费额度内不会收费（不绑定支付信息就不会转为付费）。照片仅用于识别，并发送至 Google。", "Dans le quota gratuit, aucun frais (sans carte enregistrée, pas de passage au payant). Les photos servent uniquement à la reconnaissance et sont envoyées à Google."],
 ["셀러에", "In your cellar,", "In cantina,", "セラーに", "酒窖中", "Dans votre cave,"],
 ["서둘러 마실 와인·사케", "wines or sakes to drink soon", "vini o sake da bere presto", "早めに飲むワイン・日本酒", "尽快饮用的葡萄酒或清酒", "des vins ou sakés à boire vite"],
 ["(시음 적기가 곧 끝나거나 정점이 지난 병)가 있으면 앱 아이콘에 표시해요.", "(bottles whose drinking window is ending soon or already past peak) show on the app icon.", "(bottiglie la cui finestra sta per chiudersi o è già passata) vengono mostrate sull'icona.", "（飲み頃がもうすぐ終わる、または過ぎた酒）があれば、アプリのアイコンに表示します。", "（适饮期即将结束或已过的酒）会显示在应用图标上。", "(bouteilles dont la période de dégustation finit bientôt ou est dépassée) s'affichent sur l'icône."],
@@ -3480,16 +3458,11 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   ];
   ROWS.forEach(([ko, en, it, ja, zh, fr]) => { X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; X.ui.push([ko, ja, en]); });
   const addP = (L, rows) => { X.patl[L] = (X.patl[L] || []).concat(rows); };
-  addP("fr", [[/^✓ 키 등록됨 \((.+)\)$/, "✓ Clé enregistrée ($1)"], [/^지금 ([\d,]+)병 — (.+)$/, "Actuellement : $1 bouteille(s) — $2"], [/^외 ([\d,]+)$/, "+ $1 autres"]]);
-  addP("en", [[/^✓ 키 등록됨 \((.+)\)$/, "✓ Key saved ($1)"], [/^지금 ([\d,]+)병 — (.+)$/, "Now: $1 bottles — $2"], [/^외 ([\d,]+)$/, "+ $1 more"]]);
-  addP("it", [[/^✓ 키 등록됨 \((.+)\)$/, "✓ Chiave salvata ($1)"], [/^지금 ([\d,]+)병 — (.+)$/, "Ora: $1 bottiglie — $2"], [/^외 ([\d,]+)$/, "+ altri $1"]]);
-  addP("ja", [[/^✓ 키 등록됨 \((.+)\)$/, "✓ キー登録済み ($1)"], [/^지금 ([\d,]+)병 — (.+)$/, "現在 $1本 — $2"], [/^외 ([\d,]+)$/, "ほか $1"]]);
-  addP("zh", [[/^✓ 키 등록됨 \((.+)\)$/, "✓ 已保存密钥 ($1)"], [/^지금 ([\d,]+)병 — (.+)$/, "当前 $1瓶 — $2"], [/^외 ([\d,]+)$/, "等 $1 个"]]);
-  // v316: 입력칸 placeholder (Gemini 키)
-  const PH = [
-    ["AI Studio에서 복사한 키 붙여넣기", "Paste the key copied from AI Studio", "Incolla la chiave copiata da AI Studio", "AI Studio でコピーしたキーを貼り付け", "粘贴从 AI Studio 复制的密钥", "Collez la clé copiée depuis AI Studio"],
-  ];
-  PH.forEach(([ko, en, it, ja, zh, fr]) => { X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; X.ui.push([ko, ja, en]); });
+  addP("fr", [[/^지금 ([\d,]+)병 — (.+)$/, "Actuellement : $1 bouteille(s) — $2"], [/^외 ([\d,]+)$/, "+ $1 autres"]]);
+  addP("en", [[/^지금 ([\d,]+)병 — (.+)$/, "Now: $1 bottles — $2"], [/^외 ([\d,]+)$/, "+ $1 more"]]);
+  addP("it", [[/^지금 ([\d,]+)병 — (.+)$/, "Ora: $1 bottiglie — $2"], [/^외 ([\d,]+)$/, "+ altri $1"]]);
+  addP("ja", [[/^지금 ([\d,]+)병 — (.+)$/, "現在 $1本 — $2"], [/^외 ([\d,]+)$/, "ほか $1"]]);
+  addP("zh", [[/^지금 ([\d,]+)병 — (.+)$/, "当前 $1瓶 — $2"], [/^외 ([\d,]+)$/, "等 $1 个"]]);
 })();
 
 /* v328: 개인정보처리방침 링크 */
@@ -3511,8 +3484,6 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   U("구글 렌즈 열기를 누르면 이 사진으로 검색해요", "「Googleレンズを開く」でこの写真を検索します", "Tap Open Google Lens to search with this photo", "Touchez « Ouvrir Google Lens » pour chercher avec cette photo", "Tocca «Apri Google Lens» per cercare con questa foto", "点击“打开 Google 智能镜头”，用这张照片搜索");
   U("렌즈 결과에서 술 이름을 길게 눌러 복사하거나 오늘술상으로 공유", "結果のお酒の名前を長押しし、コピーするか Drinking Table に共有", "Long-press the drink name in the results, then copy it or share it to Drinking Table", "Appuyez longuement sur le nom, puis copiez-le ou partagez-le vers Drinking Table", "Tieni premuto il nome, poi copialo o condividilo con Drinking Table", "长按结果中的酒名，复制或分享到 Drinking Table");
   U("복사했다면 이 앱으로 돌아와 붙여넣고 찾기", "コピーした場合は、このアプリに戻って「貼り付けて検索」", "If you copied it, come back here and tap Paste & search", "Si vous l’avez copié, revenez ici et touchez « Coller et chercher »", "Se l’hai copiato, torna qui e tocca «Incolla e cerca»", "复制后返回本应用，点击“粘贴并搜索”");
-  U("키 없음 — 라벨 글자 읽기 · 구글 렌즈", "キーなし — ラベル読み取り · Googleレンズ", "No key — label reading · Google Lens", "Pas de clé — lecture d’étiquette · Google Lens", "Nessuna chiave — lettura etichetta · Google Lens", "无密钥 — 标签识别 · Google 智能镜头");
-  U("키가 없어요 — 지금은 라벨 글자를 읽거나 구글 렌즈로 찾아요", "キーがありません — 今はラベル読み取りかGoogleレンズで探します", "No key — using label reading or Google Lens for now", "Pas de clé — lecture d’étiquette ou Google Lens pour l’instant", "Nessuna chiave — per ora lettura etichetta o Google Lens", "没有密钥 — 目前用标签识别或 Google 智能镜头查找");
 })();
 
 /* v356: 렌즈는 공유 창으로 */
@@ -3538,7 +3509,7 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   U("공유 창으로 보내기", "共有画面で送る", "Send via share sheet", "Envoyer via le menu de partage", "Invia dal menu di condivisione", "通过分享窗口发送");
 })();
 
-/* v360: 사진 검색 정리 — 확실할 때만 후보, Gemini 설정 숨김 */
+/* v360: 사진 검색 정리 — 확실할 때만 후보 */
 (() => {
   const X = window.I18N_X;
   const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
@@ -4699,4 +4670,11 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   U("녹두", "緑豆", "Mung beans", "Haricot mungo", "Fagiolo mungo", "绿豆");
   U("송화", "松の花粉", "Pine pollen", "Pollen de pin", "Polline di pino", "松花");
   U("국화", "菊", "Chrysanthemum", "Chrysanthème", "Crisantemo", "菊花");
+})();
+/* v377 */
+(() => { const X = window.I18N_X; const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("예전에 저장한 백업 파일이 있으면 설정에서 불러올 수 있어요", "以前保存したバックアップファイルは設定から読み込めます", "If you saved a backup file before, you can load it in Settings", "Si vous avez un fichier de sauvegarde, vous pouvez le charger dans les Réglages", "Se hai un file di backup, puoi caricarlo dalle Impostazioni", "如有以前保存的备份文件，可在设置中导入");
+  U("내 셀러·수정한 정보는 모두 이 휴대폰에만 저장돼요.", "セラーと修正した情報は、すべてこの端末にのみ保存されます。", "Your cellar and edits are saved only on this phone.", "Votre cave et vos modifications sont enregistrées uniquement sur ce téléphone.", "La cantina e le modifiche sono salvate solo su questo telefono.", "酒窖和修改的信息仅保存在此手机上。");
+  U("뒤로가기를 네 번", "戻るボタンを4回押す", "Press Back four times", "Appuyez quatre fois sur Retour", "Premi Indietro quattro volte", "连按四次返回键");
+  U("출처 링크는 해당 사이트로 한정한 구글 검색을 열어요. 맨 위 결과를 누르면 이 술의 페이지가 나와요.", "出典リンクは、そのサイトに限定したGoogle検索を開きます。一番上の結果を押すと、このお酒のページが表示されます。", "Source links open a Google search limited to that site. Tap the top result to see this drink's page.", "Les liens ouvrent une recherche Google limitée au site concerné. Touchez le premier résultat pour voir la page de cette boisson.", "I link aprono una ricerca Google limitata a quel sito. Tocca il primo risultato per vedere la pagina di questa bevanda.", "来源链接会打开仅限该网站的 Google 搜索。点击第一条结果即可查看这款酒的页面。");
 })();

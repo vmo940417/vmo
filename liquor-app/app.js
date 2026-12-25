@@ -360,7 +360,7 @@ async function googleSuggest(q) {
 const camInput = $("#camInput");
 function openCamera() { camInput.value = ""; camInput.click(); }
 /* v355: 사진 검색 순서 — 앱 카메라 → 기기에서 라벨 글자 읽기(자동) → 원하는 술이 없으면 버튼으로 구글 렌즈
-   (Gemini 키가 있으면 AI가 먼저). 렌즈에서 술 이름을 길게 눌러 '공유 › 오늘술상' 하면 share_target 으로 돌아와 바로 검색한다.
+   렌즈에서 술 이름을 길게 눌러 '공유 › 오늘술상' 하면 share_target 으로 돌아와 바로 검색한다.
    렌즈 카메라를 바로 여는 주소(googleapp://lens)는 폰에서 렌즈 소개 웹페이지로만 넘어가서 쓰지 않는다. */
 function photoSearch() {
   openCamera();   // 복사해 돌아온 경우는 시트(showLensSheet)가 클립보드를 읽어 처리한다
@@ -380,7 +380,7 @@ camInput.addEventListener("change", async () => {
   let shot;
   try { shot = await shrink(f); } catch { toast("사진을 열 수 없어요"); return; }
   shot.file = f;   // 라벨 글자 읽기는 더 큰 원본에서 (label-ocr.js)
-  showLensSheet(shot, { ai: !!geminiKey() });
+  showLensSheet(shot);
 });
 function shrink(file, max = 1600) {
   return new Promise((res, rej) => {
@@ -411,134 +411,12 @@ async function shareToLens(shot, auto) {   // auto: 찍자마자 자동으로 �
   try { await navigator.share({ files: [lensFile(shot)] }); return true; }
   catch (e) { if (e?.name === "AbortError") return false; if (auto) return false; openLensPage(); return true; }   // 사용자가 공유 창을 닫은 경우는 그대로 둔다
 }
-/* ───────── v293: 사진 → Gemini(구글 AI)가 라벨을 읽어 술 이름을 바로 알려 줌 ─────────
- * 키는 사용자가 구글 AI Studio에서 받아 설정에 넣는다 (휴대폰 안 localStorage에만 저장, 이 앱 서버는 없음).
- * 모델은 'gemini-flash-latest' 별칭(새 모델이 나오면 자동으로 따라감) → 안 되면 고정 이름으로 한 번 더 */
-// v360: Gemini 키 칸은 일반 사용자에게 숨긴다. 설정 › 데이터의 '앱 버전'을 7번 누르면 나타남(다시 7번 = 숨김). 키가 이미 있으면 항상 보임
-const showAI = () => !!geminiKey() || store.get("aiMenu", false) === true;
-const geminiKey = () => String(store.get("gemini", "") || "").trim();
-const GEMINI_MODELS = ["gemini-flash-latest", "gemini-3.8-flash"];
-// v297: 두 모델에 동시에 묻고 먼저 온 답을 쓴다 — 가벼운 모델(Flash-Lite)은 보통 몇 초 안에 답함
-const GEMINI_RACE = [{ m: "gemini-flash-lite-latest", think: "minimal" }, { m: "gemini-flash-latest", think: "low" }];
-const GEMINI_PROMPT = `You are a sommelier. Identify the alcoholic beverage in this photo (wine, sake, whisky, cognac, baijiu, soju, makgeolli, beer, etc.) by reading the label carefully, including script/cursive fonts.
-Return JSON only. If no beverage label is visible, set found=false.
-- name: the product name as printed (Latin script if the label is Latin; include appellation/cuvée, e.g. "Meursault Les Grands Charrons"), without producer or vintage
-- producer: winery/distillery/brewery as printed
-- vintage: 4-digit year if printed, else ""
-- name_ko: common Korean name if one exists, else ""
-- native: name in original non-Latin script for Japanese/Chinese/Korean labels, else ""
-- kind: one of wine, sake, whisky, cognac, baijiu, soju, makgeolli, beer, other
-- country, region: as best known
-- confidence: 0..1
-- alts: up to 3 other plausible full names (producer + name) if unsure
-- note: if not found, one short Korean sentence describing what you can see on the label`;
-const GEMINI_SCHEMA = { type: "OBJECT", properties: {
-  found: { type: "BOOLEAN" }, name: { type: "STRING" }, producer: { type: "STRING" }, vintage: { type: "STRING" }, name_ko: { type: "STRING" }, native: { type: "STRING" },
-  kind: { type: "STRING" }, country: { type: "STRING" }, region: { type: "STRING" }, confidence: { type: "NUMBER" }, alts: { type: "ARRAY", items: { type: "STRING" } }, note: { type: "STRING" } },
-  required: ["found", "name", "producer", "vintage", "kind", "confidence"] };
-const blobB64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(blob); });
-async function geminiCall(model, key, body, ms = 40000) {
-  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), ms);
-  try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(body), signal: ctl.signal });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) { const e = new Error(d?.error?.message || `HTTP ${r.status}`); e.status = r.status; e.reason = d?.error?.status || ""; throw e; }
-    return d;
-  } finally { clearTimeout(timer); }
-}
-// v295: 1차 — 사진만 보고 (빠름). 못 찾거나 확신이 낮으면 2차 — 구글 검색을 붙여 다시 (Gemini 앱처럼 웹에서 확인)
-const jsonOf = (txt) => { const t = String(txt || "").replace(/```(json)?/g, ""); const i = t.indexOf("{"), j = t.lastIndexOf("}"); return JSON.parse(i >= 0 && j > i ? t.slice(i, j + 1) : t); };
-const textOf = (d) => (d.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || "").join("");
-const fatal = (e) => (e.status === 400 && /key/i.test(e.message)) || e.status === 401 || e.status === 403 || e.status === 429;
-// v295~297: 생각(thinking)은 줄이고(Flash-Lite 'minimal', Flash 'low'), 두 모델 동시 요청 → 먼저 성공한 답. 이 설정을 모르는 모델이면 빼고 다시
-async function geminiOne(m, think, key, body, ms) {
-  const b = { ...body, generationConfig: { ...(body.generationConfig || {}), thinkingConfig: { thinkingLevel: think } } };
-  let d;
-  try { d = await geminiCall(m, key, b, ms); }
-  catch (e) { if (e.status === 400 && /think/i.test(e.message)) d = await geminiCall(m, key, body, ms); else throw e; }
-  const r = jsonOf(textOf(d)); r.model = m; return r;
-}
-function geminiTry(key, body, { ms = 35000, accept = () => true } = {}) {
-  return new Promise((res, rej) => {
-    const errs = []; let pending = GEMINI_RACE.length, best = null, done = false;
-    const finish = () => { if (done || pending) return; done = true; if (best) return res(best); rej(errs.find(fatal) || errs.find((e) => e.name !== "AbortError") || errs[0] || new Error("응답 없음")); };
-    for (const { m, think } of GEMINI_RACE) geminiOne(m, think, key, body, ms).then((r) => {
-      pending--; if (done) return;
-      if (accept(r)) { done = true; return res(r); }   // 쓸 만한 답이면 바로
-      best = best || r; finish();
-    }).catch((e) => { pending--; e.model = m; errs.push(e); finish(); });
-  });
-}
-async function geminiIdentify(blob, key = geminiKey()) {
-  const img = { inline_data: { mime_type: "image/jpeg", data: await blobB64(blob) } };
-  let r1 = null, err = null;
-  try { r1 = await geminiTry(key, { contents: [{ parts: [img, { text: GEMINI_PROMPT }] }], generationConfig: { responseMimeType: "application/json", responseSchema: GEMINI_SCHEMA, temperature: 0.1 } }, { accept: (r) => r?.found && r.name && (r.confidence ?? 1) >= 0.6 }); }
-  catch (e) { if (fatal(e) || e.name === "AbortError") throw e; err = e; }
-  if (r1?.found && r1.name && (r1.confidence ?? 1) >= 0.6) return r1;
-  geminiIdentify.onSearch?.();
-  try {
-    const hint = r1?.name ? `\nA first look guessed: ${[r1.producer, r1.name, r1.vintage].filter(Boolean).join(" ")} (unsure). Verify it.` : "";
-    const r2 = await geminiTry(key, { contents: [{ parts: [img, { text: GEMINI_PROMPT + hint + `\nUse Google Search with the label text, logo, and bottle shape to identify the exact product. Reply with ONE JSON object only (keys: found, name, producer, vintage, name_ko, native, kind, country, region, confidence, alts, note), no other text.` }] }],
-      tools: [{ google_search: {} }], generationConfig: { temperature: 0.1 } }, { accept: (r) => r?.found && r.name });
-    if (r2?.found && r2.name) { r2.searched = true; return r2; }
-    return r1 || r2;
-  } catch (e) { if (r1) return r1; throw err || e; }
-}
-const geminiErr = (e) => e?.name === "AbortError" ? "AI 응답이 35초 넘게 없어 멈췄어요 — 설정 › 사진 검색 AI › 키 확인하기로 상태를 확인해 보세요"
-  : e?.status === 429 ? "오늘 무료 사용량을 다 썼거나 너무 자주 눌렀어요. 잠시 뒤 다시 해 보세요"
-  : (e?.status === 400 && /key/i.test(e?.message || "")) || e?.status === 401 || e?.status === 403 ? "API 키가 맞지 않아요. 설정에서 키를 확인해 주세요"
-  : !navigator.onLine ? "인터넷에 연결되어 있지 않아요" : `AI가 읽지 못했어요 (${e?.message || e})`;
-// 이름에 생산자가 이미 들어 있으면 두 번 붙이지 않음 (예: Grand Tokaj + "Grand Tokaj Tokaji Aszú")
-const pn = (r) => { const p = String(r.producer || "").trim(), n = String(r.name || "").trim(), pl = p.toLowerCase(), nl = n.toLowerCase(); return p && !nl.includes(pl) && !pl.includes(nl) ? `${p} ${n}` : n; };
-// AI가 알려 준 이름 → 수록된 술 후보 (여러 이름으로 찾아 점수가 높은 순)
-function aiMatches(r) {
-  const qs = [pn(r), r.name, r.name_ko, r.native, ...(r.alts || [])].map((x) => String(x || "").trim()).filter((x) => x.length >= 2);
-  const best = new Map();
-  qs.forEach((q, i) => { for (const [sc, it] of searchScored(q, 12)) { if (sc < 1) continue; const v = sc - i * 0.05; if (!best.has(it.id) || best.get(it.id).v < v) best.set(it.id, { v, it }); } });
-  // 정확한 이름이 없으면 낱말 하나씩 (산지·생산자: Meursault, Bouzereau …) — 흔한 말은 뺀다
-  const STOP = /^(les|la|le|de|du|des|di|del|der|the|and|von|grand|grands|cru|premier|domaine|chateau|château|estate|winery|reserve|réserve|vieilles|vignes|old|year|years|aged|single|malt|blended|whisky|wine|vin|sake|beer)$/i;
-  const words = [...new Set(qs.slice(0, 2).join(" ").split(/[\s,·\-']+/).filter((w) => w.length >= 5 && !STOP.test(w) && !/^\d+$/.test(w)))];
-  // 낱말이 여러 개 맞을수록, 흔하지 않은 낱말일수록, 나라가 같을수록 위로
-  const CTRY = { france: "프랑스", italy: "이탈리아", spain: "스페인", germany: "독일", portugal: "포르투갈", usa: "미국", "united states": "미국", australia: "호주", "new zealand": "뉴질랜드", chile: "칠레", argentina: "아르헨티나", "south africa": "남아공", japan: "일본", china: "중국", korea: "한국", "south korea": "한국", scotland: "스코틀랜드", ireland: "아일랜드", austria: "오스트리아", belgium: "벨기에", mexico: "멕시코" };
-  const ctry = CTRY[String(r.country || "").toLowerCase().trim()] || "";
-  const acc = new Map();
-  for (const w of words) { const hits = searchScored(w, 40).filter((h) => h[0] >= 1), rar = 1 / (1 + Math.log2(Math.max(1, hits.length))); for (const [sc, it] of hits) { if (sc < 1) continue; const a = acc.get(it.id) || { v: 0, it }; a.v += Math.min(sc, 1.1) * 0.75 * (0.5 + rar); acc.set(it.id, a); } }
-  for (const a of acc.values()) { let v = Math.min(0.95, a.v) + (ctry && String(a.it.country || "").includes(ctry) ? 0.08 : 0); v = Math.min(0.97, v); if (!best.has(a.it.id) || best.get(a.it.id).v < v) best.set(a.it.id, { v, it: a.it }); }
-  // 그래도 없으면 라벨 글자 맞추기(생산자·산지 낱말)로 비슷한 술이라도
-  if (window.LabelOCR) if (best.size < 3) for (const c of window.LabelOCR.candidates(qs.slice(0, 2).join(" ")).slice(0, 8)) { const v = c.loose ? 0.62 : 0.8; if (!best.has(c.it.id) || best.get(c.it.id).v < v) best.set(c.it.id, { v, it: c.it }); }
-  let out = [...best.values()].sort((a, b) => b.v - a.v).filter((x) => x.v >= 0.6);
-  const KIND = { wine: "wine", sake: "sake", whisky: "whisky", cognac: "cognac", baijiu: "baijiu", soju: "soju", makgeolli: "makgeolli", beer: "beer" }[String(r.kind || "").toLowerCase()];
-  if (KIND && out.some((x) => x.it.cat === KIND)) out = out.filter((x) => x.it.cat === KIND || x.v >= 1);   // AI가 알려 준 종류(와인·사케…)와 다른 술은 뺌
-  if (out[0]?.v >= 1) out = out.filter((x) => x.v >= 0.75);                                               // 딱 맞는 술이 있으면 약한 후보는 덜어 냄
-  return out.slice(0, 6);
-}
-function drawAI(box, shot, onName) {
-  box.innerHTML = `<div class="ocr-status"><span class="ocr-spin"></span><span>AI가 라벨을 읽는 중…</span></div>`;
-  geminiIdentify.onSearch = () => { if (box.isConnected) box.innerHTML = `<div class="ocr-status"><span class="ocr-spin"></span><span>구글 검색으로 한 번 더 찾는 중…</span></div>`; };
-  const t0 = Date.now(), tick = setInterval(() => { const sp = box.querySelector(".ocr-status span:last-child"); if (!box.isConnected) return clearInterval(tick); if (sp && !/초/.test(sp.textContent)) sp.dataset.base = sp.textContent; if (sp) sp.textContent = `${sp.dataset.base || sp.textContent} ${Math.round((Date.now() - t0) / 1000)}초`; }, 1000);
-  shrink(shot.file || shot.blob, 1024).then((small) => geminiIdentify(small.blob)).finally(() => clearInterval(tick)).then((r) => {
-    if (!box.isConnected) return;
-    if (!r?.found || !r.name) { box.innerHTML = `<div class="ocr-h">구글 검색까지 해 봤지만 찾지 못했어요</div>${r?.note ? `<p class="hint ocr-note" style="text-align:left">AI가 본 것: ${esc(r.note)}</p>` : ""}<p class="hint ocr-note" style="text-align:left">라벨 정면이 화면에 크게, 반사 없이 나오게 다시 찍어 보세요.</p>`; return; }
-    const full = [pn(r), r.vintage].filter(Boolean).join(" ");
-    onName?.(pn(r));
-    const list = aiMatches(r), sub = [r.name_ko, [r.region, r.country].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
-    box.innerHTML = `<div class="ai-hit"><small>AI가 찾은 술${r.searched ? " · 구글 검색으로 확인" : ""}${r.confidence < 0.5 ? " · 확실하지 않아요" : ""}</small><b>${esc(full)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}
-        <a class="btn gold" href="#/web/${enc(pn(r))}/overview">이 술 정보 보기</a></div>
-      ${list.length ? `<div class="ocr-h">${list[0].v >= 1 ? "수록된 술 중 이 술인가요?" : "수록된 술 중 비슷한 술"} <small>${list.length}건</small></div><div class="list ocr-list">${list.map((x) => itemRow(x.it)).join("")}</div>`
-        : `<p class="hint ocr-note" style="text-align:left">수록된 ${DB.length.toLocaleString()}종 중에는 없어요. ‘이 술 정보 보기’로 웹에서 찾아 드려요.</p>`}`;
-    box.querySelectorAll(".item[data-id]").forEach((el) => (el.onclick = () => { box.closest(".sheet-wrap")?.remove(); go(`#/item/${enc(el.dataset.id)}/overview`); }));
-    box.querySelector(".ai-hit a").addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); const h = e.currentTarget.getAttribute("href"); box.closest(".sheet-wrap")?.remove(); go(h); });
-  }).catch((e) => {
-    if (!box.isConnected) return;
-    box.innerHTML = `<div class="ocr-h">${esc(geminiErr(e))}</div><p class="hint ocr-note" style="text-align:left">아래 구글 렌즈나 기기 안 글자 읽기로 찾을 수 있어요.</p>`;
-    box.closest(".sheet")?.querySelector(".lens-alt")?.classList.remove("hidden");
-  });
-}
+// v377: 사진 검색 AI(Gemini) 기능 삭제 — 전에 저장해 둔 키와 메뉴 설정도 휴대폰에서 지운다
+try { ["gemini", "aiMenu"].forEach((k) => localStorage.removeItem("sulsajeon." + k)); } catch {}
 
-// v355: 키가 없으면 라벨 글자부터 읽고, 못 찾으면 구글 렌즈로 — 렌즈가 알아낸 이름을 복사해 돌아오면 바로 수록된 술에서 찾아 보여 준다
+// v355: 라벨 글자부터 읽고, 못 찾으면 구글 렌즈로 — 렌즈가 알아낸 이름을 복사해 돌아오면 바로 수록된 술에서 찾아 보여 준다
 //  (렌즈는 외부 사이트에 결과를 돌려주지 않아 '복사 → 돌아오기'만 사람이 한다. 기기 안 라벨 읽기는 보조로 남김)
-function showLensSheet(shot, { ai } = {}) {
+function showLensSheet(shot) {
   $("#lensSheet")?.remove();
   const el = document.createElement("div");
   el.id = "lensSheet"; el.className = "sheet-wrap";
@@ -546,11 +424,11 @@ function showLensSheet(shot, { ai } = {}) {
       <div class="grab"></div>
       <div class="ocr-top">
         <img class="shot-thumb" src="${shot.url}" alt="찍은 사진" />
-        <div><h3 class="sheet-h">사진 속 술 찾기</h3><p class="hint" style="margin:0">${ai ? "구글 AI(Gemini)가 라벨을 읽어 바로 찾아 드려요" : "라벨 글자를 읽어 수록된 술에서 찾아 드려요"}</p></div>
+        <div><h3 class="sheet-h">사진 속 술 찾기</h3><p class="hint" style="margin:0">라벨 글자를 읽어 수록된 술에서 찾아 드려요</p></div>
       </div>
-      <div class="ocr-box ${ai ? "ai-box" : ""}"></div>
-      <div class="lens-alt ${ai ? "hidden" : ""}">
-      <div class="ocr-h">${ai ? "구글 렌즈로 찾기" : "찾는 술이 없나요? 구글 렌즈로 찾기"}</div>
+      <div class="ocr-box"></div>
+      <div class="lens-alt">
+      <div class="ocr-h">찾는 술이 없나요? 구글 렌즈로 찾기</div>
       <ol class="lens-steps">
         <li>구글 렌즈 열기 › 공유 창에서 Google (이미지 검색)을 고르면 렌즈가 이 사진으로 검색해요</li>
         <li>렌즈 결과에서 술 이름을 길게 눌러 복사하거나 오늘술상으로 공유</li>
@@ -566,7 +444,6 @@ function showLensSheet(shot, { ai } = {}) {
         <div class="lens-name-row"><input id="lensQ" type="search" enterkeyhint="search" placeholder="Meursault Les Grands Charrons" /><button class="btn" type="submit">찾기</button></div>
       </form>
       <div class="linkbtns">
-        ${ai ? `<button class="btn ghost" type="button" data-a="showlens">구글 렌즈로 찾기</button>` : ""}
         <button class="btn ghost" type="button" data-a="retake">다시 찍기</button>
       </div>
     </div>`;
@@ -591,7 +468,6 @@ function showLensSheet(shot, { ai } = {}) {
   el.querySelector(".sheet-bg").onclick = close;
   el.querySelector("[data-a=lens]").onclick = () => lens(false);
   el.querySelector("[data-a=paste]").onclick = () => readClip(false);
-  el.querySelector("[data-a=showlens]")?.addEventListener("click", (e) => { e.currentTarget.remove(); el.querySelector(".lens-alt").classList.remove("hidden"); lens(false); });
   el.querySelector("[data-a=retake]").onclick = () => { close(); openCamera(); };
   el.querySelector("#lensName").onsubmit = (e) => {
     e.preventDefault();
@@ -599,8 +475,7 @@ function showLensSheet(shot, { ai } = {}) {
     close(); go(`#/search?q=${enc(v)}`);
   };
   new MutationObserver((_, o) => { if (!document.body.contains(el)) { document.removeEventListener("visibilitychange", onBack); o.disconnect(); } }).observe(document.body, { childList: true });
-  if (ai) drawAI(box, shot, (v) => { if (!q.value) q.value = v; });
-  else window.LabelOCR?.attach(box, shot, { onResult: (ok) => { const h = el.querySelector(".lens-alt .ocr-h"); if (h) h.textContent = t(ok ? "찾는 술이 없나요? 구글 렌즈로 찾기" : "구글 렌즈로 찾기"); if (!ok) el.querySelector(".lens-main")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); } });   // 라벨 글자부터 읽는다 (앱을 떠나지 않음)
+  window.LabelOCR?.attach(box, shot, { onResult: (ok) => { const h = el.querySelector(".lens-alt .ocr-h"); if (h) h.textContent = t(ok ? "찾는 술이 없나요? 구글 렌즈로 찾기" : "구글 렌즈로 찾기"); if (!ok) el.querySelector(".lens-main")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); } });   // 라벨 글자부터 읽는다 (앱을 떠나지 않음)
 }
 
 /* ───────── 외부 링크 ─────────
@@ -1306,7 +1181,7 @@ function drawHome2(out) {
     ${recentAll.length ? `<section class="d2-sec"><button class="d2-row" id="recRow" type="button"><span class="d2-ic"><svg viewBox="0 0 24 24" class="d2-svg"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
       <span class="d2-rt"><b>${t("최근 본 술")}</b><small>${esc(recentAll.slice(0, 2).map(nameOf).join(" · "))}</small></span><span class="d2-n">${recentAll.length}</span><em>›</em></button></section>` : ""}
     <section class="d2-sec"><div class="d2-h">${t("술 종류")}<span class="d2-n">${t("총")} ${DB.length.toLocaleString()}${t("종")}</span></div>
-      <div class="d2-cats">${keys.map((k) => `<button class="d2-cat" data-cat="${k}"><span class="lt lt-${k}">${bottle(k)}</span><span class="d2-ct"><b>${CATS[k].ko}</b><small>${DB.filter((x) => x.cat === k).length.toLocaleString()}${t("종")}</small></span></button>`).join("")}</div></section>
+      <div class="d2-cats">${keys.map((k) => `<button class="d2-cat" data-cat="${k}"><span class="lt lt-${k}">${bottle(k)}</span><span class="d2-ct"><b>${LANG === "ko" ? CATS[k].ko.replace(/([&·])/g, "$1<wbr>") : CATS[k].ko}</b><small>${DB.filter((x) => x.cat === k).length.toLocaleString()}${t("종")}</small></span></button>`).join("")}</div></section>
     <section class="d2-sec"><a class="d2-row" href="#/ranking/wine"><span class="d2-ic"><svg viewBox="0 0 24 24" class="d2-svg"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/></svg></span>
       <span class="d2-rt"><b>${t("랭킹")}</b><small>${t("공식 랭킹과 산지 이야기")}</small></span><em>›</em></a></section>`;
   window.Daily?.mount(out, "search");
@@ -1595,7 +1470,7 @@ function paneIngredients(it) {
 }
 function ratingCard(r, it) {
   const s = String(r.score ?? "확인");
-  return `<div class="rating"><div class="medal ${s.length > 5 ? "sm" : ""}">${esc(s)}</div>
+  return `<div class="rating"><div class="medal ${t(s).length > 5 ? "sm" : ""}">${esc(s)}</div>
     <div class="body"><div class="src">${esc(r.src)}</div>${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}
     <div class="note"><a href="${safeUrl(r.url || sourceUrl(r.src, it))}" target="_blank" rel="noopener">출처 확인 ↗</a></div></div></div>`;
 }
@@ -1612,7 +1487,7 @@ function paneRatings(it) {
       <div id="liveScore"></div>
       ${cseOn() ? `<button class="btn gold block" id="liveScoreBtn" style="margin-top:10px">실시간 점수 불러오기 (Google 검색)</button>`
         : `<p class="hint" style="margin:10px 2px 0">최신 점수·수상 이력은 각 출처의 ‘확인’ 링크에서 볼 수 있어요.</p>`}
-      <div class="notice">점수는 최근 빈티지/출품 기준 통상 범위이며 '확인'은 출처에서 최신 점수를 보세요. 출처 링크는 해당 사이트로 한정한 구글 검색을 엽니다 — 맨 위 결과를 누르면 이 술의 페이지입니다. ‘실시간 점수 불러오기’를 한 번 하면 찾은 출처는 그 술의 페이지로 바로 연결됩니다.</div>
+      <div class="notice">출처 링크는 해당 사이트로 한정한 구글 검색을 열어요. 맨 위 결과를 누르면 이 술의 페이지가 나와요.</div>
     </div>
     <div class="panel"><h3>${esc(c.ko)} 평가 기관</h3>${c.sources.map((s) => {
       const k = srcKey(s), u = exact[s] || exact[k];
@@ -2049,12 +1924,11 @@ function applyTheme() {
 }
 // v296: 설정도 메뉴만 보여 주고, 누르면 말풍선으로 펼침
 let SET_OPEN = null;
-const SET_IC = { "앱 사용법": "📖", "화면 언어": "🌐", "화면 스타일": "🎨", "사진 검색 AI (Gemini)": "📷", "아이콘 배지": "🔔", "데이터": "💾", "검색 팁": "💡" };
+const SET_IC = { "앱 사용법": "📖", "화면 언어": "🌐", "화면 스타일": "🎨", "아이콘 배지": "🔔", "데이터": "💾", "검색 팁": "💡" };
 function settingsTips(reopen) {
   const panels = [...view.querySelectorAll(":scope > .panel")]; if (!panels.length) return;
   const sum = (title, p) => title === "화면 언어" ? (p.querySelector("#langPick option:checked")?.textContent || "")
     : title === "화면 스타일" ? [p.querySelector(".stylepick.active")?.textContent, p.querySelector("#theme .chip.active")?.textContent].filter(Boolean).map((x) => x.trim()).join(" · ")
-    : title.startsWith("사진 검색 AI") ? (geminiKey() ? "키 등록됨" : "키 없음 — 라벨 글자 읽기 · 구글 렌즈")
     : title === "앱 사용법" ? "화면 사진으로 보는 기능 안내" : title === "데이터" ? `백업·복원 · 앱 버전 ${APP_VERSION}` : title === "검색 팁" ? "초성 · 일부 글자 · 섞어서" : title === "아이콘 배지" ? (store.get("badge", false) ? `켜짐 · 서둘러 마실 술 ${CELLAR.dueSummary().soon}병` : "꺼짐 — 서둘러 마실 술을 아이콘에 표시") : "";
   const list = document.createElement("div"); list.className = "set-list";
   panels.forEach((p, i) => {
@@ -2069,21 +1943,6 @@ function settingsTips(reopen) {
   });
   view.prepend(list);
   [...list.children].find((r) => r.__open)?.__open();   // 같은 흐름에서 바로 다시 열어야 '뒤로' 기록이 흔들리지 않음
-}
-function aiPanelHTML() {
-  return `<div class="panel" id="aiPanel">
-      <h3>사진 검색 AI (Gemini)</h3>
-      <p class="hint" style="margin-top:0">키를 넣어 두면 <b>사진만 찍어도</b> 구글 AI가 라벨(필기체 포함)을 읽어 술 이름을 바로 알려 줘요. 키는 이 휴대폰에만 저장돼요.</p>
-      <div class="gem-state ${geminiKey() ? "on" : ""}">${geminiKey() ? `✓ 키 등록됨 (…${esc(geminiKey().slice(-4))})` : "키가 없어요 — 지금은 라벨 글자를 읽거나 구글 렌즈로 찾아요"}</div>
-      <div class="lens-name-row" style="margin-top:10px"><input id="gemKey" type="password" autocomplete="off" placeholder="AI Studio에서 복사한 키 붙여넣기" /><button class="btn" id="gemSave">저장</button></div>
-      ${geminiKey() ? `<div class="linkbtns"><button class="btn ghost" id="gemTest">키 확인하기</button><button class="btn ghost" id="gemDel">키 지우기</button></div>` : ""}
-      <ol class="lens-steps">
-        <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><b>구글 AI Studio 키 페이지</b></a> 열기 (구글 계정 로그인)</li>
-        <li><b>API 키 만들기</b>(Create API key) 누르기</li>
-        <li>만들어진 키를 복사해 위 칸에 붙여넣고 <b>저장</b></li>
-      </ol>
-      <p class="hint" style="margin:0">무료 사용량 안에서는 요금이 나오지 않아요 (결제 정보를 등록하지 않으면 유료로 넘어가지 않음). 사진은 인식에만 쓰여 구글로 전송돼요.</p>
-    </div>`;
 }
 function renderSettings() {
   const reopen = TIP?.isConnected ? SET_OPEN : new URLSearchParams(location.hash.split("?")[1] || "").get("open");   // v306: 셀러에서 설정 › 데이터로 바로   // v296: 말풍선 안에서 고르면 화면을 다시 그리므로, 같은 말풍선을 다시 연다
@@ -2108,18 +1967,16 @@ function renderSettings() {
       <div class="chips" id="fsize" style="margin:0;padding:0">${[[0.67, "아주 작게"], [0.8, "작게"], [1, "보통"], [1.12, "크게"], [1.25, "아주 크게"]].map(([k, v]) => `<button class="chip ${store.get("fs", 0.8) === k ? "active" : ""}" data-fs="${k}">${v}</button>`).join("")}</div>
       <p class="hint" style="margin:12px 0 0">고르는 즉시 앱 전체에 적용돼요. 와인·사케 등 술 종류별 색은 구분을 위해 그대로 둡니다.</p>
     </div>
-    ${showAI() ? aiPanelHTML() : ""}
     ${badgePanelHTML()}
     <div class="panel">
       <h3>데이터</h3>
-      <p class="hint" style="margin-top:0"><span id="appVer">앱 버전 ${APP_VERSION}</span> · 수록 ${DB.length.toLocaleString()}종 · 내가 수정한 술 ${nEdit}건 · 내가 저장한 술 ${nUser}건 · <a href="privacy.html">개인정보처리방침</a></p>
+      <p class="hint" style="margin-top:0">앱 버전 ${APP_VERSION} · 수록 ${DB.length.toLocaleString()}종 · 내가 수정한 술 ${nEdit}건 · 내가 저장한 술 ${nUser}건 · <a href="privacy.html">개인정보처리방침</a></p>
       <div class="setlab" style="margin-top:4px">백업 · 복원</div>
       <p class="hint" style="margin-top:0">셀러·시음 기록·내가 고친 술·저장한 술·최근 기록·화면 설정이 모두 <b>이 휴대폰에만</b> 저장돼요. 폰을 바꾸거나 앱을 다시 설치하기 전에 백업 파일을 저장해 두세요.${(() => { const b = CELLAR.backupStats?.(); return b ? ` <br>지금: 셀러 ${b.bottles}종 · 시음 기록 ${b.log}회` : ""; })()}</p>
       <button class="btn block" id="bkSave">전체 백업 파일 저장</button>
       <button class="btn ghost block" id="bkLoad" style="margin-top:8px">백업 파일 불러오기</button>
       <button class="btn ghost block" id="bkCsv" style="margin-top:8px">셀러 목록 엑셀(CSV)로 저장</button>
       <input type="file" id="bkFile" accept="application/json,.json" class="hidden" />
-      ${showAI() ? `<p class="hint" style="margin:8px 0 14px">Gemini 키는 백업에 넣지 않아요 (파일이 공유돼도 키가 새지 않도록). 새 폰에서는 키를 다시 넣어 주세요.</p>` : ""}
       <div class="setlab">정리</div>
       <button class="btn ghost block" id="clear">최근 본 기록 지우기</button>
       <button class="btn ghost block" id="clearCache" style="margin-top:8px">웹 검색·사진 캐시 지우기</button>
@@ -2135,30 +1992,6 @@ function renderSettings() {
   $("#stylePick").onclick = (e) => { const b = e.target.closest("[data-st]"); if (b) { store.set("style", b.dataset.st); applyTheme(); renderSettings(); } };
   view.querySelectorAll(".fontpick").forEach((el) => (el.onclick = (e) => { const b = e.target.closest("[data-fo]"); if (b) { store.set("font", b.dataset.fo); applyTheme(); renderSettings(); } }));
   $("#fsize").onclick = (e) => { const b = e.target.closest("[data-fs]"); if (b) { store.set("fs", +b.dataset.fs); applyTheme(); renderSettings(); fitTabbar(); } };
-  let taps = 0, tapAt = 0;
-  $("#appVer").onclick = () => {
-    taps = Date.now() - tapAt < 1500 ? taps + 1 : 1; tapAt = Date.now(); if (taps < 7) return; taps = 0;
-    if (geminiKey()) return toast("키가 등록돼 있어 사진 검색 AI가 계속 보여요");
-    const on = !showAI(); store.set("aiMenu", on); closeTip(); renderSettings(); toast(on ? "사진 검색 AI 설정이 나타났어요" : "사진 검색 AI 설정을 숨겼어요");
-  };
-  if ($("#gemSave")) $("#gemSave").onclick = () => { const v = $("#gemKey").value.replace(/\s+/g, "").replace(/^["'`]+|["'`]+$/g, ""); if (!v) return toast("키를 붙여넣어 주세요"); if (v.length < 20) return toast("키가 너무 짧아요 — 키 전체를 복사해 붙여넣어 주세요"); store.set("gemini", v); renderSettings(); $("#gemTest")?.click(); };   // v294: 키 모양(AIza…·AQ.… 등)은 바뀔 수 있어 길이만 보고, 저장하면 바로 연결 확인
-  $("#gemDel")?.addEventListener("click", () => { store.set("gemini", ""); renderSettings(); toast("키를 지웠어요"); });
-  $("#gemTest")?.addEventListener("click", async (e) => {
-    const b = e.currentTarget; b.disabled = true; b.textContent = "확인 중…";
-    // v297: 모델마다 사진 한 장(작은 시험 그림)으로 실제 응답 시간을 재서 보여 준다
-    const out = b.closest(".panel, .set-pane")?.querySelector(".gem-diag") || Object.assign(document.createElement("div"), { className: "gem-diag" });
-    b.closest(".linkbtns").after(out); out.innerHTML = GEMINI_RACE.map(({ m }) => `<div data-m="${m}"><b>${m}</b> <span>확인 중…</span></div>`).join("");
-    const cv = document.createElement("canvas"); cv.width = 240; cv.height = 120; const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, 240, 120); g.fillStyle = "#000"; g.font = "bold 28px serif"; g.fillText("Château Test", 20, 70);
-    const data = cv.toDataURL("image/jpeg", 0.8).split(",")[1];
-    const body = { contents: [{ parts: [{ inline_data: { mime_type: "image/jpeg", data } }, { text: "What text is on this label? Reply in 3 words." }] }] };
-    const rs = await Promise.all(GEMINI_RACE.map(async ({ m, think }) => {
-      const t0 = Date.now(), el = out.querySelector(`[data-m="${m}"] span`);
-      try { const d = await geminiCall(m, geminiKey(), { ...body, generationConfig: { thinkingConfig: { thinkingLevel: think } } }, 35000); const sec = ((Date.now() - t0) / 1000).toFixed(1); el.textContent = `✓ ${sec}초 · ${textOf(d).trim().slice(0, 30)}`; el.className = "ok"; return true; }
-      catch (err) { el.textContent = `✗ ${err.name === "AbortError" ? "35초 응답 없음" : (err.status ? err.status + " " : "") + (err.message || "").slice(0, 80)}`; el.className = "bad"; if (fatal(err)) toast(geminiErr(err)); return false; }
-    }));
-    toast(rs.some(Boolean) ? "연결됐어요 — 응답 시간은 아래에 표시돼요" : "두 모델 모두 응답하지 않았어요 — 아래 내용을 알려 주세요");
-    b.disabled = false; b.textContent = "키 확인하기";
-  });
   $("#theme").onclick = (e) => { const b = e.target.closest("[data-t]"); if (b) { store.set("theme", b.dataset.t); renderSettings(); applyTheme(); } };
   $("#badgePick").onclick = (e) => { const b = e.target.closest("[data-b]"); if (b) setBadge(b.dataset.b === "1"); };
   $("#bkSave").onclick = () => CELLAR.exportAll();
@@ -2201,11 +2034,11 @@ function renderHowto() {
       ${tip ? `<p class="ht-tip">${esc(t(tip))}</p>` : ""}${link ? `<a class="btn ghost ht-go" href="${link}">바로 가 보기 ›</a>` : ""}</section>`).join("")}
     <section class="ht-step"><h3><span>✓</span>${t("알아 두면 좋은 것")}</h3><ul class="ht-list">
       <li>화면을 <b>좌우로 밀면</b> 아래 탭이 옆으로 바뀌어요.</li>
-      <li><b>뒤로가기를 세 번</b> 누르면 앱이 닫혀요.</li>
+      <li><b>뒤로가기를 네 번</b> 누르면 앱이 닫혀요.</li>
       <li>앱 아이콘을 <b>꾹 누르면</b> 최근 본 음식·최근 본 술로 바로 가요.</li>
       <li>설정 › 아이콘 배지를 켜면 서둘러 마실 술이 있을 때 아이콘에 표시돼요.</li>
       <li>인터넷이 없어도 저장된 정보는 볼 수 있어요.</li>
-      <li>내 셀러·수정한 정보는 모두 <b>이 휴대폰에만</b> 저장돼요.</li></ul></section>`;
+      <li>내 셀러·수정한 정보는 모두 이 휴대폰에만 저장돼요.</li></ul></section>`;
   view.querySelector(".ht-nav").onclick = (e) => { const b = e.target.closest("[data-j]"); if (b) $("#ht-" + b.dataset.j)?.scrollIntoView({ behavior: "smooth", block: "start" }); };
   view.addEventListener("click", (e) => {
     const b = e.target.closest(".ht-img"); if (!b) return;
@@ -2216,10 +2049,10 @@ function renderHowto() {
 
 /* ───────── 시작 ───────── */
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
-window.SulApp = { kvRows, paneIngredients, paneRatings, geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, refUSD, krwOf, priceShort, priceLong, priceTag, searchGuard, goFromSearch, goBack, nameOf, altNames, labelThumb, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
+window.SulApp = { kvRows, paneIngredients, paneRatings, usdOf, refUSD, krwOf, priceShort, priceLong, priceTag, searchGuard, goFromSearch, goBack, nameOf, altNames, labelThumb, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v376";
+const APP_VERSION = "2026.12-v377";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
