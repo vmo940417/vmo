@@ -182,12 +182,8 @@ async function main() {
       check("사진 검색: 렌즈로 저절로 넘어가지 않음", !hit && !!(await page.$("#lensSheet")));
       await page.evaluate(() => { window.__shared = null; navigator.canShare = () => true; navigator.share = async (d) => { window.__shared = { n: d.files?.length, type: d.files?.[0]?.type }; }; });
       await page.click('#lensSheet [data-a="lens"]'); await sleep(2000);
-      check("사진 검색: 구글 렌즈 열기 → 렌즈로 사진(encoded_image) 직접 POST", hit?.m === "POST" && hit.f, JSON.stringify(hit));
-      for (const pg of ctx.pages()) if (pg !== page) await pg.close();
-      hit = null;
-      await page.click('#lensSheet [data-a="lensshare"]'); await sleep(1500);
       const shared = await page.evaluate(() => window.__shared);
-      check("사진 검색: 공유 창으로 보내기 → 사진을 공유 창으로", shared?.n === 1 && /^image\//.test(shared.type) && !hit, JSON.stringify({ shared, hit }));
+      check("사진 검색: 구글 렌즈 열기 → 사진을 공유 창으로 (렌즈 직접 업로드 없음 — 403)", shared?.n === 1 && /^image\//.test(shared.type) && !hit, JSON.stringify({ shared, hit }));
       fs.rmSync(shot, { force: true });
     }
 
