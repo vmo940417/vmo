@@ -64,6 +64,31 @@ async function main() {
       await ctx.close();
     });
 
+    /* 2-2. 음식 → 실제 병 추천 · 가격 표시 · 공유 카드 · 공유 링크 */
+    jobs.push(async () => {
+      const init = `navigator.canShare = () => true; navigator.share = (d) => { window.__shared = { files: (d.files || []).map((f) => [f.type, f.size]), url: d.url }; return Promise.resolve(); };`;
+      const { ctx, page, errs } = await fresh(browser, { init });
+      await page.goto(BASE + "#/pair?f=" + encodeURIComponent("삼겹살")); await page.waitForSelector(".pk-main");
+      const first = await page.$eval(".pk-main", (x) => ({ id: x.dataset.id, txt: x.innerText }));
+      check("추천: 병 이름·가격(만 원대)·점수가 나옴", first.id && first.txt.includes("만 원대") && first.txt.includes("점"), first.txt.split("\n").join(" "));
+      check("추천: 가격대별 병이 2개 이상", (await page.$$(".pk-row")).length >= 2);
+      await page.click("[data-next]");
+      const second = await page.$eval(".pk-main", (x) => x.dataset.id);
+      check("추천: '다른 병 보기'로 바뀜", second !== first.id);
+      await page.click("[data-share]"); await page.waitForSelector("#shareSheet [data-img]:not([disabled])");
+      await page.click("#shareSheet [data-img]");
+      const img = await page.evaluate(() => window.__shared);
+      check("공유: 카드 이미지가 만들어져 전달됨", img?.files?.[0]?.[0] === "image/jpeg" && img.files[0][1] > 20000, JSON.stringify(img?.files));
+      await page.click("#shareSheet [data-link]");
+      const url = await page.evaluate(() => window.__shared.url);
+      await page.goto(url); await page.reload(); await page.waitForSelector(".pk-main");
+      check("공유: 링크를 열면 같은 병이 나옴", (await page.$eval(".pk-main", (x) => x.dataset.id)) === second);
+      const none = await page.evaluate(() => { const P = window.Pairing; return P.data.foods.filter((f) => !P.pickBottles(P.engine.pair(f.name_ko).results).main).length; });
+      check("추천: 모든 음식에 병이 하나 이상", none === 0, `없는 음식 ${none}`);
+      check("추천·공유: 앱 오류 없음", !errs.length, errs.join(" | "));
+      await ctx.close();
+    });
+
     /* 3. 주요 화면 — 6개 언어 모두 오류 없이 그려짐 */
     for (const lang of ["ko", "ja", "en", "fr", "it", "zh"]) jobs.push(async () => {
       const { ctx, page, errs } = await fresh(browser, { init: `localStorage.setItem("sulsajeon.lang", ${JSON.stringify(JSON.stringify(lang))})` });

@@ -143,6 +143,62 @@
     return PRODUCTS[styleId] || [];
   }
 
+  /* ── v362: 음식 → 실제 병 고르기 ─────────────────
+   * 스타일 순위(엔진 점수)에서 윗자리 스타일을 고른 뒤, 그 스타일의 병 중 정보가 충실하고 구하기 쉬운 값의 병을 앞세운다.
+   * 점수는 스타일 점수 그대로 쓴다(병마다 따로 지어내지 않음). */
+  const SKIP_NAME = /매그넘|하프 ?보틀|magnum|half bottle|\b(375|187|1500|3000) ?ml|미니어처|세트|\bset\b/i;
+  // 스타일을 '짐작'으로 넣은 와인(품종을 몰라 기본값으로 분류)은 추천에서 뺀다
+  const SURE = { merlot: /merlot/i, pinot_grigio: /pinot gri|garganega|vermentino/i, riesling_dry: /riesling/i };
+  let PICKS = null;
+  function pickPool(styleId) {
+    PICKS ||= {};
+    if (PICKS[styleId]) return PICKS[styleId];
+    const raw = productsOf(styleId), n = raw.length || 1, wine = STYLES[styleId]?.type === "wine";
+    return (PICKS[styleId] = raw.map((it, i) => {
+      if (it.user || it.lineup || SKIP_NAME.test(`${it.ko} ${it.en}`)) return null;
+      const g = String(it.ingredients?.[0]?.name || "");
+      if (wine && !g) return null;
+      if (SURE[styleId] && !SURE[styleId].test(g)) return null;
+      const krw = A().krwOf(it); if (!krw) return null;
+      if (styleId === "soju_diluted" && krw > 8000) return null;   // 초록병 소주만
+      const rs = (it.ratings || []).filter((r) => /\d/.test(r.score));
+      const viv = parseFloat(rs.find((r) => r.src === "Vivino")?.score) || 0;
+      const q = (it.tasting ? 2 : 0) + (it.bulk ? 0 : 1) + (rs.length ? 1.2 : 0) + (viv ? Math.max(-0.6, Math.min(1.4, (viv - 3.7) * 2)) : 0) + (1 - i / n);
+      return { it, krw, q };
+    }).filter(Boolean).sort((x, y) => y.q - x.q));
+  }
+  const dayNo = () => Math.floor((Date.now() + 9 * 3600e3) / 864e5);
+  const makerOf = (it) => (it.producer || String(it.en || it.ko).split(" ").slice(0, 2).join(" ")).toLowerCase();
+  const BANDS = [["가볍게", 0, 35000], ["적당하게", 35000, 90000], ["특별한 날", 90000, 400000]];
+  // rows = 엔진 결과(점수순). turn = '다른 병' 누른 횟수, fixed = 공유 링크로 지정된 병
+  function pickBottles(rows, { turn = 0, fixed = "" } = {}) {
+    if (!rows.length) return { main: null, bands: [], count: 0 };
+    const top = rows[0].score;
+    const easy = (t, krw) => (t === "wine" || t === "sake" ? (krw >= 18000 && krw <= 90000 ? 1.2 : krw <= 160000 ? 0 : -4) : krw <= 150000 ? 1 : krw <= 300000 ? -1 : -4);
+    const lead = rows.filter((r) => r.score >= top - 3 && r.beverage.id !== "sake_koshu").slice(0, 5).flatMap((r) =>
+      pickPool(r.beverage.id).slice(0, 30).map((p) => ({ ...p, r, s: p.q + easy(r.beverage.type, p.krw) + (r.score - top) * 0.45 }))).sort((a, b) => b.s - a.s);
+    const list = [], maker = new Set(), per = {};
+    for (const p of lead) {   // 같은 생산자·같은 스타일로만 채우지 않기
+      const m = makerOf(p.it), k = p.r.beverage.id;
+      if (maker.has(m) || (per[k] || 0) >= 4) continue;
+      maker.add(m); per[k] = (per[k] || 0) + 1; list.push(p); if (list.length >= 10) break;
+    }
+    let main = list.length ? list[((dayNo() * 7) % Math.min(5, list.length) + turn) % list.length] : null;
+    if (fixed) {
+      const it = window.LIQUORS.find((x) => x.id === fixed), sid = it && styleOf(it), r = rows.find((x) => x.beverage.id === sid);
+      if (r) main = { it, krw: A().krwOf(it), q: 0, r };
+    }
+    const used = new Set(main ? [makerOf(main.it)] : []), usedStyle = new Set(main ? [main.r.beverage.id] : []);
+    const near = rows.filter((r) => r.score >= top - 8).slice(0, 10);
+    const bands = BANDS.map(([label, lo, hi]) => {
+      const c = near.flatMap((r) => pickPool(r.beverage.id).filter((p) => p.krw >= lo && p.krw < hi && !used.has(makerOf(p.it))).slice(0, 3)
+        .map((p) => ({ ...p, r, label, s: p.q + (r.score - top) * 0.5 - (usedStyle.has(r.beverage.id) ? 1.5 : 0) }))).sort((a, b) => b.s - a.s)[0];
+      if (c) { used.add(makerOf(c.it)); usedStyle.add(c.r.beverage.id); }
+      return c;
+    }).filter(Boolean);
+    return { main, bands, count: list.length };
+  }
+
   /* ── 공통 조각 ───────────────── */
   const A = () => window.SulApp;
   const scoreClass = (s) => (s >= 85 ? "s-great" : s >= 70 ? "s-good" : s >= 55 ? "s-ok" : "s-bad");
@@ -348,11 +404,29 @@ function renderPair() {
     drawCellar(res.food);
     const rows = res.results.filter((r) => filter === "all" || r.beverage.type === filter);
     const coTop = !!(rows[0]?.coTop && rows[1]?.coTop);   // 막걸리 공동 1등 (둘 다 보일 때만)
+    const foodName = res.food.name_ko, fixed = queryParam("b");
+    let turn = 0;
+    const open = A().store.get("pairFull", false);
     $("#presult").innerHTML = `
-      <div class="section-title">${D2 ? "" : "📚 "}주종으로 찾기 <small>${esc(res.food.name_ko)} · ${rows.length}종</small></div>
       ${res.source === "keyword" ? `<p class="hint">등록되지 않은 음식이라 이름으로 맛을 추정했어요. 결과가 대략적일 수 있습니다.</p>` : ""}
       <div class="chips" id="pfilter">${FILTERS.map(([k, v]) => `<button class="chip ${k === filter ? "active" : ""}" data-t="${k}">${v}</button>`).join("")}</div>
-      <div class="list">${rows.map((r, i) => { const co = coTop && i < 2; return styleRow(r, co ? 1 : i + 1, res.food.name_ko, co); }).join("")}</div>`;
+      <div id="ppick"></div>
+      <button type="button" class="btn ghost block" id="pfullBtn" aria-expanded="${open}"></button>
+      <div id="pfull" class="${open ? "" : "hidden"}"><p class="hint">술의 스타일별 점수예요. 누르면 그 스타일의 술을 모두 볼 수 있어요.</p>
+        <div class="list">${rows.map((r, i) => { const co = coTop && i < 2; return styleRow(r, co ? 1 : i + 1, foodName, co); }).join("")}</div></div>`;
+    const drawPick = () => {
+      const p = pickBottles(rows, { turn, fixed: turn ? "" : fixed });
+      const box = $("#ppick");
+      if (!p.main) { box.innerHTML = ""; return; }
+      box.innerHTML = pickHTML(p, res.food);
+      A().bindItems(box);
+      box.querySelector("[data-share]").onclick = () => window.ShareCard.open({ food: foodName, it: p.main.it, style: p.main.r.beverage.name_ko, score: p.main.r.score, reason: p.main.r.reasons.find((x) => x.impact >= 0)?.text });
+      box.querySelector("[data-next]")?.addEventListener("click", () => { turn++; drawPick(); });
+    };
+    drawPick();
+    const fb = $("#pfullBtn"), label = () => { const on = !$("#pfull").classList.contains("hidden"); fb.setAttribute("aria-expanded", on); fb.textContent = on ? "스타일 순위 접기" : `스타일 순위 전체 보기 (${rows.length})`; };
+    label();
+    fb.onclick = () => { $("#pfull").classList.toggle("hidden"); A().store.set("pairFull", !$("#pfull").classList.contains("hidden")); label(); };
     // 결과는 버튼으로 나눠 보기: '내 셀러에서 고르기' / '목록에서 고르기' 중 누른 것만
     const { segTabs, wireSeg } = A();
     const hasCellar = !!$("#pcellar .p-row");
@@ -360,7 +434,7 @@ function renderPair() {
     $("#presult").dataset.paneOf = "pair"; $("#presult").dataset.pane = "list";
     // 술 종류 필터를 누른 뒤에는 목록을 열어 둔다
     // 검색하면 결과를 바로 펼친다: 셀러에 맞는 병이 있으면 '내 셀러에서 찾기', 없으면 '주종으로 찾기'
-    $("#pseg").innerHTML = segTabs("pair", [{ k: "list", label: `${D2 ? "" : "📚 "}주종으로 찾기`, n: rows.length }, { k: "cellar", label: `${D2 ? "" : "🍷 "}내 셀러에서 찾기` }], "list");
+    $("#pseg").innerHTML = segTabs("pair", [{ k: "list", label: "추천" }, { k: "cellar", label: `${D2 ? "" : "🍷 "}내 셀러에서 찾기` }], "list");
     wireSeg(view, () => $("#pseg").scrollIntoView({ block: "start", behavior: "smooth" }));
     // 검색 결과가 화면 아래에 가려지지 않게: 결과 버튼 위치로 바로 내려 준다
     requestAnimationFrame(() => $("#pseg").scrollIntoView({ block: "start" }));
@@ -368,6 +442,29 @@ function renderPair() {
       const b = e.target.closest("[data-t]");
       if (b) go(`#/pair?f=${enc(food)}${b.dataset.t === "all" ? "" : `&t=${enc(b.dataset.t)}`}`);
     };
+  }
+  /* ── v362: '오늘은 이 한 병' 카드 + 가격대별 병 ───────────────── */
+  function pickHTML(p, food) {
+    const { esc, nameOf, altNames, priceShort, priceTag } = A(), m = p.main, b = m.r.beverage, it = m.it;
+    const alt = altNames(it).split(" · ")[0] || "";
+    const row = (x) => `<button class="item pk-row" data-id="${esc(x.it.id)}">
+        <span class="dot cat-${esc(x.it.cat)}">${window.bottle(x.it.cat)}${A().labelThumb(x.it)}</span>
+        <span class="meta"><div class="pk-band">${esc(x.label)}</div><div class="name">${esc(nameOf(x.it))}</div>
+          <div class="sub"><span>${esc(x.r.beverage.name_ko)}</span> · <span>궁합</span> ${x.r.score}</div></span>
+        <div class="score est"><b>${esc(priceShort(x.it))}</b>${priceTag(x.it)}</div></button>`;
+    return `<section class="pk cat-text-${catOf(b)}">
+        <div class="pk-eb">오늘은 이 한 병</div>
+        <button type="button" class="item pk-main" data-id="${esc(it.id)}">
+          <span class="lt lt-${esc(it.cat)} pk-btl">${window.bottle(it.cat)}</span>
+          <span class="pk-t"><b class="pk-name">${esc(nameOf(it))}</b>${alt ? `<small>${esc(alt)}</small>` : ""}
+            <span class="pk-meta"><span>${esc(b.name_ko)}</span>${it.country ? `<span>${esc(it.country)}</span>` : ""}</span>
+            <span class="pk-price"><b>${esc(priceShort(it))}</b> <small>${priceTag(it)}</small></span></span>
+          <span class="p-score ${scoreClass(m.r.score)}"><b>${m.r.score}</b>점</span></button>
+        ${reasonsHtml(m.r.reasons, 2)}
+        <div class="pk-acts">${p.count > 1 ? `<button type="button" class="btn ghost" data-next>다른 병 보기</button>` : ""}<button type="button" class="btn" data-share>공유하기</button></div>
+      </section>
+      ${p.bands.length ? `<div class="section-title">가격대로 고르기</div><div class="list">${p.bands.map(row).join("")}</div>` : ""}
+      <p class="hint">궁합 점수는 술의 스타일로 계산해요. 같은 스타일의 병은 점수가 같아요.</p>`;
   }
   /* ── 내 셀러에서 고르기 ───────────────── */
   function drawCellar(food) {
@@ -508,5 +605,5 @@ function renderPair() {
     </div>`;
   }
 
-  window.Pairing = { renderPair, renderStyle, foodsPanel, styleOf, engine, cellarSearch, catPickerHTML, wireCatBubbles, cellarFoodPool, data: DATA, cuisines: CUISINES };
+  window.Pairing = { pickBottles, renderPair, renderStyle, foodsPanel, styleOf, engine, cellarSearch, catPickerHTML, wireCatBubbles, cellarFoodPool, data: DATA, cuisines: CUISINES };
 })();

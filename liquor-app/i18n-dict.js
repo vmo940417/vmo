@@ -3570,3 +3570,32 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
     U(`현지에서 살 때 · ${ko} 기준`, `現地で買う場合 · ${ja}`, `Bought locally · ${en}`, `Acheté sur place · ${fr}`, `Acquistato sul posto · ${it}`, `当地购买 · ${zh}`);
   U("실제 판매가는 위 사이트에서 확인하세요.", "実際の販売価格は上のサイトで確認してください。", "Check the sites above for actual prices.", "Vérifiez les prix réels sur les sites ci-dessus.", "Verifica i prezzi reali sui siti qui sopra.", "实际售价请在上方网站确认。");
 })();
+
+/* v362: 음식 → 실제 병 추천 */
+(() => {
+  const X = window.I18N_X;
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  const P = (re, ja, en, fr, it, zh) => { X.pat.push([re, ja, en]); for (const [l, v] of [["fr", fr], ["it", it], ["zh", zh]]) ((X.pml ||= {})[l] ||= {})[re.source] = v; };
+  U("추천", "おすすめ", "Picks", "Sélection", "Consigli", "推荐");
+  U("오늘은 이 한 병", "今日はこの一本", "Tonight’s bottle", "La bouteille du soir", "La bottiglia di stasera", "今晚就喝这一瓶");
+  U("다른 병 보기", "別のボトルを見る", "Show another", "Une autre", "Un’altra", "换一瓶");
+  U("가격대로 고르기", "価格帯で選ぶ", "Pick by budget", "Choisir par budget", "Scegli per budget", "按价位挑选");
+  U("가볍게", "気軽に", "Everyday", "Au quotidien", "Ogni giorno", "日常");
+  U("적당하게", "ほどよく", "Mid-range", "Milieu de gamme", "Fascia media", "适中");
+  U("특별한 날", "特別な日に", "Special occasion", "Grande occasion", "Occasione speciale", "特别的日子");
+  U("궁합", "相性", "Match", "Accord", "Abbinamento", "契合度");
+  U("궁합 점수는 술의 스타일로 계산해요. 같은 스타일의 병은 점수가 같아요.", "相性スコアはお酒のスタイルで計算します。同じスタイルのボトルは同じ点数です。", "Match scores are based on the drink’s style, so bottles of the same style score the same.", "Le score dépend du style : les bouteilles d’un même style ont le même score.", "Il punteggio dipende dallo stile: bottiglie dello stesso stile hanno lo stesso punteggio.", "契合度按酒的风格计算,同一风格的酒分数相同。");
+  U("술의 스타일별 점수예요. 누르면 그 스타일의 술을 모두 볼 수 있어요.", "スタイル別の点数です。タップするとそのスタイルのお酒をすべて見られます。", "Scores by style. Tap one to see every drink of that style.", "Scores par style. Touchez pour voir toutes les boissons du style.", "Punteggi per stile. Tocca per vedere tutte le bevande di quello stile.", "按风格显示的分数。点按可查看该风格的所有酒。");
+  U("스타일 순위 접기", "スタイル順位を閉じる", "Hide style ranking", "Masquer le classement", "Nascondi classifica", "收起风格排名");
+  U("공유하기", "共有する", "Share", "Partager", "Condividi", "分享");
+  U("이 조합 공유하기", "この組み合わせを共有", "Share this pairing", "Partager cet accord", "Condividi l’abbinamento", "分享这个搭配");
+  U("카드 이미지 보내기", "カード画像を送る", "Send card image", "Envoyer l’image", "Invia l’immagine", "发送卡片图片");
+  U("링크 보내기", "リンクを送る", "Send link", "Envoyer le lien", "Invia il link", "发送链接");
+  U("링크를 열면 같은 추천이 그대로 나와요", "リンクを開くと同じおすすめが表示されます", "The link opens this same pick", "Le lien ouvre la même suggestion", "Il link apre lo stesso consiglio", "打开链接会显示同样的推荐");
+  U("링크를 복사했어요. 대화창에 붙여 넣어 주세요", "リンクをコピーしました。チャットに貼り付けてください", "Link copied. Paste it in your chat", "Lien copié. Collez-le dans la discussion", "Link copiato. Incollalo nella chat", "链接已复制,请粘贴到聊天中");
+  U("이 링크를 복사해 주세요", "このリンクをコピーしてください", "Copy this link", "Copiez ce lien", "Copia questo link", "请复制此链接");
+  U("이미지를 저장했어요", "画像を保存しました", "Image saved", "Image enregistrée", "Immagine salvata", "图片已保存");
+  U("그림을 만들지 못했어요. 링크로 보내 주세요.", "画像を作成できませんでした。リンクで送ってください。", "Couldn’t create the image. Please send the link.", "Image impossible à créer. Envoyez le lien.", "Impossibile creare l’immagine. Invia il link.", "无法生成图片,请发送链接。");
+  U("닫기", "閉じる", "Close", "Fermer", "Chiudi", "关闭");
+  P(/^스타일 순위 전체 보기 \((\d+)\)$/, "スタイル順位をすべて見る ($1)", "See full style ranking ($1)", "Voir tout le classement ($1)", "Vedi tutta la classifica ($1)", "查看全部风格排名 ($1)");
+})();

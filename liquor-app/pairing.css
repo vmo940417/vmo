@@ -118,3 +118,26 @@ a.item { text-decoration: none; }
 .p-pr small { color: var(--muted); font-size: calc(12px * var(--fs)); }
 /* v291: 막걸리 공동 1등 표시 */
 .p-co { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; font-size: calc(10.5px * var(--fs)); font-weight: 700; vertical-align: 2px; color: var(--accent, #2f6b48); background: color-mix(in srgb, var(--accent, #2f6b48) 12%, transparent); }
+
+/* v362: 오늘은 이 한 병 */
+.pk { background: var(--paper); border-radius: 22px; padding: 16px; margin: 4px 0 6px; box-shadow: var(--shadow); }
+.pk-eb { font-size: calc(13px * var(--fs)); font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+.item.pk-main { display: flex; align-items: center; gap: 14px; width: 100%; padding: 0; margin: 0; background: none; border: 0; box-shadow: none; text-align: left; }
+.lt.pk-btl { width: 64px; height: 88px; border-radius: 10px 10px 16px 16px; }
+.lt.pk-btl .btl { width: 44px; height: 58px; }
+#presult { background: none !important; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.pk-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pk-name { font-size: calc(19px * var(--fs)); line-height: 1.3; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.pk-t > small { color: var(--muted); font-size: calc(12px * var(--fs)); }
+.pk-meta { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
+.pk-meta span { font-size: calc(12px * var(--fs)); color: var(--ink-2); background: var(--chip); border-radius: 99px; padding: 2px 9px; }
+.pk-price { margin-top: 4px; color: var(--ink); }
+.pk-price b { font-size: calc(15px * var(--fs)); }
+.pk-price small { color: var(--muted); font-size: calc(12px * var(--fs)); }
+.pk .p-reasons { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.pk-acts { display: flex; gap: 8px; margin-top: 14px; }
+.pk-acts .btn { flex: 1; margin: 0; }
+.pk-band { font-size: calc(11px * var(--fs)); font-weight: 700; color: var(--accent); }
+#pfullBtn { margin-top: 12px; }
+.sc-prev { display: grid; place-items: center; min-height: 200px; margin: 4px 0 14px; }
+.sc-prev img { max-width: 100%; max-height: 46vh; border-radius: 16px; box-shadow: var(--shadow); }
