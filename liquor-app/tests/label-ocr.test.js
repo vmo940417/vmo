@@ -52,5 +52,11 @@ for (const [text, want] of LOOSE) {
   if (!ok) fail++;
   console.log(ok ? "ok  " : "FAIL", "후보", JSON.stringify(text.split("\n")[0]), "→", got.slice(0, 3).join(" | ") || "없음");
 }
-console.log(fail ? `${fail}건 실패` : `${CASES.length + LOOSE.length}건 모두 통과`);
+// 사진 화면은 confident 만 보여 준다: 위 라벨은 그대로 찾고, 병 사진에서 실제로 나온 잡음에는 아무것도 내지 않아야 한다
+const NOISE = ["Ires 튜개틀제 네이 복기 흘리 수스노", "17H\nMeurs\n개\n|\n11606", "L7h Tate Hleu ンテと 2000 做[Pt QT NS"];
+for (const [text, want] of [...CASES, ...NOISE.map((n) => [n, null])]) {
+  const got = window.LabelOCR.confident(text).map((r) => r.it.en), ok = want ? [].concat(want).includes(got[0]) : !got.length;
+  if (!ok) { fail++; console.log("FAIL 확실한 것만", JSON.stringify(text.split("\n")[0]), "→", got.join(" | ") || "없음"); }
+}
+console.log(fail ? `${fail}건 실패` : `${CASES.length * 2 + LOOSE.length + NOISE.length}건 모두 통과`);
 process.exit(fail ? 1 : 0);

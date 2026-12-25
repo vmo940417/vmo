@@ -901,7 +901,7 @@ export function setupCellar(ctx) {
         const im = el.querySelector("#bPh"); im.src = b.photo; im.classList.remove("hidden"); el.querySelector("#bPhoto").textContent = "📷 사진 바꾸기";
         small = await shrink(f, 1024);
       } catch { toast("사진을 열 수 없어요"); return; }
-      if (!A.geminiKey()) { res.innerHTML = `<p class="hint" style="margin:6px 2px">라벨 사진을 넣었어요. 설정 › 사진 검색 AI에 <b>Gemini 키</b>를 넣으면 사진만으로 와인을 찾아 드려요.</p>`; return; }
+      if (!A.geminiKey()) { res.innerHTML = `<p class="hint" style="margin:6px 2px">라벨 사진을 넣었어요. 술 이름은 검색해서 골라 주세요.</p>`; return; }
       const t0 = Date.now(), msg = (m) => { res.innerHTML = `<div class="ocr-status"><span class="ocr-spin"></span><span>${m} ${Math.round((Date.now() - t0) / 1000)}초</span></div>`; };
       let stage = "AI가 라벨을 읽는 중…"; msg(stage); const tick = setInterval(() => (el.isConnected ? msg(stage) : clearInterval(tick)), 1000);
       A.geminiIdentify.onSearch = () => { stage = "구글 검색으로 한 번 더 찾는 중…"; msg(stage); };

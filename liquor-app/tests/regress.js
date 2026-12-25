@@ -179,11 +179,29 @@ async function main() {
       await page.setInputFiles("#camInput", shot);
       const first = await page.waitForSelector("#lensSheet .ocr-list .item .name, #lensSheet .ocr-list .item", { timeout: 60000 }).then((x) => x.innerText()).catch(() => "");
       check("사진 검색: 라벨 글자를 읽어 후보를 보여 줌", /클라우디 베이 소비뇽 블랑/.test(first), first.replace(/\n+/g, " ").slice(0, 60));
+      check("사진 검색: Gemini 키 안내가 안 보임", !/Gemini/i.test(await page.innerText("#lensSheet")));
       check("사진 검색: 렌즈로 저절로 넘어가지 않음", !hit && !!(await page.$("#lensSheet")));
       await page.evaluate(() => { window.__shared = null; navigator.canShare = () => true; navigator.share = async (d) => { window.__shared = { n: d.files?.length, type: d.files?.[0]?.type }; }; });
       await page.click('#lensSheet [data-a="lens"]'); await sleep(2000);
       const shared = await page.evaluate(() => window.__shared);
       check("사진 검색: 구글 렌즈 열기 → 사진을 공유 창으로 (렌즈 직접 업로드 없음 — 403)", shared?.n === 1 && /^image\//.test(shared.type) && !hit, JSON.stringify({ shared, hit }));
+      // 못 읽는 사진 → 엉뚱한 목록 대신 렌즈 안내
+      const blur = await ctx.newPage(); await blur.setViewportSize({ width: 700, height: 700 });
+      await blur.setContent(`<body style="margin:0;height:700px;background:repeating-linear-gradient(45deg,#777 0 40px,#eee 40px 80px)">`);
+      await blur.screenshot({ path: shot, type: "jpeg" }); await blur.close();
+      await page.evaluate(() => { document.querySelector("#lensSheet")?.remove(); document.querySelector("#camInput").value = ""; });   // 앱의 openCamera 처럼 비우고
+      await page.setInputFiles("#camInput", shot);
+      const miss = await page.waitForSelector("#lensSheet .ocr-box .ocr-h", { timeout: 30000 }).then((x) => x.innerText()).catch(async (e) => "X " + e.message.split("\n")[0] + " / " + (await page.evaluate(() => (document.querySelector("#lensSheet")?.innerText || "시트 없음") + location.hash).catch(() => "")).replace(/\n+/g, " ").slice(0, 150));
+      check("사진 검색: 못 읽으면 후보 목록 없이 구글 렌즈로", /찾지 못했어요/.test(miss) && !(await page.$("#lensSheet .ocr-list")), miss);
+      await page.evaluate(() => document.querySelector("#lensSheet")?.remove());
+      // Gemini 설정은 숨김, 앱 버전 7번 누르면 나타남
+      await page.goto(BASE + "#/settings"); await sleep(800);
+      const ai = () => page.evaluate(() => !!document.querySelector('.set-row[data-sp^="사진 검색 AI"]'));
+      const before = await ai();
+      await page.click('.set-row[data-sp="데이터"]'); await sleep(400);
+      await page.evaluate(() => { for (let i = 0; i < 7; i++) document.querySelector("#appVer").click(); }); await sleep(500);
+      const after = await ai();
+      check("설정: Gemini 칸은 숨김, 앱 버전 7번 눌러야 나타남", !before && after, JSON.stringify({ before, after }));
       fs.rmSync(shot, { force: true });
     }
 

@@ -157,6 +157,25 @@
     return out.filter((r) => r.score >= top * 0.35).slice(0, limit);   // 1위와 너무 먼 후보는 뺀다
   }
 
+  /** 사진에서 읽은 글자로 '이 술'이라고 말해도 되는 것만. 병 사진에서는 잡음 글자가 많이 나와서 match 보다 엄격하다:
+   *  이름의 절반 이상이 라벨에 있고, 브랜드 글자가 충분히(6자↑) 거의 그대로 읽혀야 한다. 아니면 빈 목록 → 구글 렌즈로 안내 */
+  function confident(text, limit = 5) {
+    const found = match(text, window.LIQUORS, limit); if (!found.length) return [];
+    const { items, idf } = INDEX, byId = (INDEX.byId ||= new Map(items.map((x) => [x.it.id, x])));
+    const latin = [...new Set(latinTokens(text))], hangul = new Set(hangulTokens(text)), han = cjk(text), hanBi = bigrams(han);
+    const read = (t) => latin.some((o) => o === t || (t.length >= 6 && lev(o, t, 1) <= 1));
+    return found.filter(({ it }) => {
+      const x = byId.get(it.id);
+      if (x.han.some((h) => { const hb = bigrams(h); let c = 0; hb.forEach((b) => hanBi.has(b) && c++); return (h.length >= 3 && han.includes(h)) || (c >= 3 && c / hb.size >= 0.6); })) return true;
+      const ko = x.hangul.filter((t) => hangul.has(t)).join("").length;
+      const names = [...new Set([...x.nameLatin, ...x.aliasLatin])].filter(read);
+      if (ko >= 3 || (ko >= 2 && names.length)) return true;
+      const total = x.nameLatin.reduce((s, t) => s + idf(t), 0), got = x.nameLatin.filter(read).reduce((s, t) => s + idf(t), 0);
+      const brand = [...new Set([...names, ...x.prodLatin.filter(read)])].filter((t) => !GRAPES.has(t) && idf(t) > 3).join("").length;
+      return brand >= 6 && total > 0 && got / total >= 0.5;
+    });
+  }
+
   /** 고를 후보: 확실한 것 먼저, 모자라면 비슷한 이름으로 채워 최대 limit 개 */
   function candidates(text, limit = 8) {
     const sure = match(text, window.LIQUORS, limit);
@@ -235,8 +254,8 @@
   const STAGE = { "loading tesseract core": "글자 인식 엔진 준비 중", "initializing tesseract": "엔진 시작 중", "loading language traineddata": "언어 데이터 받는 중",
     "initializing api": "언어 준비 중", "recognizing text": "라벨 글자 읽는 중" };
 
-  /** 카메라 시트의 상자(box)에 라벨 읽기 → 후보 목록을 그린다. onText(검색어)는 읽은 글자를 입력칸에 넣는 데 쓴다 */
-  function attach(box, shot, { onText } = {}) {
+  /** 카메라 시트의 상자(box)에 라벨 읽기 → 후보 목록을 그린다. 확실한 술이 있을 때만 목록을 그리고, onResult(찾음?)로 알린다 */
+  function attach(box, shot, { onResult } = {}) {
     const close = () => box.closest(".sheet-wrap")?.remove();
     const job = box._job = {};   // 읽는 동안 렌즈에서 복사한 이름을 먼저 보여 줬거나 시트를 닫았으면 이 결과로 덮어쓰지 않는다
     const stale = () => box._job !== job || !box.isConnected;
@@ -259,25 +278,32 @@
         if (!stale()) show(text);
       } catch (e) {
         if (stale()) return;
+        onResult?.(false);
         box.innerHTML = `<p class="hint ocr-note">라벨을 읽지 못했어요 (${esc(e.message || e)}). 이름을 직접 넣어 찾아보세요.</p>`;
       }
     }
-    const show = (text) => render(box, text, { onText });
+    const show = (text) => {
+      const list = confident(text);
+      onResult?.(list.length > 0);
+      if (list.length) return render(box, text, { list });
+      box._job = null; window.LabelOCR.lastText = text;   // 애매하면 엉뚱한 목록 대신 구글 렌즈로
+      box.innerHTML = `<div class="ocr-h">라벨 글자만으로는 찾지 못했어요</div>
+        <p class="hint ocr-note" style="text-align:left">구글 렌즈는 병과 라벨 모양까지 보고 찾아요.</p>`;
+    };
     run();
   }
 
   /** 글자(라벨 읽기·구글 렌즈에서 복사한 이름) → 수록된 술 후보를 상자에 그린다 */
-  function render(box, text, { onText, lens } = {}) {
+  function render(box, text, { onText, lens, list = candidates(text) } = {}) {
     const close = () => box.closest(".sheet-wrap")?.remove();
     box._job = null;
     window.LabelOCR.lastText = text;   // 마지막으로 읽은 글자 (문제 확인용)
-    const list = candidates(text);
     const sure = list.filter((r) => !r.loose).length;
     if (lens) onText?.(String(text).replace(/\s+/g, " ").trim().slice(0, 80));
     else if (readable(text)) onText?.(queryFrom(text));
     const { itemRow, go } = window.SulApp;
     box.innerHTML = list.length
-      ? `<div class="ocr-h">${sure ? "이 술인가요?" : "비슷한 이름의 술"} <small>${list.length}건 · 눌러서 고르세요</small></div>
+      ? `<div class="ocr-h">${sure ? "이 술인가요?" : "비슷한 이름의 술"} <small>눌러서 고르세요</small></div>
          ${sure || lens ? "" : `<p class="hint ocr-note" style="text-align:left">라벨 글자가 흐릿해 정확하지 않을 수 있어요.</p>`}
          <div class="list ocr-list">${list.map((r) => itemRow(r.it)).join("")}</div>`
       : lens ? `<div class="ocr-h">수록된 술에서 찾지 못했어요</div>
@@ -288,5 +314,5 @@
     box.querySelectorAll(".item[data-id]").forEach((el) => (el.onclick = () => { close(); go(`#/item/${encodeURIComponent(el.dataset.id)}/overview`); }));
   }
 
-  window.LabelOCR = { attach, render, match, loose, candidates, queryFrom };
+  window.LabelOCR = { attach, render, match, loose, candidates, confident, queryFrom };
 })();

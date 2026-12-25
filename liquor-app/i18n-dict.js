@@ -3537,3 +3537,21 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   U("렌즈가 안 열리거나 오류가 나면 ·", "レンズが開かない・エラーの場合 ·", "If Lens doesn’t open or shows an error ·", "Si Lens ne s’ouvre pas ou affiche une erreur ·", "Se Lens non si apre o dà errore ·", "如果智能镜头打不开或报错 ·");
   U("공유 창으로 보내기", "共有画面で送る", "Send via share sheet", "Envoyer via le menu de partage", "Invia dal menu di condivisione", "通过分享窗口发送");
 })();
+
+/* v360: 사진 검색 정리 — 확실할 때만 후보, Gemini 설정 숨김 */
+(() => {
+  const X = window.I18N_X;
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("이 술인가요?", "このお酒ですか?", "Is it this one?", "Est-ce celle-ci ?", "È questa?", "是这款酒吗？");
+  U("비슷한 이름의 술", "似た名前のお酒", "Similar names", "Noms similaires", "Nomi simili", "名称相近的酒");
+  U("눌러서 고르세요", "タップして選択", "Tap to choose", "Touchez pour choisir", "Tocca per scegliere", "点击选择");
+  U("다시 찍기", "撮り直す", "Retake", "Reprendre", "Rifai la foto", "重新拍摄");
+  U("찾기", "検索", "Search", "Chercher", "Cerca", "查找");
+  U("라벨 글자만으로는 찾지 못했어요", "ラベルの文字だけでは見つかりませんでした", "Couldn’t find it from the label text", "Introuvable à partir du texte de l’étiquette", "Non trovato dal testo dell’etichetta", "仅凭标签文字没有找到");
+  U("구글 렌즈는 병과 라벨 모양까지 보고 찾아요.", "Googleレンズはボトルやラベルの形も見て探します。", "Google Lens also looks at the bottle and label design.", "Google Lens tient aussi compte de la bouteille et du dessin de l’étiquette.", "Google Lens guarda anche la bottiglia e il disegno dell’etichetta.", "Google 智能镜头还会根据酒瓶和标签外观查找。");
+  U("사진으로 찾기", "写真で探す", "Photo search", "Recherche par photo", "Ricerca per foto", "拍照查找");
+  U("라벨 글자로 알아낸 술을 바로 보여 줘요. 못 찾으면 구글 렌즈 열기", "ラベルの文字で分かったお酒をすぐ表示。見つからなければ「Googleレンズを開く」", "Shows the drink when the label text is clear. If not, tap Open Google Lens", "Affiche la boisson si l’étiquette est lisible. Sinon, touchez « Ouvrir Google Lens »", "Mostra la bevanda se l’etichetta è leggibile. Altrimenti tocca «Apri Google Lens»", "标签文字清晰时直接显示该酒；找不到时点击“打开 Google 智能镜头”");
+  U("술 이름을 검색해 고르고 빈티지·병수를 적어요. ① 라벨 사진도 넣을 수 있어요", "お酒の名前を検索して選び、ヴィンテージと本数を入力。① ラベル写真も追加できます", "Search and pick the drink, then enter vintage and bottles. ① You can add a label photo too", "Cherchez et choisissez la boisson, puis indiquez millésime et quantité. ① Photo d’étiquette possible", "Cerca e scegli la bevanda, poi indica annata e bottiglie. ① Puoi aggiungere una foto", "搜索并选择酒名，填写年份和瓶数。① 也可添加标签照片");
+  U("언어·화면 스타일·아이콘 배지·데이터(백업·복원)", "言語・画面スタイル・アイコンバッジ・データ（バックアップ・復元）", "Language · display style · icon badge · data (backup & restore)", "Langue · style d’écran · badge d’icône · données (sauvegarde et restauration)", "Lingua · stile · badge icona · dati (backup e ripristino)", "语言·界面风格·图标角标·数据（备份与恢复）");
+  U("라벨 사진을 넣었어요. 술 이름은 검색해서 골라 주세요.", "ラベル写真を追加しました。お酒の名前は検索して選んでください。", "Label photo added. Search for the drink name to pick it.", "Photo ajoutée. Cherchez le nom de la boisson pour la choisir.", "Foto aggiunta. Cerca il nome della bevanda per sceglierla.", "已添加标签照片。请搜索并选择酒名。");
+})();

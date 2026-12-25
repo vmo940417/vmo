@@ -414,6 +414,8 @@ async function shareToLens(shot, auto) {   // auto: 찍자마자 자동으로 �
 /* ───────── v293: 사진 → Gemini(구글 AI)가 라벨을 읽어 술 이름을 바로 알려 줌 ─────────
  * 키는 사용자가 구글 AI Studio에서 받아 설정에 넣는다 (휴대폰 안 localStorage에만 저장, 이 앱 서버는 없음).
  * 모델은 'gemini-flash-latest' 별칭(새 모델이 나오면 자동으로 따라감) → 안 되면 고정 이름으로 한 번 더 */
+// v360: Gemini 키 칸은 일반 사용자에게 숨긴다. 설정 › 데이터의 '앱 버전'을 7번 누르면 나타남(다시 7번 = 숨김). 키가 이미 있으면 항상 보임
+const showAI = () => !!geminiKey() || store.get("aiMenu", false) === true;
 const geminiKey = () => String(store.get("gemini", "") || "").trim();
 const GEMINI_MODELS = ["gemini-flash-latest", "gemini-3.8-flash"];
 // v297: 두 모델에 동시에 묻고 먼저 온 답을 쓴다 — 가벼운 모델(Flash-Lite)은 보통 몇 초 안에 답함
@@ -550,7 +552,7 @@ function showLensSheet(shot, { ai } = {}) {
       <div class="lens-alt ${ai ? "hidden" : ""}">
       <div class="ocr-h">${ai ? "구글 렌즈로 찾기" : "찾는 술이 없나요? 구글 렌즈로 찾기"}</div>
       <ol class="lens-steps">
-        <li>구글 렌즈 열기 › 공유 창에서 <b>Google (이미지 검색)</b>을 고르면 렌즈가 이 사진으로 검색해요</li>
+        <li>구글 렌즈 열기 › 공유 창에서 Google (이미지 검색)을 고르면 렌즈가 이 사진으로 검색해요</li>
         <li>렌즈 결과에서 술 이름을 길게 눌러 복사하거나 오늘술상으로 공유</li>
         <li>복사했다면 이 앱으로 돌아와 붙여넣고 찾기</li>
       </ol>
@@ -561,17 +563,15 @@ function showLensSheet(shot, { ai } = {}) {
       </div>
       <form class="lens-name" id="lensName" autocomplete="off">
         <label for="lensQ">이름으로 찾기</label>
-        <div class="lens-name-row"><input id="lensQ" type="search" enterkeyhint="search" placeholder="예) Meursault Les Grands Charrons" /><button class="btn" type="submit">찾기</button></div>
+        <div class="lens-name-row"><input id="lensQ" type="search" enterkeyhint="search" placeholder="Meursault Les Grands Charrons" /><button class="btn" type="submit">찾기</button></div>
       </form>
       <div class="linkbtns">
         ${ai ? `<button class="btn ghost" type="button" data-a="showlens">구글 렌즈로 찾기</button>` : ""}
         <button class="btn ghost" type="button" data-a="retake">다시 찍기</button>
       </div>
-      ${ai ? "" : `<p class="hint ai-tip">설정에 <b>Gemini 키</b>를 넣으면 사진만 찍어도 이름을 바로 찾아요 · <a href="#/settings" data-a="toset">설정하기</a></p>`}
     </div>`;
   document.body.appendChild(el);
   const box = el.querySelector(".ocr-box"), q = el.querySelector("#lensQ");
-  el.querySelector("[data-a=toset]")?.addEventListener("click", () => el.remove());
   let sent = false, last = "";
   const close = () => { el.remove(); document.removeEventListener("visibilitychange", onBack); };
   const show = (text) => {
@@ -600,7 +600,7 @@ function showLensSheet(shot, { ai } = {}) {
   };
   new MutationObserver((_, o) => { if (!document.body.contains(el)) { document.removeEventListener("visibilitychange", onBack); o.disconnect(); } }).observe(document.body, { childList: true });
   if (ai) drawAI(box, shot, (v) => { if (!q.value) q.value = v; });
-  else window.LabelOCR?.attach(box, shot, { onText: (v) => { if (!q.value) q.value = v; } });   // 라벨 글자부터 읽는다 (앱을 떠나지 않음)
+  else window.LabelOCR?.attach(box, shot, { onResult: (ok) => { const h = el.querySelector(".lens-alt .ocr-h"); if (h) h.textContent = t(ok ? "찾는 술이 없나요? 구글 렌즈로 찾기" : "구글 렌즈로 찾기"); if (!ok) el.querySelector(".lens-main")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); } });   // 라벨 글자부터 읽는다 (앱을 떠나지 않음)
 }
 
 /* ───────── 외부 링크 ─────────
@@ -2003,6 +2003,21 @@ function settingsTips(reopen) {
   view.prepend(list);
   [...list.children].find((r) => r.__open)?.__open();   // 같은 흐름에서 바로 다시 열어야 '뒤로' 기록이 흔들리지 않음
 }
+function aiPanelHTML() {
+  return `<div class="panel" id="aiPanel">
+      <h3>사진 검색 AI (Gemini)</h3>
+      <p class="hint" style="margin-top:0">키를 넣어 두면 <b>사진만 찍어도</b> 구글 AI가 라벨(필기체 포함)을 읽어 술 이름을 바로 알려 줘요. 키는 이 휴대폰에만 저장돼요.</p>
+      <div class="gem-state ${geminiKey() ? "on" : ""}">${geminiKey() ? `✓ 키 등록됨 (…${esc(geminiKey().slice(-4))})` : "키가 없어요 — 지금은 라벨 글자를 읽거나 구글 렌즈로 찾아요"}</div>
+      <div class="lens-name-row" style="margin-top:10px"><input id="gemKey" type="password" autocomplete="off" placeholder="AI Studio에서 복사한 키 붙여넣기" /><button class="btn" id="gemSave">저장</button></div>
+      ${geminiKey() ? `<div class="linkbtns"><button class="btn ghost" id="gemTest">키 확인하기</button><button class="btn ghost" id="gemDel">키 지우기</button></div>` : ""}
+      <ol class="lens-steps">
+        <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><b>구글 AI Studio 키 페이지</b></a> 열기 (구글 계정 로그인)</li>
+        <li><b>API 키 만들기</b>(Create API key) 누르기</li>
+        <li>만들어진 키를 복사해 위 칸에 붙여넣고 <b>저장</b></li>
+      </ol>
+      <p class="hint" style="margin:0">무료 사용량 안에서는 요금이 나오지 않아요 (결제 정보를 등록하지 않으면 유료로 넘어가지 않음). 사진은 인식에만 쓰여 구글로 전송돼요.</p>
+    </div>`;
+}
 function renderSettings() {
   const reopen = TIP?.isConnected ? SET_OPEN : new URLSearchParams(location.hash.split("?")[1] || "").get("open");   // v306: 셀러에서 설정 › 데이터로 바로   // v296: 말풍선 안에서 고르면 화면을 다시 그리므로, 같은 말풍선을 다시 연다
   setChrome("settings", "설정");
@@ -2026,30 +2041,18 @@ function renderSettings() {
       <div class="chips" id="fsize" style="margin:0;padding:0">${[[0.67, "아주 작게"], [0.8, "작게"], [1, "보통"], [1.12, "크게"], [1.25, "아주 크게"]].map(([k, v]) => `<button class="chip ${store.get("fs", 0.8) === k ? "active" : ""}" data-fs="${k}">${v}</button>`).join("")}</div>
       <p class="hint" style="margin:12px 0 0">고르는 즉시 앱 전체에 적용돼요. 와인·사케 등 술 종류별 색은 구분을 위해 그대로 둡니다.</p>
     </div>
-    <div class="panel" id="aiPanel">
-      <h3>사진 검색 AI (Gemini)</h3>
-      <p class="hint" style="margin-top:0">키를 넣어 두면 <b>사진만 찍어도</b> 구글 AI가 라벨(필기체 포함)을 읽어 술 이름을 바로 알려 줘요. 키는 이 휴대폰에만 저장돼요.</p>
-      <div class="gem-state ${geminiKey() ? "on" : ""}">${geminiKey() ? `✓ 키 등록됨 (…${esc(geminiKey().slice(-4))})` : "키가 없어요 — 지금은 라벨 글자를 읽거나 구글 렌즈로 찾아요"}</div>
-      <div class="lens-name-row" style="margin-top:10px"><input id="gemKey" type="password" autocomplete="off" placeholder="AI Studio에서 복사한 키 붙여넣기" /><button class="btn" id="gemSave">저장</button></div>
-      ${geminiKey() ? `<div class="linkbtns"><button class="btn ghost" id="gemTest">키 확인하기</button><button class="btn ghost" id="gemDel">키 지우기</button></div>` : ""}
-      <ol class="lens-steps">
-        <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><b>구글 AI Studio 키 페이지</b></a> 열기 (구글 계정 로그인)</li>
-        <li><b>API 키 만들기</b>(Create API key) 누르기</li>
-        <li>만들어진 키를 복사해 위 칸에 붙여넣고 <b>저장</b></li>
-      </ol>
-      <p class="hint" style="margin:0">무료 사용량 안에서는 요금이 나오지 않아요 (결제 정보를 등록하지 않으면 유료로 넘어가지 않음). 사진은 인식에만 쓰여 구글로 전송돼요.</p>
-    </div>
+    ${showAI() ? aiPanelHTML() : ""}
     ${badgePanelHTML()}
     <div class="panel">
       <h3>데이터</h3>
-      <p class="hint" style="margin-top:0">앱 버전 ${APP_VERSION} · 수록 ${DB.length.toLocaleString()}종 · 내가 수정한 술 ${nEdit}건 · 내가 저장한 술 ${nUser}건 · <a href="privacy.html">개인정보처리방침</a></p>
+      <p class="hint" style="margin-top:0"><span id="appVer">앱 버전 ${APP_VERSION}</span> · 수록 ${DB.length.toLocaleString()}종 · 내가 수정한 술 ${nEdit}건 · 내가 저장한 술 ${nUser}건 · <a href="privacy.html">개인정보처리방침</a></p>
       <div class="setlab" style="margin-top:4px">백업 · 복원</div>
       <p class="hint" style="margin-top:0">셀러·시음 기록·내가 고친 술·저장한 술·최근 기록·화면 설정이 모두 <b>이 휴대폰에만</b> 저장돼요. 폰을 바꾸거나 앱을 다시 설치하기 전에 백업 파일을 저장해 두세요.${(() => { const b = CELLAR.backupStats?.(); return b ? ` <br>지금: 셀러 ${b.bottles}종 · 시음 기록 ${b.log}회` : ""; })()}</p>
       <button class="btn block" id="bkSave">전체 백업 파일 저장</button>
       <button class="btn ghost block" id="bkLoad" style="margin-top:8px">백업 파일 불러오기</button>
       <button class="btn ghost block" id="bkCsv" style="margin-top:8px">셀러 목록 엑셀(CSV)로 저장</button>
       <input type="file" id="bkFile" accept="application/json,.json" class="hidden" />
-      <p class="hint" style="margin:8px 0 14px">Gemini 키는 백업에 넣지 않아요 (파일이 공유돼도 키가 새지 않도록). 새 폰에서는 키를 다시 넣어 주세요.</p>
+      ${showAI() ? `<p class="hint" style="margin:8px 0 14px">Gemini 키는 백업에 넣지 않아요 (파일이 공유돼도 키가 새지 않도록). 새 폰에서는 키를 다시 넣어 주세요.</p>` : ""}
       <div class="setlab">정리</div>
       <button class="btn ghost block" id="clear">최근 본 기록 지우기</button>
       <button class="btn ghost block" id="clearCache" style="margin-top:8px">웹 검색·사진 캐시 지우기</button>
@@ -2065,7 +2068,13 @@ function renderSettings() {
   $("#stylePick").onclick = (e) => { const b = e.target.closest("[data-st]"); if (b) { store.set("style", b.dataset.st); applyTheme(); renderSettings(); } };
   view.querySelectorAll(".fontpick").forEach((el) => (el.onclick = (e) => { const b = e.target.closest("[data-fo]"); if (b) { store.set("font", b.dataset.fo); applyTheme(); renderSettings(); } }));
   $("#fsize").onclick = (e) => { const b = e.target.closest("[data-fs]"); if (b) { store.set("fs", +b.dataset.fs); applyTheme(); renderSettings(); fitTabbar(); } };
-  $("#gemSave").onclick = () => { const v = $("#gemKey").value.replace(/\s+/g, "").replace(/^["'`]+|["'`]+$/g, ""); if (!v) return toast("키를 붙여넣어 주세요"); if (v.length < 20) return toast("키가 너무 짧아요 — 키 전체를 복사해 붙여넣어 주세요"); store.set("gemini", v); renderSettings(); $("#gemTest")?.click(); };   // v294: 키 모양(AIza…·AQ.… 등)은 바뀔 수 있어 길이만 보고, 저장하면 바로 연결 확인
+  let taps = 0, tapAt = 0;
+  $("#appVer").onclick = () => {
+    taps = Date.now() - tapAt < 1500 ? taps + 1 : 1; tapAt = Date.now(); if (taps < 7) return; taps = 0;
+    if (geminiKey()) return toast("키가 등록돼 있어 사진 검색 AI가 계속 보여요");
+    const on = !showAI(); store.set("aiMenu", on); closeTip(); renderSettings(); toast(on ? "사진 검색 AI 설정이 나타났어요" : "사진 검색 AI 설정을 숨겼어요");
+  };
+  if ($("#gemSave")) $("#gemSave").onclick = () => { const v = $("#gemKey").value.replace(/\s+/g, "").replace(/^["'`]+|["'`]+$/g, ""); if (!v) return toast("키를 붙여넣어 주세요"); if (v.length < 20) return toast("키가 너무 짧아요 — 키 전체를 복사해 붙여넣어 주세요"); store.set("gemini", v); renderSettings(); $("#gemTest")?.click(); };   // v294: 키 모양(AIza…·AQ.… 등)은 바뀔 수 있어 길이만 보고, 저장하면 바로 연결 확인
   $("#gemDel")?.addEventListener("click", () => { store.set("gemini", ""); renderSettings(); toast("키를 지웠어요"); });
   $("#gemTest")?.addEventListener("click", async (e) => {
     const b = e.currentTarget; b.disabled = true; b.textContent = "확인 중…";
@@ -2101,18 +2110,18 @@ const HOWTO = [
     "음성 검색, 분류·상황별(한식·회식·데이트 등) 검색도 돼요. 결과는 주종별·내 셀러에서도 골라 볼 수 있어요."],
   ["search", "술 먼저 — 술 이름으로 찾기", [["03-search", "① 이름 검색 ② 사진 검색 · 아래는 술 종류별 목록"], ["04-search-chosung", "초성만 쳐도 찾아요 (ㅂㅂㄴ → 발베니)"]],
     "영어·일본어·중국어 이름도 돼요. 없는 술은 Enter를 누르면 웹에서 정보를 모아 같은 형식으로 보여 줘요."],
-  ["photo", "사진으로 찾기 — 라벨만 찍으면 끝", [["05-photo-ai", "AI가 라벨을 읽어 술 이름을 알려 주고, 바로 정보로 이동"]],
-    "설정 › 사진 검색 AI에 구글 AI 키(무료)를 한 번 넣어 두면 돼요. 키가 없으면 구글 렌즈로 찾아요.", "#/settings"],
+  ["photo", "사진으로 찾기", [["05-photo", "라벨 글자로 알아낸 술을 바로 보여 줘요. 못 찾으면 구글 렌즈 열기"]],
+    "렌즈 결과에서 술 이름을 길게 눌러 복사하거나 오늘술상으로 공유"],
   ["item", "술 정보 보기", [["06-item", "도수·산지·현지가와 개요·가격·품종·평가·페어링 탭"], ["07-item-more", "테이스팅 노트, 내 셀러에 추가, 살 수 있는 곳"]],
     "정보가 틀리면 ‘정보 수정’으로 직접 고칠 수 있어요 (이 휴대폰에만 저장)."],
-  ["cellar", "내 셀러 — 가진 술 관리", [["08-cellar", "① 셀러에 추가 · 시음 적기 요약과 셀러 랙"], ["09-cellar-add", "① 사진 버튼으로 라벨을 찍으면 술과 빈티지가 자동으로"]],
+  ["cellar", "내 셀러 — 가진 술 관리", [["08-cellar", "① 셀러에 추가 · 시음 적기 요약과 셀러 랙"], ["09-cellar-add", "술 이름을 검색해 고르고 빈티지·병수를 적어요. ① 라벨 사진도 넣을 수 있어요"]],
     "병을 누르면 말풍선으로 정보가 열려요. 백업·복원은 설정 › 데이터에서 앱 전체를 한 번에 할 수 있어요."],
   ["dash", "셀러 분석", [["10-cellar-dash", "지금 마시기 좋은 병, 종류별 비중, 연도별 시음 적기를 그래픽으로"]],
     "도넛·막대를 누르면 해당하는 술 목록이 말풍선으로 나와요.", "#/cellar/dash"],
   ["rank", "랭킹 · 페어링 원칙", [["11-ranking", "와인·위스키 등 공식 랭킹과 오늘의 추천"], ["12-guide", "점수를 매기는 7가지 페어링 원칙"]], ""],
   ["icon", "아이콘 — 꾹 누르기 · 배지", [["14-shortcut", "① 아이콘을 꾹 누르면 바로가기 4개 ② 서둘러 마실 와인·사케가 있으면 아이콘에 점"], ["15-badge", "설정 › 아이콘 배지에서 ① 켜기 — 지금 해당하는 병도 보여 줘요"]],
     "안드로이드는 아이콘에 점, 아이폰(홈 화면에 추가한 앱)·PC는 숫자로 보여요. 꾹 누르기 메뉴는 앱을 설치하면 생겨요.", "#/settings?open=%EC%95%84%EC%9D%B4%EC%BD%98%20%EB%B0%B0%EC%A7%80"],
-  ["set", "설정", [["13-settings", "언어·화면 스타일·사진 AI·아이콘 배지·데이터(백업·복원)"]], ""],
+  ["set", "설정", [["13-settings", "언어·화면 스타일·아이콘 배지·데이터(백업·복원)"]], ""],
 ];
 function renderHowto() {
   setChrome("settings", "앱 사용법", true);
@@ -2122,14 +2131,14 @@ function renderHowto() {
     <nav class="ht-nav">${HOWTO.map(([k, h]) => `<button type="button" data-j="${k}">${esc(t(h.split(" — ")[0]))}</button>`).join("")}</nav>
     ${HOWTO.map(([k, h, figs, tip, link], si) => `<section class="ht-step" id="ht-${k}"><h3><span>${si + 1}</span>${esc(t(h))}</h3>
       <div class="ht-figs ${figs.length > 1 ? "two" : "one"}">${figs.map((x, i) => fig(x, si * 2 + i)).join("")}</div>
-      ${tip ? `<p class="ht-tip">${esc(t(tip))}</p>` : ""}${link ? `<a class="btn ghost ht-go" href="${link}">${link === "#/settings" ? "설정에서 키 넣기" : "바로 가 보기"} ›</a>` : ""}</section>`).join("")}
+      ${tip ? `<p class="ht-tip">${esc(t(tip))}</p>` : ""}${link ? `<a class="btn ghost ht-go" href="${link}">바로 가 보기 ›</a>` : ""}</section>`).join("")}
     <section class="ht-step"><h3><span>✓</span>${t("알아 두면 좋은 것")}</h3><ul class="ht-list">
       <li>화면을 <b>좌우로 밀면</b> 아래 탭이 옆으로 바뀌어요.</li>
       <li><b>뒤로가기를 세 번</b> 누르면 앱이 닫혀요.</li>
       <li>앱 아이콘을 <b>꾹 누르면</b> 음식 먼저·술 먼저·사진으로 찾기·내 셀러로 바로 가요.</li>
       <li>설정 › 아이콘 배지를 켜면 서둘러 마실 술이 있을 때 아이콘에 표시돼요.</li>
       <li>인터넷이 없어도 저장된 정보는 볼 수 있어요.</li>
-      <li>내 셀러·수정한 정보·키는 모두 <b>이 휴대폰에만</b> 저장돼요.</li></ul></section>`;
+      <li>내 셀러·수정한 정보는 모두 <b>이 휴대폰에만</b> 저장돼요.</li></ul></section>`;
   view.querySelector(".ht-nav").onclick = (e) => { const b = e.target.closest("[data-j]"); if (b) $("#ht-" + b.dataset.j)?.scrollIntoView({ behavior: "smooth", block: "start" }); };
   view.addEventListener("click", (e) => {
     const b = e.target.closest(".ht-img"); if (!b) return;
@@ -2143,7 +2152,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v359";
+const APP_VERSION = "2026.11-v360";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
