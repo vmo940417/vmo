@@ -202,7 +202,10 @@
   /* ── 공통 조각 ───────────────── */
   const A = () => window.SulApp;
   const scoreClass = (s) => (s >= 85 ? "s-great" : s >= 70 ? "s-good" : s >= 55 ? "s-ok" : "s-bad");
-  const reasonsHtml = (rs, n) => `<ul class="p-reasons">${rs.slice(0, n).map((r) =>
+  // 좋은 이유를 먼저, 아쉬운 점은 뒤에 (한 줄만 보일 때: 어울리는 조합이면 좋은 이유, 안 어울리면 가장 큰 이유)
+  const goodFirst = (rs) => [...rs].sort((a, b) => (b.impact >= 0) - (a.impact >= 0));
+  const topReason = (rs, score) => (score >= 55 ? goodFirst(rs) : rs)[0];
+  const reasonsHtml = (rs, n) => `<ul class="p-reasons">${goodFirst(rs).slice(0, n).map((r) =>
     `<li class="${r.impact >= 0 ? "plus" : "minus"}"><b>${r.impact >= 0 ? "✓" : "✗"}</b>${A().esc(r.text)}</li>`).join("")}</ul>`;
   const recent = {
     get: () => A().store.get("pairRecent", []),
@@ -419,9 +422,16 @@ function renderPair() {
       const box = $("#ppick");
       if (!p.main) { box.innerHTML = ""; return; }
       box.innerHTML = pickHTML(p, res.food);
-      A().bindItems(box);
-      box.querySelector("[data-share]").onclick = () => window.ShareCard.open({ food: foodName, it: p.main.it, style: p.main.r.beverage.name_ko, score: p.main.r.score, reason: p.main.r.reasons.find((x) => x.impact >= 0)?.text });
-      box.querySelector("[data-next]")?.addEventListener("click", () => { turn++; drawPick(); });
+      A().bindItems(box, foodName);
+      box.querySelector("[data-share]").onclick = () => share(p.main.it, foodName);
+      box.querySelector("[data-next]")?.addEventListener("click", () => {
+        const now = p.main.it.id;
+        for (let i = 0; i < p.count; i++) { turn++; if (pickBottles(rows, { turn }).main.it.id !== now) break; }
+        drawPick();
+        // 상세를 보고 '뒤로' 와도 지금 고른 병이 그대로 있게 주소에 남긴다
+        const id = box.querySelector(".pk-main")?.dataset.id;
+        if (id) history.replaceState(history.state, "", `#/pair?f=${enc(food)}${filter === "all" ? "" : `&t=${enc(filter)}`}&b=${enc(id)}`);
+      });
     };
     drawPick();
     const fb = $("#pfullBtn"), label = () => { const on = !$("#pfull").classList.contains("hidden"); fb.setAttribute("aria-expanded", on); fb.textContent = on ? "스타일 순위 접기" : `스타일 순위 전체 보기 (${rows.length})`; };
@@ -443,6 +453,30 @@ function renderPair() {
       if (b) go(`#/pair?f=${enc(food)}${b.dataset.t === "all" ? "" : `&t=${enc(b.dataset.t)}`}`);
     };
   }
+  /* ── v364: 어느 화면에서 고른 술이든 음식과 함께 공유 ───────────────── */
+  const whyTitle = (r) => (r.reasons.some((x) => x.impact >= 0) ? "왜 어울려요?" : "참고할 점");
+  // 이 술과 음식의 궁합 (추천 화면과 같은 점수). 스타일을 알 수 없는 술(맥주·칵테일 등)은 null
+  function pairInfo(it, foodName) {
+    const sid = it && foodName && styleOf(it); if (!sid) return null;
+    const res = engine.pair(foodName), r = res.results.find((x) => x.beverage.id === sid);
+    return r ? { food: res.food.name_ko, r } : null;
+  }
+  const topFoods = (it, n) => { const b = STYLES[styleOf(it)]; return b ? DATA.foods.map((f) => ({ f, ...engine.scorePairing(b, f) })).sort((x, y) => y.score - x.score).slice(0, n) : []; };
+  function share(it, foodName, name) {
+    const p = pairInfo(it, foodName);
+    if (p) return window.ShareCard.open({ it, name, food: p.food, style: p.r.beverage.name_ko, score: p.r.score, reason: p.r.reasons.find((x) => x.impact >= 0)?.text });
+    window.ShareCard.open({ it, name, style: STYLES[styleOf(it)]?.name_ko || it.style || "", foods: topFoods(it, 3).map((x) => x.f.name_ko) });
+  }
+  // 술 상세·셀러 병 화면 위에 붙는 '음식 × 이 술' 카드
+  function contextCard(it, foodName) {
+    const p = pairInfo(it, foodName); if (!p) return "";
+    const { esc } = A();
+    return `<section class="pk pk-ctx"><div class="pk-ctx-h"><div><div class="pk-eb"><span>${esc(p.food)}</span> × <span>이 술</span></div><b>${whyTitle(p.r)}</b></div>
+        <span class="p-score ${scoreClass(p.r.score)}"><b>${p.r.score}</b>점</span></div>
+      ${reasonsHtml(p.r.reasons, 2)}
+      <div class="pk-acts"><button type="button" class="btn" data-share-it>공유하기</button></div></section>`;
+  }
+
   /* ── v362: '오늘은 이 한 병' 카드 + 가격대별 병 ───────────────── */
   function pickHTML(p, food) {
     const { esc, nameOf, altNames, priceShort, priceTag } = A(), m = p.main, b = m.r.beverage, it = m.it;
@@ -460,7 +494,7 @@ function renderPair() {
             <span class="pk-meta"><span>${esc(b.name_ko)}</span>${it.country ? `<span>${esc(it.country)}</span>` : ""}</span>
             <span class="pk-price"><b>${esc(priceShort(it))}</b> <small>${priceTag(it)}</small></span></span>
           <span class="p-score ${scoreClass(m.r.score)}"><b>${m.r.score}</b>점</span></button>
-        <div class="pk-why"><b>왜 어울려요?</b><a href="#/guide">페어링 원칙 ›</a></div>
+        <div class="pk-why"><b>${whyTitle(m.r)}</b><a href="#/guide">페어링 원칙 ›</a></div>
         ${reasonsHtml(m.r.reasons, 2)}
         <div class="pk-acts">${p.count > 1 ? `<button type="button" class="btn ghost" data-next>다른 병 보기</button>` : ""}<button type="button" class="btn" data-share>공유하기</button></div>
       </section>
@@ -492,8 +526,9 @@ function renderPair() {
       const mine = x.logs.filter((l) => l.pair && same(l));
       const good = mine.some((l) => l.pair === "good"), bad = mine.some((l) => l.pair === "bad");
       const score = Math.max(1, Math.min(99, pr.score + (good ? 8 : 0) - (bad ? 25 : 0)));
-      const why = bad ? "✗ 직접 마셔 보니 별로였던 조합" : good ? "✓ 내가 좋았던 조합" : pr.reasons[0] ? `${pr.reasons[0].impact >= 0 ? "✓" : "✗"} ${pr.reasons[0].text}` : "";
-      return { x, st, score, why, good, plus: !bad && (good || (pr.reasons[0]?.impact ?? 0) >= 0) };
+      const tr = topReason(pr.reasons, score);
+      const why = bad ? "✗ 직접 마셔 보니 별로였던 조합" : good ? "✓ 내가 좋았던 조합" : tr ? `${tr.impact >= 0 ? "✓" : "✗"} ${tr.text}` : "";
+      return { x, st, score, why, good, plus: !bad && (good || (tr?.impact ?? 0) >= 0) };
     }).filter(Boolean);
     return rows;
   }
@@ -517,7 +552,7 @@ function renderPair() {
     const aging = rows.filter((r) => r.x.st.c === "aging" && r.score >= 70).length;
     const top = open.filter((r) => r.score >= 55).slice(0, 5);
     const show = top.length ? top : open.slice(0, 2);
-    return `${show.length ? `<div class="list">${show.map((r) => `<a class="item p-row" href="#/cellar/${enc(r.x.id)}">
+    return `${show.length ? `<div class="list">${show.map((r) => `<a class="item p-row" href="#/cellar/${enc(r.x.id)}?f=${enc(fn)}">
         <span class="dot cat-${esc(r.x.it.cat || "wine")}">${window.bottle(r.x.it.cat || "wine")}</span>
         <span class="meta"><div class="name">${esc(r.x.name)}${r.x.vintage ? ` <b class="vin">${esc(r.x.vintage)}</b>` : ""}</div>
           <div class="sub"><span class="cst ${r.x.st.c}">${esc(r.x.st.t)}</span>${r.x.win !== r.x.st.t ? " " + esc(r.x.win) : ""}${r.x.loc ? ` · ${esc(r.x.loc)}` : ""} · ${r.x.qty}병</div>
@@ -534,12 +569,12 @@ function renderPair() {
   }
   function styleRow(r, rank, foodName, co) {
     const { esc, enc } = A();
-    const b = r.beverage, n = productsOf(b.id).length;
+    const b = r.beverage, n = productsOf(b.id).length, why = topReason(r.reasons, r.score);
     return `<a class="item p-row" href="#/style/${enc(b.id)}?f=${enc(foodName)}">
       <span class="dot cat-${catOf(b)}">${window.bottle(catOf(b))}</span>
       <span class="meta"><div class="name"><span class="p-rank">${rank}</span>${esc(b.name_ko)}${co ? `<span class="p-co">${A().t ? A().t("공동 1등") : "공동 1등"}</span>` : ""}</div>
         <div class="sub">${esc(TYPE_LABEL[b.type])} · ${esc(b.category)} · ${b.abv}%${n ? ` · 수록 ${n}종` : ""}</div>
-        ${r.reasons[0] ? `<div class="sub p-why ${r.reasons[0].impact >= 0 ? "plus" : "minus"}">${r.reasons[0].impact >= 0 ? "✓" : "✗"} ${esc(r.reasons[0].text)}</div>` : ""}</span>
+        ${why ? `<div class="sub p-why ${why.impact >= 0 ? "plus" : "minus"}">${why.impact >= 0 ? "✓" : "✗"} ${esc(why.text)}</div>` : ""}</span>
       <span class="p-score ${scoreClass(r.score)}"><b>${r.score}</b>점</span></a>`;
   }
 
@@ -582,7 +617,7 @@ function renderPair() {
       const list = [...items].sort(sort === "priceHigh" ? (x, y) => usd(y) - usd(x) || ko(x).localeCompare(ko(y), "ko")
         : sort === "priceLow" ? (x, y) => (usd(x) || 1e12) - (usd(y) || 1e12) || ko(x).localeCompare(ko(y), "ko")
         : (x, y) => ko(x).localeCompare(ko(y), "ko"));
-      $("#sprod").innerHTML = ""; pagedList($("#sprod"), list, 20, { price: sort !== "name" });
+      $("#sprod").innerHTML = ""; pagedList($("#sprod"), list, 20, { price: sort !== "name", food: foodName });
     };
     draw();
     $("#sSort").onclick = (e) => { const t = e.target.closest("[data-s]"); if (!t) return; sort = t.dataset.s; A().store.set("styleSort", sort);
@@ -595,16 +630,17 @@ function renderPair() {
     const b = id && STYLES[id];
     if (!b) return "";
     const { esc, enc } = A();
-    const top = DATA.foods.map((f) => ({ f, ...engine.scorePairing(b, f) })).sort((x, y) => y.score - x.score).slice(0, 6);
+    const top = topFoods(it, 6), known = !it.web && it.id;
+    const href = (f) => (known ? `#/item/${enc(it.id)}/overview?f=${enc(f)}` : `#/style/${enc(b.id)}?f=${enc(f)}`);
     return `<div class="panel">
       <h3>어울리는 음식 <small class="p-muted">오늘술상 점수</small></h3>
       <p class="p-muted" style="font-size:13px">이 술은 <a href="#/style/${enc(b.id)}">${esc(b.name_ko)}</a> 스타일로 계산했어요.</p>
-      <div class="p-foods">${top.map((x) => `<a class="p-food" href="#/style/${enc(b.id)}?f=${enc(x.f.name_ko)}">
+      <div class="p-foods">${top.map((x) => `<a class="p-food" href="${href(x.f.name_ko)}">
         <span class="p-score ${scoreClass(x.score)}"><b>${x.score}</b>점</span>
         <span class="meta"><b>${esc(x.f.name_ko)}</b>${x.reasons[0] ? `<small>${x.reasons[0].impact >= 0 ? "✓" : "✗"} ${esc(x.reasons[0].text)}</small>` : ""}</span></a>`).join("")}</div>
       <a class="btn ghost block" style="margin-top:10px;display:block;text-align:center;text-decoration:none" href="#/pair">다른 음식으로 찾아보기</a>
     </div>`;
   }
 
-  window.Pairing = { pickBottles, renderPair, renderStyle, foodsPanel, styleOf, engine, cellarSearch, catPickerHTML, wireCatBubbles, cellarFoodPool, data: DATA, cuisines: CUISINES };
+  window.Pairing = { share, contextCard, pickBottles, renderPair, renderStyle, foodsPanel, styleOf, engine, cellarSearch, catPickerHTML, wireCatBubbles, cellarFoodPool, data: DATA, cuisines: CUISINES };
 })();

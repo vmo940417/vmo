@@ -142,3 +142,8 @@ a.item { text-decoration: none; }
 #pfullBtn { margin-top: 12px; }
 .sc-prev { display: grid; place-items: center; min-height: 200px; margin: 4px 0 14px; }
 .sc-prev img { max-width: 100%; max-height: 46vh; border-radius: 16px; box-shadow: var(--shadow); }
+
+/* v364: 상세 화면의 '음식 × 이 술' */
+.pk-ctx { margin: 12px 0; }
+.pk-ctx-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+.pk-ctx .pk-eb { margin-bottom: 2px; font-size: calc(15px * var(--fs)); }

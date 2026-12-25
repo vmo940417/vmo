@@ -83,6 +83,18 @@ async function main() {
       const url = await page.evaluate(() => window.__shared.url);
       await page.goto(url); await page.reload(); await page.waitForSelector(".pk-main");
       check("공유: 링크를 열면 같은 병이 나옴", (await page.$eval(".pk-main", (x) => x.dataset.id)) === second);
+      // 가격대 목록에서 다른 병을 골라도 음식과 함께 공유되고, 뒤로 오면 고르던 병이 그대로
+      const row = await page.$eval(".pk-row", (x) => x.dataset.id);
+      await page.click(".pk-row"); await page.waitForSelector("[data-share-it]");
+      await page.click('#dtabs [data-t="price"]'); await page.click("[data-share-it]"); await page.waitForSelector("#shareSheet [data-img]:not([disabled])");
+      await page.click("#shareSheet [data-link]"); const url2 = await page.evaluate(() => window.__shared.url);
+      check("공유: 가격대에서 고른 병도 음식과 함께 공유", url2.includes("/pair?f=") && url2.endsWith("&b=" + encodeURIComponent(row)), decodeURIComponent(url2.split("#")[1]));
+      await page.click("#shareSheet [data-close]"); await sleep(400); await page.goBack(); await page.waitForSelector(".pk-main");
+      check("추천: 상세에서 뒤로 오면 고르던 병이 그대로", (await page.$eval(".pk-main", (x) => x.dataset.id)) === second);
+      await page.goto(BASE + "#/item/opus-one/overview"); await page.waitForSelector("#shareIt"); await page.click("#shareIt"); await page.waitForSelector("#shareSheet [data-img]:not([disabled])");
+      await page.click("#shareSheet [data-link]");
+      check("공유: 음식 없이 술만도 공유", (await page.evaluate(() => window.__shared.url)).endsWith("#/item/opus-one/overview"));
+      await page.click("#shareSheet [data-close]"); await sleep(300);
       const none = await page.evaluate(() => { const P = window.Pairing; return P.data.foods.filter((f) => !P.pickBottles(P.engine.pair(f.name_ko).results).main).length; });
       check("추천: 모든 음식에 병이 하나 이상", none === 0, `없는 음식 ${none}`);
       check("추천·공유: 앱 오류 없음", !errs.length, errs.join(" | "));

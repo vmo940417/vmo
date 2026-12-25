@@ -3632,3 +3632,15 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   U("① 내 셀러에 추가 ② 마셨어요 · 그 아래는 살 수 있는 곳", "① マイセラーに追加 ② 飲みました · その下は買える場所", "① Add to my cellar ② I drank this · where to buy is below", "① Ajouter à ma cave ② Je l’ai bu · où acheter, plus bas", "① Aggiungi alla cantina ② L’ho bevuto · sotto, dove comprare", "① 加入我的酒窖 ② 喝过了 · 下方是购买地点");
   U("① 셀러에 추가 ② 마신 기록", "① セラーに追加 ② 飲んだ記録", "① Add to cellar ② Drink log", "① Ajouter à la cave ② Journal", "① Aggiungi alla cantina ② Diario", "① 加入酒窖 ② 饮酒记录");
 })();
+
+/* v364: 어디서 고른 술이든 공유 */
+(() => {
+  const X = window.I18N_X;
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("이 술", "このお酒", "this drink", "cette boisson", "questa bevanda", "这款酒");
+  U("참고할 점", "参考ポイント", "Good to know", "À savoir", "Da sapere", "参考要点");
+  U("이 술 공유하기", "このお酒を共有", "Share this drink", "Partager cette boisson", "Condividi questa bevanda", "分享这款酒");
+  U("이 술 어때요?", "このお酒、どう?", "How about this one?", "Et si on goûtait ça ?", "Che ne dici di questa?", "这款酒怎么样？");
+  U("링크를 열면 이 술 정보가 나와요", "リンクを開くとこのお酒の情報が表示されます", "The link opens this drink’s page", "Le lien ouvre la fiche de cette boisson", "Il link apre la scheda di questa bevanda", "打开链接会显示这款酒的信息");
+  U("링크를 열면 오늘술상에서 찾아볼 수 있어요", "リンクを開くとアプリで探せます", "The link opens a search in the app", "Le lien ouvre une recherche dans l’application", "Il link apre una ricerca nell’app", "打开链接可在应用中查找");
+})();

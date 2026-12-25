@@ -789,6 +789,7 @@ export function setupCellar(ctx) {
     if (!b) { setChrome("cellar", "나의 와인셀러", true); view.innerHTML = `<div class="empty">이 병을 찾을 수 없어요</div>`; return; }
     const it = itemOf(b), cat = catOf(b), st = statusOf(b), w = windowOf(b), p = it?.pairing || {};
     setChrome("cellar", esc(nameOf(b)), true);
+    const shIt = pairingList().find((x) => x.id === b.id)?.it || it || { cat, ko: b.name, en: b.name }, shName = [nameOf(b), b.vintage].filter(Boolean).join(" ");
     const logs = C.log.filter((l) => l.bottleId === b.id || (b.itemId && l.itemId === b.itemId)).sort((a, c) => (c.date || "").localeCompare(a.date || ""));
     const myPairs = logs.filter((l) => l.pair && (l.food || l.foods?.length));
     const krw = fxRate("KRW") || 1400;
@@ -801,10 +802,12 @@ export function setupCellar(ctx) {
           <div class="h2-thumb h2-glyph">${bottle(cat)}</div></div>
         <div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><small>보유</small><b>${b.qty}병</b></div>
           <div class="stat"><small>시음 적기</small><b>${esc(winText(w))}</b></div><div class="stat"><small>상태</small><b>${st.t}</b></div></div></section>
+      ${window.Pairing?.contextCard(shIt, ctxFood()) || ""}
       ${b.photo ? `<figure class="photo"><img src="${esc(b.photo)}" alt="라벨 사진" /></figure>` : ""}
       <div class="panel"><h3>시음 적기</h3>${winBar(b)}
         <p class="hint" style="margin:8px 0 0">${w.manual ? `직접 입력한 시음 시기예요. 수정에서 비우면 자동 추정으로 돌아갑니다.` : `자동 추정 — ${esc(w.why)}. 실제 적기는 빈티지 작황·보관 상태에 따라 달라요. 수정에서 직접 입력할 수도 있어요.`}</p></div>
       <div class="linkbtns" style="margin-top:10px"><button class="btn" id="bDrink" ${b.qty ? "" : "disabled"}>🍷 한 병 마셨어요</button><button class="btn ghost" id="bEdit">수정</button></div>
+      <button class="btn ghost block" id="bShare" style="margin-top:8px">이 술 공유하기</button>
       ${cat === "wine" || !it ? `<div class="panel"><h3>와인서쳐 시세 <small class="prov">Wine-Searcher</small></h3>
         ${b.ws ? `<div class="price-card"><div class="price-big">${fmtUSDv(b.ws.usd)}</div>
           <div class="price-sub">평균가(세전·750ml) ≈ ${won(b.ws.usd * krw)} · ${esc(b.ws.at)} 조회</div>
@@ -824,6 +827,8 @@ export function setupCellar(ctx) {
       ${logs.length ? `<div class="section-title">마신 기록 <small>${logs.length}회</small></div><div class="list">${logs.map(logRow).join("")}</div>` : ""}
       <button class="btn ghost block" id="bDel" style="margin-top:14px;color:var(--warn)">셀러에서 삭제</button>`;
     $("#bDrink").onclick = () => openDrinkSheet(b);
+    $("#bShare").onclick = () => window.Pairing.share(shIt, "", shName);
+    view.querySelector("[data-share-it]")?.addEventListener("click", () => window.Pairing.share(shIt, ctxFood(), shName));
     $("#bWs")?.addEventListener("click", async (e) => {
       e.target.disabled = true; e.target.textContent = "불러오는 중…";
       try {
@@ -958,9 +963,10 @@ export function setupCellar(ctx) {
   }
 
   /* ───────── 시음 기록 시트 ───────── */
+  const ctxFood = () => new URLSearchParams(location.hash.split("?")[1] || "").get("f") || "";   // 음식을 고르고 온 화면이면 그 음식
   function openDrinkSheet(b, l0, item) {   // b = 셀러 병, item = 셀러에 없는 술(상세 화면에서), 둘 다 없으면 이름을 적는다
     const edit = !!l0, free = !b && !edit;
-    const l = l0 ? { ...l0, foods: [...(l0.foods || [])] } : { id: uid(), bottleId: b?.id, itemId: b?.itemId || item?.id || "", name: b ? nameOf(b) : item ? SA().nameOf(item) : "", vintage: b?.vintage || "", date: today(), n: 1, with: "", occasion: "", food: "", foods: [], pair: "", score: "", note: "" };
+    const l = l0 ? { ...l0, foods: [...(l0.foods || [])] } : { id: uid(), bottleId: b?.id, itemId: b?.itemId || item?.id || "", name: b ? nameOf(b) : item ? SA().nameOf(item) : "", vintage: b?.vintage || "", date: today(), n: 1, with: "", occasion: "", food: ctxFood(), foods: [], pair: "", score: "", note: "" };
     const { el, form, close } = sheet(`
       <h3 class="sheet-h">${edit || free ? "마신 기록" : "한 병 마셨어요"} <small>${esc(l.name)}${l.vintage ? " " + esc(l.vintage) : ""}</small></h3>
       ${free ? `<div class="frow"><div class="field"><label>술 이름</label><input name="nm" value="${esc(l.name)}" placeholder="예: 오퍼스 원" autocomplete="off" required /><div class="log-sug" id="dSug"></div></div>

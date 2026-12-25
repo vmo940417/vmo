@@ -30,7 +30,7 @@
     im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   });
 
-  async function draw({ food, it, style, score, reason }) {
+  async function draw({ food, it, name, style, score, reason, foods }) {   // food 가 없으면 술 한 병만 소개하는 카드
     const { t, nameOf } = A();
     try { await document.fonts?.ready; } catch { /* 글꼴이 없어도 기본 글꼴로 그린다 */ }
     const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
@@ -39,23 +39,29 @@
     c.fillStyle = g; c.fillRect(0, 0, W, H);
     c.textBaseline = "alphabetic"; c.fillStyle = "#fff";
     const X = 84, MAX = W - X * 2;
-    c.globalAlpha = 0.75; c.font = `600 38px ${SANS}`; c.fillText(t("오늘은 이 한 병"), X, 130); c.globalAlpha = 1;
+    c.globalAlpha = 0.75; c.font = `600 38px ${SANS}`; c.fillText(t(food ? "오늘은 이 한 병" : "이 술 어때요?"), X, 130); c.globalAlpha = 1;
     // 음식
-    const f = fit(c, t(food), MAX, 2, 100, 60, 800); let y = 130 + f.size + 34;
-    for (const l of f.L) { c.fillText(l, X, y); y += f.size * 1.18; }
-    c.globalAlpha = 0.6; c.font = `400 64px ${SANS}`; c.fillText("×", X, y + 6); c.globalAlpha = 1;
+    let y = 130;
+    if (food) {
+      const f = fit(c, t(food), MAX, 2, 100, 60, 800); y += f.size + 34;
+      for (const l of f.L) { c.fillText(l, X, y); y += f.size * 1.18; }
+      c.globalAlpha = 0.6; c.font = `400 64px ${SANS}`; c.fillText("×", X, y + 6); c.globalAlpha = 1;
+    }
     // 병 그림 + 점수
-    const im = await bottleImg(it.cat), by = Math.max(y + 30, 420), bh = 430, bw = bh * 0.8;
+    const im = await bottleImg(it.cat), by = food ? Math.max(y + 30, 420) : 220, bh = food ? 430 : 600, bw = bh * 0.8;
     if (im) c.drawImage(im, (W - bw) / 2, by, bw, bh);
+    if (food) {
     const cx = W - X - 100, cy = by + 110;
     c.beginPath(); c.arc(cx, cy, 100, 0, 7); c.fillStyle = "#fff"; c.fill();
     c.fillStyle = c1; c.textAlign = "center"; c.font = `800 88px ${SANS}`; c.fillText(String(score), cx, cy + 22);
     c.font = `600 28px ${SANS}`; c.fillText(t("궁합"), cx, cy + 62);
+    }
     c.textAlign = "left"; c.fillStyle = "#fff";
     // 술 이름 · 스타일 · 이유
-    const n = fit(c, nameOf(it), MAX, 2, 68, 44, 800); y = by + bh + 50 + n.size;
+    const n = fit(c, name || nameOf(it), MAX, 2, 68, 44, 800); y = by + bh + 50 + n.size;
     for (const l of n.L) { c.fillText(l, X, y); y += n.size * 1.22; }
-    c.globalAlpha = 0.8; c.font = `500 36px ${SANS}`; c.fillText([t(style), it.country && word(it.country)].filter(Boolean).join(" · "), X, y); y += 62;
+    c.globalAlpha = 0.8; c.font = `500 36px ${SANS}`; c.fillText([word(style), it.country && word(it.country)].filter(Boolean).join(" · "), X, y); y += 62;
+    if (!reason && foods?.length) reason = `${t("어울리는 음식")}: ${foods.map((x) => t(x)).join(", ")}`;
     if (reason) { const r = fit(c, t(reason), MAX, 2, 36, 30, 500); for (const l of r.L) { if (y > H - 110) break; c.fillText(l, X, y); y += r.size * 1.4; } }
     c.globalAlpha = 0.65; c.font = `700 34px ${SANS}`; c.textAlign = "right"; c.fillText(document.title || "오늘술상", W - X, H - 56);
     c.globalAlpha = 1;
@@ -67,23 +73,29 @@
     const I = window.I18N; if (!I || I.lang === "ko") return s;
     const d = document.createElement("div"); d.innerHTML = `<span></span>`; d.firstChild.textContent = s; I.translate(d); return d.textContent || s;
   }
-  const linkOf = (food, it) => `${location.origin}${location.pathname}#/pair?f=${encodeURIComponent(food)}&b=${encodeURIComponent(it.id)}`;
+  // 받는 사람 앱에도 있는 술이면 그 술로, 내가 직접 넣은 술이면 음식 추천이나 이름 검색으로 연결
+  const shared = (it) => !!it.id && !it.user && window.LIQUORS.some((x) => x.id === it.id && !x.user);
+  function linkOf(food, it, name) {
+    const e = encodeURIComponent, ok = shared(it);
+    const h = food ? `#/pair?f=${e(food)}${ok ? `&b=${e(it.id)}` : ""}` : ok ? `#/item/${e(it.id)}/overview` : `#/search?q=${e(name || A().nameOf(it))}`;
+    return location.origin + location.pathname + h;
+  }
 
   async function open(d) {
     const { t, esc, toast, nameOf } = A();
     document.querySelector("#shareSheet")?.remove();
     const el = document.createElement("div"); el.id = "shareSheet"; el.className = "sheet-wrap";
     el.innerHTML = `<div class="sheet-bg"></div><div class="sheet"><div class="grab"></div>
-      <h3 class="sheet-h">이 조합 공유하기</h3>
+      <h3 class="sheet-h">${d.food ? "이 조합 공유하기" : "이 술 공유하기"}</h3>
       <div class="sc-prev" aria-busy="true"></div>
       <button type="button" class="btn block" data-img disabled>카드 이미지 보내기</button>
       <button type="button" class="btn ghost block" data-link style="margin-top:8px">링크 보내기</button>
-      <p class="hint" style="text-align:center">링크를 열면 같은 추천이 그대로 나와요</p>
+      <p class="hint" style="text-align:center">${!shared(d.it) ? "링크를 열면 오늘술상에서 찾아볼 수 있어요" : d.food ? "링크를 열면 같은 추천이 그대로 나와요" : "링크를 열면 이 술 정보가 나와요"}</p>
       <button type="button" class="btn ghost block" data-close>닫기</button></div>`;
     document.body.appendChild(el);
     const close = () => el.remove();
     el.querySelector(".sheet-bg").onclick = close; el.querySelector("[data-close]").onclick = close;
-    const url = linkOf(d.food, d.it), title = `${t(d.food)} × ${nameOf(d.it)}`, text = `${title} — ${t("궁합")} ${d.score}`;
+    const nm = d.name || nameOf(d.it), url = linkOf(d.food, d.it, nm), title = d.food ? `${t(d.food)} × ${nm}` : nm, text = d.food ? `${title} — ${t("궁합")} ${d.score}` : `${t("이 술 어때요?")} ${nm}`;
     const cancelled = (e) => e?.name === "AbortError";       // 공유 창을 그냥 닫은 것
     const copy = async () => { try { await navigator.clipboard.writeText(`${text}\n${url}`); toast(t("링크를 복사했어요. 대화창에 붙여 넣어 주세요")); } catch { window.prompt(t("이 링크를 복사해 주세요"), url); } };
     el.querySelector("[data-link]").onclick = async () => {

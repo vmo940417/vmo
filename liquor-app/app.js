@@ -914,8 +914,10 @@ function itemRow(it, opt = {}) {
       <div class="sub">${esc(sub2)}</div></span>
     ${topScore(it, opt.price)}</button>`;
 }
-function bindItems(root = view) {
-  root.querySelectorAll(".item[data-id]").forEach((el) => (el.onclick = () => go(`#/item/${enc(el.dataset.id)}/overview`)));
+const hashFood = () => new URLSearchParams(location.hash.split("?")[1] || "").get("f") || "";
+// food: 음식을 고르고 온 목록이면 상세 화면에도 그 음식을 넘겨 궁합·공유가 이어지게 한다
+function bindItems(root = view, food = "") {
+  root.querySelectorAll(".item[data-id]").forEach((el) => (el.onclick = () => go(`#/item/${enc(el.dataset.id)}/overview${food ? `?f=${enc(food)}` : ""}`)));
 }
 /** 긴 목록은 60개씩 끊어서 */
 function pagedList(root, items, step = 60, opt = {}) {
@@ -924,7 +926,7 @@ function pagedList(root, items, step = 60, opt = {}) {
   const more = document.createElement("button"); more.className = "btn ghost block"; more.style.marginTop = "10px";
   const draw = () => {
     box.insertAdjacentHTML("beforeend", items.slice(n, n + step).map((x) => itemRow(x, opt)).join("")); n += step;
-    bindItems(box);
+    bindItems(box, opt.food);
     if (n >= items.length) more.remove(); else more.textContent = `더 보기 (${items.length - n}개 남음)`;
   };
   more.onclick = draw; root.appendChild(more); draw();
@@ -1429,6 +1431,7 @@ function renderItem(it, tab, base) {
   const c = CATS[it.cat] || CATS.other;
   setChrome("search", esc(nameOf(it)), true);
   const tabs = [["overview", "개요"], ["price", "가격"], ["ingredients", ING_LABEL[it.cat] || "원료"], ["ratings", "평가"], ["pairing", "페어링"]];
+  const food = hashFood();
   const stats = [["도수", it.abv], ["산지", it.country], [priceTag(it), priceShort(it)]].filter(([, v]) => !EMPTY(v));
   view.innerHTML = `
     <section class="hero cat-${esc(it.cat)} hero2">
@@ -1437,11 +1440,13 @@ function renderItem(it, tab, base) {
         <div class="h2-thumb h2-glyph">${bottle(it.cat)}</div></div>
       ${stats.length ? `<div class="stats" style="grid-template-columns:repeat(${stats.length},1fr)">${stats.map(([k, v]) => `<div class="stat"><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
     </section>
+    ${window.Pairing?.contextCard(it, food) || ""}
     <nav class="dtabs" id="dtabs">${tabs.map(([k, v]) => `<button data-t="${k}" class="${k === tab ? "active" : ""}">${v}</button>`).join("")}</nav>
     <div id="pane"></div>`;
+  view.querySelector("[data-share-it]")?.addEventListener("click", () => window.Pairing.share(it, food));
   $("#dtabs").onclick = (e) => {
     const b = e.target.closest("[data-t]"); if (!b) return;
-    history.replaceState(null, "", base + b.dataset.t);
+    history.replaceState(null, "", base + b.dataset.t + (food ? `?f=${enc(food)}` : ""));
     document.querySelectorAll("#dtabs button").forEach((x) => x.classList.toggle("active", x === b));
     drawPane(it, b.dataset.t);
   };
@@ -1450,7 +1455,7 @@ function renderItem(it, tab, base) {
 function drawPane(it, tab) {
   const P = { overview: paneOverview, price: panePrice, ingredients: paneIngredients, ratings: paneRatings, pairing: panePairing }[tab] || paneOverview;
   $("#pane").innerHTML = P(it);
-  if (tab === "overview" || !P || P === paneOverview) { loadPhoto(it); const e = $("#editBtn"); if (e) e.onclick = () => openEditor(it); CELLAR.wireItemCellar(it); }
+  if (tab === "overview" || !P || P === paneOverview) { loadPhoto(it); const e = $("#editBtn"); if (e) e.onclick = () => openEditor(it); CELLAR.wireItemCellar(it); $("#shareIt")?.addEventListener("click", () => window.Pairing.share(it, "")); }
   if (tab === "ratings") wireLiveScore(it);
   bindItems($("#pane"));                                  // '이 술을 찾으셨나요?' 후보 등 목록 줄을 누르면 상세로
 }
@@ -1487,6 +1492,7 @@ function paneOverview(it) {
       <a class="gsearch" style="margin-top:14px" href="${safeUrl(googleUrl(it.en || it.ko))}" target="_blank" rel="noopener">${ICO.g}<span>구글에서 ‘<b>${esc(it.ko || it.en)}</b>’ 더 보기</span><i>↗</i></a>
       <button class="btn ghost block" id="editBtn" style="margin-top:10px">${ICO.edit} 정보 수정</button>
       ${CELLAR.itemCellarHTML(it)}
+      <button class="btn ghost block" id="shareIt" style="margin-top:8px">이 술 공유하기</button>
     </div>
     ${buyPanel(it)}
     ${it.web && it.desc && sim ? `<div class="section-title">수록된 비슷한 술</div>${sim}` : ""}`;
@@ -2167,7 +2173,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, refUSD, krwOf, priceShort, priceLong, priceTag, searchGuard, goFromSearch, nameOf, altNames, labelThumb, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v363";
+const APP_VERSION = "2026.11-v364";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
