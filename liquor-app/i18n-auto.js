@@ -475,6 +475,9 @@
 슈타이어마르크|シュタイヤーマルク|Steiermark
 스티리아|シュタイヤーマルク|Styria
 크렘스탈|クレムスタール|Kremstal
+바그람|ヴァーグラム|Wagram
+래튼불리|ラットンブリー|Wrattonbully
+크셰스크|クシェスク|Krzesk
 캄탈|カンプタール|Kamptal
 트라이젠탈|トライゼンタール|Traisental
 니더외스터라이히|ニーダーエスターライヒ|Lower Austria

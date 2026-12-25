@@ -19,7 +19,7 @@
     ["라파넬리 진판델", "Rafanelli Zinfandel", "레드 · 진판델", 14.5, "미국", "캘리포니아 소노마 카운티", "Rafanelli Winery", null, "Zinfandel", "redFull"],
     ["스토리북 마운틴 마야카마스 진판델", "Storybook Mountain Mayacamas Zinfandel", "레드 · 진판델", 14.5, "미국", "캘리포니아 나파 밸리", "Storybook Mountain Vineyards", null, "Zinfandel", "redFull"],
     ["페드론첼리 진판델", "Pedroncelli Zinfandel", "레드 · 진판델", 14.5, "미국", "캘리포니아 소노마 카운티", "Pedroncelli Winery", null, "Zinfandel", "redFull"],
-    ["페드론첼리 마더 클론 진판델", "Pedroncelli Mother Clone Zinfandel", "레드 · 진판델", 14.5, "미국", "캘리포니아 던 밸리", "Pedroncelli Winery", null, "Zinfandel", "redFull"],
+    ["페드론첼리 마더 클론 진판델", "Pedroncelli Mother Clone Zinfandel", "레드 · 진판델", 14.5, "미국", "캘리포니아 소노마 드라이 크릭", "Pedroncelli Winery", null, "Zinfandel", "redFull"],
     ["클라인 앤시언트 바인즈 진판델", "Cline Ancient Vines Zinfandel", "레드 · 진판델", 14.5, "미국", "캘리포니아 컨트라 코스타", "Cline Cellars", null, "Zinfandel", "redFull"],
     ["조엘 가트 진판델", "Joel Gott Zinfandel", "레드 · 진판델", 14.5, "미국", "캘리포니아", "Joel Gott Wines", null, "Zinfandel", "redFull"],
     ["마이클 데이비드 세븐 데들리 진스", "Michael David 7 Deadly Zins", "레드 · 진판델", 14.5, "미국", "캘리포니아 레이크 카운티", "Michael David Winery", null, "Zinfandel", "redFull"],
