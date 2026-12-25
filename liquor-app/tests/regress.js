@@ -384,6 +384,19 @@ async function main() {
       await ctx.close();
     });
 
+    // v373: 외국어 화면의 자동 설명에 한국어가 남지 않는지 (자동 설명이 나오는 모든 술)
+    for (const lang of ["ko", "ja", "en", "fr", "it", "zh"]) jobs.push(async () => {
+      const { ctx, page, errs } = await fresh(browser, { init: `localStorage.setItem("sulsajeon.lang", JSON.stringify("${lang}"))` });
+      await page.goto(BASE + "#/item/opus-one/overview"); await page.waitForSelector("#pane .lede");
+      const r = await page.evaluate(() => { const L = window.LIQUORS.filter((x) => x.bulk && !x.desc), C = window.CATEGORIES, bad = []; let n = 0;
+        if (window.AutoDesc) for (const x of L) { const s = window.AutoDesc(x, C[x.cat]?.ko); n++; if (!s || /[가-힣]|undefined|null/.test(s) || s.length > 200) bad.push(x.ko + " → " + s); }
+        return { n, bad, all: L.length, has: !!window.AutoDesc, id: L.find((x) => /리베라 델 두에로/.test(x.region) && x.producer && x.abv)?.id }; });
+      await page.goto(BASE + "#/item/" + r.id + "/overview"); await page.waitForFunction(() => /Ribera|リベラ|리베라/.test(document.querySelector("#pane .lede")?.textContent || ""), null, { timeout: 5000 }).catch(() => {});
+      const lede = await page.evaluate(() => document.querySelector("#pane .lede")?.textContent || "");
+      check(`자동 설명 번역 (${lang})`, r.all > 15000 && !errs.length && (lang === "ko" ? !r.has && /의 스페인 .*리베라 델 두에로산 .+\.$/.test(lede) : r.n === r.all && !r.bad.length && /Ribera del Duero|リベラ・デル・ドゥエロ/.test(lede) && !/[가-힣]/.test(lede)), r.bad.slice(0, 3).join(" / ") || lede);
+      await ctx.close();
+    });
+
     // v370: 외국어 화면의 품종·평가 탭에 한국어가 남지 않는지 (모든 술)
     for (const lang of ["ja", "en", "fr", "it", "zh"]) jobs.push(async () => {
       const { ctx, page, errs } = await fresh(browser, { init: `localStorage.setItem("sulsajeon.lang", JSON.stringify("${lang}"))` });

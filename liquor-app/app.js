@@ -1476,6 +1476,7 @@ function drawPane(it, tab) {
 }
 function autoDesc(it) {
   if (!it.bulk && !it.user) return "";
+  const tr = window.AutoDesc?.(it, CATS[it.cat]?.ko); if (tr) return tr;   // 외국어 화면: 항목별로 번역한 문장 (i18n-auto.js)
   const where = [it.country, it.region].filter((x) => !EMPTY(x)).join(" ");
   return [it.producer && `${it.producer}의`, where && `${where}산`, it.style || CATS[it.cat]?.ko].filter(Boolean).join(" ") + (it.abv ? ` (${it.abv})` : "") + ".";
 }
@@ -2191,7 +2192,7 @@ function renderHowto() {
 window.SulApp = { paneIngredients, paneRatings, geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, refUSD, krwOf, priceShort, priceLong, priceTag, searchGuard, goFromSearch, goBack, nameOf, altNames, labelThumb, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v372";
+const APP_VERSION = "2026.11-v373";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
