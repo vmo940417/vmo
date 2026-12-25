@@ -3181,7 +3181,7 @@
       ["시보나 그라파 리제르바 포르토 캐스크", "Sibona Grappa Riserva Port Wood Finish", "그라파 · 숙성", 44, "이탈리아", "피에몬테", "Distilleria Sibona", 70000, "포도 포마스"],
       ["노니노 그라파 모노비티뇨 피콜리트", "Nonino Grappa Monovitigno Picolit", "그라파 · 싱글 품종", 50, "이탈리아", "프리울리", "Nonino", 200000, "피콜리트 포마스"],
       ["폴리 그라파 바사노", "Poli Grappa Bassano", "그라파", 40, "이탈리아", "베네토", "Jacopo Poli", 50000, "포도 포마스"],
-      ["메탁사 AEN", "Metaxa AEN", "그리스 브랜디 · 아마라", 40, "그리스", "—", "Rémy Cointreau", 1500000, "Savatiano/Muscat 와인"],
+      ["메탁사 AEN", "Metaxa AEN", "그리스 브랜디", 40, "그리스", "—", "Rémy Cointreau", 1500000, "Savatiano/Muscat 와인"],
       ["아라랏 아니 7년", "Ararat Ani 7 Years", "아르메니아 브랜디", 40, "아르메니아", "예레반", "Yerevan Brandy Company (Pernod Ricard)", 50000, "아르메니아 토착 백포도"],
       ["아라랏 드빈 10년", "Ararat Dvin 10 Years", "아르메니아 브랜디 · 캐스크 스트렝스", 50, "아르메니아", "예레반", "Yerevan Brandy Company (Pernod Ricard)", 120000, "아르메니아 토착 백포도"],
       ["사라지시빌리 VSOP", "Sarajishvili VSOP", "조지아 브랜디", 40, "조지아", "트빌리시", "Sarajishvili", 50000, "르카치텔리/므츠바네"],

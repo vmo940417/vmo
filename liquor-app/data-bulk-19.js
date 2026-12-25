@@ -115,7 +115,7 @@
     ["보데가스 펠릭스 솔리스 비냐 알발리 레세르바","Bodegas Félix Solís Viña Albali Reserva","레드 · 템프라니요",14,"스페인","발데페냐스","Bodegas Félix Solís",15000,"Tempranillo","spanish"],
     ["보데가스 나바로 로페스 돈 아우렐리오","Bodegas Navarro López Don Aurelio","레드 · 템프라니요",14,"스페인","발데페냐스","Bodegas Navarro López",15000,"Tempranillo","spanish"],
     ["보데가스 마르케스 데 울리아 크리안사","Bodegas Marqués de Ulía Crianza","레드 · 템프라니요",14,"스페인","라 만차","Bodegas Marqués de Ulía",15000,"Tempranillo","spanish"],
-    ["푸엔테세카 틴토","Fuenteseca Tinto","레드 · 템프라니요",14,"스페인","우티엘 레퀘나","Bodegas Fuenteseca",15000,"Tempranillo","spanish"],
+    ["푸엔테세카 틴토","Fuenteseca Tinto","레드 · 블렌드",14,"스페인","우티엘 레퀘나","Bodegas Fuenteseca",15000,"Bobal/Cabernet Sauvignon","spanish"],
     ["보데가스 그란 페우도 크리안사","Bodegas Gran Feudo Crianza","레드 · 템프라니요",14,"스페인","나바라","Bodegas Gran Feudo",15000,"Tempranillo","spanish"],
     ["알레하이렌 틴토","Alejairén Tinto","레드 · 템프라니요",14,"스페인","라 만차","Bodegas Alejairén",25000,"Tempranillo","spanish"],
     ["보데가스 비노스 데 라 티에라 비노 데 파고","Bodegas Vinos de la Tierra Vino de Pago","레드 · 템프라니요",14,"스페인","카스티야 라 만차","Bodegas Vinos de la Tierra",22000,"Tempranillo","spanish"],

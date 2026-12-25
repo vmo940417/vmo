@@ -410,7 +410,7 @@ async function main() {
 
     // v374: 기본 정보 칸과 직접 쓴 설명에 한국어가 남지 않는지 (모든 술). 뜻이 확실하지 않아 원문을 그대로 두는 값만 예외
     for (const lang of ["ko", "ja", "en", "fr", "it", "zh"]) jobs.push(async () => {
-      const KEEP = ["아마라"];
+      const KEEP = [];
       const { ctx, page, errs } = await fresh(browser, { init: `localStorage.setItem("sulsajeon.lang", JSON.stringify("${lang}"))` });
       await page.goto(BASE + "#/item/opus-one/overview"); await page.waitForSelector("#pane .kv");
       const r = await page.evaluate(async (KEEP) => { const seen = new Set(), d = document.createElement("div"), box = document.createElement("div"); let rows = 0, same = 0;

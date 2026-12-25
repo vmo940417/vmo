@@ -225,9 +225,9 @@
     ["헤네시 XXO", "Hennessy X.X.O", "꼬냑 XXO", 40, "프랑스", "꼬냑", "Hennessy", 700000, UB],
   ]);
   rows("cognac", "cognac", [
-    ["메탁사 5스타", "Metaxa 5 Stars", "그리스 브랜디 · 아마라", 38, "그리스", "—", "Rémy Cointreau", 30000, "Savatiano/Muscat 와인"],
-    ["메탁사 7스타", "Metaxa 7 Stars", "그리스 브랜디 · 아마라", 40, "그리스", "—", "Rémy Cointreau", 40000, "Savatiano/Muscat 와인"],
-    ["메탁사 12스타", "Metaxa 12 Stars", "그리스 브랜디 · 아마라", 40, "그리스", "—", "Rémy Cointreau", 70000, "Savatiano/Muscat 와인"],
+    ["메탁사 5스타", "Metaxa 5 Stars", "그리스 브랜디", 38, "그리스", "—", "Rémy Cointreau", 30000, "Savatiano/Muscat 와인"],
+    ["메탁사 7스타", "Metaxa 7 Stars", "그리스 브랜디", 40, "그리스", "—", "Rémy Cointreau", 40000, "Savatiano/Muscat 와인"],
+    ["메탁사 12스타", "Metaxa 12 Stars", "그리스 브랜디", 40, "그리스", "—", "Rémy Cointreau", 70000, "Savatiano/Muscat 와인"],
     ["토레스 10 그란 레세르바", "Torres 10 Gran Reserva Brandy", "스페인 브랜디", 38, "스페인", "페네데스", "Familia Torres", 40000, "Parellada/Ugni Blanc"],
     ["카를로스 1세", "Carlos I Brandy de Jerez Solera Gran Reserva", "브랜디 데 헤레스", 40, "스페인", "헤레스", "Bodegas Osborne", 60000, "Airén/Palomino"],
     ["생 레미 XO", "St-Rémy XO", "프렌치 브랜디", 40, "프랑스", "—", "Rémy Cointreau", 30000, "Ugni Blanc/Colombard"],
