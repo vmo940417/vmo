@@ -380,6 +380,20 @@ async function main() {
       await ctx.close();
     });
 
+    // v370: 외국어 화면의 품종·평가 탭에 한국어가 남지 않는지 (모든 술)
+    for (const lang of ["ja", "en", "fr", "it", "zh"]) jobs.push(async () => {
+      const { ctx, page, errs } = await fresh(browser, { init: `localStorage.setItem("sulsajeon.lang", JSON.stringify("${lang}"))` });
+      await page.goto(BASE + "#/item/opus-one/ratings"); await page.waitForSelector("#pane .rating");
+      const r = await page.evaluate(async () => { const S = window.SulApp, seen = new Set(), d = document.createElement("div"), box = document.createElement("div");
+        for (const x of window.LIQUORS) for (const fn of [S.paneIngredients, S.paneRatings]) { d.innerHTML = fn(x); const w = document.createTreeWalker(d, 4); while (w.nextNode()) { const t = w.currentNode.textContent.trim(); if (/[가-힣]/.test(t)) seen.add(t); } }
+        for (const t of seen) { const e = document.createElement("p"); e.textContent = t; box.append(e); } document.querySelector("#pane").append(box);
+        const left = () => (box.innerText.match(/.*[가-힣].*/g) || []);
+        for (let i = 0; i < 30 && left().length; i++) await new Promise((r) => setTimeout(r, 100));
+        return { n: seen.size, left: left() }; });
+      check(`품종·평가 탭 번역 (${lang}): 한국어 남지 않음`, r.n > 500 && !r.left.length && !errs.length, r.left.slice(0, 5).join(" / ") || `문구 ${r.n}개`);
+      await ctx.close();
+    });
+
     // 컴퓨터가 버벅이면 결과가 흔들리므로 CPU 수만큼만 (최대 4) 동시에. 한 묶음이 터져도 나머지는 끝까지 돈다
     const order = [jobs[7], ...jobs.filter((_, i) => i !== 7)];   // 가장 긴 기능 묶음부터
     const work = async () => { for (let j; (j = order.shift()); ) try { await j(); } catch (e) { check("검사 중단", false, String(e.message).split("\n")[0]); } };
