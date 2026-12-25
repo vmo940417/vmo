@@ -85,12 +85,23 @@ async function main() {
       check("공유: 링크를 열면 같은 병이 나옴", (await page.$eval(".pk-main", (x) => x.dataset.id)) === second);
       // 가격대 목록에서 다른 병을 골라도 음식과 함께 공유되고, 뒤로 오면 고르던 병이 그대로
       const row = await page.$eval(".pk-row", (x) => x.dataset.id);
-      await page.click(".pk-row"); await page.waitForSelector("[data-share-it]");
+      const rowsBefore = await page.$$eval(".pk-row", (L) => L.map((x) => x.dataset.id).join());
+      await page.click(".pk-row"); await sleep(600);
+      const st = await page.evaluate(() => ({ hash: location.hash, main: document.querySelector(".pk-main")?.dataset.id, rows: [...document.querySelectorAll(".pk-row")].map((x) => x.dataset.id).join(), on: document.querySelector(".pk-row[aria-current]")?.dataset.id, top: document.querySelector(".pk")?.getBoundingClientRect().top }));
+      check("추천: 가격대에서 고르면 같은 화면의 카드가 바뀜", st.hash.startsWith("#/pair") && st.main === row && st.on === row && st.rows === rowsBefore && st.top >= 0 && st.top < 400, JSON.stringify(st));
+      await page.click(".pk-main"); await page.waitForSelector("[data-share-it]");
+      check("상세: 음식을 고르고 온 술이면 '추천' 탭 유지", await page.$eval('#tabbar [data-tab="pair"]', (x) => x.classList.contains("active")));
       await page.click('#dtabs [data-t="price"]'); await page.click("[data-share-it]"); await page.waitForSelector("#shareSheet [data-img]:not([disabled])");
       await page.click("#shareSheet [data-link]"); const url2 = await page.evaluate(() => window.__shared.url);
       check("공유: 가격대에서 고른 병도 음식과 함께 공유", url2.includes("/pair?f=") && url2.endsWith("&b=" + encodeURIComponent(row)), decodeURIComponent(url2.split("#")[1]));
       await page.click("#shareSheet [data-close]"); await sleep(400); await page.goBack(); await page.waitForSelector(".pk-main");
-      check("추천: 상세에서 뒤로 오면 고르던 병이 그대로", (await page.$eval(".pk-main", (x) => x.dataset.id)) === second);
+      check("추천: 상세에서 뒤로 오면 고르던 병이 그대로", (await page.$eval(".pk-main", (x) => x.dataset.id)) === row);
+      // 음식을 두 번 검색한 뒤에도 상세에서 '뒤로'는 방금 음식·방금 병으로
+      await page.fill("#pf", "광어회"); await page.press("#pf", "Enter"); await page.waitForFunction(() => decodeURIComponent(location.hash).includes("광어회") && document.querySelector(".pk-row")); await sleep(400);
+      const row2 = await page.$eval(".pk-row", (x) => x.dataset.id);
+      await page.click(".pk-row"); await sleep(600); await page.click(".pk-main"); await page.waitForSelector("[data-share-it]"); await page.goBack(); await page.waitForSelector(".pk-main");
+      const bk = await page.evaluate(() => ({ h: decodeURIComponent(location.hash), id: document.querySelector(".pk-main").dataset.id }));
+      check("추천: 음식을 두 번 찾아도 '뒤로'는 방금 음식", bk.h.includes("광어회") && bk.id === row2, JSON.stringify(bk));
       await page.goto(BASE + "#/item/opus-one/overview"); await page.waitForSelector("#shareIt"); await page.click("#shareIt"); await page.waitForSelector("#shareSheet [data-img]:not([disabled])");
       await page.click("#shareSheet [data-link]");
       check("공유: 음식 없이 술만도 공유", (await page.evaluate(() => window.__shared.url)).endsWith("#/item/opus-one/overview"));

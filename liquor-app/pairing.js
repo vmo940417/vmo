@@ -183,12 +183,14 @@
       if (maker.has(m) || (per[k] || 0) >= 4) continue;
       maker.add(m); per[k] = (per[k] || 0) + 1; list.push(p); if (list.length >= 10) break;
     }
-    let main = list.length ? list[((dayNo() * 7) % Math.min(5, list.length) + turn) % list.length] : null;
+    const first = list.length ? (dayNo() * 7) % Math.min(5, list.length) : 0, base = list[first] || null;
+    let main = list.length ? list[(first + turn) % list.length] : null;
     if (fixed) {
       const it = window.LIQUORS.find((x) => x.id === fixed), sid = it && styleOf(it), r = rows.find((x) => x.beverage.id === sid);
       if (r) main = { it, krw: A().krwOf(it), q: 0, r };
     }
-    const used = new Set(main ? [makerOf(main.it)] : []), usedStyle = new Set(main ? [main.r.beverage.id] : []);
+    // 가격대 목록은 오늘의 첫 병을 기준으로 고정한다 — 병을 골라도 목록이 바뀌지 않게
+    const used = new Set(base ? [makerOf(base.it)] : []), usedStyle = new Set(base ? [base.r.beverage.id] : []);
     const near = rows.filter((r) => r.score >= top - 8).slice(0, 10);
     const bands = BANDS.map(([label, lo, hi]) => {
       const c = near.flatMap((r) => pickPool(r.beverage.id).filter((p) => p.krw >= lo && p.krw < hi && !used.has(makerOf(p.it))).slice(0, 3)
@@ -408,7 +410,7 @@ function renderPair() {
     const rows = res.results.filter((r) => filter === "all" || r.beverage.type === filter);
     const coTop = !!(rows[0]?.coTop && rows[1]?.coTop);   // 막걸리 공동 1등 (둘 다 보일 때만)
     const foodName = res.food.name_ko, fixed = queryParam("b");
-    let turn = 0;
+    let turn = 0, sel = fixed;   // sel = 가격대에서 고르거나 링크로 받은 병
     const open = A().store.get("pairFull", false);
     $("#presult").innerHTML = `
       ${res.source === "keyword" ? `<p class="hint">등록되지 않은 음식이라 이름으로 맛을 추정했어요. 결과가 대략적일 수 있습니다.</p>` : ""}
@@ -417,21 +419,29 @@ function renderPair() {
       <button type="button" class="btn ghost block" id="pfullBtn" aria-expanded="${open}"></button>
       <div id="pfull" class="${open ? "" : "hidden"}"><p class="hint">술의 스타일별 점수예요. 누르면 그 스타일의 술을 모두 볼 수 있어요.</p>
         <div class="list">${rows.map((r, i) => { const co = coTop && i < 2; return styleRow(r, co ? 1 : i + 1, foodName, co); }).join("")}</div></div>`;
+    // 상세를 보고 '뒤로' 와도 지금 고른 병이 그대로 있게 주소에 남긴다
+    const keep = () => {
+      const id = $("#ppick .pk-main")?.dataset.id;
+      if (id) history.replaceState(history.state, "", `#/pair?f=${enc(food)}${filter === "all" ? "" : `&t=${enc(filter)}`}&b=${enc(id)}`);
+    };
     const drawPick = () => {
-      const p = pickBottles(rows, { turn, fixed: turn ? "" : fixed });
+      const p = pickBottles(rows, { turn, fixed: sel });
       const box = $("#ppick");
       if (!p.main) { box.innerHTML = ""; return; }
       box.innerHTML = pickHTML(p, res.food);
       A().bindItems(box, foodName);
       box.querySelector("[data-share]").onclick = () => share(p.main.it, foodName);
       box.querySelector("[data-next]")?.addEventListener("click", () => {
-        const now = p.main.it.id;
+        const now = p.main.it.id; sel = "";
         for (let i = 0; i < p.count; i++) { turn++; if (pickBottles(rows, { turn }).main.it.id !== now) break; }
-        drawPick();
-        // 상세를 보고 '뒤로' 와도 지금 고른 병이 그대로 있게 주소에 남긴다
-        const id = box.querySelector(".pk-main")?.dataset.id;
-        if (id) history.replaceState(history.state, "", `#/pair?f=${enc(food)}${filter === "all" ? "" : `&t=${enc(filter)}`}&b=${enc(id)}`);
+        drawPick(); keep();
       });
+      // 가격대에서 병을 누르면 상세로 넘어가지 않고 위 카드가 그 병으로 바뀐다
+      box.querySelectorAll(".pk-row").forEach((el) => (el.onclick = () => {
+        sel = el.dataset.id; drawPick(); keep();
+        const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        box.querySelector(".pk").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+      }));
     };
     drawPick();
     const fb = $("#pfullBtn"), label = () => { const on = !$("#pfull").classList.contains("hidden"); fb.setAttribute("aria-expanded", on); fb.textContent = on ? "스타일 순위 접기" : `스타일 순위 전체 보기 (${rows.length})`; };
@@ -481,7 +491,7 @@ function renderPair() {
   function pickHTML(p, food) {
     const { esc, nameOf, altNames, priceShort, priceTag } = A(), m = p.main, b = m.r.beverage, it = m.it;
     const alt = altNames(it).split(" · ")[0] || "";
-    const row = (x) => `<button class="item pk-row" data-id="${esc(x.it.id)}">
+    const row = (x) => `<button class="item pk-row" data-id="${esc(x.it.id)}"${x.it.id === it.id ? ` aria-current="true"` : ""}>
         <span class="dot cat-${esc(x.it.cat)}">${window.bottle(x.it.cat)}${A().labelThumb(x.it)}</span>
         <span class="meta"><div class="pk-band">${esc(x.label)}</div><div class="name">${esc(nameOf(x.it))}</div>
           <div class="sub"><span>${esc(x.r.beverage.name_ko)}</span> · <span>궁합</span> ${x.r.score}</div></span>
@@ -492,7 +502,7 @@ function renderPair() {
           <span class="lt lt-${esc(it.cat)} pk-btl">${window.bottle(it.cat)}</span>
           <span class="pk-t"><b class="pk-name">${esc(nameOf(it))}</b>${alt ? `<small>${esc(alt)}</small>` : ""}
             <span class="pk-meta"><span>${esc(b.name_ko)}</span>${it.country ? `<span>${esc(it.country)}</span>` : ""}</span>
-            <span class="pk-price"><b>${esc(priceShort(it))}</b> <small>${priceTag(it)}</small></span></span>
+            <span class="pk-price"><b>${esc(priceShort(it))}</b> <small>${priceTag(it)}</small></span><span class="pk-more">자세히 보기 ›</span></span>
           <span class="p-score ${scoreClass(m.r.score)}"><b>${m.r.score}</b>점</span></button>
         <div class="pk-why"><b>${whyTitle(m.r)}</b><a href="#/guide">페어링 원칙 ›</a></div>
         ${reasonsHtml(m.r.reasons, 2)}

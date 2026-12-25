@@ -147,3 +147,8 @@ a.item { text-decoration: none; }
 .pk-ctx { margin: 12px 0; }
 .pk-ctx-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
 .pk-ctx .pk-eb { margin-bottom: 2px; font-size: calc(15px * var(--fs)); }
+
+/* v365: 가격대에서 고른 병이 위 카드로 */
+.pk { scroll-margin-top: 76px; }
+.pk-more { display: block; margin-top: 4px; font-size: calc(13px * var(--fs)); color: var(--accent); }
+.item.pk-row[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }

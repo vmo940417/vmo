@@ -702,8 +702,10 @@ const go = (h) => { onSheets(sheetObs.takeRecords()); if (sheetBack) { sheetBack
   if (st.tip) return popTip(() => go(h));                                                      // 말풍선 칸을 먼저 되돌린 뒤 이동 (말풍선 칸 위에 화면을 쌓거나 덮지 않게)
   if ((st.seg || st.catOpen) && hdNow() > HCAP) { addEventListener("popstate", () => setTimeout(() => go(h), 0), { once: true }); history.back(); return; }   // 펼친 칸도 마찬가지
   if (isTabRoot(h)) return goTab(h);
-  if (location.hash !== h) { if (hdNow() >= HCAP) { history.replaceState(noTip(), "", h); render(); } else location.hash = h; } else render(); };
+  if (location.hash !== h) { if (isPairResult() && isPairResult(h) || hdNow() >= (isPairResult() && /^#\/(item|style|cellar)\//.test(h) ? HCAP + 1 : HCAP)) { history.replaceState(noTip(), "", h); render(); } else location.hash = h; } else render(); };
 // v274·v277: 뒤로가기 = 직전 화면. 탭 이동이든 상세 화면이든 들어간 순서대로 기록을 쌓는다
+// v365: 추천 결과에서 음식·술 종류를 바꾸면 칸을 바꿔 끼우고, 추천 결과에서 연 상세는 3단이 찼어도 한 칸 더 쌓는다 — '뒤로'가 늘 방금 보던 추천으로
+const isPairResult = (h = location.hash) => /^#\/pair\?f=/.test(h);
 const TAB_ROOT = /^#?\/?(pair|search|cellar)?$/;
 function isTabRoot(h) { h = String(h || ""); return !h.includes("?") && TAB_ROOT.test(h); }   // 검색어가 붙은 결과 화면은 상세 화면처럼 쌓음
 const tabOf = (h) => (String(h || "").match(TAB_ROOT) || [])[1] || "pair";   // 주소가 비어 있으면 첫 탭(음식 먼저)
@@ -760,7 +762,7 @@ document.addEventListener("click", (e) => {               // 이미 3칸이면 �
   const a = e.target.closest?.('a[href^="#/"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey) return;
   const href = a.getAttribute("href");
   if (isTabRoot(href) && href !== location.hash) { e.preventDefault(); goTab(href); return; }
-  if (href !== location.hash && (hdNow() >= HCAP || history.state?.tip)) { e.preventDefault(); go(href); }
+  if (href !== location.hash && (hdNow() >= HCAP || history.state?.tip || (isPairResult() && isPairResult(href)))) { e.preventDefault(); go(href); }
 }, true);
 const sheetObs = new MutationObserver(onSheets); sheetObs.observe(document.body, { childList: true });
 window.addEventListener("popstate", () => {
@@ -1429,7 +1431,7 @@ function renderDetail(id, tab) {
 }
 function renderItem(it, tab, base) {
   const c = CATS[it.cat] || CATS.other;
-  setChrome("search", esc(nameOf(it)), true);
+  setChrome(hashFood() ? "pair" : "search", esc(nameOf(it)), true);   // 음식을 고르고 온 술이면 아래 탭도 '추천' 그대로
   const tabs = [["overview", "개요"], ["price", "가격"], ["ingredients", ING_LABEL[it.cat] || "원료"], ["ratings", "평가"], ["pairing", "페어링"]];
   const food = hashFood();
   const stats = [["도수", it.abv], ["산지", it.country], [priceTag(it), priceShort(it)]].filter(([, v]) => !EMPTY(v));
@@ -2173,7 +2175,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, refUSD, krwOf, priceShort, priceLong, priceTag, searchGuard, goFromSearch, nameOf, altNames, labelThumb, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v364";
+const APP_VERSION = "2026.11-v365";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
