@@ -3644,3 +3644,17 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   U("링크를 열면 이 술 정보가 나와요", "リンクを開くとこのお酒の情報が表示されます", "The link opens this drink’s page", "Le lien ouvre la fiche de cette boisson", "Il link apre la scheda di questa bevanda", "打开链接会显示这款酒的信息");
   U("링크를 열면 오늘술상에서 찾아볼 수 있어요", "リンクを開くとアプリで探せます", "The link opens a search in the app", "Le lien ouvre une recherche dans l’application", "Il link apre una ricerca nell’app", "打开链接可在应用中查找");
 })();
+
+/* v366: 한 병 카드 통일 */
+(() => {
+  const X = window.I18N_X;
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("내 셀러에서는 이 한 병", "マイセラーならこの一本", "From your cellar", "Dans votre cave", "Dalla tua cantina", "你的酒窖里选这瓶");
+  U("내 셀러에서 고르기", "マイセラーから選ぶ", "Pick from your cellar", "Choisir dans votre cave", "Scegli dalla tua cantina", "从酒窖里挑选");
+  U("이 스타일에서는 이 한 병", "このスタイルならこの一本", "Our pick in this style", "Notre choix dans ce style", "La nostra scelta in questo stile", "这种风格选这瓶");
+  U("내가 좋았던 조합", "自分が気に入った組み合わせ", "You liked this pairing", "Un accord que vous avez aimé", "Un abbinamento che ti è piaciuto", "你喜欢过的搭配");
+  U("직접 마셔 보니 별로였던 조합", "飲んでみてイマイチだった組み合わせ", "You didn’t enjoy this pairing", "Un accord qui ne vous a pas plu", "Un abbinamento che non ti è piaciuto", "你觉得不太合适的搭配");
+  U("오늘술상 점수", "アプリの点数", "Our score", "Notre note", "Il nostro voto", "本应用评分");
+  U("이 술은", "このお酒は", "Scored as", "Calculé comme", "Calcolato come", "这款酒按");
+  U("스타일로 계산했어요.", "スタイルとして計算しました。", "style.", "(style).", "(stile).", "风格计算。");
+})();

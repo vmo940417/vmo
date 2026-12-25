@@ -77,7 +77,7 @@
       <a class="d-main" href="#/cellar/${enc(x.id)}">
         <span class="dot cat-${esc(x.it.cat || "wine")}">${window.bottle(x.it.cat || "wine")}</span>
         <span><div class="d-title">${esc(x.name)}${x.vintage ? ` <b class="vin">${esc(x.vintage)}</b>` : ""}</div><div class="d-sub">${esc(x.st.t)} ${esc(x.win || "")} · ${x.qty}병</div></span></a>
-      ${best ? `<p class="d-sub" style="margin-top:8px">함께 먹으면 좋은 음식</p><div class="chips" style="margin:4px 0 0;padding:0">${best.map((r) => `<a class="chip" href="#/pair?f=${enc(r.f.name_ko)}">${esc(r.f.name_ko)} <small>${r.score}</small></a>`).join("")}</div>` : ""}`);
+      ${best ? `<p class="d-sub" style="margin-top:8px">함께 먹으면 좋은 음식</p><div class="chips" style="margin:4px 0 0;padding:0">${best.map((r) => `<a class="chip" href="#/cellar/${enc(x.id)}?f=${enc(r.f.name_ko)}">${esc(r.f.name_ko)} <small>${r.score}</small></a>`).join("")}</div>` : ""}`);
   }
 
   /* ── 랭킹 탭: 산지 이야기 (풍경 사진) ── */

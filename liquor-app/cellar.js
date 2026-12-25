@@ -724,7 +724,8 @@ export function setupCellar(ctx) {
         if (!P?.cellarSearch) { $("#pick").innerHTML = `<p class="hint">페어링 엔진을 불러오지 못했어요.</p>`; return; }
         const r = P.cellarSearch(q);
         requestAnimationFrame(() => $("#pick")?.scrollIntoView({ block: "start", behavior: "smooth" }));
-        $("#pick").innerHTML = `<div class="pf-head">‘${esc(r.food.name_ko)}’에 어울리는 내 술${r.known ? "" : ` <small>등록되지 않은 음식이라 이름으로 맛을 추정했어요</small>`}</div>${r.html}`;
+        $("#pick").innerHTML = `<div class="pf-head">‘${esc(r.food.name_ko)}’에 어울리는 내 술${r.known ? "" : ` <small>등록되지 않은 음식이라 이름으로 맛을 추정했어요</small>`}</div><div></div>`;
+        r.mount($("#pick").lastElementChild);
       };
       pfQ.oninput = () => {
         const q = pfQ.value.trim(), m = q && P?.engine ? P.engine.searchFoods(q).slice(0, 6) : [];
@@ -789,20 +790,20 @@ export function setupCellar(ctx) {
     if (!b) { setChrome("cellar", "나의 와인셀러", true); view.innerHTML = `<div class="empty">이 병을 찾을 수 없어요</div>`; return; }
     const it = itemOf(b), cat = catOf(b), st = statusOf(b), w = windowOf(b), p = it?.pairing || {};
     setChrome("cellar", esc(nameOf(b)), true);
-    const shIt = pairingList().find((x) => x.id === b.id)?.it || it || { cat, ko: b.name, en: b.name }, shName = [nameOf(b), b.vintage].filter(Boolean).join(" ");
+    const pl = pairingList().find((x) => x.id === b.id), card = window.Pairing?.contextCard(pl?.it || it, ctxFood(), pl) || "";   // 음식을 고르고 온 병이면 맨 위가 추천과 같은 카드
+    const shIt = pl?.it || it || { cat, ko: b.name, en: b.name }, shName = [nameOf(b), b.vintage].filter(Boolean).join(" ");
     const logs = C.log.filter((l) => l.bottleId === b.id || (b.itemId && l.itemId === b.itemId)).sort((a, c) => (c.date || "").localeCompare(a.date || ""));
     const myPairs = logs.filter((l) => l.pair && (l.food || l.foods?.length));
     const krw = fxRate("KRW") || 1400;
     const rows = [["빈티지", b.vintage || "NV / 미입력"], ["용량", b.size ? (b.size >= 1000 ? b.size / 1000 + "L" : b.size + "ml") : ""], ["보유", `${b.qty}병`],
       ["구매일", b.buyDate], ["보관 위치", b.loc], ["메모", b.note]].filter(([, v]) => v);
     view.innerHTML = `
-      <section class="hero cat-${esc(cat)} hero2">
+      ${card}<section class="hero cat-${esc(cat)} hero2${card ? " only-stats" : ""}">
         <div class="h2-top"><span class="h2-tag">My Cellar</span><span class="h2-idx">03 / BOTTLE</span></div>
         <div class="h2-main"><div class="h2-txt"><h2>${esc(nameOf(b))}${b.vintage ? ` ${esc(b.vintage)}` : ""}</h2>${it && it.en && it.en !== nameOf(b) ? `<p class="names">${esc(it.en)}</p>` : ""}</div>
           <div class="h2-thumb h2-glyph">${bottle(cat)}</div></div>
         <div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><small>보유</small><b>${b.qty}병</b></div>
           <div class="stat"><small>시음 적기</small><b>${esc(winText(w))}</b></div><div class="stat"><small>상태</small><b>${st.t}</b></div></div></section>
-      ${window.Pairing?.contextCard(shIt, ctxFood()) || ""}
       ${b.photo ? `<figure class="photo"><img src="${esc(b.photo)}" alt="라벨 사진" /></figure>` : ""}
       <div class="panel"><h3>시음 적기</h3>${winBar(b)}
         <p class="hint" style="margin:8px 0 0">${w.manual ? `직접 입력한 시음 시기예요. 수정에서 비우면 자동 추정으로 돌아갑니다.` : `자동 추정 — ${esc(w.why)}. 실제 적기는 빈티지 작황·보관 상태에 따라 달라요. 수정에서 직접 입력할 수도 있어요.`}</p></div>
@@ -838,11 +839,11 @@ export function setupCellar(ctx) {
       } catch (err) { toast("불러오지 못했어요 (" + err.message + ")"); e.target.disabled = false; e.target.textContent = "평균가 불러오기"; }
     });
     $("#bEdit").onclick = () => openBottleSheet(b);
-    $("#bItem")?.addEventListener("click", () => go(`#/item/${enc(b.itemId)}/overview`));
+    $("#bItem")?.addEventListener("click", () => go(`#/item/${enc(b.itemId)}/overview${ctxFood() ? `?f=${enc(ctxFood())}` : ""}`));
     view.querySelectorAll("[data-log]").forEach((el) => (el.onclick = () => openDrinkSheet(b, C.log.find((l) => l.id === el.dataset.log))));
     $("#bDel").onclick = () => {
       if (!confirm(`‘${nameOf(b)}’을(를) 셀러에서 삭제할까요? (시음 기록은 남아요)`)) return;
-      C.bottles = C.bottles.filter((x) => x.id !== b.id); save(); toast("삭제했어요"); go("#/cellar");
+      C.bottles = C.bottles.filter((x) => x.id !== b.id); save(); toast("삭제했어요"); SA().goBack();   // 직전 화면으로 (지운 병 화면으로 되돌아오지 않게)
     };
   }
 
@@ -1081,7 +1082,7 @@ export function setupCellar(ctx) {
   function wireItemCellar(it) {
     $("#toCellar")?.addEventListener("click", () => openBottleSheet(null, it));
     $("#toLog")?.addEventListener("click", () => { const mine = load().bottles.filter((x) => x.itemId === it.id && x.qty > 0); C = load(); openDrinkSheet(mine.length === 1 ? mine[0] : null, null, it); });
-    $("#inCellar")?.addEventListener("click", () => { const b = load().bottles.find((x) => x.itemId === it.id && x.qty > 0); if (b) go("#/cellar/" + enc(b.id)); });
+    $("#inCellar")?.addEventListener("click", () => { const b = load().bottles.find((x) => x.itemId === it.id && x.qty > 0); if (b) go("#/cellar/" + enc(b.id) + (ctxFood() ? `?f=${enc(ctxFood())}` : "")); });
   }
   // 홈 화면 알림용
   function dueSummary() {

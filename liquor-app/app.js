@@ -689,7 +689,7 @@ const priceTag = (it) => (it.price?.basis === "직접 입력" ? "직접 입력" 
 
 /* ───────── 라우팅 ───────── */
 // 탭 화면에서 검색어를 입력하기 시작하면 기록을 하나 쌓아 둔다 → 휴대폰 '뒤로'를 누르면 다른 탭으로 가지 않고 검색만 지워진다
-function searchGuard() { if (!history.state?.srch) history.pushState({ srch: 1 }, "", location.href); }
+function searchGuard() { if (!history.state?.srch && !/[?&]q=./.test(location.hash)) history.pushState({ srch: 1 }, "", location.href); }
 // 검색 결과로 이동: 검색 중 쌓아 둔 기록이 있으면 그 자리를 결과로 바꿔 '뒤로' 한 번에 탭 첫 화면으로 돌아오게
 // '뒤로'로 검색 전 기록에 돌아왔는데 주소가 같아 화면이 그대로면(음식 먼저 입력 중) 다시 그려 입력을 비운다
 window.addEventListener("popstate", (e) => { if (!e.state?.srch && !e.state?.sheet && document.querySelector("#pf")?.value && !/[?&]f=/.test(location.hash)) render(); });
@@ -700,37 +700,46 @@ let sheetBack = null;
 const go = (h) => { onSheets(sheetObs.takeRecords()); if (sheetBack) { sheetBack.then(() => go(h)); return; }
   const st = history.state || {};
   if (st.tip) return popTip(() => go(h));                                                      // 말풍선 칸을 먼저 되돌린 뒤 이동 (말풍선 칸 위에 화면을 쌓거나 덮지 않게)
-  if ((st.seg || st.catOpen) && hdNow() > HCAP) { addEventListener("popstate", () => setTimeout(() => go(h), 0), { once: true }); history.back(); return; }   // 펼친 칸도 마찬가지
   if (isTabRoot(h)) return goTab(h);
-  if (location.hash !== h) { if (isPairResult() && isPairResult(h) || hdNow() >= (isPairResult() && /^#\/(item|style|cellar)\//.test(h) ? HCAP + 1 : HCAP)) { history.replaceState(noTip(), "", h); render(); } else location.hash = h; } else render(); };
-// v274·v277: 뒤로가기 = 직전 화면. 탭 이동이든 상세 화면이든 들어간 순서대로 기록을 쌓는다
-// v365: 추천 결과에서 음식·술 종류를 바꾸면 칸을 바꿔 끼우고, 추천 결과에서 연 상세는 3단이 찼어도 한 칸 더 쌓는다 — '뒤로'가 늘 방금 보던 추천으로
-const isPairResult = (h = location.hash) => /^#\/pair\?f=/.test(h);
+  if (location.hash === h) return render();
+  if (sameScreen(h)) { history.replaceState(noTip(), "", h); render(); } else location.hash = h; };
+/* v366: '뒤로' = 언제나 직전 화면. 탭·목록·상세·검색 결과 모두 들어간 순서대로 한 칸씩 쌓는다 (v290의 3단 제한은 없앰)
+   · 같은 화면에서 내용만 바꾼 것(추천 결과의 병·술 종류, 같은 술에 다른 음식, 둘러보기 종류)은 칸을 바꿔 끼운다
+   · 돌아왔을 때 스크롤 위치와 열어 둔 부분도 되살린다 (NAVMEM) */
+function screenKey(h) {
+  const [p, q = ""] = String(h || "").split("?"), s = p.split("/"), f = new URLSearchParams(q).get("f");
+  if (s[1] === "pair" && f) return "pair?" + f;
+  if ((s[1] === "item" || s[1] === "style" || s[1] === "cellar") && s[2]) return s[1] + "/" + s[2];
+  return s[1] === "browse" ? "browse" : h;
+}
+const sameScreen = (h) => screenKey(h) === screenKey(location.hash);
 const TAB_ROOT = /^#?\/?(pair|search|cellar)?$/;
 function isTabRoot(h) { h = String(h || ""); return !h.includes("?") && TAB_ROOT.test(h); }   // 검색어가 붙은 결과 화면은 상세 화면처럼 쌓음
 const tabOf = (h) => (String(h || "").match(TAB_ROOT) || [])[1] || "pair";   // 주소가 비어 있으면 첫 탭(음식 먼저)
-// v290: 기록은 3단만 — [첫 화면(음식 먼저)] → [탭 첫 화면] → [상세 화면] → 그래서 '뒤로'는 최대 3번이면 앱이 닫힌다
-//  · 탭끼리 옮겨 다니는 것은 2단 칸을 바꿔 끼움 (탭을 여러 번 옮겨도 뒤로 한 번이면 첫 화면)
-//  · 음식 먼저 탭을 누르면 첫 화면으로 되돌아감 (칸을 새로 쌓지 않음)
-//  · 상세에서 또 상세로 가면 3단 칸을 바꿔 끼움 — '뒤로'는 그 탭 첫 화면
-function backTo(n, then) {
-  const d = hdNow(); if (d <= n) return then();
-  addEventListener("popstate", () => setTimeout(then, 0), { once: true }); history.go(n - d);
-}
 function goTab(h) {
-  const d = hdNow(), cur = location.hash;
-  const settle = () => { if (location.hash !== h && !(isTabRoot(location.hash) && tabOf(location.hash) === tabOf(h))) history.replaceState({}, "", h); render(); };
-  if (cur === h && !history.state?.srch) return render();
-  if (tabOf(h) === "pair" && d > 0) return backTo(0, settle);                   // 첫 화면으로
-  if (d === 0) {
-    if (isTabRoot(cur) && tabOf(cur) === tabOf(h)) { history.replaceState({}, "", h); return render(); }
-    history.pushState({}, "", h); return render();
+  const cur = location.hash, tab = tabOf(h);
+  if (history.state?.srch && (cur.split("?")[0].split("/")[1] || "pair") === tab) {   // 검색하던 탭을 다시 누름 → 검색 전 첫 화면으로
+    addEventListener("popstate", () => setTimeout(render, 0), { once: true }); return history.back();
   }
-  if (d === 1) { history.replaceState({}, "", h); return render(); }            // 탭 칸 바꿔 끼우기
-  backTo(1, () => { history.replaceState({}, "", h); render(); });
+  if (isTabRoot(cur) && tabOf(cur) === tab) return render();
+  history.pushState({}, "", h); render();
+}
+// 화면마다 스크롤 위치와 열어 둔 부분을 기억했다가 '뒤로' 왔을 때 되살린다
+const NAVMEM = {}, navKey = () => hdNow() + location.hash.split("?")[0];
+let navBack = null;
+history.scrollRestoration = "manual";
+addEventListener("scroll", () => { (NAVMEM[navKey()] ||= {}).y = scrollY; }, { passive: true });
+addEventListener("popstate", (e) => { navBack = e.state?._d != null ? NAVMEM[navKey()] || null : null; });
+function navRestore(m) {
+  if (!m?.y) return;
+  const go = () => { for (let i = 0; i < 40 && document.documentElement.scrollHeight < m.y + innerHeight; i++) { const b = view.querySelector("[data-more]"); if (!b) break; b.click(); } scrollTo(0, m.y); };
+  requestAnimationFrame(() => requestAnimationFrame(go));
+  const h = location.hash, t = setTimeout(() => { if (location.hash === h) go(); }, 200);   // 늦게 그려지는 부분까지 자리 잡은 뒤 한 번 더
+  addEventListener("touchstart", () => clearTimeout(t), { once: true, passive: true });
 }
 window.addEventListener("hashchange", () => hdSync());   // v274: 새 칸의 깊이를 먼저 매긴 뒤 화면을 그림 (그리는 중 replaceState가 깊이를 0으로 덮지 않게)
-window.addEventListener("hashchange", render);
+window.addEventListener("hashchange", () => { const m = navBack; navBack = null; navSeg = m?.seg || null; render(); navSeg = null; navRestore(m); });
+let navSeg = null;
 function onSheets(ms) {
   for (const m of ms) {
     for (const n of m.addedNodes) if (n.classList?.contains("sheet-wrap") && !history.state?.sheet) history.pushState({ sheet: 1 }, "", location.href);
@@ -741,7 +750,7 @@ function onSheets(ms) {
   }
 }
 // ── 기록 깊이 관리 (v186의 3칸 제한은 v274에서 풀었음 — 탭 이동만 1칸에서 바꿔 끼우고, 상세 화면은 직전 화면으로 정확히 돌아가게) ──
-const HCAP = 2;   // v290: 화면 칸은 0~2 (3단). 말풍선·펼친 칸·검색 중·시트는 그 위에 잠깐 얹는 칸이라 제한에서 뺀다
+const HCAP = 60;   // v366: 직전 화면으로 정확히 돌아가도록 제한을 풀었다 (끝없이 쌓이지 않게 60칸까지만)
 const _hpush = history.pushState.bind(history), _hrep = history.replaceState.bind(history);
 let _hd = 0;
 const hdNow = () => (history.state && history.state._d) || 0;
@@ -762,7 +771,7 @@ document.addEventListener("click", (e) => {               // 이미 3칸이면 �
   const a = e.target.closest?.('a[href^="#/"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey) return;
   const href = a.getAttribute("href");
   if (isTabRoot(href) && href !== location.hash) { e.preventDefault(); goTab(href); return; }
-  if (href !== location.hash && (hdNow() >= HCAP || history.state?.tip || (isPairResult() && isPairResult(href)))) { e.preventDefault(); go(href); }
+  if (href !== location.hash && (hdNow() >= HCAP || history.state?.tip || sameScreen(href))) { e.preventDefault(); go(href); }
 }, true);
 const sheetObs = new MutationObserver(onSheets); sheetObs.observe(document.body, { childList: true });
 window.addEventListener("popstate", () => {
@@ -770,7 +779,12 @@ window.addEventListener("popstate", () => {
   const w = document.querySelectorAll(".sheet-wrap"); if (!w.length) return;
   w.forEach((x) => { x.__popped = true; x.remove(); });   // 뒤로 = 시트만 닫기
 });
-$("#backBtn").onclick = () => (history.length > 1 ? history.back() : go("#/search"));
+// 공유 링크 등으로 바로 열린 화면(앞 화면이 없음)에서는 앱 밖으로 나가지 않고 그 화면이 속한 탭으로
+function goBack() {
+  if (hdNow() > 0) return history.back();
+  history.replaceState({}, "", "#/" + (document.documentElement.dataset.tab || "search")); render();
+}
+$("#backBtn").onclick = goBack;
 $("#tabbar").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-tab]"); if (!b) return;
   go("#/" + b.dataset.tab);
@@ -872,7 +886,7 @@ function render() {
   }
 }
 function renderRoute() {
-  { const r = location.hash.split("?")[0]; if (r !== lastRoute) { for (const k in SEG) delete SEG[k]; for (const k in SEGP) delete SEGP[k]; lastRoute = r;
+  { const r = location.hash.split("?")[0]; if (r !== lastRoute) { for (const k in SEG) delete SEG[k]; for (const k in SEGP) delete SEGP[k]; lastRoute = r; if (navSeg) Object.assign(SEG, navSeg);
       const hs = history.state; if (hs?.seg && hs.k) { SEG[hs.seg] = hs.k; SEGP[hs.seg] = 1; } } }   // v280: 상세에서 '뒤로' 오면 펼쳐 둔 칸을 다시 연다
   const [, route = "pair", a, b] = location.hash.split(/[\/?]/).map(decodeURIComponent);
   const qs = location.hash.split("?")[1] || "";
@@ -918,17 +932,17 @@ function itemRow(it, opt = {}) {
 }
 const hashFood = () => new URLSearchParams(location.hash.split("?")[1] || "").get("f") || "";
 // food: 음식을 고르고 온 목록이면 상세 화면에도 그 음식을 넘겨 궁합·공유가 이어지게 한다
-function bindItems(root = view, food = "") {
-  root.querySelectorAll(".item[data-id]").forEach((el) => (el.onclick = () => go(`#/item/${enc(el.dataset.id)}/overview${food ? `?f=${enc(food)}` : ""}`)));
+function bindItems(root = view, food = "", onPick = null) {   // onPick: 같은 화면에서 고르는 목록 (위 카드가 바뀜)
+  root.querySelectorAll(".item[data-id]").forEach((el) => (el.onclick = () => onPick ? onPick(el.dataset.id) : go(`#/item/${enc(el.dataset.id)}/overview${food ? `?f=${enc(food)}` : ""}`)));
 }
 /** 긴 목록은 60개씩 끊어서 */
 function pagedList(root, items, step = 60, opt = {}) {
   let n = 0;
   const box = document.createElement("div"); box.className = "list"; root.appendChild(box);
-  const more = document.createElement("button"); more.className = "btn ghost block"; more.style.marginTop = "10px";
+  const more = document.createElement("button"); more.className = "btn ghost block"; more.style.marginTop = "10px"; more.dataset.more = "1";
   const draw = () => {
     box.insertAdjacentHTML("beforeend", items.slice(n, n + step).map((x) => itemRow(x, opt)).join("")); n += step;
-    bindItems(box, opt.food);
+    bindItems(box, opt.food, opt.onPick); opt.after?.();
     if (n >= items.length) more.remove(); else more.textContent = `더 보기 (${items.length - n}개 남음)`;
   };
   more.onclick = draw; root.appendChild(more); draw();
@@ -1019,7 +1033,7 @@ function wireSeg(root, onChange) {
       if (k && !prev) { history.pushState({ seg: id, k }, "", location.href); SEGP[id] = 1; }          // 펼침 = 기록 한 칸
       else if (k && history.state?.seg === id) history.replaceState({ ...history.state, k }, "", location.href);
       else if (!k && SEGP[id] && history.state?.seg === id) { delete SEGP[id]; SEG[id] = ""; show(""); history.back(); return; }   // 버튼으로 접어도 쌓은 칸을 되돌림
-      SEG[id] = k; show(k); if (k) onChange?.(k);
+      SEG[id] = k; (NAVMEM[navKey()] ||= {}).seg = { ...SEG }; show(k); if (k) onChange?.(k);
     };
     nav.__show = show;
     show(nav.dataset.act);
@@ -1044,7 +1058,7 @@ function fitSeg(nav) {
   const over = () => nav.scrollWidth > nav.clientWidth + 1 || bs.some((b) => b.scrollWidth > b.clientWidth + 1);
   for (let i = 0; i < 14 && over() && px > 11; i++) { px -= 1; bs.forEach((b) => (b.style.fontSize = px + "px")); }
 }
-const segOpen = (id, k) => { SEG[id] = k; };
+const segOpen = (id, k) => { SEG[id] = k; (NAVMEM[navKey()] ||= {}).seg = { ...SEG }; };
 /* ───────── v285: 이용 방식 통일 — '고르기'는 모두 말풍선 ─────────
    · 칩 필터·정렬·묶어 보기 줄 → [이름 ▾] 버튼 하나, 누르면 말풍선에서 고름
    · 펼치는 칸(술사전에서 찾기·최근 본 술·수록 목록) → 말풍선
@@ -1433,16 +1447,15 @@ function renderItem(it, tab, base) {
   const c = CATS[it.cat] || CATS.other;
   setChrome(hashFood() ? "pair" : "search", esc(nameOf(it)), true);   // 음식을 고르고 온 술이면 아래 탭도 '추천' 그대로
   const tabs = [["overview", "개요"], ["price", "가격"], ["ingredients", ING_LABEL[it.cat] || "원료"], ["ratings", "평가"], ["pairing", "페어링"]];
-  const food = hashFood();
+  const food = hashFood(), card = window.Pairing?.contextCard(it, food) || "";
   const stats = [["도수", it.abv], ["산지", it.country], [priceTag(it), priceShort(it)]].filter(([, v]) => !EMPTY(v));
   view.innerHTML = `
-    <section class="hero cat-${esc(it.cat)} hero2">
+    ${card || `<section class="hero cat-${esc(it.cat)} hero2">
       <div class="h2-top"><span class="h2-tag">${esc(c.en)}${c.ko !== c.en ? ` · ${esc(c.ko)}` : ""}${it.web ? " · WEB" : ""}${it.user || it.edited ? " · 내 정보" : ""}</span><span class="h2-idx">02 / DRINK</span></div>
       <div class="h2-main"><div class="h2-txt"><h2>${esc(nameOf(it))}</h2>${altNames(it) ? `<p class="names">${esc(altNames(it).replaceAll(" · ", "  ·  "))}</p>` : ""}</div>
         <div class="h2-thumb h2-glyph">${bottle(it.cat)}</div></div>
       ${stats.length ? `<div class="stats" style="grid-template-columns:repeat(${stats.length},1fr)">${stats.map(([k, v]) => `<div class="stat"><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
-    </section>
-    ${window.Pairing?.contextCard(it, food) || ""}
+    </section>`}
     <nav class="dtabs" id="dtabs">${tabs.map(([k, v]) => `<button data-t="${k}" class="${k === tab ? "active" : ""}">${v}</button>`).join("")}</nav>
     <div id="pane"></div>`;
   view.querySelector("[data-share-it]")?.addEventListener("click", () => window.Pairing.share(it, food));
@@ -1739,7 +1752,7 @@ async function renderWeb(query, tab) {
   const q = cleanQuery(query);
   // 이미 저장(수정)한 항목이나 정확히 같은 이름의 수록 술이 있으면 그쪽으로
   const exact = DB.find((x) => [x.ko, x.en, x.query].some((n) => n && norm(n) === norm(q)));
-  if (exact) return go(`#/item/${enc(exact.id)}/${tab}`);
+  if (exact) { history.replaceState(noTip(), "", `#/item/${enc(exact.id)}/${tab}`); return render(); }   // 칸을 바꿔 끼움 — 쌓으면 뒤로가 여기로 와서 다시 튕긴다
   setChrome("search", esc(q), true);
   view.innerHTML = `<div class="skel" style="height:190px;border-radius:22px"></div>
     <div class="skel" style="height:50px;margin-top:10px"></div><div class="skel" style="height:220px;margin-top:10px"></div>
@@ -2172,10 +2185,10 @@ function renderHowto() {
 
 /* ───────── 시작 ───────── */
 // 페어링 모듈(pairing.js)이 쓰는 공통 함수
-window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, refUSD, krwOf, priceShort, priceLong, priceTag, searchGuard, goFromSearch, nameOf, altNames, labelThumb, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
+window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, refUSD, krwOf, priceShort, priceLong, priceTag, searchGuard, goFromSearch, goBack, nameOf, altNames, labelThumb, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v365";
+const APP_VERSION = "2026.11-v366";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;

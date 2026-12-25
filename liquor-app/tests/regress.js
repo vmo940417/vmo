@@ -132,6 +132,41 @@ async function main() {
       await ctx.close();
     });
 
+    /* 2-4. '뒤로'는 언제나 직전 화면 · 돌아온 자리 · 음식을 고른 화면은 모두 같은 카드 */
+    jobs.push(async () => {
+      const { ctx, page, errs } = await fresh(browser);
+      const hash = () => page.evaluate(() => decodeURIComponent(location.hash) || "#/pair");
+      const tap = async (s, n = 0) => { await page.locator(s).nth(n).waitFor({ state: "attached" }); await page.locator(s).nth(n).evaluate((x) => x.click()); await sleep(450); };
+      let nth = 0;
+      const walk = async (name, steps) => {      // 단계마다 주소를 적어 두고, 뒤로를 눌러 거꾸로 같은 주소가 나오는지
+        await page.goto(BASE + "?w=" + ++nth + "#/pair"); await page.waitForSelector("#pform"); await sleep(300);   // 새 문서로 열어 기록을 새로 시작
+        const seen = [await hash()], got = [];
+        for (const s of steps) { await s(); seen.push(await hash()); }
+        for (let i = seen.length - 2; i >= 0; i--) { await page.goBack(); await sleep(450); got.push(await hash()); }
+        const want = seen.slice(0, -1).reverse(); check(`뒤로: ${name}`, got.join() === want.join(), got.join() === want.join() ? "" : `기대 ${want.join(" ← ")} / 실제 ${got.join(" ← ")}`);
+      };
+      const tab = (k) => () => tap(`#tabbar [data-tab="${k}"]`), find = (q) => async () => { await page.click("#q"); await page.fill("#q", q); await sleep(500); };
+      const food = (f) => async () => { await page.fill("#pf", f); await page.press("#pf", "Enter"); await sleep(500); };
+      const open = (h) => async () => { await page.evaluate((h) => (location.hash = h), h); await sleep(450); };
+      await walk("검색 결과 → 상세 → 스타일", [tab("search"), find("오퍼스"), () => tap("#results .item[data-id]"), open("#/style/cabernet_sauvignon")]);
+      await walk("검색 → 랭킹 → 설정 → 사용법", [tab("search"), () => tap('a[href="#/ranking/wine"]'), () => tap("#setBtn"), open("#/howto")]);
+      await walk("탭 옮기기", [tab("search"), tab("cellar"), tab("pair")]);
+      await walk("추천 결과 → 내 술 탭", [food("삼겹살"), tab("cellar")]);
+      await walk("음식 두 번", [food("삼겹살"), food("광어회"), () => tap("#ppick .pk-main")]);
+      // 돌아온 자리
+      await page.goto(BASE + "#/browse/wine"); await page.waitForSelector("#view .list .item"); await page.evaluate(() => scrollTo(0, 2400)); await sleep(300);
+      await tap("#view .list .item[data-id]", 30); await page.goBack(); await sleep(800);
+      const y = await page.evaluate(() => scrollY); check("뒤로: 목록에서 보던 자리로", Math.abs(y - 2400) < 30, `2400 → ${y}`);
+      // 같은 카드
+      const card = {};
+      await page.goto(BASE + "#/style/nebbiolo?f=" + encodeURIComponent("삼겹살")); await page.waitForSelector("#scard .pk-main"); await tap("#sprod .item[data-id]", 4);
+      card.스타일 = await page.evaluate(() => location.hash.startsWith("#/style/") && document.querySelector("#scard .pk-main").dataset.id === document.querySelector("#sprod [aria-current]")?.dataset.id);
+      for (const [k, h] of [["상세", "#/item/sassicaia/overview?f="], ["추천", "#/pair?f="]]) { await page.goto(BASE + h + encodeURIComponent("스테이크")); await page.waitForSelector(".pk-main"); await sleep(300); card[k] = await page.evaluate(() => !!document.querySelector(".pk .pk-main .p-score") && !!document.querySelector(".pk .pk-why") && !!document.querySelector(".pk [data-share], .pk [data-share-it]") && !document.querySelector(".hero2:not(.only-stats) h2")?.offsetParent); }
+      check("카드: 음식을 고른 술은 화면마다 같은 카드", Object.values(card).every(Boolean), JSON.stringify(card));
+      check("뒤로·카드: 앱 오류 없음", !errs.length, errs.join(" | "));
+      await ctx.close();
+    });
+
     /* 3. 주요 화면 — 6개 언어 모두 오류 없이 그려짐 */
     for (const lang of ["ko", "ja", "en", "fr", "it", "zh"]) jobs.push(async () => {
       const { ctx, page, errs } = await fresh(browser, { init: `localStorage.setItem("sulsajeon.lang", ${JSON.stringify(JSON.stringify(lang))})` });

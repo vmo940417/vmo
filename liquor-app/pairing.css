@@ -125,7 +125,7 @@ a.item { text-decoration: none; }
 .item.pk-main { display: flex; align-items: center; gap: 14px; width: 100%; padding: 0; margin: 0; background: none; border: 0; box-shadow: none; text-align: left; }
 .lt.pk-btl { width: 64px; height: 88px; border-radius: 10px 10px 16px 16px; }
 .lt.pk-btl .btl { width: 44px; height: 58px; }
-#presult { background: none !important; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+#presult, #pcellar { background: none !important; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .pk-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .pk-name { font-size: calc(19px * var(--fs)); line-height: 1.3; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
 .pk-t > small { color: var(--muted); font-size: calc(12px * var(--fs)); }
@@ -145,10 +145,14 @@ a.item { text-decoration: none; }
 
 /* v364: 상세 화면의 '음식 × 이 술' */
 .pk-ctx { margin: 12px 0; }
-.pk-ctx-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
-.pk-ctx .pk-eb { margin-bottom: 2px; font-size: calc(15px * var(--fs)); }
 
 /* v365: 가격대에서 고른 병이 위 카드로 */
 .pk { scroll-margin-top: 76px; }
 .pk-more { display: block; margin-top: 4px; font-size: calc(13px * var(--fs)); color: var(--accent); }
-.item.pk-row[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.item.pk-row[aria-current="true"], #sprod .item[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+/* v366: 모든 화면이 같은 카드 */
+div.item.pk-main { cursor: default; }
+.hero2.only-stats { padding-top: 0; }
+.hero2.only-stats .h2-top, .hero2.only-stats .h2-main { display: none; }
+.p-food[aria-current="true"] { background: color-mix(in srgb, var(--accent) 9%, transparent); border-radius: 12px; padding-left: 8px; padding-right: 8px; }
+#sprod .list, #pick .list, #pcellar .list { background: none; box-shadow: none; }
