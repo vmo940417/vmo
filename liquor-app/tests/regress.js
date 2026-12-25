@@ -366,6 +366,20 @@ async function main() {
       check("상세 개요: 앱 오류 없음", !errs.length, errs.join(" | ")); await ctx.close();
     });
 
+    // v369: 외국어 화면의 페어링 문구에 한국어가 남지 않는지 (모든 술)
+    for (const lang of ["ja", "en", "fr", "it", "zh"]) jobs.push(async () => {
+      const { ctx, page, errs } = await fresh(browser, { init: `localStorage.setItem("sulsajeon.lang", JSON.stringify("${lang}"))`, ctx: { viewport: { width: 393, height: 851 } } });
+      await page.goto(BASE + "#/item/opus-one/pairing"); await page.waitForSelector("#pane .pair-card");
+      await page.waitForFunction(() => !/[가-힣]/.test(document.querySelector("#pane").innerText), null, { timeout: 4000 }).catch(() => {});
+      const r = await page.evaluate(async () => { const s = new Set(); for (const x of window.LIQUORS) { const p = x.pairing || {}; for (const v of [...(p.good || []), ...(p.avoid || []), p.caution, p.temp, p.glass, p.decant]) if (v) s.add(v); }
+        const pane = document.querySelector("#pane"), hangul = () => pane.innerText.match(/.*[가-힣].*/g) || [], before = hangul(), wide = [...pane.querySelectorAll(".pair-card, .serve > div")].some((e) => e.getBoundingClientRect().right > pane.getBoundingClientRect().right);
+        const d = document.createElement("div"); d.innerHTML = [...s].map(() => "<p></p>").join(""); [...s].forEach((v, i) => (d.children[i].textContent = v)); pane.append(d);   // 실제 화면 번역기를 거치게
+        for (let i = 0; i < 20 && hangul().length; i++) await new Promise((r) => setTimeout(r, 100));
+        return { n: s.size, left: hangul(), pane: before, wide }; });
+      check(`페어링 탭 번역 (${lang}): 한국어 남지 않음`, r.n > 300 && !r.left.length && !r.pane.length && !r.wide && !errs.length, [...r.left, ...r.pane].slice(0, 5).join(" / ") || `문구 ${r.n}개`);
+      await ctx.close();
+    });
+
     // 컴퓨터가 버벅이면 결과가 흔들리므로 CPU 수만큼만 (최대 4) 동시에. 한 묶음이 터져도 나머지는 끝까지 돈다
     const order = [jobs[7], ...jobs.filter((_, i) => i !== 7)];   // 가장 긴 기능 묶음부터
     const work = async () => { for (let j; (j = order.shift()); ) try { await j(); } catch (e) { check("검사 중단", false, String(e.message).split("\n")[0]); } };
