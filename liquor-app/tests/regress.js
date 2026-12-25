@@ -180,8 +180,10 @@ async function main() {
       const first = await page.waitForSelector("#lensSheet .ocr-list .item .name, #lensSheet .ocr-list .item", { timeout: 60000 }).then((x) => x.innerText()).catch(() => "");
       check("사진 검색: 라벨 글자를 읽어 후보를 보여 줌", /클라우디 베이 소비뇽 블랑/.test(first), first.replace(/\n+/g, " ").slice(0, 60));
       check("사진 검색: 렌즈로 저절로 넘어가지 않음", !hit && !!(await page.$("#lensSheet")));
-      await page.click('#lensSheet [data-a="lens"]'); await sleep(2000);
-      check("사진 검색: 버튼을 누르면 렌즈로 사진 전송", hit?.m === "POST" && hit.f, JSON.stringify(hit));
+      await page.evaluate(() => { window.__shared = null; navigator.canShare = () => true; navigator.share = async (d) => { window.__shared = { n: d.files?.length, type: d.files?.[0]?.type }; }; });
+      await page.click('#lensSheet [data-a="lens"]'); await sleep(1500);
+      const shared = await page.evaluate(() => window.__shared);
+      check("사진 검색: 버튼을 누르면 사진을 공유 창으로 (렌즈 직접 업로드 없음)", shared?.n === 1 && /^image\//.test(shared.type) && !hit, JSON.stringify({ shared, hit }));
       fs.rmSync(shot, { force: true });
     }
 

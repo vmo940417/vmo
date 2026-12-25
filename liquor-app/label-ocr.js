@@ -91,7 +91,7 @@
       for (const t of x.nameLatin) { const w = idf(t); total += w; if (hit(t)) { got += w; latinGot += w; if (w > 3) distinctive++; } else latinMiss += w; }
       for (const t of x.aliasLatin) { if (hit(t)) { got += idf(t) * 0.8; distinctive++; } }
       for (const t of x.prodLatin) { if (hit(t)) { const w = idf(t) * 0.6; got += w; if (idf(t) > 3) distinctive++; } }
-      for (const t of x.hangul) { const w = idf(t); total += w; if ([...ocrHangul].some((o) => o.includes(t) || (t.includes(o) && o.length >= 2))) { got += w; script = true; if (w > 3) distinctive++; } }
+      for (const t of x.hangul) { const w = idf(t); total += w; if ([...ocrHangul].some((o) => o === t || (t.length >= 3 && o.includes(t)) || (o.length >= 3 && o.length >= t.length * 0.6 && t.includes(o)))) { got += w; script = true; if (w > 3) distinctive++; } }
       for (const h of x.han) {
         if (ocrHan.includes(h)) { got += 4 + h.length; distinctive++; script = true; break; }
         const hb = bigrams(h); let common = 0; hb.forEach((b) => ocrHanBi.has(b) && common++);
