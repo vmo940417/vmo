@@ -349,9 +349,14 @@ async function main() {
       const c3 = await browser.newContext(); await c3.addInitScript(AGE);
       await c3.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
       const p3 = await c3.newPage(); const e3 = []; p3.on("pageerror", (e) => e3.push(e.message));
+      // v379: 같은 주소의 다른 앱(오늘밥상) 캐시는 남기고, 이 앱의 옛 캐시만 지운다
+      await p3.goto(BASE.replace("index.html", "privacy.html"));
+      await p3.evaluate(async () => { for (const k of ["sulsajeon-v1", "oneul-siktak-v1"]) await (await caches.open(k)).put("x", new Response("1")); });
       await p3.goto(BASE + "#/search");
       await p3.evaluate(() => navigator.serviceWorker.ready.then(() => true)); await sleep(4000);
       const cached = await p3.evaluate(async () => { const k = await caches.keys(); const c = await caches.open(k.find((x) => /^sulsajeon-v/.test(x))); return (await c.keys()).length; });
+      const left = await p3.evaluate(() => caches.keys());
+      check("서비스 워커: 다른 앱 캐시는 두고 옛 캐시만 지움", left.includes("oneul-siktak-v1") && !left.includes("sulsajeon-v1"), left.join());
       await c3.setOffline(true);
       await p3.reload(); await sleep(2000);
       const ok = await p3.evaluate(() => (document.querySelector("#view")?.innerText || "").length > 20);
