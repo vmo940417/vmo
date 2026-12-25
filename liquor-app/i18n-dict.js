@@ -3500,3 +3500,17 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   X.ml.it["개인정보처리방침"] = "Informativa sulla privacy";
   X.ml.zh["개인정보처리방침"] = "隐私政策";
 })();
+
+/* v355: 사진 검색 — 라벨 글자 먼저, 구글 렌즈는 그다음 */
+(() => {
+  const X = window.I18N_X;
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("라벨 글자를 읽어 수록된 술에서 찾아 드려요", "ラベルの文字を読み取り、収録されたお酒から探します", "We read the label and look it up in our drinks", "On lit l’étiquette et on cherche dans nos boissons", "Leggiamo l’etichetta e cerchiamo tra le nostre bevande", "读取标签文字，在收录的酒中查找");
+  U("찾는 술이 없나요? 구글 렌즈로 찾기", "見つかりませんか? Googleレンズで探す", "Not here? Try Google Lens", "Pas trouvé ? Essayez Google Lens", "Non c’è? Prova Google Lens", "没有找到？用 Google 智能镜头查找");
+  U("구글 렌즈로 찾기", "Googleレンズで探す", "Find with Google Lens", "Chercher avec Google Lens", "Cerca con Google Lens", "用 Google 智能镜头查找");
+  U("구글 렌즈 열기를 누르면 이 사진으로 검색해요", "「Googleレンズを開く」でこの写真を検索します", "Tap Open Google Lens to search with this photo", "Touchez « Ouvrir Google Lens » pour chercher avec cette photo", "Tocca «Apri Google Lens» per cercare con questa foto", "点击“打开 Google 智能镜头”，用这张照片搜索");
+  U("렌즈 결과에서 술 이름을 길게 눌러 복사하거나 오늘술상으로 공유", "結果のお酒の名前を長押しし、コピーするか Drinking Table に共有", "Long-press the drink name in the results, then copy it or share it to Drinking Table", "Appuyez longuement sur le nom, puis copiez-le ou partagez-le vers Drinking Table", "Tieni premuto il nome, poi copialo o condividilo con Drinking Table", "长按结果中的酒名，复制或分享到 Drinking Table");
+  U("복사했다면 이 앱으로 돌아와 붙여넣고 찾기", "コピーした場合は、このアプリに戻って「貼り付けて検索」", "If you copied it, come back here and tap Paste & search", "Si vous l’avez copié, revenez ici et touchez « Coller et chercher »", "Se l’hai copiato, torna qui e tocca «Incolla e cerca»", "复制后返回本应用，点击“粘贴并搜索”");
+  U("키 없음 — 라벨 글자 읽기 · 구글 렌즈", "キーなし — ラベル読み取り · Googleレンズ", "No key — label reading · Google Lens", "Pas de clé — lecture d’étiquette · Google Lens", "Nessuna chiave — lettura etichetta · Google Lens", "无密钥 — 标签识别 · Google 智能镜头");
+  U("키가 없어요 — 지금은 라벨 글자를 읽거나 구글 렌즈로 찾아요", "キーがありません — 今はラベル読み取りかGoogleレンズで探します", "No key — using label reading or Google Lens for now", "Pas de clé — lecture d’étiquette ou Google Lens pour l’instant", "Nessuna chiave — per ora lettura etichetta o Google Lens", "没有密钥 — 目前用标签识别或 Google 智能镜头查找");
+})();

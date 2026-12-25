@@ -167,14 +167,21 @@ async function main() {
       check("공유 받기: 'Opus One 2019' → 검색", s.q === "Opus One 2019" && s.n > 0 && !s.search, JSON.stringify(s));
     }
 
-    /* 11. 사진 검색 → 구글 렌즈로 사진 업로드 */
+    /* 11. 사진 검색 → 라벨 글자 먼저 읽기 → 버튼을 누르면 구글 렌즈 */
     {
       let hit = null;
       await ctx.route("https://lens.google.com/**", async (r) => { const q = r.request(); hit = { m: q.method(), f: /name="encoded_image"; filename=/.test((q.postDataBuffer() || Buffer.alloc(0)).toString("latin1")) }; await r.fulfill({ status: 200, contentType: "text/html", body: "<h1>lens</h1>" }); });
       await page.goto(BASE + "#/search"); await sleep(1000);
-      const shot = path.join(os.tmpdir(), `sulsang-shot-${PORT}.jpg`); await page.screenshot({ path: shot, type: "jpeg" });
-      await page.setInputFiles("#camInput", shot); await sleep(2500);
-      check("사진 검색: 렌즈로 사진(encoded_image) POST", hit?.m === "POST" && hit.f, JSON.stringify(hit));
+      const shot = path.join(os.tmpdir(), `sulsang-shot-${PORT}.jpg`);
+      const lab = await ctx.newPage(); await lab.setViewportSize({ width: 900, height: 1000 });
+      await lab.setContent(`<body style="margin:0;background:#f4efe2;text-align:center;font-family:serif;color:#222;padding-top:160px"><div style="font-size:96px">CLOUDY BAY</div><div style="font-size:52px;margin:50px">SAUVIGNON BLANC</div><div style="font-size:40px">MARLBOROUGH NEW ZEALAND</div><div style="font-size:40px;margin:40px">2023</div></body>`);
+      await lab.screenshot({ path: shot, type: "jpeg" }); await lab.close();
+      await page.setInputFiles("#camInput", shot);
+      const first = await page.waitForSelector("#lensSheet .ocr-list .item .name, #lensSheet .ocr-list .item", { timeout: 60000 }).then((x) => x.innerText()).catch(() => "");
+      check("사진 검색: 라벨 글자를 읽어 후보를 보여 줌", /클라우디 베이 소비뇽 블랑/.test(first), first.replace(/\n+/g, " ").slice(0, 60));
+      check("사진 검색: 렌즈로 저절로 넘어가지 않음", !hit && !!(await page.$("#lensSheet")));
+      await page.click('#lensSheet [data-a="lens"]'); await sleep(2000);
+      check("사진 검색: 버튼을 누르면 렌즈로 사진 전송", hit?.m === "POST" && hit.f, JSON.stringify(hit));
       fs.rmSync(shot, { force: true });
     }
 

@@ -359,12 +359,10 @@ async function googleSuggest(q) {
  * 렌즈가 알려 준 이름은 시트의 입력칸에 넣어 바로 수록된 술에서 찾는다. */
 const camInput = $("#camInput");
 function openCamera() { camInput.value = ""; camInput.click(); }
-/* v349: 사진 검색 → 안드로이드는 처음부터 구글 렌즈 카메라로 바로 연결
-   렌즈에서 술 이름을 길게 눌러 '공유 › 오늘술상' 하면 share_target 으로 돌아와 바로 검색한다.
-   (Gemini 키가 있거나 안드로이드가 아니면 예전처럼 앱 카메라 → 시트) */
+/* v355: 사진 검색 순서 — 앱 카메라 → 기기에서 라벨 글자 읽기(자동) → 원하는 술이 없으면 버튼으로 구글 렌즈
+   (Gemini 키가 있으면 AI가 먼저). 렌즈에서 술 이름을 길게 눌러 '공유 › 오늘술상' 하면 share_target 으로 돌아와 바로 검색한다.
+   렌즈 카메라를 바로 여는 주소(googleapp://lens)는 폰에서 렌즈 소개 웹페이지로만 넘어가서 쓰지 않는다. */
 function photoSearch() {
-  // v350: 렌즈 카메라를 바로 여는 주소(googleapp://lens)는 폰에서 렌즈 소개 웹페이지로만 넘어가서 뺐다.
-  // 앱 카메라로 찍으면 찍자마자 사진을 '공유 › Google 렌즈'로 넘기고(showLensSheet), 렌즈에서 '공유 › 오늘술상'으로 돌아온다.
   openCamera();   // 복사해 돌아온 경우는 시트(showLensSheet)가 클립보드를 읽어 처리한다
 }
 function sharedName(s) {
@@ -549,7 +547,7 @@ function drawAI(box, shot, onName) {
   });
 }
 
-// v292: 사진 검색은 처음부터 구글 렌즈로 — 렌즈가 알아낸 이름을 복사해 돌아오면 바로 수록된 술에서 찾아 보여 준다
+// v355: 키가 없으면 라벨 글자부터 읽고, 못 찾으면 구글 렌즈로 — 렌즈가 알아낸 이름을 복사해 돌아오면 바로 수록된 술에서 찾아 보여 준다
 //  (렌즈는 외부 사이트에 결과를 돌려주지 않아 '복사 → 돌아오기'만 사람이 한다. 기기 안 라벨 읽기는 보조로 남김)
 function showLensSheet(shot, { ai } = {}) {
   $("#lensSheet")?.remove();
@@ -559,29 +557,30 @@ function showLensSheet(shot, { ai } = {}) {
       <div class="grab"></div>
       <div class="ocr-top">
         <img class="shot-thumb" src="${shot.url}" alt="찍은 사진" />
-        <div><h3 class="sheet-h">${ai ? "사진 속 술 찾기" : "구글 렌즈로 찾기"}</h3><p class="hint" style="margin:0">${ai ? "구글 AI(Gemini)가 라벨을 읽어 바로 찾아 드려요" : "렌즈가 알아낸 술 이름을 복사해 돌아오면 바로 찾아 드려요"}</p></div>
+        <div><h3 class="sheet-h">사진 속 술 찾기</h3><p class="hint" style="margin:0">${ai ? "구글 AI(Gemini)가 라벨을 읽어 바로 찾아 드려요" : "라벨 글자를 읽어 수록된 술에서 찾아 드려요"}</p></div>
       </div>
-      ${ai ? `<div class="ocr-box ai-box"></div>` : `<p class="hint ai-tip">설정에 <b>Gemini 키</b>를 넣으면 사진만 찍어도 이름을 바로 찾아요 · <a href="#/settings" data-a="toset">설정하기</a></p>`}
+      <div class="ocr-box ${ai ? "ai-box" : ""}"></div>
       <div class="lens-alt ${ai ? "hidden" : ""}">
+      <div class="ocr-h">${ai ? "구글 렌즈로 찾기" : "찾는 술이 없나요? 구글 렌즈로 찾기"}</div>
       <ol class="lens-steps">
-        <li>찍으면 <b>구글 렌즈 검색 결과</b>가 바로 열려요 (안 열리면 <b>구글 렌즈 열기</b>)</li>
-        <li>렌즈 결과에서 술 이름을 <b>길게 눌러 공유 › 오늘술상</b> — 바로 검색돼요</li>
-        <li>또는 이름을 <b>복사</b>해 이 앱으로 돌아와 <b>붙여넣고 찾기</b></li>
+        <li>구글 렌즈 열기를 누르면 이 사진으로 검색해요</li>
+        <li>렌즈 결과에서 술 이름을 길게 눌러 복사하거나 오늘술상으로 공유</li>
+        <li>복사했다면 이 앱으로 돌아와 붙여넣고 찾기</li>
       </ol>
       <div class="lens-main">
         <button class="btn gold" type="button" data-a="lens">구글 렌즈 열기</button>
         <button class="btn" type="button" data-a="paste">붙여넣고 찾기</button>
       </div>
-      ${ai ? "" : `<div class="ocr-box"></div>`}
       </div>
       <form class="lens-name" id="lensName" autocomplete="off">
         <label for="lensQ">이름으로 찾기</label>
         <div class="lens-name-row"><input id="lensQ" type="search" enterkeyhint="search" placeholder="예) Meursault Les Grands Charrons" /><button class="btn" type="submit">찾기</button></div>
       </form>
       <div class="linkbtns">
-        ${ai ? `<button class="btn ghost" type="button" data-a="showlens">구글 렌즈로 찾기</button>` : `<button class="btn ghost" type="button" data-a="ocr">기기에서 라벨 글자 읽기</button>`}
+        ${ai ? `<button class="btn ghost" type="button" data-a="showlens">구글 렌즈로 찾기</button>` : ""}
         <button class="btn ghost" type="button" data-a="retake">다시 찍기</button>
       </div>
+      ${ai ? "" : `<p class="hint ai-tip">설정에 <b>Gemini 키</b>를 넣으면 사진만 찍어도 이름을 바로 찾아요 · <a href="#/settings" data-a="toset">설정하기</a></p>`}
     </div>`;
   document.body.appendChild(el);
   const box = el.querySelector(".ocr-box"), q = el.querySelector("#lensQ");
@@ -606,7 +605,6 @@ function showLensSheet(shot, { ai } = {}) {
   el.querySelector("[data-a=lens]").onclick = () => lens(false);
   el.querySelector("[data-a=paste]").onclick = () => readClip(false);
   el.querySelector("[data-a=showlens]")?.addEventListener("click", (e) => { e.currentTarget.remove(); el.querySelector(".lens-alt").classList.remove("hidden"); lens(false); });
-  el.querySelector("[data-a=ocr]")?.addEventListener("click", (e) => { e.currentTarget.remove(); window.LabelOCR?.attach(box, shot, { onText: (t) => { if (!q.value) q.value = t; } }); });
   el.querySelector("[data-a=retake]").onclick = () => { close(); openCamera(); };
   el.querySelector("#lensName").onsubmit = (e) => {
     e.preventDefault();
@@ -615,7 +613,7 @@ function showLensSheet(shot, { ai } = {}) {
   };
   new MutationObserver((_, o) => { if (!document.body.contains(el)) { document.removeEventListener("visibilitychange", onBack); o.disconnect(); } }).observe(document.body, { childList: true });
   if (ai) drawAI(box, shot, (v) => { if (!q.value) q.value = v; });
-  else lens(true).catch(() => {});   // 찍자마자 렌즈로 (휴대폰이 막으면 '구글 렌즈 열기'를 누르면 됨)
+  else window.LabelOCR?.attach(box, shot, { onText: (v) => { if (!q.value) q.value = v; } });   // 라벨 글자부터 읽는다 (앱을 떠나지 않음)
 }
 
 /* ───────── 외부 링크 ─────────
@@ -2002,7 +2000,7 @@ function settingsTips(reopen) {
   const panels = [...view.querySelectorAll(":scope > .panel")]; if (!panels.length) return;
   const sum = (title, p) => title === "화면 언어" ? (p.querySelector("#langPick option:checked")?.textContent || "")
     : title === "화면 스타일" ? [p.querySelector(".stylepick.active")?.textContent, p.querySelector("#theme .chip.active")?.textContent].filter(Boolean).map((x) => x.trim()).join(" · ")
-    : title.startsWith("사진 검색 AI") ? (geminiKey() ? "키 등록됨" : "키 없음 — 구글 렌즈 방식")
+    : title.startsWith("사진 검색 AI") ? (geminiKey() ? "키 등록됨" : "키 없음 — 라벨 글자 읽기 · 구글 렌즈")
     : title === "앱 사용법" ? "화면 사진으로 보는 기능 안내" : title === "데이터" ? `백업·복원 · 앱 버전 ${APP_VERSION}` : title === "검색 팁" ? "초성 · 일부 글자 · 섞어서" : title === "아이콘 배지" ? (store.get("badge", false) ? `켜짐 · 서둘러 마실 술 ${CELLAR.dueSummary().soon}병` : "꺼짐 — 서둘러 마실 술을 아이콘에 표시") : "";
   const list = document.createElement("div"); list.className = "set-list";
   panels.forEach((p, i) => {
@@ -2044,7 +2042,7 @@ function renderSettings() {
     <div class="panel" id="aiPanel">
       <h3>사진 검색 AI (Gemini)</h3>
       <p class="hint" style="margin-top:0">키를 넣어 두면 <b>사진만 찍어도</b> 구글 AI가 라벨(필기체 포함)을 읽어 술 이름을 바로 알려 줘요. 키는 이 휴대폰에만 저장돼요.</p>
-      <div class="gem-state ${geminiKey() ? "on" : ""}">${geminiKey() ? `✓ 키 등록됨 (…${esc(geminiKey().slice(-4))})` : "키가 없어요 — 지금은 구글 렌즈 방식으로 찾아요"}</div>
+      <div class="gem-state ${geminiKey() ? "on" : ""}">${geminiKey() ? `✓ 키 등록됨 (…${esc(geminiKey().slice(-4))})` : "키가 없어요 — 지금은 라벨 글자를 읽거나 구글 렌즈로 찾아요"}</div>
       <div class="lens-name-row" style="margin-top:10px"><input id="gemKey" type="password" autocomplete="off" placeholder="AI Studio에서 복사한 키 붙여넣기" /><button class="btn" id="gemSave">저장</button></div>
       ${geminiKey() ? `<div class="linkbtns"><button class="btn ghost" id="gemTest">키 확인하기</button><button class="btn ghost" id="gemDel">키 지우기</button></div>` : ""}
       <ol class="lens-steps">
@@ -2158,7 +2156,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v354";
+const APP_VERSION = "2026.11-v355";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;

@@ -184,7 +184,10 @@
     });
     return libPromise;
   }
-  async function recognize(blob, langs, onProgress) {
+  // 한 번에 하나씩 (읽는 중에 다시 찍어도 엔진을 두 개 띄우지 않게)
+  let queue = Promise.resolve();
+  function recognize(...a) { const p = queue.then(() => recognizeNow(...a)); queue = p.catch(() => {}); return p; }
+  async function recognizeNow(blob, langs, onProgress) {
     const T = await loadLib();
     const key = langs.join("+");
     if (!worker) {
@@ -235,7 +238,10 @@
   /** 카메라 시트의 상자(box)에 라벨 읽기 → 후보 목록을 그린다. onText(검색어)는 읽은 글자를 입력칸에 넣는 데 쓴다 */
   function attach(box, shot, { onText } = {}) {
     const close = () => box.closest(".sheet-wrap")?.remove();
+    const job = box._job = {};   // 읽는 동안 렌즈에서 복사한 이름을 먼저 보여 줬거나 시트를 닫았으면 이 결과로 덮어쓰지 않는다
+    const stale = () => box._job !== job || !box.isConnected;
     const status = (msg, pct) => {
+      if (stale()) return;
       box.innerHTML = `<div class="ocr-status"><span class="ocr-spin"></span><span>${esc(msg)}${pct != null ? ` ${pct}%` : ""}</span></div>
         ${isReady() ? "" : `<p class="hint ocr-note">처음 한 번은 글자 인식 데이터(약 7MB)를 내려받아요. 다음부터는 바로 읽습니다.</p>`}`;
     };
@@ -245,12 +251,14 @@
       try {
         const image = await ocrImage(shot);
         let text = await recognize(image, ["eng"], progress);
+        if (stale()) return;
         if (!match(text).length) {                // 영어로 확실히 못 찾으면 한·중·일 문자로 한 번 더
           status("한국어·일본어·중국어로 다시 읽는 중");
           text = `${text}\n${await recognize(image, ["kor", "jpn", "chi_sim"], progress)}`;
         }
-        show(text);
+        if (!stale()) show(text);
       } catch (e) {
+        if (stale()) return;
         box.innerHTML = `<p class="hint ocr-note">라벨을 읽지 못했어요 (${esc(e.message || e)}). 이름을 직접 넣어 찾아보세요.</p>`;
       }
     }
@@ -261,6 +269,7 @@
   /** 글자(라벨 읽기·구글 렌즈에서 복사한 이름) → 수록된 술 후보를 상자에 그린다 */
   function render(box, text, { onText, lens } = {}) {
     const close = () => box.closest(".sheet-wrap")?.remove();
+    box._job = null;
     const list = candidates(text);
     const sure = list.filter((r) => !r.loose).length;
     if (lens) onText?.(String(text).replace(/\s+/g, " ").trim().slice(0, 80));
