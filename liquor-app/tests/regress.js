@@ -116,7 +116,7 @@ async function main() {
     jobs.push(async () => {
       const { ctx, page, errs } = await fresh(browser);
       await page.goto(BASE + "#/pair"); await page.waitForSelector("#pform");
-      check("탭: 추천·검색·내 술 3개", (await page.$$eval("#tabbar button", (L) => L.map((x) => x.innerText.trim()).join())) === "추천,검색,내 술");
+      check("탭: 음식 먼저·술 먼저·내 셀러 3개", (await page.$$eval("#tabbar button", (L) => L.map((x) => x.innerText.trim()).join())) === "음식 먼저,술 먼저,내 셀러");
       await page.click('#tabbar [data-tab="cellar"]'); await page.waitForSelector("#logAdd");
       await page.click("#logAdd"); await page.fill('[name="nm"]', "오퍼스"); await page.click("#dSug button");
       await page.fill('[name="food"]', "채끝 스테이크"); await page.fill('[name="score"]', "94"); await page.click("#editSheet [type=submit]");

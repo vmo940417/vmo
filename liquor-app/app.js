@@ -791,7 +791,7 @@ $("#tabbar").addEventListener("click", (e) => {
 });
 /* 좌우로 밀어서 탭 이동 (추천 ↔ 검색 ↔ 내 술)
    손가락을 따라 화면이 움직이고, 놓으면 이전 화면은 밀려나고 다음 화면이 옆에서 들어온다 (빈 화면 없이 이어짐) */
-const TABS = ["pair", "search", "cellar"];   // v363: 추천 · 검색 · 내 술 (랭킹은 검색 안, 페어링 원칙은 추천 결과 안)
+const TABS = ["pair", "search", "cellar"];   // 음식 먼저 · 술 먼저 · 내 셀러 (랭킹은 검색 안, 페어링 원칙은 추천 결과 안)
 (() => {
   const view = $("#view");
   let sx = 0, sy = 0, st = 0, on = false, lock = null, dx = 0, cur = null, idx = -1, busy = false;
@@ -1156,11 +1156,11 @@ function tipRoom(box, tip) {
 
 /* ───────── 검색(홈) ───────── */
 function renderSearch(q) {
-  setChrome("search", "검색");
+  setChrome("search", "술 먼저");
   const D2 = store.get("d2", true);
   view.innerHTML = D2 ? `
     <section class="home-hero d2-hero">
-      <div class="d2-top"><span class="d2-eyebrow">${t("검색")}</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></div>
+      <div class="d2-top"><span class="d2-eyebrow">${t("술 먼저")}</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></div>
       <h2 class="d2-title">오늘의 한잔은?</h2>
       ${searchStack({ form: "sform", input: "q", placeholder: t("술 이름 검색"), value: q, acts: [
         { act: "voice", icon: ICO.mic, label: t("음성 검색") },
@@ -2142,19 +2142,19 @@ function renderSettings() {
 
 /* ───────── v300: 앱 사용법 (화면 사진 위주) ───────── */
 const HOWTO = [
-  ["pair", "추천 — 음식에 맞는 술 찾기", [["01-pair", "① 먹을 음식을 검색하거나 ② 추천 음식을 눌러요"], ["02-pair-result", "오늘의 한 병과 이유가 나와요. ① 다른 병 보기 ② 공유하기"]],
+  ["pair", "음식 먼저 — 음식에 맞는 술 찾기", [["01-pair", "① 먹을 음식을 검색하거나 ② 추천 음식을 눌러요"], ["02-pair-result", "오늘의 한 병과 이유가 나와요. ① 다른 병 보기 ② 공유하기"]],
     "가격대별 병과 스타일 순위는 아래에 있어요. 내 셀러에서도 골라 볼 수 있어요."],
-  ["search", "검색 — 술 이름으로 찾기", [["03-search", "① 이름 검색 ② 사진 검색 · 아래는 술 종류별 목록"], ["04-search-chosung", "초성만 쳐도 찾아요 (ㅂㅂㄴ → 발베니)"]],
+  ["search", "술 먼저 — 술 이름으로 찾기", [["03-search", "① 이름 검색 ② 사진 검색 · 아래는 술 종류별 목록"], ["04-search-chosung", "초성만 쳐도 찾아요 (ㅂㅂㄴ → 발베니)"]],
     "영어·일본어·중국어 이름도 돼요. 없는 술은 Enter를 누르면 웹에서 정보를 모아 같은 형식으로 보여 줘요."],
   ["photo", "사진으로 찾기", [["05-photo", "라벨 글자로 알아낸 술을 바로 보여 줘요. 못 찾으면 구글 렌즈 열기"]],
     "렌즈 결과에서 술 이름을 길게 눌러 복사하거나 오늘술상으로 공유"],
   ["item", "술 정보 보기", [["06-item", "도수·산지·추정 가격과 개요·가격·품종·평가·페어링 탭"], ["07-item-more", "① 내 셀러에 추가 ② 마셨어요 · 그 아래는 살 수 있는 곳"]],
     "정보가 틀리면 ‘정보 수정’으로 직접 고칠 수 있어요 (이 휴대폰에만 저장)."],
-  ["cellar", "내 술 — 셀러와 마신 기록", [["08-cellar", "① 셀러에 추가 ② 마신 기록"], ["09-cellar-add", "술 이름을 검색해 고르고 빈티지·병수를 적어요. ① 라벨 사진도 넣을 수 있어요"]],
+  ["cellar", "내 셀러 — 보유한 술과 마신 기록", [["08-cellar", "① 셀러에 추가 ② 마신 기록"], ["09-cellar-add", "술 이름을 검색해 고르고 빈티지·병수를 적어요. ① 라벨 사진도 넣을 수 있어요"]],
     "마신 술은 ‘마신 기록’에 남겨요. 셀러에 없는 술도 적을 수 있어요. 백업·복원은 설정 › 데이터에서 앱 전체를 한 번에 할 수 있어요."],
   ["dash", "셀러 분석", [["10-cellar-dash", "지금 마시기 좋은 병, 종류별 비중, 연도별 시음 적기를 그래픽으로"]],
     "도넛·막대를 누르면 해당하는 술 목록이 말풍선으로 나와요.", "#/cellar/dash"],
-  ["rank", "랭킹 · 페어링 원칙", [["11-ranking", "검색 화면 아래 ‘랭킹’에서 열어요"], ["12-guide", "추천 결과의 ‘왜 어울려요?’에서 열어요"]], ""],
+  ["rank", "랭킹 · 페어링 원칙", [["11-ranking", "술 먼저 화면 아래 ‘랭킹’에서 열어요"], ["12-guide", "추천 결과의 ‘왜 어울려요?’에서 열어요"]], ""],
   ["icon", "아이콘 — 꾹 누르기 · 배지", [["14-shortcut", "① 아이콘을 꾹 누르면 바로가기 ② 서둘러 마실 와인·사케가 있으면 아이콘에 점"], ["15-badge", "설정 › 아이콘 배지에서 ① 켜기 — 지금 해당하는 병도 보여 줘요"]],
     "안드로이드는 아이콘에 점, 아이폰(홈 화면에 추가한 앱)·PC는 숫자로 보여요. 꾹 누르기 메뉴는 앱을 설치하면 생겨요.", "#/settings?open=%EC%95%84%EC%9D%B4%EC%BD%98%20%EB%B0%B0%EC%A7%80"],
   ["set", "설정", [["13-settings", "언어·화면 스타일·아이콘 배지·데이터(백업·복원)"]], ""],
@@ -2188,7 +2188,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, refUSD, krwOf, priceShort, priceLong, priceTag, searchGuard, goFromSearch, goBack, nameOf, altNames, labelThumb, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v366";
+const APP_VERSION = "2026.11-v367";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;

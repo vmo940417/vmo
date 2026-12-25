@@ -3658,3 +3658,16 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   U("이 술은", "このお酒は", "Scored as", "Calculé comme", "Calcolato come", "这款酒按");
   U("스타일로 계산했어요.", "スタイルとして計算しました。", "style.", "(style).", "(stile).", "风格计算。");
 })();
+
+/* v367: 탭 이름 음식 먼저 · 술 먼저 · 내 셀러 */
+(() => {
+  const X = window.I18N_X;
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("음식 먼저", "料理から", "Food first", "Plat d’abord", "Prima il cibo", "先选菜");
+  U("술 먼저", "お酒から", "Drink first", "Boisson d’abord", "Prima la bevanda", "先选酒");
+  U("내 셀러", "マイセラー", "My cellar", "Ma cave", "La mia cantina", "我的酒窖");
+  U("음식 먼저 — 음식에 맞는 술 찾기", "料理から — 料理に合うお酒を探す", "Food first — find a drink for your food", "Plat d’abord — la boisson pour votre plat", "Prima il cibo — la bevanda per il tuo piatto", "先选菜 — 按菜找酒");
+  U("술 먼저 — 술 이름으로 찾기", "お酒から — お酒の名前で探す", "Drink first — find by drink name", "Boisson d’abord — par nom", "Prima la bevanda — per nome", "先选酒 — 按酒名查找");
+  U("내 셀러 — 보유한 술과 마신 기록", "マイセラー — 手持ちのお酒と飲んだ記録", "My cellar — your bottles and drink log", "Ma cave — vos bouteilles et votre journal", "La mia cantina — bottiglie e diario", "我的酒窖 — 藏酒与饮酒记录");
+  U("술 먼저 화면 아래 ‘랭킹’에서 열어요", "「お酒から」画面の下の「ランキング」から開きます", "Open it from Ranking at the bottom of Drink first", "À ouvrir depuis Classement, en bas de Boisson d’abord", "Si apre da Classifica, in fondo a Prima la bevanda", "从“先选酒”页下方的“排名”打开");
+})();

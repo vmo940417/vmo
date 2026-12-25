@@ -589,7 +589,7 @@ export function setupCellar(ctx) {
     if (bid === "addmany") return addMany(qs);
     if (bid === "add") return quickAdd(arg, qs);
     if (bid) return renderBottle(bid);
-    setChrome("cellar", "내 술");
+    setChrome("cellar", "내 셀러");
     C = load();
     const A = active(), n = A.reduce((s, b) => s + b.qty, 0);
     const wsN = A.filter(wsVal).length, ws = A.reduce((s, b) => s + (wsVal(b) || 0) * b.qty, 0);
@@ -632,7 +632,7 @@ export function setupCellar(ctx) {
     const D2 = store.get("d2", true);   // v286: 새 디자인 시안
     const heroD2 = `
       <section class="home-hero d2-hero d2-cellar">
-        <div class="d2-top"><span class="d2-eyebrow">${SA().t("내 술")}</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></div>
+        <div class="d2-top"><span class="d2-eyebrow">${SA().t("내 셀러")}</span><button type="button" class="h2-gear" aria-label="설정">${$("#setBtn svg")?.outerHTML || ""}</button></div>
         <h2 class="d2-title">${n ? `${n}병 <small>${A.length}종</small>` : "셀러가 비어 있어요"}</h2>
         ${n ? `<div class="d2-sum"><div class="d2-rt"><small>참고 가격 합계 (추정)</small><b>${val ? band(val) : "—"}</b></div></div>
           <div class="d2-acts"><button class="sbtn" id="cAdd" type="button"><b>＋ 셀러에 추가</b></button><button class="sbtn" id="cDash" type="button"><b>셀러 분석</b></button></div>` : `<p class="d2-sub">와인을 추가하면 시음 적기와 페어링을 관리해 드려요</p>`}
