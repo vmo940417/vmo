@@ -156,3 +156,10 @@ div.item.pk-main { cursor: default; }
 .hero2.only-stats .h2-top, .hero2.only-stats .h2-main { display: none; }
 .p-food[aria-current="true"] { background: color-mix(in srgb, var(--accent) 9%, transparent); border-radius: 12px; padding-left: 8px; padding-right: 8px; }
 #sprod .list, #pick .list, #pcellar .list { background: none; box-shadow: none; }
+
+/* v368: 상세 개요 — 품종·종류의 일반적인 맛, 마시는 법 */
+.tt h3 small { font-weight: 500; color: var(--muted); margin-left: 4px; }
+.tt-p { margin: 0 0 12px; line-height: 1.6; }
+.tt .p-bar { grid-template-columns: 84px 1fr; }
+.panel .tt .tt-n { margin: 14px 0 0; color: var(--muted); font-size: calc(12.5px * var(--fs)); line-height: 1.5; }
+.serve > div { min-width: 0; overflow-wrap: anywhere; }

@@ -345,6 +345,27 @@ async function main() {
       await c3.close();
     });
 
+    // v368: 상세 개요 — 품종·종류의 일반적인 맛, 마시는 법, 비슷한 술
+    jobs.push(async () => {
+      const { ctx, page: p, errs } = await fresh(browser);
+      await p.goto(BASE + "#/item/b-casillerodeldiablomerlot/overview"); await p.waitForSelector("#pane .tt");
+      const r = await p.evaluate(() => { const T = window.Taste, L = window.LIQUORS, by = (t) => L.find((x) => x.ko === t), k = (t) => T.keyOf(by(t)); const cov = L.filter((x) => T.keyOf(x)).length / L.length;
+        const sim = [...document.querySelectorAll("#simList .item")].map((e) => e.dataset.id), it = L.find((x) => x.id === "b-casillerodeldiablomerlot");
+        return { n: L.length, cov, id: document.querySelector("#pane .tt").dataset.taste, bars: document.querySelectorAll("#pane .tt .p-bar").length, note: document.querySelector(".tt-n").textContent, serve: !!document.querySelector("#pane .serve"), sim, self: sim.includes(it.id), same: sim.every((i) => T.keyOf(L.find((x) => x.id === i)) === "merlot"),
+          bad: L.filter((x) => x.cat === "sake" && T.keyOf(x) === "mugi" && !/보리/.test(x.style)).length + L.filter((x) => /마르텔/.test(x.ko) && x.cat === "cognac" && /VSOP|XO/.test(x.style) && !T.keyOf(x)).length + L.filter((x) => x.cat === "wine" && /화이트/.test(x.style) && T.of(x)?.k === "r").length + L.filter((x) => x.cat === "wine" && /레드/.test(x.style) && /chardonnay|sauvblanc|pinotgris|riesling/.test(T.keyOf(x) || "")).length,
+          dup: Object.values(T.guides).filter((g) => g.a.some((a) => T.words[a]?.length !== 6)).length, noted: k("오퍼스 원") }; });
+      check("수록된 술의 수가 줄지 않음", r.n >= 16365, `${r.n}종`);
+      check("상세 개요: 품종의 맛 설명과 막대", r.id === "merlot" && r.bars === 5 && /일반적인 맛/.test(r.note) && r.serve, JSON.stringify([r.id, r.bars, r.serve]));
+      check("맛 설명이 붙는 술 95% 이상, 잘못 붙은 술 없음", r.cov > 0.95 && !r.bad && !r.dup, `${(r.cov * 100).toFixed(1)}% · 오류 ${r.bad}`);
+      check("비슷한 술: 같은 품종 4종, 자기 자신 제외", r.sim.length === 4 && r.same && !r.self, r.sim.join(","));
+      await p.click("#simList .item"); await p.waitForFunction((i) => location.hash.includes(i), r.sim[0]);
+      await p.goBack(); await p.waitForFunction(() => location.hash.includes("casillerodeldiablomerlot"));
+      check("비슷한 술 → 뒤로 가면 원래 술", true);
+      await p.goto(BASE + "#/item/opus-one/overview"); await p.waitForSelector("#pane .tasting");
+      check("테이스팅 노트가 있는 술에는 일반 설명을 겹쳐 쓰지 않음", await p.evaluate(() => !document.querySelector("#pane .tt")));
+      check("상세 개요: 앱 오류 없음", !errs.length, errs.join(" | ")); await ctx.close();
+    });
+
     // 컴퓨터가 버벅이면 결과가 흔들리므로 CPU 수만큼만 (최대 4) 동시에. 한 묶음이 터져도 나머지는 끝까지 돈다
     const order = [jobs[7], ...jobs.filter((_, i) => i !== 7)];   // 가장 긴 기능 묶음부터
     const work = async () => { for (let j; (j = order.shift()); ) try { await j(); } catch (e) { check("검사 중단", false, String(e.message).split("\n")[0]); } };

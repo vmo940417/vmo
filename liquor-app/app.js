@@ -1503,6 +1503,8 @@ function paneOverview(it) {
       ${it.user || it.edited ? `<div class="src-line">✎ 직접 수정한 정보가 반영되어 있어요</div>` : ""}
       ${it.lineup ? `<div class="src-line">ⓘ 브랜드·양조장은 실재하며, 이 항목은 등급별 <b>대표 라인업</b> 기준이에요. 실제 상품명·도수·가격은 양조장 정보로 확인하고, 다르면 ‘정보 수정’으로 고쳐 주세요.</div>` : ""}
       ${tast.length ? `<h3>테이스팅 노트</h3><div class="tasting" style="grid-template-columns:repeat(${tast.length},1fr)">${tast.map(([k, v]) => `<div><small>${k}</small>${esc(v)}</div>`).join("")}</div>` : ""}
+      ${tast.length ? "" : window.Taste.panel(it)}
+      ${window.Taste.serve(it)}
       ${kvRows(it)}
       <a class="gsearch" style="margin-top:14px" href="${safeUrl(googleUrl(it.en || it.ko))}" target="_blank" rel="noopener">${ICO.g}<span>구글에서 ‘<b>${esc(it.ko || it.en)}</b>’ 더 보기</span><i>↗</i></a>
       <button class="btn ghost block" id="editBtn" style="margin-top:10px">${ICO.edit} 정보 수정</button>
@@ -1510,6 +1512,7 @@ function paneOverview(it) {
       <button class="btn ghost block" id="shareIt" style="margin-top:8px">이 술 공유하기</button>
     </div>
     ${buyPanel(it)}
+    ${it.web ? "" : window.Taste.similarHTML(it)}
     ${it.web && it.desc && sim ? `<div class="section-title">수록된 비슷한 술</div>${sim}` : ""}`;
 }
 /* 살 수 있는 곳: 데일리샷 검색(온라인 주문·매장 픽업) + 지도 앱의 내 주변 매장.
@@ -2188,7 +2191,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, refUSD, krwOf, priceShort, priceLong, priceTag, searchGuard, goFromSearch, goBack, nameOf, altNames, labelThumb, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v367";
+const APP_VERSION = "2026.11-v368";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;
