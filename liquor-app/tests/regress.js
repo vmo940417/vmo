@@ -363,6 +363,10 @@ async function main() {
       check("비슷한 술 → 뒤로 가면 원래 술", true);
       await p.goto(BASE + "#/item/opus-one/overview"); await p.waitForSelector("#pane .tasting");
       check("테이스팅 노트가 있는 술에는 일반 설명을 겹쳐 쓰지 않음", await p.evaluate(() => !document.querySelector("#pane .tt")));
+      // v371: 인기 술 설명 — 설명과 출처 링크가 함께 나오는지
+      await p.goto(BASE + "#/item/" + await p.evaluate(() => window.LIQUORS.find((x) => x.en === "Glenfiddich 30 Year Old").id) + "/overview"); await p.waitForFunction(() => /사슴 골짜기/.test(document.querySelector("#pane .lede")?.textContent || ""));
+      const n3 = await p.evaluate(() => { const L = window.LIQUORS.filter((x) => (x.sources || []).some((s) => /wikipedia\.org/.test(s.url))); return { n: L.length, bad: L.filter((x) => !x.desc).length, link: document.querySelector("#pane .src-line a")?.href || "" }; });
+      check("인기 술 설명과 출처 링크", n3.n >= 300 && !n3.bad && n3.link === "https://en.wikipedia.org/wiki/Glenfiddich", JSON.stringify(n3));
       check("상세 개요: 앱 오류 없음", !errs.length, errs.join(" | ")); await ctx.close();
     });
 
