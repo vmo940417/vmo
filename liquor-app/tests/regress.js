@@ -308,6 +308,11 @@ async function main() {
       const miss = await page.waitForSelector("#lensSheet .ocr-box .ocr-h", { timeout: 30000 }).then((x) => x.innerText()).catch(async (e) => "X " + e.message.split("\n")[0] + " / " + (await page.evaluate(() => (document.querySelector("#lensSheet")?.innerText || "시트 없음") + location.hash).catch(() => "")).replace(/\n+/g, " ").slice(0, 150));
       check("사진 검색: 못 읽으면 후보 목록 없이 구글 렌즈로", /찾지 못했어요/.test(miss) && !(await page.$("#lensSheet .ocr-list")), miss);
       await page.evaluate(() => document.querySelector("#lensSheet")?.remove());
+      // v378: 랭킹에서 종류를 고르면 말풍선이 닫힌 뒤에도 그 종류로 남아야 함 (전에는 와인으로 되돌아갔음)
+      await page.goto(BASE + "?rk=1#/ranking/wine"); await sleep(900);
+      const rk = [];
+      for (const k of ["sake", "beer", "wine"]) { await page.click('.bsel[data-bsel="rChips"]'); await sleep(250); await page.click(`.gtip #rChips [data-c="${k}"]`); await sleep(600); rk.push(await page.evaluate(() => location.hash.split("/")[2] + ":" + document.querySelector("#rChips .active")?.dataset.c)); }
+      check("랭킹: 종류 버튼을 누르면 그 종류로 바뀜", rk.join() === "sake:sake,beer:beer,wine:wine", rk.join());
       // v377: 사진 검색 AI(Gemini)는 삭제 — 메뉴가 없고, 전에 저장한 키도 지워짐
       await page.evaluate(() => { localStorage.setItem("sulsajeon.gemini", '"x"'); localStorage.setItem("sulsajeon.aiMenu", "true"); });
       await page.goto(BASE + "?r=1#/settings"); await sleep(800);
