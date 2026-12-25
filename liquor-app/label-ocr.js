@@ -270,6 +270,7 @@
   function render(box, text, { onText, lens } = {}) {
     const close = () => box.closest(".sheet-wrap")?.remove();
     box._job = null;
+    window.LabelOCR.lastText = text;   // 마지막으로 읽은 글자 (문제 확인용)
     const list = candidates(text);
     const sure = list.filter((r) => !r.loose).length;
     if (lens) onText?.(String(text).replace(/\s+/g, " ").trim().slice(0, 80));

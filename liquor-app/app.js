@@ -548,7 +548,7 @@ function showLensSheet(shot, { ai } = {}) {
       <div class="lens-alt ${ai ? "hidden" : ""}">
       <div class="ocr-h">${ai ? "구글 렌즈로 찾기" : "찾는 술이 없나요? 구글 렌즈로 찾기"}</div>
       <ol class="lens-steps">
-        <li>구글 렌즈 열기 › 공유 창에서 <b>Google 렌즈</b>를 고르면 이 사진으로 검색해요</li>
+        <li>구글 렌즈 열기 › 공유 창에서 <b>Google (이미지 검색)</b>을 고르면 렌즈가 이 사진으로 검색해요</li>
         <li>렌즈 결과에서 술 이름을 길게 눌러 복사하거나 오늘술상으로 공유</li>
         <li>복사했다면 이 앱으로 돌아와 붙여넣고 찾기</li>
       </ol>
@@ -2141,7 +2141,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v356";
+const APP_VERSION = "2026.11-v357";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;

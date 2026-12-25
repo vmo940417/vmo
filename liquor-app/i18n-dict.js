@@ -3521,3 +3521,10 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
   U("구글 렌즈 열기 › 공유 창에서 Google 렌즈를 고르면 이 사진으로 검색해요", "「Googleレンズを開く」› 共有画面で Google レンズを選ぶと、この写真で検索します", "Tap Open Google Lens › pick Google Lens in the share sheet to search with this photo", "Touchez « Ouvrir Google Lens » › choisissez Google Lens dans le menu de partage", "Tocca «Apri Google Lens» › scegli Google Lens nel menu di condivisione", "点击“打开 Google 智能镜头”› 在分享窗口选择 Google 智能镜头即可用这张照片搜索");
 })();
+
+/* v357: 공유 창의 렌즈 항목 이름은 'Google 이미지 검색' */
+(() => {
+  const X = window.I18N_X;
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("구글 렌즈 열기 › 공유 창에서 Google (이미지 검색)을 고르면 렌즈가 이 사진으로 검색해요", "「Googleレンズを開く」› 共有画面で Google（画像検索）を選ぶと、レンズがこの写真で検索します", "Tap Open Google Lens › pick Google (Search image) in the share sheet and Lens searches with this photo", "Touchez « Ouvrir Google Lens » › choisissez Google (Rechercher l’image) dans le menu de partage", "Tocca «Apri Google Lens» › scegli Google (Cerca immagine) nel menu di condivisione", "点击“打开 Google 智能镜头”› 在分享窗口选择 Google（图片搜索），智能镜头会用这张照片搜索");
+})();

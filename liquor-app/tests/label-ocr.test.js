@@ -24,6 +24,8 @@ const CASES = [
   ["참이슬 fresh 16.5%", "Chamisul Fresh"],
   ["2022\nAubert\nEastside\nRussian River Valley Chardonnay", null],
   ["Chardonnay California 2021", null],
+  ["2022\nMeursault\nLES GRANDS CHARRONS\nAPPELLATION MEURSAULT CONTRÔLÉE\nDOMAINE CHAVY - CHOUET\nVIGNERON A MEURSAULT COTE-D'OR FRANCE", "Chavy-Chouet Meursault Les Grands Charrons"],
+  ["LES GRANDS CHARRONS\nDOMAINE CHAVY - CHOUET", "Chavy-Chouet Meursault Les Grands Charrons"],
   // 같은 생산자의 수록된 퀴베는 그대로 맞혀야 한다 (수록 안 된 퀴베 'Eastside' 만 걸러야 함)
   ["AUBERT\nRitchie Vineyard\nSonoma Coast Chardonnay 2021", "Aubert Ritchie Vineyard Chardonnay"],
   ["AUBERT\nRussian River Valley\nChardonnay 2022", "Aubert Russian River Valley Chardonnay"],
