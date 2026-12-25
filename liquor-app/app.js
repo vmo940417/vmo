@@ -402,7 +402,26 @@ function openLensPage() {
   window.open("https://lens.google.com/", "_blank", "noopener");
   toast("렌즈 화면에서 방금 찍은 사진을 선택해 주세요");
 }
-/* v356: lens.google.com/v3/upload 로 사진을 바로 올리던 방식(v352)은 휴대폰에서 '403 접근 금지'가 떠서 뺐다.
+/* v358: 렌즈 직접 업로드 다시 시험 — 크롬 '구글 렌즈로 이미지 검색'과 같은 주소·필드(ep=ccm, processed_image_dimensions).
+   v352(ep=gsbubb)는 폰에서 '403 접근 금지'가 떴다. 구글이 공식으로 연 경로가 아니라 또 막힐 수 있고, 그때는 아래 '공유 창으로 보내기'. */
+async function lensUpload(shot) {
+  try {
+    if (typeof DataTransfer === "undefined") return false;
+    const dt = new DataTransfer(); dt.items.add(lensFile(shot));
+    let dim = "";
+    try { const b = await createImageBitmap(shot.blob); dim = `${b.width},${b.height}`; b.close?.(); } catch {}
+    const f = document.createElement("form");
+    f.method = "POST"; f.enctype = "multipart/form-data"; f.target = "_blank"; f.style.display = "none";
+    f.action = `https://lens.google.com/v3/upload?ep=ccm&re=dcsp&s=4&st=${Date.now()}&hl=ko`;
+    const inp = document.createElement("input"); inp.type = "file"; inp.name = "encoded_image"; inp.files = dt.files;
+    if (!inp.files?.length) return false;
+    f.appendChild(inp);
+    if (dim) { const d = document.createElement("input"); d.type = "hidden"; d.name = "processed_image_dimensions"; d.value = dim; f.appendChild(d); }
+    document.body.appendChild(f); f.submit(); setTimeout(() => f.remove(), 3000);
+    return true;
+  } catch { return false; }
+}
+/* v356: 공유 창으로 보내기 (사용자가 Google 이미지 검색을 고른다)
    사진을 공유 화면으로 넘기고 → 사용자가 Google 렌즈를 고른다 (공식 경로, 렌즈 앱이 사진을 바로 검색). */
 async function shareToLens(shot, auto) {   // auto: 찍자마자 자동으로 — 휴대폰이 막으면 조용히 그만두고 버튼을 기다림 (true = 보냄)
   if (!canShareShot(shot)) { if (auto) return false; openLensPage(); return true; }
@@ -548,7 +567,7 @@ function showLensSheet(shot, { ai } = {}) {
       <div class="lens-alt ${ai ? "hidden" : ""}">
       <div class="ocr-h">${ai ? "구글 렌즈로 찾기" : "찾는 술이 없나요? 구글 렌즈로 찾기"}</div>
       <ol class="lens-steps">
-        <li>구글 렌즈 열기 › 공유 창에서 <b>Google (이미지 검색)</b>을 고르면 렌즈가 이 사진으로 검색해요</li>
+        <li><b>구글 렌즈 열기</b>를 누르면 이 사진으로 바로 검색해요</li>
         <li>렌즈 결과에서 술 이름을 길게 눌러 복사하거나 오늘술상으로 공유</li>
         <li>복사했다면 이 앱으로 돌아와 붙여넣고 찾기</li>
       </ol>
@@ -556,6 +575,7 @@ function showLensSheet(shot, { ai } = {}) {
         <button class="btn gold" type="button" data-a="lens">구글 렌즈 열기</button>
         <button class="btn" type="button" data-a="paste">붙여넣고 찾기</button>
       </div>
+      <p class="hint lens-share">렌즈가 안 열리거나 오류가 나면 · <a href="#" data-a="lensshare">공유 창으로 보내기</a> › Google (이미지 검색)</p>
       </div>
       <form class="lens-name" id="lensName" autocomplete="off">
         <label for="lensQ">이름으로 찾기</label>
@@ -587,7 +607,11 @@ function showLensSheet(shot, { ai } = {}) {
   function onBack() { if (!document.hidden && sent && document.body.contains(el)) readClip(true); }   // 렌즈에서 돌아오면 복사한 이름을 바로 찾아 봄
   document.addEventListener("visibilitychange", onBack);
   el.querySelector(".sheet-bg").onclick = close;
-  el.querySelector("[data-a=lens]").onclick = () => lens(false);
+  el.querySelector("[data-a=lens]").onclick = async () => {
+    sent = true;
+    if (await lensUpload(shot)) el.querySelector(".lens-main").classList.add("sent"); else lens(false);
+  };
+  el.querySelector("[data-a=lensshare]")?.addEventListener("click", (e) => { e.preventDefault(); lens(false); });
   el.querySelector("[data-a=paste]").onclick = () => readClip(false);
   el.querySelector("[data-a=showlens]")?.addEventListener("click", (e) => { e.currentTarget.remove(); el.querySelector(".lens-alt").classList.remove("hidden"); lens(false); });
   el.querySelector("[data-a=retake]").onclick = () => { close(); openCamera(); };
@@ -2141,7 +2165,7 @@ function renderHowto() {
 window.SulApp = { geminiKey, geminiIdentify, geminiErr, aiMatches, aiName: pn, usdOf, searchGuard, goFromSearch, nameOf, altNames, LANG, $, view, esc, enc, go, store, setChrome, pagedList, itemRow, bindItems, segTabs, wireSeg, segOpen, tipRoom, openTip, closeTip, popTip, render, searchStack, wireClear, voiceInput, ICO, t, toast };
 $("#setBtn").onclick = () => go("#/settings");
 document.addEventListener("click", (e) => { if (e.target.closest(".h2-gear")) go("#/settings"); });
-const APP_VERSION = "2026.11-v357";
+const APP_VERSION = "2026.11-v358";
 // v266: 첫 실행 날짜 기록 — 나중에 유료화할 때 초기 사용자(평생 무료) 구분용. 화면에는 보이지 않음.
 if (!store.get("firstRun", null)) store.set("firstRun", { at: new Date().toISOString(), v: APP_VERSION });
 var CELLAR; window.SulApp.cellar = () => CELLAR;

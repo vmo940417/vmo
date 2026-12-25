@@ -3528,3 +3528,12 @@ Object.assign(window.I18N_X, {"ml": {"fr": {"페어링": "Accords", "술검색":
   const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
   U("구글 렌즈 열기 › 공유 창에서 Google (이미지 검색)을 고르면 렌즈가 이 사진으로 검색해요", "「Googleレンズを開く」› 共有画面で Google（画像検索）を選ぶと、レンズがこの写真で検索します", "Tap Open Google Lens › pick Google (Search image) in the share sheet and Lens searches with this photo", "Touchez « Ouvrir Google Lens » › choisissez Google (Rechercher l’image) dans le menu de partage", "Tocca «Apri Google Lens» › scegli Google (Cerca immagine) nel menu di condivisione", "点击“打开 Google 智能镜头”› 在分享窗口选择 Google（图片搜索），智能镜头会用这张照片搜索");
 })();
+
+/* v358: 렌즈 직접 업로드 + 공유 창 대안 */
+(() => {
+  const X = window.I18N_X;
+  const U = (ko, ja, en, fr, it, zh) => { X.ui.push([ko, ja, en]); X.ml.fr[ko] = fr; X.ml.it[ko] = it; X.ml.zh[ko] = zh; };
+  U("구글 렌즈 열기를 누르면 이 사진으로 바로 검색해요", "「Googleレンズを開く」でこの写真をすぐ検索します", "Tap Open Google Lens to search with this photo right away", "Touchez « Ouvrir Google Lens » pour chercher tout de suite avec cette photo", "Tocca «Apri Google Lens» per cercare subito con questa foto", "点击“打开 Google 智能镜头”，立即用这张照片搜索");
+  U("렌즈가 안 열리거나 오류가 나면 ·", "レンズが開かない・エラーの場合 ·", "If Lens doesn’t open or shows an error ·", "Si Lens ne s’ouvre pas ou affiche une erreur ·", "Se Lens non si apre o dà errore ·", "如果智能镜头打不开或报错 ·");
+  U("공유 창으로 보내기", "共有画面で送る", "Send via share sheet", "Envoyer via le menu de partage", "Invia dal menu di condivisione", "通过分享窗口发送");
+})();
