@@ -1,5 +1,7 @@
 # 오늘술상 (Drinking Table) 작업 안내
 
+> **옮김 (2026-12-26):** 앱은 `vmo940417/oneul-sulsang` 저장소(https://vmo940417.github.io/oneul-sulsang/)에서 작업합니다. 이 폴더의 `index.html`·`install.html`·`sw.js`는 이사 안내용이며, 아래 내용과 `tests/`는 옮기기 전 기록입니다.
+
 정적 PWA. 구글 플레이스토어 출시 예정. 답변은 한국어.
 
 ## 브랜치와 배포
