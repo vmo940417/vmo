@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "새로운 하루",
     "오늘의 용기",
     "괜찮아요",
     "천천히 그러나",
@@ -59,15 +58,10 @@
     "설렘 한 스푼",
     "한 걸음의 용기",
     "웃음의 힘",
-    "마음의 온도"
+    "마음의 온도",
+    "꿈을 향해"
   ],
   "uploads": [
-    {
-      "title": "새로운 하루",
-      "category": "아침 활력 명언",
-      "video_id": "sZgjyJjAMUA",
-      "publish_at": "2026-09-20T18:00:00Z"
-    },
     {
       "title": "오늘의 용기",
       "category": "아침 활력 명언",
@@ -421,6 +415,12 @@
       "category": "아침 활력 명언",
       "video_id": "Mm_USyblZa8",
       "publish_at": "2026-12-28T18:00:00Z"
+    },
+    {
+      "title": "꿈을 향해",
+      "category": "아침 활력 명언",
+      "video_id": "AthlO7KH8gY",
+      "publish_at": "2026-12-29T18:00:00Z"
     }
   ]
 }
