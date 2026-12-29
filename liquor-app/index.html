@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#193e2c">
+<title>오늘술상 — 새 주소로 옮겼어요</title>
+<meta property="og:title" content="오늘술상">
+<meta property="og:description" content="오늘술상이 새 주소로 옮겼어요.">
+<meta property="og:image" content="https://vmo940417.github.io/oneul-sulsang/og.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  body{margin:0;background:#193e2c;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:#222;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;word-break:keep-all}
+  main{background:#fffdf8;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center}
+  img{width:76px;height:76px;border-radius:18px}
+  h1{font-size:22px;margin:14px 0 6px}
+  p{line-height:1.6;font-size:15px;color:#444;margin:10px 0}
+  .url{font-weight:700;color:#193e2c;word-break:break-all}
+  .btn{display:block;width:100%;box-sizing:border-box;border-radius:12px;padding:14px;font-family:inherit;font-weight:700;font-size:16px;margin-top:10px;text-decoration:none;cursor:pointer;border:1px solid #193e2c}
+  .go{background:#193e2c;color:#fff}
+  .save{background:transparent;color:#193e2c}
+  .box{background:#f4efe2;border-radius:12px;padding:12px 14px;text-align:left;margin-top:18px}
+  .box p{margin:0;font-size:14px}
+  .en{font-size:13px;color:#777;margin-top:16px}
+  #msg{min-height:1.2em;font-size:13.5px;color:#193e2c;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-192.png" alt="">
+  <h1>오늘술상이 새 주소로 옮겼어요</h1>
+  <p class="url">vmo940417.github.io/oneul-sulsang</p>
+  <a class="btn go" id="go" href="https://vmo940417.github.io/oneul-sulsang/">새 주소로 열기</a>
+  <div class="box">
+    <p>같은 브라우저에서 열면 셀러 기록이 그대로 보여요. 홈 화면 아이콘으로 쓰셨다면(특히 아이폰) 기록이 따로 저장되어 있을 수 있어요. 먼저 백업 파일을 저장하고, 새 주소의 <b>설정(톱니) › 데이터 › 백업 파일 불러오기</b>로 불러와 주세요.</p>
+  </div>
+  <button class="btn save" id="save" type="button">백업 파일 저장</button>
+  <p id="msg" role="status"></p>
+  <p>새 주소를 홈 화면에 다시 추가해 주세요. 옛 아이콘은 <b>새 주소에서 기록이 보이는 것을 확인한 뒤에</b> 지워 주세요.</p>
+  <p class="en" lang="en">Oneul Sulsang has moved. Open the new address above. If you used the home screen icon, save a backup file first and import it there.</p>
+</main>
+<script>
+(() => {
+  // 공유로 들어온 주소(?text=…)와 화면 위치(#/…)를 새 주소에도 그대로 넘긴다
+  document.getElementById("go").href += location.search + location.hash;
+  // 앱(cellar.js)의 '전체 백업'과 같은 형식
+  const SKIP = /^sulsajeon\.(web2?|img)\.|^sulsajeon\.gemini$/;
+  document.getElementById("save").onclick = async () => {
+    const msg = document.getElementById("msg"), data = {};
+    try {
+      for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!k.startsWith("sulsajeon.") || SKIP.test(k)) continue; try { data[k.slice(10)] = JSON.parse(localStorage.getItem(k)); } catch {} }
+    } catch {}
+    const c = data.cellar || {}, name = `oneulsulsang-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    const text = JSON.stringify({ app: "오늘술상", kind: "full-backup", v: 2, at: new Date().toISOString(), data });
+    const done = `백업 파일을 저장했어요 (셀러 ${(c.bottles || []).length}종 · 시음 기록 ${(c.log || []).length}회)`;
+    // 아이폰 홈 화면 앱은 내려받기가 잘 안 되므로 공유 창으로 '파일에 저장'
+    const file = new File([text], name, { type: "application/json" });
+    if (navigator.standalone && navigator.canShare?.({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); msg.textContent = done; } catch {}
+      return;
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    msg.textContent = done;
+  };
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+</body>
+</html>

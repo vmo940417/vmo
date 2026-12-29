@@ -1,0 +1,65 @@
+{
+  "name": "Drinking Table",
+  "short_name": "Drinking Table",
+  "description": "Find the right drink for your food and look up wine, sake, whisky, cognac, baijiu and Korean drinks — pairings, notes, prices and ratings",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#160d05",
+  "theme_color": "#160d05",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "./index.html",
+  "shortcuts": [
+    {
+      "name": "Recent foods",
+      "short_name": "Recent foods",
+      "url": "./index.html#/pair?recent=1",
+      "icons": [
+        {
+          "src": "sc-pair.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ],
+      "description": "Recently searched foods"
+    },
+    {
+      "name": "Recent drinks",
+      "short_name": "Recent drinks",
+      "url": "./index.html#/search?recent=1",
+      "icons": [
+        {
+          "src": "sc-search.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ],
+      "description": "Recently viewed drinks"
+    }
+  ],
+  "share_target": {
+    "action": "./index.html",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}
