@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "포기 대신 도전",
     "오늘의 선물",
     "나답게",
     "마음의 여유",
@@ -59,15 +58,10 @@
     "꿈을 향해",
     "오늘의 최선",
     "실패는 과정",
-    "천천히 그러나"
+    "천천히 그러나",
+    "시작의 용기"
   ],
   "uploads": [
-    {
-      "title": "포기 대신 도전",
-      "category": "아침 활력 명언",
-      "video_id": "9_A1olCjWQE",
-      "publish_at": "2026-09-24T18:00:00Z"
-    },
     {
       "title": "오늘의 선물",
       "category": "아침 활력 명언",
@@ -421,6 +415,12 @@
       "category": "아침 활력 명언",
       "video_id": "JPjTxWLgjVA",
       "publish_at": "2027-01-01T18:00:00Z"
+    },
+    {
+      "title": "시작의 용기",
+      "category": "아침 활력 명언",
+      "video_id": "cMRrpnmvRHQ",
+      "publish_at": "2027-01-02T18:00:00Z"
     }
   ]
 }
